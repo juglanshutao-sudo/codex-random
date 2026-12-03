@@ -51,24 +51,64 @@ def plural_rule(value):
     return int(match[1]), "".join(expression.split())
 
 
+QUOTED = re.compile(r'(?:(msgctxt|msgid(?:_plural)?|msgstr(?:\[([0-9])\])?)\s+)?"(?:[^"\\]|\\.)*"')
+
+
+def validate_directives(source):
+    """Check structural facts that would be lost after polib builds its dicts."""
+    start = None
+    plural = False
+    translated = False
+    next_slot = 0
+    for line_no, raw in enumerate(source.splitlines(), 1):
+        line = raw.strip()
+        historical = line.startswith("#|")
+        if historical:
+            line = line[2:].lstrip()
+        if not line or line.startswith("#"):
+            continue
+        match = QUOTED.fullmatch(line)
+        if not match:
+            raise CatalogError(f"line {line_no}: invalid PO directive or quoted string")
+        directive, index = match.groups()
+        if historical or directive is None:
+            continue
+        if directive == "msgid":
+            if start is not None and not translated:
+                raise CatalogError(f"line {start}: msgid has no msgstr")
+            start = line_no
+            plural, translated, next_slot = False, False, 0
+        elif directive == "msgctxt":
+            continue
+        elif start is None:
+            raise CatalogError(f"line {line_no}: {directive} precedes msgid")
+        elif directive == "msgid_plural":
+            if plural or translated:
+                raise CatalogError(f"line {line_no}: unexpected msgid_plural")
+            plural = True
+        elif index is None:
+            if plural or translated:
+                raise CatalogError(f"line {line_no}: unexpected singular msgstr")
+            translated = True
+        else:
+            if not plural:
+                raise CatalogError(f"line {line_no}: {directive} requires msgid_plural")
+            if int(index) != next_slot:
+                raise CatalogError(f"line {line_no}: expected msgstr[{next_slot}], found {directive}")
+            next_slot += 1
+            translated = True
+    if start is None:
+        raise CatalogError("catalog has no active header or messages")
+    if not translated:
+        raise CatalogError(f"line {start}: msgid has no msgstr")
+
+
 def parse(path, root):
     relative = path.relative_to(root).as_posix()
     try:
         encoding = polib.detect_encoding(str(path))
         source = path.read_text(encoding=encoding).lstrip("\ufeff")
-        # Reject damaged quoting and plural indices the vendored parser cannot represent.
-        quoted = re.compile(r'(?:(?:msgctxt|msgid(?:_plural)?|msgstr(?:\[[0-9]\])?)\s+)?"(?:[^"\\]|\\.)*"')
-        active = []
-        for line_no, line in enumerate(source.splitlines(), 1):
-            line = line.strip()
-            if line.startswith("#|"):
-                line = line[2:].lstrip()
-            if line and not line.startswith("#") and not quoted.fullmatch(line):
-                raise CatalogError(f"line {line_no}: invalid PO directive or quoted string")
-            if line and not line.startswith("#"):
-                active.append(line)
-        if not active:
-            raise CatalogError("catalog has no active header or messages")
+        validate_directives(source)
         # polib accepts adjacent entries. A trailing translator comment can hide the
         # last entry in its EOF handling, so append a comment-free sentinel header.
         sentinel = "__locale_fallout_eof_4f00__"
@@ -160,6 +200,31 @@ def location(cat, k):
     return {"file": cat.file, "line": entry.linenum if entry else None} if cat else None
 
 
+def source_record(catalog, k):
+    if catalog is None or k is None or k not in catalog.entries:
+        return None
+    entry = catalog.entries[k]
+    previous = None
+    if any(field is not None for field in
+           (entry.previous_msgctxt, entry.previous_msgid, entry.previous_msgid_plural)):
+        previous = {"context": entry.previous_msgctxt, "msgid": entry.previous_msgid,
+                    "msgid_plural": entry.previous_msgid_plural}
+    return {**location(catalog, k), **identity(k), "msgid_plural": entry.msgid_plural or None,
+            "previous": previous}
+
+
+def source_alignment(template, po, k):
+    if template is None:
+        return "unpaired"
+    if po is None:
+        return "missing_catalog"
+    if k not in po.entries:
+        return "missing_entry"
+    if template.msgid_plural != po.entries[k].msgid_plural:
+        return "plural_mismatch"
+    return "aligned"
+
+
 def classify(now, before):
     if before is None:
         return "unlinked_gap" if now != "translated" else "unlinked_ready"
@@ -202,18 +267,35 @@ def compare(old_root, new_root):
                     reason, paired = "shape_changed", False
                 elif paired and is_plural and po and po.rule != old_po.rule:
                     reason, paired = "plural_rule_changed", False
+                sources = {
+                    "old_pot": source_record(baseline.template if baseline else None, prior),
+                    "old_po": source_record(old_po, prior),
+                    "new_pot": source_record(domain.template, k),
+                    "new_po": source_record(po, k),
+                }
+                alignment = {
+                    "old": source_alignment(previous, old_po, prior),
+                    "new": source_alignment(entry, po, k),
+                }
+                plural_changed = previous.msgid_plural != entry.msgid_plural if previous else None
                 for slot in (range(rule[0]) if is_plural else [None]):
                     now = status(entry, po, slot)
                     before = status(previous, old_po, slot) if paired else None
                     outcome = classify(now, before)
                     counts[outcome] += 1
+                    stale_compiled = alignment["new"] == "plural_mismatch" and now == "translated"
+                    counts["stale_compiled"] += stale_compiled
                     rows.append({"domain": dom, "locale": lang, **identity(k), "plural": entry.msgid_plural or None,
                                  "slot": slot, "old": before, "new": now, "outcome": outcome, "link": reason,
-                                 "prior": identity(prior) if prior else None,
+                                 "prior": {**identity(prior), "msgid_plural": previous.msgid_plural or None}
+                                 if previous else None,
                                  "candidates": [identity(c) for c in candidates],
                                  "old_po": location(old_po, prior), "new_po": location(po, k),
-                                 "pot": location(domain.template, k)})
-            matrix.append({"domain": dom, "locale": lang, **{k: counts[k] for k in OUTCOMES}})
+                                 "pot": location(domain.template, k), "sources": sources,
+                                 "alignment": alignment, "template_plural_changed": plural_changed,
+                                 "stale_compiled": stale_compiled})
+            matrix.append({"domain": dom, "locale": lang, **{k: counts[k] for k in OUTCOMES},
+                           "stale_compiled": counts["stale_compiled"]})
     return {"schema": 1, "matrix": matrix, "slots": rows, "removed_template_keys": removed}
 
 
@@ -225,7 +307,7 @@ def main(argv=None):
     parser.add_argument("old", type=Path)
     parser.add_argument("new", type=Path)
     parser.add_argument("--format", choices=("table", "json"), default="table")
-    parser.add_argument("--gate", choices=("regression", "all-gaps", "report"), default="regression")
+    parser.add_argument("--gate", choices=("regression", "all-gaps", "regression-or-stale", "report"), default="regression")
     args = parser.parse_args(argv)
     try:
         report = compare(args.old, args.new)
@@ -235,17 +317,24 @@ def main(argv=None):
     if args.format == "json":
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
-        columns = ("domain", "locale", *OUTCOMES)
+        columns = ("domain", "locale", *OUTCOMES, "stale_compiled")
         print("\t".join(columns))
         for line in report["matrix"]:
             print("\t".join(str(line[c]) for c in columns))
         for row in report["slots"]:
-            if row["outcome"] == "regression":
+            if row["outcome"] == "regression" or row["stale_compiled"]:
                 item = json.dumps([row["context"], row["msgid"], row["slot"]], ensure_ascii=False)
                 target = row["new_po"] or row["pot"]
-                print(f"LOSS {row['domain']}/{row['locale']} {target['file']}:{target['line'] or '-'} {item} {row['new']} ({row['link']})")
-    disallowed = {"regression"} if args.gate == "regression" else {"regression", "debt", "unlinked_gap"}
-    return int(args.gate != "report" and any(row["outcome"] in disallowed for row in report["slots"]))
+                label = "STALE" if row["stale_compiled"] else "LOSS"
+                note = " changed template plural" if row["template_plural_changed"] else ""
+                print(f"{label} {row['domain']}/{row['locale']} {target['file']}:{target['line'] or '-'} "
+                      f"{item} {row['new']} ({row['link']}){note}")
+    if args.gate == "report":
+        return 0
+    disallowed = {"regression", "debt", "unlinked_gap"} if args.gate == "all-gaps" else {"regression"}
+    return int(any(row["outcome"] in disallowed or
+                   (args.gate == "regression-or-stale" and row["stale_compiled"])
+                   for row in report["slots"]))
 
 
 if __name__ == "__main__":

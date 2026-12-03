@@ -31,6 +31,27 @@ python fallout.py demo/old demo/new --format json > report.json
 
 GNU Hello 随附法语样本来自两个公开发行包，2.10 和 2.12.1 的编译后回退分别为 3 和 30 槽。4 个新回退由明确旧键追溯到过去的可用译文，其他 26 项缺少对应前身；2 个已关联槽恢复，14 个保留。增加的回退总数不能直接归因于现存翻译退步。样本仅覆盖这两个版本的法语目录。[来源与授权](REFERENCES.md)
 
+## 当复数原文变化、旧译文仍能显示
+
+```sh
+python fallout.py demo/plural/base demo/plural/stale --gate report
+python fallout.py demo/plural/base demo/plural/fuzzy --gate report
+python fallout.py demo/plural/base demo/plural/duplicate --format json
+```
+
+这组例子把模板中的 `file / files` 改为 `file / directories`。两个翻译槽的报告取决于发行包实际携带的 PO。
+
+|候选目录|编译后以 n=2 查询|报告|默认退出码|
+|---|---|---|---|
+|stale：PO 仍声明 files|fichiers|2 retained，另标记 2 stale_compiled|0|
+|fuzzy：PO 已跟随模板改名，旧译文待复核|directories|2 regression，原因 fuzzy，模板复数已变|1|
+|fixed：PO 与模板一致、译文已确认|répertoires|2 retained，0 stale_compiled|0|
+|duplicate：重复定义 msgstr[1]|GNU msgfmt 拒绝该目录|stderr 指向 fr.po 第 11 行，指出期望与实际编号|2|
+
+`stale_compiled` 是附加标记，统计“属于过期词条且仍能取到非空译文”的槽。判断依据是当前 PO 与 POT 的复数源文不一致；两个槽属于同一词条，因此计作两槽。词义是否正确仍需人工判断。用 `--gate regression-or-stale` 可以在 CI 中同时拦截已证实的可用性退步及这类待复核的旧译文。
+
+JSON 中 `sources.old_pot/old_po/new_pot/new_po` 各自保存词条文件、起始行、上下文、单数原文、复数原文以及该文件声明的 `#|` 旧标识。未找到相应词条时为 null。`alignment` 说明两版各自的 PO 与 POT 是否对齐，`template_plural_changed` 指明已配对模板之间的复数变化（缺前身时为 null）。实际查询结果见 [GNU MO 对照](evidence/plural-oracle.json)，单条账目格式见 [完整 JSON](evidence/plural-stale.json)。
+
 ## CI 与故障排查
 
 |选项或状态|行为|
@@ -38,9 +59,10 @@ GNU Hello 随附法语样本来自两个公开发行包，2.10 和 2.12.1 的编
 |默认 `--gate regression`|存在已证实新增损失时返回 1|
 |`--gate all-gaps`|当前任何槽有回退或空输出时返回 1|
 |`--gate report`|有效输入返回 0，保留全部明细|
-|无有效输入、重复键、目录不明确、语法或复数槽不合要求|stderr 报出原因并返回 2|
+|`--gate regression-or-stale`|可用性退步或过期复数词条仍输出译文时返回 1|
+|无有效输入、重复或跳号的复数槽、重复键、目录不明确、语法或复数槽不合要求|stderr 报出原因并返回 2|
 
-例如 `python fallout.py demo/old demo/typo` 会指出第二棵树找不到模板并退出 2。修正输入路径后重跑。将 JSON 与构建日志一起留存，再按 `new_po.file` 与 `new_po.line` 找译文，在缺少 PO 时看 `pot`。可用 `python -m unittest -v` 重放自动化用例。
+例如 `python fallout.py demo/old demo/typo` 会指出第二棵树找不到模板并退出 2。修正输入路径后重跑。将 JSON 与构建日志一起留存，再按 `new_po.file` 与 `new_po.line` 找译文，在缺少 PO 时看 `pot`。可用 `python -B -m unittest -v` 重放 15 项自动化用例。GNU msgfmt 在 PATH 中时，`python -B evidence/plural_oracle.py` 和 `python -B evidence/runtime_oracle.py` 会在临时目录编译只读输入副本，核对哈希以及实际 MO 结果。
 
 ## 可解释范围
 

@@ -1,9 +1,11 @@
 """Cross-check post-compilation availability on all bundled release snapshots."""
 import gettext
+import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 from collections import Counter
@@ -16,7 +18,12 @@ tool = os.getenv("MSGFMT", "msgfmt")
 totals = {}
 with tempfile.TemporaryDirectory() as tmp:
     for release in ("old", "new", "hello/2.10", "hello/2.12.1"):
-        path = root / "demo" / release
+        path = Path(tmp, "snapshots", release)
+        shutil.copytree(root / "demo" / release, path)
+        inputs = [*path.rglob("*.po"), *path.rglob("*.pot")]
+        initial = {p: hashlib.sha256(p.read_bytes()).digest() for p in inputs}
+        for p in inputs:
+            p.chmod(0o444)
         counts = Counter()
         for domain in load(path).values():
             for po in domain.locales.values():
@@ -34,5 +41,6 @@ with tempfile.TemporaryDirectory() as tmp:
                         expected = predicted if predicted in ("blank_output", "translated") else "fallback"
                         assert expected == measured, (release, po.file, lookup, expected, measured)
                         counts[measured] += 1
+        assert all(hashlib.sha256(p.read_bytes()).digest() == digest for p, digest in initial.items())
         totals[release] = dict(sorted(counts.items()))
 print(json.dumps(totals, indent=2))

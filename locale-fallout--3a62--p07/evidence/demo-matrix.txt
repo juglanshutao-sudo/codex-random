@@ -1,6 +1,6 @@
-domain	locale	regression	debt	unlinked_gap	restored	retained	unlinked_ready
-client	de	1	1	1	1	4	0
-client	fr	3	0	1	1	3	0
+domain	locale	regression	debt	unlinked_gap	restored	retained	unlinked_ready	stale_compiled
+client	de	1	1	1	1	4	0	0
+client	fr	3	0	1	1	3	0	0
 LOSS client/de client/de.po:29 ["status", "offline", null] empty (exact)
 LOSS client/fr client/fr.po:24 [null, "file", 1] blank_output (exact)
 LOSS client/fr client/fr.po:11 ["button", "Try again", null] fuzzy (previous)

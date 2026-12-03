@@ -1,0 +1,46 @@
+{
+  "compiler": "msgfmt (GNU gettext-tools) 0.23.1",
+  "readonly_files_verified": 10,
+  "observations": {
+    "stale": {
+      "msgfmt_exit": 0,
+      "default_exit": 0,
+      "strict_exit": 1,
+      "runtime": [
+        "fichier",
+        "fichiers"
+      ],
+      "new": "translated",
+      "stale_compiled": 2
+    },
+    "fuzzy": {
+      "msgfmt_exit": 0,
+      "default_exit": 1,
+      "strict_exit": 1,
+      "runtime": [
+        "file",
+        "directories"
+      ],
+      "new": "fuzzy",
+      "stale_compiled": 0
+    },
+    "fixed": {
+      "msgfmt_exit": 0,
+      "default_exit": 0,
+      "strict_exit": 0,
+      "runtime": [
+        "fichier",
+        "répertoires"
+      ],
+      "new": "translated",
+      "stale_compiled": 0
+    },
+    "duplicate": {
+      "msgfmt_exit": 1,
+      "default_exit": 2,
+      "strict_exit": 2,
+      "msgfmt_diagnostic": "duplicate/fr.po:11: plural form has wrong index",
+      "cli_diagnostic": "catalog error: duplicate/fr.po: line 11: expected msgstr[2], found msgstr[1]"
+    }
+  }
+}

@@ -1,5 +1,5 @@
-domain	locale	regression	debt	unlinked_gap	restored	retained	unlinked_ready
-hello	fr	4	0	26	2	14	0
+domain	locale	regression	debt	unlinked_gap	restored	retained	unlinked_ready	stale_compiled
+hello	fr	4	0	26	2	14	0	0
 LOSS hello/fr fr.po:134 [null, "%s: option '%s%s' doesn't allow an argument\n", null] fuzzy (previous)
 LOSS hello/fr fr.po:122 [null, "%s: option '%s%s' is ambiguous; possibilities:", null] fuzzy (previous)
 LOSS hello/fr fr.po:140 [null, "%s: option '%s%s' requires an argument\n", null] fuzzy (previous)
