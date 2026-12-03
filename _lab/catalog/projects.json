@@ -14119,6 +14119,26 @@
     "path": "projection-offset--7e32a9--p02"
   },
   {
+    "title": "十二音双签",
+    "summary": "枚举 P/I/R/RI 的移调形态；配对要求前六与前六、后六与后六都覆盖十二个音级，并保持各声部音序。按每个乐句边界同步、声部音域和相邻音跳距选八度；两声部从同一事件表并行写入 MIDI。",
+    "category": "D",
+    "status": "研发及独立复验通过",
+    "source": "projects/aggregate-duet--513aa26c7a--p10/project.json",
+    "source_sha256": "6a431cc2dd6d0141f3ff978d08891971c2f0d9f4a920bcf7198effc4dd3dac20",
+    "project_id": "20261202-513aa26c7a-P10",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "examples/ab-study/duet-ab.wav",
+    "run": "python3 -B duet.py pairs examples/bridge.json 1",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "十二音",
+      "六音互补",
+      "MIDI"
+    ],
+    "path": "projects/aggregate-duet--513aa26c7a--p10"
+  },
+  {
     "title": "声场换序台",
     "summary": "解析四声道 PCM WAV，以显式旧式 FuMa 和 ACN/SN3D 排列及归一化转换、报告量化与溢出",
     "category": "C",
@@ -14134,6 +14154,26 @@
     "path": "projects/ambi-order--a77c75db--p06"
   },
   {
+    "title": "检偏角度台",
+    "summary": "由 I(θ)=(S0+S1 cos2θ+S2 sin2θ)/2 生成强度，以设计矩阵恢复 S0–S2；把矩阵秩、S1/S2 解析协方差与配对蒙特卡洛重建误差对应，方位误差按 180° 周期计算。",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "projects/analyzer-aperture--513aa26c7a--p04/project.json",
+    "source_sha256": "ebf40daf36360edac85a7f180a1cb80c0ca2791f80c3ba0f1510ce613da752d4",
+    "project_id": "20261202-513aa26c7a-P04",
+    "version": "V3",
+    "review": "reviews/literature-final.md",
+    "demo": "evidence/v3_cases.json",
+    "run": "python3 -B analyzer.py study my-study --axes 0 30 75 179 --s0 100 --degree 0.4 --sigma 1",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "偏振测量",
+      "检偏角",
+      "最小二乘"
+    ],
+    "path": "projects/analyzer-aperture--513aa26c7a--p04"
+  },
+  {
     "title": "Ancestry Lens",
     "summary": "Bootstrap particle filter with persistent ancestor IDs, ESS triggers, exact small-state Bayes filter and fixed random streams.",
     "category": "F",
@@ -14146,6 +14186,46 @@
     "demo": "README.md",
     "batch_id": "20261201-7cd83307",
     "path": "projects/ancestry-lens--7cd83307--p03"
+  },
+  {
+    "title": "纸窗深处",
+    "summary": "每层使用统一的细胞网格或有限轮廓，按针孔视点将窗口投影到后层求交；求每层保留纸材与外框的连通性，标记会掉落的孤岛；按目标层距出两条相配的折边。",
+    "category": "D",
+    "status": "研发及独立复验通过",
+    "source": "projects/aperture-stage--513aa26c7a--p12/project.json",
+    "source_sha256": "af321daabea4f50879621ed2bce134dda2594a0afad1294c449a729cd5d896be",
+    "project_id": "20261202-513aa26c7a-P12",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "evidence/v3/limited.png",
+    "run": "python stage.py render examples/harbour.json harbour-first",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "隧道书",
+      "投影",
+      "裁片"
+    ],
+    "path": "projects/aperture-stage--513aa26c7a--p12"
+  },
+  {
+    "title": "同引辨名室",
+    "summary": "按固定且公开的样式为每条书目渲染短标签，按 by-cite 范围显式执行姓名展开、增加合作者、按书目顺序分配年份后缀，逐轮记录碰撞块的分裂与来源字段。",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "projects/author-year-lens--513aa26c7a--p07/project.json",
+    "source_sha256": "a303f1ee1dc45ba475cc1ef8d998cfc06dfc8fc23402a74701c78def12916d50",
+    "project_id": "20261202-513aa26c7a-P07",
+    "version": "V5",
+    "review": "reviews/independent-v5-final.md",
+    "demo": "evidence/v3/particle-impact.json",
+    "run": "python -B lens.py analyze examples/library.json examples/cited.json",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "CSL",
+      "作者消歧",
+      "citeproc"
+    ],
+    "path": "projects/author-year-lens--513aa26c7a--p07"
   },
   {
     "title": "沙落成章",
@@ -14178,6 +14258,46 @@
     "path": "projects/batch-balance--3b56c536--p08"
   },
   {
+    "title": "侧车溯源簿",
+    "summary": "按祖先目录、同 suffix 和实体键值子集确定候选，对每一顶层键保留由上至下的覆盖链，比较指定 sidecar 改动前后有效值。存在同层两份候选时留下歧义证据。",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "projects/bids-sidecar-impact--513aa26c7a--p08/project.json",
+    "source_sha256": "0c6685a1196ed2572b1f99946ddcf54d2e1a02a818b1f82b82b41d6207dbfa04",
+    "project_id": "20261202-513aa26c7a-P08",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "evidence/v3/pybids-move.txt",
+    "run": "python3 -B impact.py examples/raw task-rest_bold.json examples/proposal.json --key RepetitionTime --out /tmp/bids-preview-first",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "BIDS",
+      "继承",
+      "元数据"
+    ],
+    "path": "projects/bids-sidecar-impact--513aa26c7a--p08"
+  },
+  {
+    "title": "分箱消失的误差",
+    "summary": "对有理数概率分层表直接计算细粒度绝对误差和粗分箱 ECE，将两者差逐箱分解为 2 倍正负偏差较小方；对已校准有限样本用二项分布或重复模拟量化绝对值正偏。",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "projects/bin-cancellation--513aa26c7a--p02/project.json",
+    "source_sha256": "7ca0c90c1a73270f465a9093ce68aff8dd068c291e0a587a4023fdc63cfd0512",
+    "project_id": "20261202-513aa26c7a-P02",
+    "version": "V3",
+    "review": "reviews/literature-final.md",
+    "demo": "evidence/v2/one.png",
+    "run": "python -B run.py examples/cancellation.csv --width 0.1 --reps 250 --seed 602 --out reports/coarse",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "概率校准",
+      "可靠性图",
+      "分箱"
+    ],
+    "path": "projects/bin-cancellation--513aa26c7a--p02"
+  },
+  {
     "title": "辫词档案",
     "summary": "用自由群自同构追踪生成元并给出不等见证",
     "category": "G",
@@ -14191,6 +14311,26 @@
     "run": "python braid.py verify examples/compact.json",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/braid-group--3eeb--p16"
+  },
+  {
+    "title": "分支应答 · 强互模拟检查器",
+    "summary": "从状态对全集开始同步剔除违背双向匹配义务的状态对，记录剔除轮次、发起侧、动作和全部可应答后继。成功输出不动点关系，失败时沿严格递减轮次构造有向无环的失败策略。",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "projects/branch-reply--513aa26c7a--p16/project.json",
+    "source_sha256": "f77ede218d584357a7654417e4992d74eaa3c281dbfaf3ed9fb3bdc0809bb7d3",
+    "project_id": "20261202-513aa26c7a-P16",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "examples/protocol/send-property.json",
+    "run": "python3 -B branch_reply.py compare examples/late.json examples/early.json -o /tmp/p16-fork.json",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "标号转移",
+      "强互模拟",
+      "应答证书"
+    ],
+    "path": "projects/branch-reply--513aa26c7a--p16"
   },
   {
     "title": "改算纸",
@@ -14340,6 +14480,26 @@
     "run": "python clock_sieve.py fit evidence/example.csv",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/clock-sieve--3eeb--p03"
+  },
+  {
+    "title": "年龄尾数的两种来历",
+    "summary": "在固定年龄窗比较普查的 Whipple 指数，另按年龄/出生年两种坐标追踪相对于局部平滑基线的逐岁残差；模拟端逐人或按整数计数应用报龄转移，保留已知真实年龄结构。",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "projects/cohort-echo--513aa26c7a--p01/project.json",
+    "source_sha256": "2f01cfa2fe2185216d88feee01f76f92005e112f47531d5057c1c40c0e372e34",
+    "project_id": "20261202-513aa26c7a-P01",
+    "version": "V3",
+    "review": "reviews/literature-final.md",
+    "demo": "evidence/v3/grid/rates.csv",
+    "run": "python3 -B echo.py simulate --gap 1 --rounding 0.4 --out run-reporting",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "人口普查",
+      "年龄堆积",
+      "Whipple"
+    ],
+    "path": "projects/cohort-echo--513aa26c7a--p01"
   },
   {
     "title": "Counterseal · 轮印作坊",
@@ -15083,6 +15243,26 @@
     "path": "projects/meniscus-alphabet--88bb--p10"
   },
   {
+    "title": "两次舍入之间",
+    "summary": "在单一正正规 binade 内枚举整数格点；直接最近偶数、两次最近偶数与中间向奇数舍入进行三路精确对照；按末位奇偶及到中点距离汇总不一致比例。",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "projects/midpoint-relay--513aa26c7a--p03/project.json",
+    "source_sha256": "3225b1cb49c4f6029581fa2df43accc1dd198351ece5f83f7f6cf72285b10487",
+    "project_id": "20261202-513aa26c7a-P03",
+    "version": "V3",
+    "review": "reviews/literature-final.md",
+    "demo": "examples/binary32-to-binary16.jsonl",
+    "run": "python3 -B relay.py trace --grid-bits 6 --q 4 --p 3 --x 73/64",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "浮点数",
+      "双重舍入",
+      "最近偶数"
+    ],
+    "path": "projects/midpoint-relay--513aa26c7a--p03"
+  },
+  {
     "title": "Minor Planet Desk",
     "summary": "解析 MPC 光学天测 80 列记录，将日的小数、赤经时分秒和有符号赤纬换算，按目标和台站分组输出轨迹与可追溯拒收行",
     "category": "C",
@@ -15554,6 +15734,26 @@
     "path": "projects/portglass--3b56c536--p15"
   },
   {
+    "title": "逐列会合 · 多表联接执行器",
+    "summary": "按全局列序为每个输入关系建立有序前缀树。逐变量对包含该变量的关系的当前子节点执行 leapfrog seek 求交，匹配后下降，回溯时复位各自游标。",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "projects/prefix-loom-join--513aa26c7a--p15/project.json",
+    "source_sha256": "113a39df37c232438ddf4b893cfdf4f21f54b48bfa1851b64c1b722611091b03",
+    "project_id": "20261202-513aa26c7a-P15",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "evidence/v3-trap-plan.json",
+    "run": "python3 -B loom.py run examples/tiny.json --order b c a --trace 8 --binary-plan R S T -o /tmp/prefix-loom-result.json",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "多表联接",
+      "前缀交集",
+      "SQLite"
+    ],
+    "path": "projects/prefix-loom-join--513aa26c7a--p15"
+  },
+  {
     "title": "Premise Vault · 属性蕴含基",
     "summary": "计算伪意图和Duquenne–Guigues基，用规则链和反例对象检验蕴含",
     "category": "G",
@@ -15595,6 +15795,26 @@
     "demo": "evidence/proof-preview.png",
     "batch_id": "20261201-7cd83307",
     "path": "projects/proof-press--7cd83307--p14"
+  },
+  {
+    "title": "控制笼细分台",
+    "summary": "按面点、共享边点和顶点一环计算 Catmull–Clark 模板，每条原有面角生成一个四边形。逐层累计稀疏仿射权重，可用同一组权重重放修改过的控制坐标。",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "projects/quad-stencil--513aa26c7a--p14/project.json",
+    "source_sha256": "18f0ef8763af035f5a5bf6c002c93eafd474b77b45addbfbd0fb80d20915b144",
+    "project_id": "20261202-513aa26c7a-P14",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "evidence/v3-crease.png",
+    "run": "python3 -B quad_stencil.py build fixtures/cube.obj --levels 2 --boundary smooth --out study",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "细分曲面",
+      "Catmull-Clark",
+      "OBJ"
+    ],
+    "path": "projects/quad-stencil--513aa26c7a--p14"
   },
   {
     "title": "Quadrat Richness Under Clustering",
@@ -15647,6 +15867,26 @@
     "run": "python3 render.py score.json my-take",
     "batch_id": "20261201-cedar9ac7",
     "path": "projects/quiet-escapement--cedar9ac7--p10"
+  },
+  {
+    "title": "引文经纬",
+    "summary": "把引文字母做多重集，按题首字母限制，每槽从候选库选一个不同答案；记忆化回溯让全部答案的字母精确耗尽原文。以出现位置构造答案格与引文格的一一映射，保留标点间距。",
+    "category": "D",
+    "status": "研发及独立复验通过",
+    "source": "projects/quote-weft--513aa26c7a--p11/project.json",
+    "source_sha256": "22ca177f3cf50d6f49ed50f8fde6d1d01658377f8d796d265081f1c2b077fc16",
+    "project_id": "20261202-513aa26c7a-P11",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "editions/workshop-choice-2/worksheet.svg",
+    "run": "python -B quote_weft.py solve examples/ember.json --unlock A",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "字谜",
+      "精确覆盖",
+      "编排"
+    ],
+    "path": "projects/quote-weft--513aa26c7a--p11"
   },
   {
     "title": "Where Did the Rain Fall?",
@@ -15758,6 +15998,26 @@
       "GIS"
     ],
     "path": "projects/relation-rings--88bb--p06"
+  },
+  {
+    "title": "续帧 · 一次性效应处理器",
+    "summary": "显式求值栈在最近匹配的处理器处切开，保留沿途未处理该操作的帧。resume 消耗唯一的续延句柄，重装被捕获的深层处理器，运行到返回子句后把值交回调用 resume 的子句。",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "projects/resume-frame--513aa26c7a--p13/project.json",
+    "source_sha256": "f91268336e08c8ca05f5ca9986c465f1e69edcd1e584546bcc0238c239bea19f",
+    "project_id": "20261202-513aa26c7a-P13",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "evidence/v3/import-abort.txt",
+    "run": "python3 resume_frame.py run examples/forward.json --trace",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "代数效应",
+      "续延",
+      "解释器"
+    ],
+    "path": "projects/resume-frame--513aa26c7a--p13"
   },
   {
     "title": "Returning Words · 六节回词",
@@ -16037,6 +16297,46 @@
     "path": "projects/slack-span--8c7d55fa--p16"
   },
   {
+    "title": "引文归址",
+    "summary": "按 Git blob/tree 的字节框定、名称字节排序、条目模式与符号链接内容计算 cnt 和 dir，再把 path 绑定到重算的目录锚，独立核对内容 ID 与行区间。",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "projects/source-citation-witness--513aa26c7a--p05/project.json",
+    "source_sha256": "8187ef94385cc0f5ec28575f3c1d47cd1ca2b1dd4e7c6997e2e3b6d0b42aa6b0",
+    "project_id": "20261202-513aa26c7a-P05",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "example/receipt.json",
+    "run": "python3 -B witness.py example/source \"$(cat example/citation.txt)\" > /tmp/citation-receipt.json",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "软件归档",
+      "SWHID",
+      "文件引文"
+    ],
+    "path": "projects/source-citation-witness--513aa26c7a--p05"
+  },
+  {
+    "title": "源卷抽条簿",
+    "summary": "将 EDL 的每个源卷半开源区间按余帧扩张并裁至实际卷边界，按卷并集生成最省帧数的拉片段；为每条剪辑反建相对于拉片段起点的帧位。",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "projects/source-reel-pulls--513aa26c7a--p06/project.json",
+    "source_sha256": "927d76c2376b96c2aa6d4399e5fe44f92f5ce055e157809ca4c7350d736ccee6",
+    "project_id": "20261202-513aa26c7a-P06",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "evidence/v3-replay.txt",
+    "run": "python3 -B pull.py samples/cut.edl samples/reels.csv --rate 25 --before 5 --after 4 --out demo-pulls",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "剪辑",
+      "EDL",
+      "源卷回剪"
+    ],
+    "path": "projects/source-reel-pulls--513aa26c7a--p06"
+  },
+  {
     "title": "Spine Ancestry · 声部行迹",
     "summary": "传播拆分、合并、成对交换与新增声部的来源集合，定位原始令牌",
     "category": "C",
@@ -16257,6 +16557,26 @@
       "sketch"
     ],
     "path": "projects/theta-ledger--88bb--p01"
+  },
+  {
+    "title": "潮汐邮栈",
+    "summary": "每次拼堆后累加重量、保留可选顶章并使序列收拢。可封存的仅是顶章和总重均等于下一张订单的堆。穷举局面图核实是否能全数送达，按有解初始分支占比筛选关卡。",
+    "category": "B",
+    "status": "研发及独立复验通过",
+    "source": "projects/tidal-post-stacks--513aa26c7a--p09/project.json",
+    "source_sha256": "01e5b437928bc9982a7e857dcbce7b3dfbb4347b215a484c258a51a5a970653e",
+    "project_id": "20261202-513aa26c7a-P09",
+    "version": "V3",
+    "review": "reviews/independent-final.md",
+    "demo": "examples/cards.svg",
+    "run": "python3 -B post.py play examples/ferry.json",
+    "batch_id": "20261202-513aa26c7a",
+    "keywords": [
+      "单人纸牌",
+      "求解器",
+      "裁纸"
+    ],
+    "path": "projects/tidal-post-stacks--513aa26c7a--p09"
   },
   {
     "title": "一格光量",
