@@ -40,8 +40,8 @@ def saveaudio(path, signal, scale):
         f.writeframes(np.round(signal/scale*30000).astype("<i2").tobytes())
 
 
-def setup(seed, family, gap, bridge, sigma, shape, tr, sign):
-    pkt = packets(family, gap, bridge, seed, shape)
+def setup(seed, family, gap, bridge, sigma, shape, tr, sign, flip="half"):
+    pkt = packets(family, gap, bridge, seed, shape, flip)
     a = abs(tr.analysis(pkt.plus))
     b = abs(tr.analysis(pkt.minus))
     actual = a if sign > 0 else b
@@ -67,7 +67,7 @@ def case(args):
     tr = Transform(args.size, args.hop, args.window)
     sign = args.sign
     pkt, a, b, actual, y, d, tie, expected, decision = setup(
-        args.seed, args.family, args.gap, args.bridge, args.sigma, args.shape, tr, sign)
+        args.seed, args.family, args.gap, args.bridge, args.sigma, args.shape, tr, sign, args.flip)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -87,8 +87,9 @@ def case(args):
         saveaudio(out/(name+".wav"), x, scale)
     fig, (ax, bx) = plt.subplots(2, 1, figsize=(8, 5.1), layout="constrained")
     ax.plot(pkt.plus, color="#006762", linewidth=1.2, label="positive template")
-    ax.plot(pkt.minus, color="#bc512d", alpha=.65, linewidth=.85, linestyle="--", label="right half reversed")
-    ax.axvline(len(pkt.plus)/2, color="#555", linewidth=.6)
+    ax.plot(pkt.minus, color="#bc512d", alpha=.65, linewidth=.85, linestyle="--", label="right packet reversed" if args.flip=="packet" else "right half reversed")
+    boundary = len(pkt.plus)//2 + (args.gap//2 if args.flip=="packet" else 0)
+    ax.axvline(boundary, color="#555", linewidth=.6)
     ax.set(xlabel="Sample", ylabel="Amplitude")
     ax.set_title("Two packets, two relative signs", **HEADER)
     ax.legend(ncol=2, fontsize=8)
@@ -198,6 +199,7 @@ def parser():
     s.add_argument("--out", required=True)
     c = sub.add_parser("case", help="inspect one counterfactual pair; save WAV, arrays and plots")
     c.add_argument("--seed", type=int, default=3)
+    c.add_argument("--flip", choices=("half","packet"), default="half", help="reverse the right half including bridge, or only the right packet")
     c.add_argument("--gap", type=int, default=192)
     c.add_argument("--size", type=int, default=128)
     c.add_argument("--hop", type=int, default=32)

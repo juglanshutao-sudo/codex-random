@@ -1,0 +1,28 @@
+findings.png byte identical
+oracle.csv 1632 rows identical excluding timing
+reconstruction.csv 3888 rows identical excluding timing
+summary.json identical excluding timing
+fixed-reconstruction.csv 864 rows identical excluding timing
+frames.csv 648 rows identical excluding timing
+summary.csv 16 rows identical excluding timing
+templates.csv 384 rows identical excluding timing
+alignment.png byte identical
+alignments.csv 4320 rows identical excluding timing
+fixed-intervals.csv 16 rows identical excluding timing
+summary.csv 180 rows identical excluding timing
+case.png byte identical
+checkpoints.csv 9 rows identical excluding timing
+fast.wav byte identical
+gl.wav byte identical
+heap-fast.wav byte identical
+minus.wav byte identical
+model.json identical excluding timing
+plus.wav byte identical
+samples.npz plus (1024,) exact equality
+samples.npz minus (1024,) exact equality
+samples.npz gl (1024,) exact equality
+samples.npz fast (1024,) exact equality
+samples.npz heap-fast (1024,) exact equality
+samples.npz mu_plus (33, 65) exact equality
+samples.npz mu_minus (33, 65) exact equality
+samples.npz observation (33, 65) exact equality

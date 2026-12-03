@@ -55,7 +55,9 @@ class Packets:
     masks: tuple
 
 
-def packets(family, gap, bridge, seed, shape="steady"):
+def packets(family, gap, bridge, seed, shape="steady", flip="half"):
+    if flip not in ("half", "packet"):
+        raise ValueError("flip must be half or packet")
     if family not in FAMILIES or shape not in ("steady", "beating"):
         raise ValueError("unknown family or bridge shape")
     if not isinstance(gap, (int, np.integer)) or not 0 <= gap <= 448 or gap % 2:
@@ -92,7 +94,8 @@ def packets(family, gap, bridge, seed, shape="steady"):
         bridge_wave *= 0.55 + 0.45*np.cos(2*np.pi*(idx-LENGTH//2)/71 + 0.8)
     x[idx] = bridge * bridge_wave
     y = x.copy()
-    y[LENGTH//2:] *= -1
+    boundary = LENGTH//2 if flip == "half" else hi
+    y[boundary:] *= -1
     return Packets(x, y, (slice(lo-burst+8, lo-8), slice(hi+8, hi+burst-8)))
 
 
