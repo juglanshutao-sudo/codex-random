@@ -9,7 +9,7 @@ import json
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "evidence"
+EVIDENCE = ROOT / "evidence" / "v3"
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -50,7 +50,9 @@ def run():
         desktop.goto(url)
         desktop.locator("#status").wait_for()
         assert desktop.locator("#status").inner_text() == "轮到你落子"
-        capture(desktop, "desktop-start")
+        desktop.locator("#audit").click()
+        assert "初始棋盒" in desktop.locator("#dialogBody").inner_text()
+        desktop.keyboard.press("Escape")
         desktop.locator("#oracleTab").click()
         assert "理论负，6 手" in desktop.locator("#analysis").inner_text()
         desktop.locator("#beadTab").click()
@@ -63,11 +65,26 @@ def run():
         assert "C3→C2" in desktop.locator("#hint").inner_text()
         desktop.locator("#oracleTab").click()
         assert "本手抽中 · 必负" in desktop.locator("#analysis").inner_text()
-        capture(desktop, "desktop-box")
+
         play(desktop,4,0)
         assert desktop.locator("#status").inner_text() == "朱红获胜"
         assert "本局剔除" in desktop.locator("#analysis").inner_text()
+        assert "抽前 4 / 4" in desktop.locator("#analysis").inner_text()
+        assert "本局学后剩 3 / 4" in desktop.locator("#analysis").inner_text()
         capture(desktop, "desktop-result")
+        desktop.locator("#audit").click()
+        assert desktop.locator(".odds b").all_text_contents() == ["1 / 8", "1 / 6"]
+        assert "已剔" in desktop.locator(".audit-table").inner_text()
+        capture(desktop, "desktop-audit")
+        desktop.locator("[data-opening='0']").click()
+        assert desktop.locator(".odds b").all_text_contents() == ["2 / 9", "2 / 9"]
+        desktop.locator("#auditTo").select_option("0")
+        desktop.keyboard.press("Escape")
+        desktop.reload()
+        desktop.locator("#audit").click()
+        assert desktop.locator("#auditTo").input_value() == "0"
+        assert desktop.locator("[data-opening='0']").get_attribute("aria-pressed") == "true"
+        desktop.keyboard.press("Escape")
         desktop.locator("#review").click()
         desktop.locator("#prev").click()
         assert "第 2 手" in desktop.locator("#hint").inner_text()
@@ -89,7 +106,7 @@ def run():
         desktop.locator("#oracleTab").click()
         assert "本局剔除 · 必负" in desktop.locator("#analysis").inner_text()
         desktop.locator("#leave").click()
-        results["desktop"] = {"viewport":[1280,900],"passed":["keyboard game","resume mid-game","theoretical comparison","persisted loss penalty","replay and history","same-seed rematch changes move"]}
+        results["desktop"] = {"viewport":[1280,900],"passed":["keyboard game","resume mid-game","theoretical comparison","persisted loss penalty","replay and history","same-seed rematch changes move","post-lesson snapshot balance","exact checkpoint comparison","persisted comparison and opening"]}
         phone = browser.new_page(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True, device_scale_factor=1)
         phone.on("pageerror", lambda error: errors.append(str(error)))
         phone.goto(url)
@@ -98,16 +115,35 @@ def run():
         phone.locator("#oracleTab").tap()
         phone.evaluate("window.scrollTo(0,0)")
         assert phone.evaluate("document.documentElement.scrollWidth === window.innerWidth")
-        capture(phone,"phone-box",full=True)
+
         play(phone,4,0,touch=True)
         assert phone.locator("#status").inner_text() == "朱红获胜"
+        phone.set_viewport_size({"width":320, "height":730})
+        phone.locator("#inspect").tap()
+        assert "本局学后剩 3 / 4" in phone.locator(".summaryline").inner_text()
+        assert "C3" in phone.locator(".origin").inner_text() and "C2" in phone.locator(".dest").inner_text()
+        phone.locator("[data-route='1']").tap()
+        assert "A3" in phone.locator(".origin").inner_text() and "B2" in phone.locator(".dest").inner_text()
+        assert phone.locator(".mini-board").bounding_box()["y"] > 0
+        last=phone.locator("[data-route='3']").bounding_box()
+        assert last["y"]+last["height"]<730
+        assert phone.evaluate("document.documentElement.scrollWidth === window.innerWidth")
+        capture(phone,"phone-route")
+        phone.locator("#closeModal").tap()
+        phone.locator("#audit").tap()
+        assert phone.locator(".odds b").all_text_contents()==["1 / 8","1 / 6"]
+        assert phone.locator(".audit-table tbody tr:last-child").bounding_box()["y"]+phone.locator(".audit-table tbody tr:last-child").bounding_box()["height"] < phone.locator("dialog").bounding_box()["y"]+phone.locator("dialog").bounding_box()["height"]
+        capture(phone,"phone-audit")
+        phone.locator("#auditFrom").select_option("1")
+        assert phone.locator(".odds b").all_text_contents()==["1 / 6","1 / 6"]
+        phone.locator("#closeModal").tap()
         phone.locator("#review").tap()
         phone.locator("#prev").tap()
         assert "第 2 手" in phone.locator("#hint").inner_text()
         phone.locator("#rules").tap()
         assert phone.locator("dialog").is_visible()
         phone.locator("#closeModal").tap()
-        results["mobile"]={"viewport":[390,844],"passed":["touch loss and feedback","touch replay","responsive width","rules dialog"]}
+        results["mobile"]={"viewports":[[390,844],[320,730]],"passed":["touch loss and feedback","touch replay","responsive width","rules dialog","mobile route inspection without scrolling","touch checkpoint comparison"]}
         assert not errors, errors
         results["browser"]=browser.version
         results["page_errors"]=errors

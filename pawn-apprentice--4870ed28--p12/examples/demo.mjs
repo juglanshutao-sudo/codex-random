@@ -1,3 +1,4 @@
+import {memoryAt,lossBalance,policyForOpening} from '../policy.mjs';
 import {START,HUMAN,BOT,advance,beads,boxID,newGame,notation,oracle} from '../engine.mjs';
 const memory = {};
 const game = newGame(1962);
@@ -14,5 +15,7 @@ console.log(JSON.stringify({
   box:boxID(decision.before),
   removed:notation(game.penalty.move),
   comparison:solution.options.map(o=>({move:notation(o.move),apprenticeCanForceWin:o.win,plies:o.plies,stillInBox:beads(decision.before,memory).find(b=>b.move.join()===o.move.join()).present})),
+  lossBalance:lossBalance(game),
+  trainingContrast:[0,1].map(round=>({round,modelWinChance:policyForOpening(memoryAt([game],round),[7,4]).probability})),
   nextGameSameSeed:replay.log.map(m=>notation(m.move))
 },null,2));

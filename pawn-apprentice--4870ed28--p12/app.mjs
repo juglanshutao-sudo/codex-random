@@ -1,3 +1,4 @@
+import {memoryAt,lossBalance,policyForOpening} from './policy.mjs';
 import {START,HUMAN,BOT,coord,notation,moves,beads,boxID,oracle,newGame,advance,frame} from './engine.mjs';
 
 const $ = id => document.getElementById(id);
@@ -67,7 +68,7 @@ $('board').addEventListener('click',e=>{
   if(cell) playCell(Number(cell.dataset.pos));
 });
 function boxView(game,ply,atEnd) {
-  if (atEnd && game.emptyBox) return {board:game.emptyBox,spent:true,items:beads(game.emptyBox,state.memory)};
+  if (atEnd && game.emptyBox) return {board:game.emptyBox,spent:true,items:beads(game.emptyBox,{}).map(b=>({...b,present:false}))};
   // When the replay stops immediately before the apprentice draws, show its box.
   const next = replay && game.log[ply]?.side===BOT ? game.log[ply] : null;
   const entry = next || game.log.slice(0,ply).findLast(m=>m.side===BOT);
@@ -80,7 +81,10 @@ function analysis(view) {
   $('beadTab').setAttribute('aria-pressed',trainingShown);
   $('oracleTab').setAttribute('aria-pressed',!trainingShown);
   const count = box ? box.items.filter(i=>i.present).length : 0;
-  $('artBeads').innerHTML = '<i></i>'.repeat(count);
+  const balance = atEnd ? lossBalance(game) : null;
+  const paid = balance && box?.board === game.penalty.board;
+  $('artBeads').innerHTML = '<i></i>'.repeat(paid ? balance.after : count);
+  $('inspect').hidden = !box;
   if (!box && trainingShown) {
     $('analysis').innerHTML = '<div class="boxhead"><strong>等待第一手</strong><small>尚未抽珠</small></div><p class="bodycopy">你走一步，学徒就打开对应局面的棋盒。盒里每颗珠子代表一种走法。</p>';
     return;
@@ -90,6 +94,7 @@ function analysis(view) {
   const solution=oracle(box?.board || board,box?BOT:HUMAN);
   const name=box?'学徒':'朱红';
   let html='<div class="boxhead"><strong>'+heading+'</strong><small>'+extra+'</small></div>';
+  if (paid) html+='<p class="balance">本局学后剩 <strong>'+balance.after+' / '+balance.total+'</strong> 珠</p>';
   if (!trainingShown) html+='<p class="bodycopy">双方走最优着，'+name+'理论'+(solution.win?'胜':'负')+'，'+solution.plies+' 手结束。逐着结果均从'+name+'一方计算。</p>';
   else if (box.spent) html+='<p class="bodycopy">这个局面的珠子已经抽空，惩罚回溯到学徒此前的一手。</p>';
   const entries=box?box.items:solution.options.map(o=>({move:o.move,present:true}));
@@ -100,7 +105,7 @@ function analysis(view) {
     const status = penalty?'本局剔除':!row.present?'此前剔除':decision?'本手抽中':'可抽';
     html+='<div class="ledgerline"><code>'+notation(row.move)+'</code><small class="'+(decision||penalty?'taken':'')+'">'+(box?status:'')+(!trainingShown?(box?' · ':'')+(exact.win?'可胜':'必负')+' / '+exact.plies+' 手':'')+'</small></div>';
   }
-  if (atEnd && game.penalty && box?.spent) html+='<p class="notice">回溯至棋盒 № '+boxID(game.penalty.board)+'，剔除 '+notation(game.penalty.move)+'。</p>';
+  if (atEnd && game.penalty && box?.spent) html+='<p class="notice">回溯至棋盒 № '+boxID(game.penalty.board)+'，剔除 '+notation(game.penalty.move)+'。该盒抽前 '+balance.before+' / '+balance.total+'，本局学后剩 '+balance.after+' / '+balance.total+' 珠。</p>';
   $('analysis').innerHTML = html;
 }
 function render() {
@@ -144,7 +149,7 @@ function startReplay(index) {
   if ($('modal').open) $('modal').close();
   render();
 }
-function openDialog(html) {$('dialogBody').innerHTML=html;$('modal').showModal();}
+function openDialog(html) {$('dialogBody').innerHTML=html;if (!$('modal').open) $('modal').showModal();}
 $('closeModal').onclick=()=>$('modal').close();
 $('modal').addEventListener('click',e=>{if (e.target!==$('modal'))return;const b=$('modal').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('modal').close();});
 $('beadTab').onclick=()=>{tab='beads';render();};$('oracleTab').onclick=()=>{tab='oracle';render();};
@@ -165,3 +170,74 @@ $('seedBtn').onclick=()=>{
   };
 };
 render();
+
+function previewBoard(board,move) {
+  return '<div class="mini-board" aria-label="抽珠前的局面，圈标起点、虚框为终点">'+[...board].map((c,i)=>{
+    const mark=i===move?.[0]?'origin':i===move?.[1]?'dest':'';
+    return '<span class="mini-square '+mark+'" aria-label="'+coord(i)+' '+(c==='.'?'空格':sideName(c)+'卒')+'"><small>'+coord(i)+'</small>'+(c==='.'?'':piece(c===HUMAN))+'</span>';
+  }).join('')+'</div>';
+}
+$('inspect').onclick=()=>{
+  const {game,ply,atEnd}=display(),box=boxView(game,ply,atEnd);
+  if (!box) return;
+  const result=oracle(box.board,BOT);
+  const balance=atEnd ? lossBalance(game) : null;
+  const paid=balance && box.board===game.penalty.board;
+  const seen=box.items.filter(b=>b.present).length;
+  const chosen=box.items.find(b=>b.token===box.chosen) || box.items.find(b=>b.present) || box.items[0];
+  openDialog('<h2>棋盒 № '+boxID(box.board)+' · 着法图</h2><p class="summaryline">抽前 '+seen+' / '+box.items.length+' 珠'+(paid?' · 本局学后剩 '+balance.after+' / '+balance.total+' 珠':'')+'</p><div id="miniview"></div><p class="minihelp">点选着法，在抽珠前棋面查看起点与终点。</p><div id="minimoves"></div>');
+  function select(row) {
+    $('miniview').innerHTML=previewBoard(box.board,row.move)+'<p class="route"><span>起点 <b>'+coord(row.move[0])+'</b></span><span>→</span><span>终点 <b>'+coord(row.move[1])+'</b></span></p>';
+    $('minimoves').innerHTML=box.items.map((b,i)=>{
+      const exact=result.options.find(o=>o.move.join()===b.move.join());
+      const label=paid && b.token===game.penalty.token?'本局剔除':!b.present?'此前剔除':b.token===box.chosen?'本手抽中':'可抽';
+      return '<button class="choice" data-route="'+i+'" aria-pressed="'+(b.token===row.token)+'"><code>'+notation(b.move)+'</code><span>'+label+' · '+(exact.win?'可胜':'必负')+' / '+exact.plies+' 手</span></button>';
+    }).join('');
+    $('minimoves').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      select(box.items[+b.dataset.route]);
+      $('minimoves').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    });
+  }
+  select(chosen);
+};
+const openings=moves(START,HUMAN);
+const probability=v=>v.d===1?String(v.n):v.n+' / '+v.d;
+function auditDialog() {
+  const rounds=state.history.length;
+  const config=state.auditConfig || {from:0,to:-1,opening:1};
+  const to=config.to===-1?rounds:Math.min(config.to,rounds);
+  const from=Math.min(config.from,to);
+  const opening=openings[config.opening];
+  const first=policyForOpening(memoryAt(state.history,from),opening);
+  const second=policyForOpening(memoryAt(state.history,to),opening);
+  const checkpoint=i=>i?'第 '+i+' 局后':'初始棋盒';
+  function options(end,chosen) {
+    return Array.from({length:end+1},(_,i)=>'<option value="'+i+'" '+(i===chosen?'selected':'')+'>'+checkpoint(i)+'</option>').join('');
+  }
+  const follow='<option value="-1" '+(config.to===-1?'selected':'')+'>最新 · '+checkpoint(rounds)+'</option>';
+  const rows=first.rows.map((a,i)=>{
+    const b=second.rows[i];
+    return '<tr><th scope="row">'+notation(b.move)+'</th><td>'+(a.present?'有珠':'已剔')+'</td><td>'+(b.present?'有珠':'已剔')+'</td><td>'+(b.canForceWin?'可保胜':'必负')+'</td></tr>';
+  }).join('');
+  openDialog('<h2>训练对照</h2><p class="modelintro">固定朱红首着。学徒独立均匀抽珠，朱红随后逐手选择最有利的应对。</p>'+
+    '<div class="audit-inputs"><label>较早时点<select id="auditFrom">'+options(to,from)+'</select></label><label>较晚时点<select id="auditTo">'+follow+options(rounds,config.to)+'</select></label></div>'+
+    '<div class="opening-group" role="group" aria-label="朱红首着">'+openings.map((m,i)=>'<button data-opening="'+i+'" aria-pressed="'+(i===config.opening)+'">'+notation(m)+'</button>').join('')+'</div>'+
+    '<h3 class="audit-title">学徒的模型胜算</h3><div class="odds"><div><small>'+checkpoint(from)+'</small><b>'+probability(first.probability)+'</b></div><span>→</span><div><small>'+checkpoint(to)+'</small><b>'+probability(second.probability)+'</b></div></div>'+
+    '<p class="minihelp">分数由完整对局树算得，衡量当前抽珠策略。实战抽珠可用种子重现。</p>'+
+    '<table class="audit-table"><caption>开局棋盒 № '+boxID(second.board)+'</caption><thead><tr><th>学徒应手</th><th>较早</th><th>较晚</th><th>完美续弈</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    (!rounds?'<p class="notice">打完第一局后，这里可以比较训练前后的棋盒。</p>':''));
+  function update(next,focus) {
+    state.auditConfig={...config,...next};store();auditDialog();
+    $(focus)?.focus({preventScroll:true});
+  }
+  $('auditFrom').onchange=e=>update({from:+e.target.value},'auditFrom');
+  $('auditTo').onchange=e=>{
+    const value=+e.target.value;
+    update({to:value,from:Math.min(from,value===-1?rounds:value)},'auditTo');
+  };
+  $('dialogBody').querySelectorAll('[data-opening]').forEach(b=>b.onclick=()=>{
+    update({opening:+b.dataset.opening});
+    $('dialogBody').querySelector('[data-opening][aria-pressed=true]').focus({preventScroll:true});
+  });
+}
+$('audit').onclick=auditDialog;

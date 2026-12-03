@@ -69,3 +69,40 @@ test('镜像局面共享惩罚，同一棋盒的合法坐标正确翻回',()=>{
   assert.deepEqual(a.move,e.mirrorMove(b.move));assert.equal(a.token,b.token);assert.equal(a.key,b.key);
   const mem={[a.key]:[a.token]};assert.ok(!e.beads(right,mem).find(x=>x.token===b.token).present);
 });
+
+import {memoryAt,lossBalance,policyForOpening} from '../policy.mjs';
+test('V1 原始档案可恢复两个时点与本局学后余额，未来剔珠不改变旧证据',()=>{
+  const g=e.newGame(1962),mem={};e.advance(g,mem,[7,4]);e.advance(g,mem,[4,0]);
+  const history=[JSON.parse(JSON.stringify(g))];
+  assert.deepEqual(memoryAt(history,0),{});
+  assert.deepEqual(memoryAt(history,1),mem);
+  assert.throws(()=>memoryAt(history,2));
+  assert.deepEqual(lossBalance(history[0]),{before:4,after:3,total:4});
+  const m=memoryAt(history,1);m[g.penalty.key].push('xy');
+  assert.deepEqual(lossBalance(history[0]),{before:4,after:3,total:4});
+  assert.deepEqual(memoryAt(history,1),mem);
+});
+test('均匀抽珠与红方最佳应对的精确胜算，局部训练只改变相关开局',()=>{
+  const g=e.newGame(1962),mem={};e.advance(g,mem,[7,4]);e.advance(g,mem,[4,0]);
+  const middle=[7,4],side=[6,3];
+  assert.deepEqual(policyForOpening({},middle).probability,{n:1,d:8});
+  assert.deepEqual(policyForOpening(mem,middle).probability,{n:1,d:6});
+  assert.deepEqual(policyForOpening(mem,side).probability,{n:2,d:9});
+  assert.deepEqual(policyForOpening({},side).probability,policyForOpening(mem,side).probability);
+  const model=policyForOpening(mem,middle);
+  assert.equal(model.rows.filter(x=>x.present && x.canForceWin).length,2);
+  assert.equal(model.rows.filter(x=>x.present).length,3);
+});
+test('模型的边界：所有开局应手为空即认输，保胜局面只留可胜着则各开局保胜',()=>{
+  const good={},empty={};
+  for (const key of e.boxes) {
+    const candidates=e.beads(key,{});
+    empty[key]=candidates.map(x=>x.token);
+    const sol=e.oracle(key,BOT);
+    if(sol.win)good[key]=candidates.filter(x=>!sol.options.find(o=>o.move.join()===x.move.join()).win).map(x=>x.token);
+  }
+  for(const m of e.moves(START,HUMAN)) {
+    assert.deepEqual(policyForOpening(empty,m).probability,{n:0,d:1});
+    assert.deepEqual(policyForOpening(good,m).probability,{n:1,d:1});
+  }
+});

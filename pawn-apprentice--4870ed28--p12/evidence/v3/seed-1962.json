@@ -1,0 +1,69 @@
+{
+  "seed": 1962,
+  "initial": {
+    "forcedWinForFirst": false,
+    "optimalPlies": 6
+  },
+  "game": [
+    "B1→B2",
+    "C3→C2",
+    "B2→A3"
+  ],
+  "result": {
+    "winner": "r",
+    "reason": "突破底线"
+  },
+  "box": "19",
+  "removed": "C3→C2",
+  "comparison": [
+    {
+      "move": "A3→A2",
+      "apprenticeCanForceWin": false,
+      "plies": 2,
+      "stillInBox": true
+    },
+    {
+      "move": "A3→B2",
+      "apprenticeCanForceWin": true,
+      "plies": 5,
+      "stillInBox": true
+    },
+    {
+      "move": "C3→B2",
+      "apprenticeCanForceWin": true,
+      "plies": 5,
+      "stillInBox": true
+    },
+    {
+      "move": "C3→C2",
+      "apprenticeCanForceWin": false,
+      "plies": 2,
+      "stillInBox": false
+    }
+  ],
+  "lossBalance": {
+    "before": 4,
+    "after": 3,
+    "total": 4
+  },
+  "trainingContrast": [
+    {
+      "round": 0,
+      "modelWinChance": {
+        "n": 1,
+        "d": 8
+      }
+    },
+    {
+      "round": 1,
+      "modelWinChance": {
+        "n": 1,
+        "d": 6
+      }
+    }
+  ],
+  "nextGameSameSeed": [
+    "B1→B2",
+    "C3→B2"
+  ]
+}
