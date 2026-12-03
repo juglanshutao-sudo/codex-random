@@ -26,10 +26,14 @@ def load(path):
 
 
 def save(board, path):
+    save_data(board.record(), path)
+
+
+def save_data(data, path):
     if path is None:
-        print(json.dumps(board.record(), ensure_ascii=False, indent=2))
+        print(json.dumps(data, ensure_ascii=False, indent=2))
         return
-    raw = json.dumps(board.record(), ensure_ascii=False, indent=2) + "\n"
+    raw = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
         tmp = Path(file.name)
     try:
@@ -121,6 +125,12 @@ def main():
     comp.add_argument("other", type=Path)
     witness = reading("tree", "show ancestors of any current or spent counter")
     witness.add_argument("id")
+    reach = reading("reach", "can this original counter finish in a given margin weight?")
+    reach.add_argument("origin", help="original ID, e.g. o0.1")
+    reach.add_argument("weight", type=int, help="target power of two, e.g. 32")
+    reach.add_argument("--budget", type=int, default=64, help="maximum marked weight levels to examine")
+    reach.add_argument("--witness-only", action="store_true", help="export a directly replayable positive witness")
+    output(reach)
     card = reading("card", "make a printable A4 board and cut-out counters")
     card.add_argument("directory", type=Path)
     card.add_argument("--pdf", action="store_true")
@@ -169,6 +179,12 @@ def main():
         print(tree(board, args.id))
     elif args.op == "compare":
         compare(board, replay(load(args.other)))
+    elif args.op == "reach":
+        from reach import search
+        result = search(board, args.origin, args.weight, args.budget)
+        if args.witness_only and result["status"] != "reachable":
+            raise RuleError(f"no witness exported: {result['status']} ({result['reason']})")
+        save_data(result["witness"] if args.witness_only else result, args.output)
     elif args.op == "card":
         from paper import export
         export(board, args.directory, args.pdf)

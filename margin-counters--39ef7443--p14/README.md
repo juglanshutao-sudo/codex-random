@@ -2,6 +2,8 @@
      
 在纳皮尔的位置算术盘上，一枚棋值多少，取决于它放在哪一格。把 19 和 13 铺到两条边上，会得到九枚原棋。其中两枚 8 合成一枚 16，棋盘上便有三枚 16。你挑哪两枚进位，决定了终局那枚 32 的来历。
 
+[直接试试指定原棋的终局去向](#v3--指定一枚原棋查它能去哪)
+
 **开始上课**　打印[七乘七接局课卡（两页 A4）](examples/seven/print/packet.pdf)。第一页是当前棋盘，第二页是可剪筹码与记谱栏。学生拿到的是第八手的局面，尚未做任何进位。[配套接局文件](examples/seven/exchange.json)能带回另一台电脑继续走。正文底部有教师用解答。
 
 ![课卡印样：棋盘与可剪筹码](examples/seven/print/proof.png)
@@ -96,3 +98,37 @@ cmp studies/sweep.csv rerun.csv
 当前版的溢出卡按每枚计值，并在盘上列出完整算式。可比较[两枚 4 的封盘](examples/print-cases/overflow-2.pdf)与[三枚 16 的封盘](examples/print-cases/overflow-3.pdf)。每一枚活进位筹均在附页列出原棋，纸面就能读出种子 1 的 32 含 o0.1，种子 3 的 32 含三枚原棋，其中没有 o0.1。[种子 1 课卡](examples/print-cases/seed-1.pdf) · [种子 3 课卡](examples/print-cases/seed-3.pdf)
 
 运行 `python studies/recheck_print.py print-check --pdf` 重建四项，实测列在[复验记录](studies/v2/paper-run.txt)。[实际 PDF 页面摘录](studies/v2/pdf-excerpts.png)取自 Poppler 栅格图。V0、V1 和 V2 可由各版清单和批次提交核对。
+
+## V3 · 指定一枚原棋，查它能去哪
+
+七乘七接到第八手，o0.1 初值为 2。只改变后续进位顺序，它可以落在终局的 **16**，也可以落在 **32**。终局也有一枚 1，但任何合法续谱都无法让 o0.1 成为它的原棋。
+
+```bash
+python counters.py reach examples/seven/exchange.json o0.1 32 --witness-only -o to32.json
+python counters.py verify to32.json --complete
+python counters.py compare examples/reach/to-16.json to32.json
+python counters.py reach examples/seven/exchange.json o0.1 1
+python counters.py reach examples/seven/exchange.json o0.1 32 --budget 1
+```
+
+正例默认报告内嵌完整棋谱、终筹编号、坐标及原棋名单。`--witness-only` 导出普通棋谱，保留接局前的全部手数，还能用 `card` 制成纸件。已被归并的原棋也可查询，搜索从当前持有它的活筹继续。
+
+|问题|报告如何核查|
+|---|---|
+|o0.1 能进入 32 吗？|能。保持原有 8 手，再走 6 手。[含见证的完整报告](examples/reach/possible.json) · [可重开棋谱](examples/reach/witness.json)|
+|同一原棋能进入 16 吗？|能。[另一条见证谱](examples/reach/to-16.json) · [两局的来源差异](studies/v3/two-destinations.txt)|
+|同一原棋能进入 1 吗？|穷尽可达位，只有 16 和 32。[否定证明](examples/reach/other-bit.json)|
+|19×13 的 o0.0 能进入 32 吗？|权 1 没有第二枚可配，原棋只可能留在 1。[否定证明](examples/reach/impossible.json)|
+|搜索只展开一个权位呢？|结果为 `budget_exhausted`。已查 2，下一层是 4，尚不能判定。[限额报告](examples/reach/limited.json)|
+
+**搜索为什么完整。** 同权格在同一条连通斜线上，都可逐步移到对应边格。按照权值从低到高处理进位，可以重现任意配对树。某权位最终收到的总枚数 c，由初始枚数加下一级送来的进位数唯一确定。只有一枚活筹含指定原棋。当它到达某权位时，c 为奇数便能把它留下，其他筹两两配对；c 至少为 2 便能指定它与一枚伙伴一起进位，其余筹仍可归并。依次考察这两种可能，直到标记筹没有可配伙伴，所得列表就是它的全部终局去向。搜索会把正例还原成逐格移动与同格配对的实际棋谱。
+
+`--budget` 以已展开的标记权位计，默认 64。边长上限 25 时至多有 49 个权位。若整盘无法规范收盘，报告给出最高位的未进位枚数，此时所有规范终局查询均无解。若构造出的见证加上原有前缀超过 20,000 手，另报 `witness_limit`，不把记录长度当作不可达证明。
+
+[独立格位穷举](studies/geometry_oracle.py)用原棋位掩码存整盘，对每手斜移、每对同格筹、两个进位方向分别生成邻局，含反向移动与中盘起点。22 个小局合计探索 1,648 个格位与原棋分组状态，310 个查询的 52 个正例和 258 个穷尽否定全部一致。[逐局原始计数](studies/v3/geometry.csv) · [16 项回归测试](studies/v3/tests.txt)
+
+```bash
+python studies/geometry_oracle.py > geometry-rerun.csv
+cmp studies/v3/geometry.csv geometry-rerun.csv
+python -m unittest discover -s tests -v
+```

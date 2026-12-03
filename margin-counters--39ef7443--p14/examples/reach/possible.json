@@ -1,0 +1,207 @@
+{
+  "format": "margin-counters/reach-v1",
+  "origin": "o0.1",
+  "target_weight": 32,
+  "factors": [
+    7,
+    7
+  ],
+  "side": 4,
+  "prefix_steps": 8,
+  "starting_counter": "o0.1",
+  "starting_weight": 2,
+  "budget": 64,
+  "visited": [
+    {
+      "weight": 2,
+      "arrivals": 2,
+      "can_remain": false,
+      "can_carry": true
+    },
+    {
+      "weight": 4,
+      "arrivals": 4,
+      "can_remain": false,
+      "can_carry": true
+    },
+    {
+      "weight": 8,
+      "arrivals": 4,
+      "can_remain": false,
+      "can_carry": true
+    },
+    {
+      "weight": 16,
+      "arrivals": 3,
+      "can_remain": true,
+      "can_carry": true
+    },
+    {
+      "weight": 32,
+      "arrivals": 1,
+      "can_remain": true,
+      "can_carry": false
+    }
+  ],
+  "destinations_seen": [
+    16,
+    32
+  ],
+  "all_destinations_known": true,
+  "witness": {
+    "format": "margin-counters/v1",
+    "a": 7,
+    "b": 7,
+    "side": 4,
+    "steps": [
+      {
+        "slide": "o0.1",
+        "to": [
+          1,
+          0
+        ]
+      },
+      {
+        "slide": "o0.2",
+        "to": [
+          1,
+          1
+        ]
+      },
+      {
+        "slide": "o0.2",
+        "to": [
+          2,
+          0
+        ]
+      },
+      {
+        "slide": "o1.1",
+        "to": [
+          2,
+          0
+        ]
+      },
+      {
+        "slide": "o1.2",
+        "to": [
+          2,
+          1
+        ]
+      },
+      {
+        "slide": "o1.2",
+        "to": [
+          3,
+          0
+        ]
+      },
+      {
+        "slide": "o2.1",
+        "to": [
+          3,
+          0
+        ]
+      },
+      {
+        "slide": "o2.2",
+        "to": [
+          3,
+          1
+        ]
+      },
+      {
+        "carry": [
+          "o0.1",
+          "o1.0"
+        ],
+        "to": [
+          2,
+          0
+        ]
+      },
+      {
+        "carry": [
+          "m1",
+          "o2.0"
+        ],
+        "to": [
+          3,
+          0
+        ]
+      },
+      {
+        "carry": [
+          "o0.2",
+          "o1.1"
+        ],
+        "to": [
+          3,
+          0
+        ]
+      },
+      {
+        "carry": [
+          "m2",
+          "o2.1"
+        ],
+        "to": [
+          3,
+          1
+        ]
+      },
+      {
+        "carry": [
+          "m3",
+          "o1.2"
+        ],
+        "to": [
+          3,
+          1
+        ]
+      },
+      {
+        "carry": [
+          "m4",
+          "o2.2"
+        ],
+        "to": [
+          3,
+          2
+        ]
+      }
+    ],
+    "claim": {
+      "state": "canonical",
+      "value": 49,
+      "counters": {
+        "m5": [
+          3,
+          1
+        ],
+        "m6": [
+          3,
+          2
+        ],
+        "o0.0": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "status": "reachable",
+  "reason": "replayable_canonical_witness",
+  "final_counter": "m6",
+  "final_cell": [
+    3,
+    2
+  ],
+  "final_origins": [
+    "o0.1",
+    "o1.0",
+    "o2.0",
+    "o2.1",
+    "o2.2"
+  ]
+}
