@@ -3,6 +3,13 @@ const $=id=>document.getElementById(id), E=Paper, clone=o=>JSON.parse(JSON.strin
 const names={umber:'深褐',vermilion:'朱红',clay:'赭红',cream:'奶油',gold:'金黄',pine:'松青'};
 const storageKey='paper-eclipse-studio/score/1';
 let score=E.example(), frame=0, layer=-1, vertex=0, mirror=false, timer=null, drag=null;
+const onion={previous:false,next:false,opacity:60};
+function neighbour(offset){return (frame+offset+score.frames.length)%score.frames.length}
+function ghost(direction, index){
+  if(!onion[direction]) return '';
+  const shapes=score.frames[index].map(s=>'<polygon points="'+s.points.map(p=>p.join(',')).join(' ')+'"/>').join('');
+  return '<g class="ghost '+direction+'" data-source-frame="'+index+'" opacity="'+(onion.opacity/100)+'" pointer-events="none" aria-hidden="true">'+shapes+'</g>';
+}
 const tell=s=>{$('status').textContent=s};
 try{
   const saved=localStorage.getItem(storageKey);
@@ -35,7 +42,13 @@ function showDraw(){
     handles='<polygon points="'+shape.points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#164941" stroke-width=".65" stroke-dasharray="1 1" pointer-events="none"/>'+
       shape.points.map(([x,y],i)=>'<g data-vertex="'+i+'"><circle cx="'+x+'" cy="'+y+'" r="3.3" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="1.45" fill="'+(vertex===i?'#173f36':'#fffbee')+'" stroke="#173f36" stroke-width=".5"/></g>').join('');
   }
-  $('draw').innerHTML=E.art(shapes)+handles;
+  const prev=neighbour(-1), next=neighbour(1);
+  $('draw').innerHTML=E.art(shapes)+ghost('previous',prev)+ghost('next',next)+handles;
+  $('ghostPrev').textContent='前 '+String(prev+1).padStart(2,'0');
+  $('ghostNext').textContent='后 '+String(next+1).padStart(2,'0');
+  $('ghostPrev').setAttribute('aria-pressed',String(onion.previous));
+  $('ghostNext').setAttribute('aria-pressed',String(onion.next));
+  $('opacityControl').hidden=!onion.previous&&!onion.next;
   $('current').textContent=String(frame+1).padStart(2,'0')+' / '+String(score.frames.length).padStart(2,'0');
 }
 function showTools(){
@@ -53,6 +66,12 @@ function showStrip(){
   $('dup').disabled=score.frames.length>=16;$('remove').disabled=score.frames.length<=6;
 }
 function render(){showPlate();showDraw();showTools();showStrip();$('title').value=score.title;$('fps').value=score.fps}
+$('back').onclick=()=>choose(neighbour(-1));
+$('forward').onclick=()=>choose(neighbour(1));
+for(const [id,direction] of [['ghostPrev','previous'],['ghostNext','next']]){
+  $(id).onclick=()=>{stop();onion[direction]=!onion[direction];showDraw()};
+}
+$('opacity').oninput=e=>{onion.opacity=Number(e.target.value);showDraw()};
 for(const [ink,color] of Object.entries(E.inks)){
   const b=document.createElement('button');b.style.background=color;b.dataset.ink=ink;b.setAttribute('aria-label','用墨：'+names[ink]);b.title=names[ink];
   b.onclick=()=>{stop();score.frames[frame][layer].ink=ink;record();render()};$('swatches').append(b);
