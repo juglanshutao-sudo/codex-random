@@ -1,0 +1,13 @@
+{
+  "title": "笔记本插图落盘",
+  "category": "C",
+  "core_mechanism": "逐 Jupyter 单元解析 Markdown 图片节点，按可配置 MIME 顺序读取附件与静态输出，用 SHA-256 保存原始字节并生成来源清单。",
+  "project_id": "20261202-48b7b984-P07",
+  "batch_id": "20261202-48b7b984",
+  "version": "V1",
+  "status": "awaiting_review",
+  "run": "python export.py examples/cooling.ipynb lesson-out",
+  "demo": "demo/lesson/book.md",
+  "review": "review/README.md",
+  "keywords": ["Jupyter", "nbformat", "Markdown", "单元格附件", "MIME bundle", "图像导出", "内容寻址"]
+}

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "source_sha256": "60c254aec64374e0713fbfbf9ffd2c238b2a1bd576c9d0ac1f48d5030b3bcc11",
+  "mime_priority": [
+    "image/svg+xml",
+    "image/png",
+    "image/jpeg",
+    "image/gif",
+    "image/webp"
+  ],
+  "markdown_dialect": "commonmark+pipe_tables+strikeout+task_lists+tex_math_dollars",
+  "cells": [
+    {
+      "number": 1,
+      "id": "open-cup",
+      "type": "markdown"
+    },
+    {
+      "number": 2,
+      "id": "covered-cup",
+      "type": "markdown"
+    },
+    {
+      "number": 3,
+      "id": "difference",
+      "type": "code"
+    },
+    {
+      "number": 4,
+      "id": "reprint",
+      "type": "markdown"
+    }
+  ],
+  "references": [
+    {
+      "cell": 1,
+      "origin": "attachment",
+      "key": "curve.svg",
+      "uri": "attachment:curve.svg",
+      "available_mime": [
+        "image/svg+xml"
+      ],
+      "mime": "image/svg+xml",
+      "status": "exported",
+      "sha256": "2ca15e9263b636d3ddf8804962b275adf9d7b98ac05ed53de36c8041f0d1bd4a",
+      "bytes": 900,
+      "path": "images/2ca15e9263b636d3ddf8804962b275adf9d7b98ac05ed53de36c8041f0d1bd4a.svg"
+    },
+    {
+      "cell": 2,
+      "origin": "attachment",
+      "key": "curve.svg",
+      "uri": "attachment:curve.svg",
+      "available_mime": [
+        "image/svg+xml"
+      ],
+      "mime": "image/svg+xml",
+      "status": "exported",
+      "sha256": "78da719fbb1baa1b352a17067b92f790d13b0c807062ee3782aed4d14c605be9",
+      "bytes": 893,
+      "path": "images/78da719fbb1baa1b352a17067b92f790d13b0c807062ee3782aed4d14c605be9.svg"
+    },
+    {
+      "cell": 4,
+      "origin": "attachment",
+      "key": "review.svg",
+      "uri": "attachment:review.svg",
+      "available_mime": [
+        "image/svg+xml"
+      ],
+      "mime": "image/svg+xml",
+      "status": "exported",
+      "sha256": "2ca15e9263b636d3ddf8804962b275adf9d7b98ac05ed53de36c8041f0d1bd4a",
+      "bytes": 900,
+      "path": "images/2ca15e9263b636d3ddf8804962b275adf9d7b98ac05ed53de36c8041f0d1bd4a.svg"
+    }
+  ],
+  "repeated_keys": {
+    "curve.svg": [
+      1,
+      2
+    ]
+  },
+  "unused_attachments": [
+    {
+      "cell": 2,
+      "key": "unused-sketch.svg",
+      "available_mime": [
+        "image/svg+xml"
+      ]
+    }
+  ],
+  "warnings": []
+}
