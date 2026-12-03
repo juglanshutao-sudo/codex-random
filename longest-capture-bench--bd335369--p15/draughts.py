@@ -188,17 +188,37 @@ def adjudicate(pos, path, limit=DEFAULT_LIMIT):
     for move in result.legal:
         if move.path == path:
             return dict(answer, status='accepted', move=move.data(), **frames(pos, move))
-    witness = result.legal[0].data() if result.legal else None
+    # Keep the accepted alternative that follows the attempted route furthest.
+    matching = result.legal
+    witness = matching[0].data() if matching else None
+    prefixes = []
+    for length, landing in enumerate(path, 1):
+        matching = [m for m in matching
+                    if len(m.path) >= length and m.path[length-1] == landing]
+        example = matching[0].data() if matching else None
+        if example:
+            witness = example
+        prefixes.append({'prefix': list(path[:length]), 'completions': len(matching),
+                         'complete': any(len(m.path) == length for m in matching),
+                         'next_landings': sorted({m.path[length] for m in matching
+                                                  if len(m.path) > length}),
+                         'witness': example})
+
     def reject(reason, **details):
-        return dict(answer, status='rejected', reason=reason, witness=witness, **details)
+        return dict(answer, status='rejected', reason=reason, witness=witness,
+                    prefixes=prefixes, **details)
 
     if not result.legal:
         return reject('no_legal_move')
     piece = pos.cells[path[0]]
     if piece.lower() != SIDE[pos.turn]:
         return reject('wrong_origin')
-    if len(path) == 2 and path[1] in quiet_destinations(pos.cells, path[0], piece):
-        return reject('capture_required', captured=0)
+    if path[1] in quiet_destinations(pos.cells, path[0], piece):
+        if result.maximum:
+            return reject('capture_required', step=1, captured=0)
+        # An accepted quiet move was already returned above. Its first segment
+        # completes the turn, so only the appended second segment is invalid.
+        return reject('after_quiet_move', step=2, captured=0)
     taken = ()
     for step, (start, end) in enumerate(zip(path, path[1:]), 1):
         options = dict(hops(pos.cells, path[0], start, piece, taken))
@@ -208,9 +228,6 @@ def adjudicate(pos, path, limit=DEFAULT_LIMIT):
         taken += (options[end],)
     further = list(hops(pos.cells, path[0], path[-1], piece, taken))
     if further:
-        matching = next((m for m in result.legal if m.path[:len(path)] == path), None)
-        if matching:
-            witness = matching.data()
         return reject('must_continue', captured=len(taken),
                       legal_jump_landings=sorted(n for n, _ in further))
     return reject('short_capture', captured=len(taken), victims=list(taken))

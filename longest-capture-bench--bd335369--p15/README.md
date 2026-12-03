@@ -51,3 +51,23 @@ python3 -B verify.py
 正式引擎预计算 50 个深格的射线。搜索从每枚己子开始，逐条走到没有后续捕吃的叶节点，按吃子数筛选全盘最大值。兵在整手内保持身份。固定预算默认为每手 100,000 个搜索前缀节点，每个可动方起点也占一个节点。预算耗尽后不发出裁定。标准开局和合成残局均可输入，理论上的高分支局面可能需要更多时间和内存。
 
 二维对照程序尝试每个候选落点，再数两个坐标间的占子。局部八格上穷尽一白二黑的位置、兵王组合及先行方，对照了 2,688 个局面。另以固定种子在全盘生成 600 个二至十子的局面。共逐条核对 17,493 条合法线路的落点、被吃格及回放前后物料变化。这个枚举范围只覆盖注明的子集。读取棋面会检查格色、数量和升王行，历史可达性须提供前史才能确认。裁判覆盖单手走法，棋钟、触子规则、比赛裁量与历史和棋由赛事系统处理。[原始自验输出](evidence/v1-checks.txt) · [阶段记录](STAGES.md) · [独立审查交接](reviews/README.md)
+
+## 核对公开数字棋谱
+
+```sh
+python3 bench.py score samples/initial.json samples/chizhov-dan-gur.score
+python3 bench.py score samples/initial.json samples/jansen-wesselink.score --save restored.json
+python3 bench.py replay restored.json --ply 16
+python3 bench.py score samples/ambiguous.json samples/ambiguous.score
+```
+
+`score` 读入标准局面或已有存档，再按先后顺序核对原谱。接受空白分隔的数字着法（如 `31-26 19x37`）及可选回合号（`1.`、`2...`）。连在着法前的 `1.31-26` 亦可。两格吃子记法只给起终点，程序搜索该回合所有合法路线，候选唯一时补全中间落点。三格以上的吃子串表示完整落点顺序。平走用 `-` 或 `–`，吃子用 `x`、`X` 或 `×`。谱文件可由 `-` 从标准输入提供。已有存档后续录时沿用局中轮次；从黑先自定义局面开始的第一回合标签是 `1...`。注释、结果标记、标签对和旁支须先从输入中移除。
+
+H. Jansen 对 W. Wesselink 的 19×37 经 28，A. Chizhov 对 I. Dan-Gur 的 37×17 也经 28。两局都有实际复核输出。合成飞王题 `28x28` 有两个正确绕行方向，命令返回 1，列出各自被吃格，只在录谱者选择完整路径后才能续录。路径与当时局面冲突时，JSON 写明行号、半回合号、出错前盘面及全部可接纳替代着法。任何未完成的录入均不保存。[第一局](evidence/score-public.txt) · [1983 年实战](evidence/score-1983.txt) · [歧义示例](evidence/score-ambiguity.txt)
+
+裁定精确落点时，拒绝结果的 `prefixes` 记录从起点至各段结束的前缀。每项含可接纳路线数、是否已完整、可续走的落点及一条兼容该前缀的见证。零条表示该前缀已无全盘合法续路；此时顶部 `witness` 给出与尝试路径一致最久的合法替代。标准开局 31→26→21 的前缀数依次是 2、1、0，第 2 段是多余落点。[前缀原始输出](evidence/v2-after.json)
+
+```sh
+python3 -B check_diagnostics.py
+python3 -B check_score.py
+```

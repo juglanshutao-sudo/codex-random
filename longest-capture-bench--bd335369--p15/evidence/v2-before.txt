@@ -1,0 +1,100 @@
+$ python3 -B bench.py judge samples/initial.json 31 26 21 --json
+{
+  "path": [
+    31,
+    26,
+    21
+  ],
+  "maximum": 0,
+  "nodes": 20,
+  "status": "rejected",
+  "reason": "illegal_hop",
+  "witness": {
+    "path": [
+      31,
+      26
+    ],
+    "victims": []
+  },
+  "step": 1,
+  "captured": 0,
+  "legal_jump_landings": []
+}
+exit 1
+$ python3 -B bench.py judge samples/initial.json 32 28 23 --json
+{
+  "path": [
+    32,
+    28,
+    23
+  ],
+  "maximum": 0,
+  "nodes": 20,
+  "status": "rejected",
+  "reason": "illegal_hop",
+  "witness": {
+    "path": [
+      31,
+      26
+    ],
+    "victims": []
+  },
+  "step": 1,
+  "captured": 0,
+  "legal_jump_landings": []
+}
+exit 1
+$ python3 -B bench.py judge samples/short.json 32 23 11 --json
+{
+  "path": [
+    32,
+    23,
+    11
+  ],
+  "maximum": 2,
+  "nodes": 4,
+  "status": "rejected",
+  "reason": "illegal_hop",
+  "witness": {
+    "path": [
+      32,
+      23,
+      12
+    ],
+    "victims": [
+      28,
+      18
+    ]
+  },
+  "step": 2,
+  "captured": 1,
+  "legal_jump_landings": [
+    12
+  ]
+}
+exit 1
+$ python3 -B bench.py judge samples/blocker.json 28 17 39 --json
+{
+  "path": [
+    28,
+    17,
+    39
+  ],
+  "maximum": 1,
+  "nodes": 7,
+  "status": "rejected",
+  "reason": "illegal_hop",
+  "witness": {
+    "path": [
+      28,
+      6
+    ],
+    "victims": [
+      22
+    ]
+  },
+  "step": 2,
+  "captured": 1,
+  "legal_jump_landings": []
+}
+exit 1

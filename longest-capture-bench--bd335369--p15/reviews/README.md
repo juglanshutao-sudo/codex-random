@@ -1,3 +1,16 @@
 # 独立审查交接
 
-V1 待独立审查。可从项目目录执行 `python3 -B verify.py`，再用自拟飞王局面核对最大数量、延迟移除及全部同长线路。实战入口为 `python3 bench.py replay samples/jansen-wesselink.json --ply 16`。需要逐跃确认时可使用 `--json` 读取被吃格、仍在盘上的待移除格及最终棋面。作者自验在 evidence 目录，此处留给主写者登记独立审查。
+V1 的独立系统评审绑定提交 `ce00677463e52d3c1cd151089ddd8ec93186ecd5`。[评审原文](system-v1.md)
+
+V3 作者已完成回归，等待主写者冻结提交并登记独立终验。复验入口如下。
+
+```sh
+python3 -B check_diagnostics.py
+python3 -B verify.py
+python3 -B check_score.py
+python3 -B bench.py judge samples/initial.json 31 26 21 --json
+python3 -B bench.py score samples/initial.json samples/chizhov-dan-gur.score
+python3 -B bench.py score samples/ambiguous.json samples/ambiguous.score
+```
+
+倒数第三条应以 1 退出并定位第 2 段，最后一条应以 1 退出并给出两条各吃四子的完整路线。作者保留了[同输入修正前](../evidence/v2-before.txt)和[修正后](../evidence/v2-after.txt)的输出。
