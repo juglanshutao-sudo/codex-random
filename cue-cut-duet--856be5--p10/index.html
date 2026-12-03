@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2e8"><title>倒针二重奏 · Cue Cut Duet</title><link rel="stylesheet" href="style.css">
+<main>
+<header><div class="mast"><i aria-hidden="true">◉</i> CUE CUT DUET</div><span class="mono">八拍搓碟工作台</span></header>
+<section class="title"><div><h1>倒针二重奏<span>.</span></h1><p>转动唱片写下往返，用音门切出留白。</p></div><div class="tempo"><b>96</b><span>BPM</span><i></i><b>8</b><span>BEATS</span></div></section>
+<div class="studio">
+<section class="deck"><div class="panelhead"><div class="mono">A / TURNTABLE</div><h2>手势唱盘</h2></div>
+<div class="plinth">
+<div class="vinyl" id="disc" tabindex="0" role="slider" aria-label="盘位，按住左右方向键搓碟" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8"><div class="wax"><div class="label"><small>SIDE A</small><strong id="labelName">潮声</strong><em>CUE CUT DUET</em></div><div class="pin"></div><div class="marker"></div></div></div>
+<svg class="arm" viewBox="0 0 140 240" aria-hidden="true"><circle cx="99" cy="31" r="20" fill="#9da494" stroke="#444a44" stroke-width="3"/><circle cx="99" cy="31" r="10" fill="#c5c7b7" stroke="#444a44" stroke-width="3"/><path d="M99 30L99 87L71 174L34 200" fill="none" stroke="#555a50" stroke-width="8"/><path d="M98 31L98 87L70 173L34 199" fill="none" stroke="#d4d2be" stroke-width="3"/><path d="M23 196l12-9 13 15-16 12-13-14z" fill="#333a32"/><path d="M23 199l9 10" stroke="#fa6849" stroke-width="5"/></svg>
+<div class="deckread"><span class="mono">NEEDLE</span><b id="readout">008%</b></div></div>
+<div class="deckfoot"><div><label for="sample">干音片</label><select id="sample"><option>01　潮声</option><option>02　竹击</option><option>03　玻璃铃</option></select></div><button id="gate" class="gate">按住开门 <kbd>G</kbd></button></div>
+<div class="liveTake" id="liveTake" hidden><strong id="liveLabel"></strong><span id="liveBeat"></span><button id="finishTake">完成录制</button></div>
+<p class="hint">沿盘缘拖动，或按住 ← / → 搓碟。音门可另录一遍。</p></section>
+<section class="score"><div class="panelhead"><div class="mono">B / GESTURE SCORE</div><h2>八拍动作谱</h2></div>
+<div class="scoreface"><div class="piece"><div><small>本次乐句</small><h3>潮汐问答</h3></div><div class="piececlock"><strong id="clock">1</strong> / 8 拍</div></div>
+<div class="phase"><span>开场</span><span>对答</span><span>收束</span></div>
+<div class="lane"><span>盘位 ↕</span><canvas id="curve" aria-label="盘位随时间的曲线"></canvas></div><div class="lane last"><span>音门 ▪</span><canvas id="bars" aria-label="音门开闭区间"></canvas></div>
+<div id="beats" aria-label="选择编辑的拍位"></div></div>
+<div class="transport"><button class="primary" id="play">▶ 播放乐句</button><button id="loop" aria-pressed="false">↻ 循环</button><button id="compare" disabled>试听上一版</button></div>
+<div class="recordrow"><button id="recDisc">● 录盘位</button><button id="recGate">● 录音门</button><button id="undo" disabled>↶ 撤回</button></div>
+<div class="status" id="status" role="status">已载入示范曲 · 选一拍可改写动作</div></section></div>
+<section class="edit"><div><span class="mono">BEAT EDIT</span><h2>编辑第 <b id="step">1</b> 拍</h2></div><div class="editorfield"><label for="mid">拍中盘位 <output id="midVal"></output></label><input type="range" min="0" max="100" id="mid"></div><div class="editBtns"><button id="editGate">翻转本拍音门</button><button id="audition">▶ 单拍试听</button></div></section>
+<footer><span class="mono" id="saveState">本机自动保存</span><div><button id="wav">导出 WAV ↓</button><button id="json">保存动作谱 ↓</button><button id="import">打开动作谱 ↑</button><input id="file" type="file" accept=".json,application/json" hidden></div></footer>
+</main><script type="module" src="app.mjs"></script></html>
