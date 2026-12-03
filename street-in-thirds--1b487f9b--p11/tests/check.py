@@ -46,6 +46,20 @@ def main():
             browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
             page=browser.new_page(viewport={'width':1280,'height':850},device_scale_factor=1)
             url=f'http://127.0.0.1:{server.server_port}';page.goto(url);page.evaluate('document.fonts.ready');page.screenshot(path=dest/'desktop.png',full_page=True)
+            for width in (1200,320):
+                page.set_viewport_size({'width':width,'height':800})
+                for step in (0,1):
+                    if step:
+                        page.get_by_role('button',name='柜台上一叶').click()
+                        page.get_by_role('button',name='路面下一叶').focus()
+                        page.keyboard.press('Space')
+                    tree=page.locator('main').aria_snapshot()
+                    for row,i in enumerate((0,5,1) if step else (0,0,0)):
+                        assert tree.count(LEAVES[i][row+1])==1,(width,step,row,tree)
+                page.get_by_role('button',name='柜台下一叶').click()
+                page.get_by_role('button',name='路面上一叶').click()
+            page.set_viewport_size({'width':1280,'height':850})
+            print('1200px and 320px actual accessibility trees: each original and changed line exactly once; pointer/Space case 162.')
             for b in range(3):
                 for k in range(b+1):page.locator('.picker').nth(b).get_by_role('button').nth(1).click()
             assert page.locator('#folio').inner_text().endswith('02 · 03 · 04')

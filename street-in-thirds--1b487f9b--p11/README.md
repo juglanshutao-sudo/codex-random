@@ -33,3 +33,5 @@ python tests/check.py /tmp/night-street-check
 - L’Atelier GLMP 从原版和手稿讨论翻条困难及弱组合。本作保留实际裁点、固定订根并抽读 12 个跨页；还缺装订师的实物材料试验。[GLMP 装帧研究](https://atelierglmp.com/en/cmmparticle.html)
 
 同库《浴场熄灯以后》借光栅显隐，《伞骨下的四时》按时间编排视差；近邻 crease-choir--ad33--p12 以三扇纸门的开合叠覆固定地图。这里同一位置有六种图文可供替换，216 种三带结果都能作为连续街景被读、被保存，并由一本独立可侧订的印刷册实现。
+
+V2 修复桌面读屏遗漏诗句，复核宽/窄辅助树和 162 换页场景。

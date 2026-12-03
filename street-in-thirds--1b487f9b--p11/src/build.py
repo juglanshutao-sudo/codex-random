@@ -66,7 +66,7 @@ def guide():
     s+=txt(14,216,'成品 195 × 135 mm；每道页条高 45 mm。',3.6)+txt(14,227,'订根 15 mm　｜　两条横缝各长 180 mm',3.6)+ruler()
     return sheet(s)
 
-def generate():
+def generate_reader():
     tm='';ps=''
     for b,label in enumerate(('屋上','柜台','路面')):
         ps+=f'<div class="picker"><div><small></small><strong></strong></div><div class="controls"><button aria-label="{label}上一叶">←</button><button aria-label="{label}下一叶">→</button></div></div>'
@@ -74,6 +74,9 @@ def generate():
             tm+=f'<template id="s{b}{i}">'+svg(band(b,i))+'</template>'
     reader=(ROOT/'src/reader.html').read_text().replace('%%DATA%%',json.dumps(LEAVES,ensure_ascii=False)).replace('%%TEMPLATES%%',tm).replace('%%PICKERS%%',ps)
     (ROOT/'index.html').write_text(reader)
+
+def generate():
+    generate_reader()
     docs=[guide(),cover()]+[bookleaf(i) for i in range(6)]
     html='<!doctype html><meta charset="utf-8"><title>打烊后，街还开着</title><style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box}body{margin:0}section{width:210mm;height:297mm;break-after:page;overflow:hidden}section:last-child{break-after:auto}svg{display:block}</style>'+''.join('<section>'+d+'</section>' for d in docs)
     (OUT/'masters.html').write_text(html)
