@@ -35,3 +35,9 @@ class Compressed(unittest.TestCase):
             self.assertEqual(damaged.returncode, 2)
             self.assertIn("data.csv.gz", damaged.stderr)
             self.assertNotIn("Traceback", damaged.stderr)
+            invalid = bytearray(gzip.compress(b"abc", mtime=0))
+            invalid[10] = 7
+            packed.write_bytes(invalid)
+            invalid_block = call("verify.py", source, folder)
+            self.assertEqual(invalid_block.returncode, 2, invalid_block.stderr)
+            self.assertIn("data.csv.gz", invalid_block.stderr)

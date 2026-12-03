@@ -1,6 +1,7 @@
 """Stream dense and sparse ARFF into a CSV table and its provenance ledger."""
 import argparse
 import csv
+import gzip
 from dataclasses import dataclass, field
 import json
 import os
@@ -228,15 +229,22 @@ def write_tables(source, data, origins):
             "attributes": [attr.describe(i) for i, attr in enumerate(attributes)]}
 
 
-def convert(input_path, output_dir):
+def open_csv_file(path, mode):
+    if path.suffix == ".gz":
+        return gzip.open(path, mode+"t", encoding="utf-8", newline="", compresslevel=3)
+    return path.open(mode, encoding="utf-8", newline="")
+
+
+def convert(input_path, output_dir, compressed=False):
+    suffix = ".csv.gz" if compressed else ".csv"
     if os.path.lexists(output_dir):
         raise FileExistsError(f"输出路径已存在，请指定新的目录：{output_dir}")
     with TemporaryDirectory(prefix=".unfold-", dir=output_dir.parent) as temp:
         stage = Path(temp) / "tables"
         stage.mkdir()
         with (input_path.open(encoding="utf-8-sig") as source,
-              (stage/"data.csv").open("w", encoding="utf-8", newline="") as data,
-              (stage/"origins.csv").open("w", encoding="utf-8", newline="") as origins):
+              open_csv_file(stage/("data"+suffix), "w") as data,
+              open_csv_file(stage/("origins"+suffix), "w") as origins):
             meta = write_tables(source, csv.writer(data), csv.writer(origins))
         (stage/"dictionary.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2)+"\n",
                                              encoding="utf-8")
@@ -248,9 +256,10 @@ def main():
     parser = argparse.ArgumentParser(description="展开 ARFF，导出 CSV、逐格来源及属性字典")
     parser.add_argument("input", type=Path, help="UTF-8 ARFF")
     parser.add_argument("output", type=Path, help="新的结果目录（父目录须存在）")
+    parser.add_argument("--gzip", action="store_true", help="以 .csv.gz 流式写出两张表")
     args = parser.parse_args()
     try:
-        meta = convert(args.input, args.output)
+        meta = convert(args.input, args.output, args.gzip)
     except (OSError, ValueError) as err:
         print(f"转换失败：{err}", file=sys.stderr)
         return 2

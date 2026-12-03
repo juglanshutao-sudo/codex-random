@@ -4,8 +4,9 @@ import csv
 import json
 from pathlib import Path
 import sys
+import zlib
 
-from unfold import write_tables
+from unfold import open_csv_file, write_tables
 
 
 class TableCheck:
@@ -18,7 +19,7 @@ class TableCheck:
     def read(self):
         try:
             return next(self.reader, None)
-        except (csv.Error, UnicodeError) as exc:
+        except (csv.Error, UnicodeError, OSError, EOFError, zlib.error) as exc:
             raise ValueError(f"{self.filename}，CSV 记录 {self.record+1}：{exc}") from exc
 
     def writerow(self, expected):
@@ -70,12 +71,22 @@ def unique_object(pairs):
     return obj
 
 
+def locate_table(bundle, name):
+    plain = bundle/name
+    packed = bundle/(name+".gz")
+    if plain.exists() and packed.exists():
+        raise ValueError(f"同时存在 {plain.name} 和 {packed.name}，无法确定交接版本")
+    return packed if packed.exists() else plain
+
+
 def verify(source_path, bundle):
     csv.field_size_limit(sys.maxsize)
+    data_path = locate_table(bundle, "data.csv")
+    origins_path = locate_table(bundle, "origins.csv")
     with (source_path.open(encoding="utf-8-sig") as source,
-          (bundle/"data.csv").open(encoding="utf-8", newline="") as data,
-          (bundle/"origins.csv").open(encoding="utf-8", newline="") as origins):
-        tables = [TableCheck(data, "data.csv"), TableCheck(origins, "origins.csv")]
+          open_csv_file(data_path, "r") as data,
+          open_csv_file(origins_path, "r") as origins):
+        tables = [TableCheck(data, data_path.name), TableCheck(origins, origins_path.name)]
         expected = write_tables(source, *tables)
         for table in tables:
             table.finish()
