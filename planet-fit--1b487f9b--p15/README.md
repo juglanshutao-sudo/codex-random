@@ -46,3 +46,7 @@ PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
 - UTS 的复合、串联周转轮系资料给出等距孔整除要求及行星外径条件。本作可重复核对不等距孔，尚未建模多级和复合行星。[Coupled and Series Epicyclic Gears](https://www.uts.com/resources/IGS/IGS60-1165.pdf)
 
 [判伪条件与阶段记录](evidence/stages.md) · [V1 测试输出](evidence/test-v1.txt)
+
+## 读出无法修复的原因
+
+当内齿圈齿数小于或等于行星齿数时，实际内啮合中心距为空。另存的 ring_pitch_difference_mm 仅是带符号的节圆半径差。尝试单孔换位时，程序逐对检查所有固定孔，同一对的相位与齿顶问题均保留孔号及量值。用 --replace 导出的图右下列出最近两个角位、转角和各自与固定孔的最小净距；分离的最紧孔对以中性灰线标出。

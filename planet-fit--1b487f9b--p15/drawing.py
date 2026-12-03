@@ -63,14 +63,14 @@ def svg(report):
     worst=report["worst"]
     if worst:
         i,j=worst["i"]-1,worst["j"]-1
-        line(*centers[i],*centers[j],rust,.45,"1,.8")
+        line(*centers[i],*centers[j],muted if worst["state"]=="分离" else rust,.45,"1,.8")
     for i,(x,y) in enumerate(centers,1):
         circle(x,y,2.5,ink,.26,"#faf9f2")
         text(x,y+1,str(i),3,ink,"bold","middle")
     circle(cx,cy,.65,teal,.2,teal)
     line(165,35,165,184,"#b5c2bb")
     text(173,40,"装配条件",4.3,ink,"bold")
-    for y,key,title,value in [(51,"coaxial","同轴中心距",f"偏差 {report['radial_error_mm']:+.5g} mm"),
+    for y,key,title,value in [(51,"coaxial","同轴中心距",f"偏差 {report['radial_error_mm']:+.5g} mm" if r>p else "R≤P，无法内啮合"),
                                (61,"phase","内外啮合相位",f"{sum(h['ring_residue']=='0' for h in report['holes'])} / {len(centers)} 孔对齐"),
                                (71,"clear","齿顶包络",f"最小 {worst['tip_gap_mm']:+.6g} mm" if worst else "单孔，无点对")]:
         ok=report[key]
@@ -82,13 +82,24 @@ def svg(report):
     text(188,84,"角位 / 圈",3,muted)
     text(237,84,"内齿圈侧余数 / 齿",3,muted)
     for i,h in enumerate(report["holes"]):
-        y=92+6*i
+        y=91+4.8*i
         text(173,y,h["id"],3.2,ink,"bold")
         text(188,y,h["turn"],3.15)
         residue=h["ring_residue"]
         text(237,y,residue,3.15 if len(residue)<16 else 2.6,teal if residue=="0" else rust)
-    text(173,168,"孔 1 定相；每颗行星先对准太阳轮。",3.1,muted)
-    text(173,175,"内齿圈侧余数为零时，两副啮合同时成立。",3.1,muted)
+    alt = report.get("replacement")
+    if alt:
+        line(173,147,287,147)
+        text(173,153,f"孔 {alt['hole']} 的近邻换位 · 新角 / 转角（圈） / 与固定孔净距",2.9,teal,"bold")
+        for j,c in enumerate(alt["choices"][:2]):
+            text(173,159+j*5,c["turn"],2.8)
+            text(216,159+j*5,c["delta"],2.8)
+            text(286,159+j*5,f"{c['moving_tip_gap_mm']:+.5g} mm",2.8,anchor="end")
+        if not alt["choices"]:
+            message = "单孔角位自由" if len(centers)==1 and report["coaxial"] else "没有可行格点，详见数值报告"
+            text(173,160,message,3,muted)
+    text(173,171,"孔 1 定相；每颗行星先对准太阳轮。",3.1,muted)
+    text(173,176,"内齿圈侧余数为零时，两副啮合同时成立。",3.1,muted)
     text(173,182,f"图上 1 mm 对应实物 {1/scale:.5g} mm。",3.1,muted)
     line(10,188,287,188,ink,.55)
     text(10,195,"实线  齿顶圆     虚线  节圆     短刻  齿中心方向",3.1)

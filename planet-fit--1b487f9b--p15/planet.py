@@ -67,7 +67,8 @@ def evaluate(s,p,r,m,angles):
     clear = all(q["state"]=="分离" for q in pairs)
     return dict(pass_all=coaxial and phase and clear,coaxial=coaxial,phase=phase,clear=clear,
                 sun=s,planet=p,ring=r,module_mm=m,carrier_radius_mm=(s+p)*m/2,
-                ring_mesh_radius_mm=(r-p)*m/2,radial_error_mm=(r-s-2*p)*m/2,
+                ring_mesh_radius_mm=(r-p)*m/2 if r>p else None,
+                ring_pitch_difference_mm=(r-p)*m/2,radial_error_mm=(r-s-2*p)*m/2,
                 planet_tip_diameter_mm=(p+2)*m,sun_orientation=str(base),
                 ring_orientation=str(ring_orientation%F(1,r)),holes=holes,pairs=pairs,
                 worst=min(pairs,key=lambda q:q["tip_gap_mm"],default=None))
@@ -82,10 +83,20 @@ def candidates(s,p,r,m,angles,hole):
     if not fixed:
         return [], "只有一孔，任意角位均相容"
     anchor = fixed[0]
-    if any(((a-anchor)*(s+r)) % 1 for a in fixed):
-        return [], "固定孔之间已有相位失配"
-    if any(clearance(s,p,m,a,b)[2]!="分离" for a,b in itertools.combinations(fixed,2)):
-        return [], "固定孔之间已有齿顶圆冲突或临界余量"
+    fixed_ids = [i for i in range(1,len(angles)+1) if i!=hole]
+    conflicts = []
+    for (i,a),(j,b) in itertools.combinations(zip(fixed_ids,fixed),2):
+        residue = ((s+r)*(b-a))%1
+        _,gap,state = clearance(s,p,m,a,b)
+        reasons = []
+        if residue:
+            reasons.append(f"相位余数 {residue} 齿")
+        if state!="分离":
+            reasons.append(f"{state}，净距 {gap:+.9g} mm")
+        if reasons:
+            conflicts.append(f"固定孔 {i}–{j}："+"，".join(reasons))
+    if conflicts:
+        return [], "；".join(conflicts)
     result = []
     for k in range(s+r):
         a = (anchor+F(k,s+r)) % 1

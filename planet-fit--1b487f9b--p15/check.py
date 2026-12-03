@@ -10,7 +10,10 @@ def display(x):
     mark = lambda ok:"通过" if ok else "未通过"
     print(f"行星合齿  {x['sun']} / {x['planet']} / {x['ring']} 齿 · 模数 {x['module_mm']} mm")
     print(f"综合 {mark(x['pass_all'])}   同轴 {mark(x['coaxial'])}   相位 {mark(x['phase'])}   齿顶净距 {mark(x['clear'])}")
-    print(f"太阳侧中心距 {x['carrier_radius_mm']:.6g} mm，内齿圈侧 {x['ring_mesh_radius_mm']:.6g} mm；行星齿顶直径 {x['planet_tip_diameter_mm']:.6g} mm")
+    ring_mm = x["ring_mesh_radius_mm"]
+    ring_label = (f"{ring_mm:.6g} mm" if ring_mm is not None else
+                  f"无可实现中心距（R≤P，节圆半径代数差 {x['ring_pitch_difference_mm']:+.6g} mm）")
+    print(f"太阳侧中心距 {x['carrier_radius_mm']:.6g} mm，内齿圈侧 {ring_label}，行星齿顶直径 {x['planet_tip_diameter_mm']:.6g} mm")
     print("孔号   角位/圈      太阳侧余数   内齿圈侧余数/齿")
     for h in x["holes"]:
         print(f"{h['id']:>3}    {h['turn']:<10}   {h['sun_residue']:<10}   {h['ring_residue']}")

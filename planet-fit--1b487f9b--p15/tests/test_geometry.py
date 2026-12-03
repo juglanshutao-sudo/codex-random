@@ -72,3 +72,26 @@ class Geometry(unittest.TestCase):
         root=ET.fromstring(svg(x))
         self.assertEqual((root.get("width"),root.get("height")),("297mm","210mm"))
         self.assertIn("1/2",list(root.itertext()))
+
+    def test_review_ring_smaller_or_equal(self):
+        for r in (12,18):
+            x=evaluate(24,18,r,1,[F(0),F(1,2)])
+            self.assertIsNone(x['ring_mesh_radius_mm'])
+            self.assertEqual(x['ring_pitch_difference_mm'],(r-18)/2)
+            self.assertFalse(x['pass_all'])
+            self.assertIn('无法内啮合',svg(x))
+
+    def test_review_all_fixed_conflicts(self):
+        choices,note=candidates(24,18,60,1,[F(0),F(1,100),F(1,2)],3)
+        self.assertEqual(choices,[])
+        for evidence in ('固定孔 1–2','21/25','-18.6807481','重叠'):
+            self.assertIn(evidence,note)
+
+    def test_review_drawing_move(self):
+        args=parse(json.loads(Path("examples/drift.json").read_text()))
+        x=evaluate(*args)
+        choices,note=candidates(*args,3)
+        x["replacement"]=dict(hole=3,note=note,choices=choices)
+        output=svg(x)
+        for evidence in ('13/21','53/84','-1/168','+13.793'):
+            self.assertIn(evidence,output)
