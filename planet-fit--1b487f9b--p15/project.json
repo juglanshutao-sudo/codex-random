@@ -12,10 +12,11 @@
     "孔位",
     "机械教学"
   ],
-  "status": "awaiting_final_review",
+  "status": "研发与独立复验通过",
   "version": "V3",
   "run": "python check.py examples/three.json",
   "demo": "evidence/five-balanced.png",
-  "review": "reviews/",
-  "gallery_preview": "evidence/five-balanced.png"
+  "review": "reviews/README.md",
+  "gallery_preview": "evidence/five-balanced.png",
+  "validated_source_commit": "20605d68ba17a23c0d6cd377e81b3138f345d397"
 }
