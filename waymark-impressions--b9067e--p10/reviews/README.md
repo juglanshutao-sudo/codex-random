@@ -1,3 +1,3 @@
 # Review status
 
-V1 author verification is in [the raster and gameplay record](../evidence/v1-verification.json). Independent review is pending. For the initial visual review, inspect [the player pages](../demo/field-folio.jpg) before the solution book.
+The [independent V1 gameplay review](../../_lab/batches/20261202-b9067e688427/reviews/P10/gameplay.md) requested changes on route recovery, plate balance and the final paper observation. The author addressed them in V2 and V3. [Latest verification](../evidence/v3-verification.json) · [Field pages for blind inspection](../demo/field-folio.jpg). Independent V3 recheck pending.

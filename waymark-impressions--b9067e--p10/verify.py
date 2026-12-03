@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from marsh import BRASSES, CLUES, FULL, LAYERS, RAW_TURNS, composite, proof, rotate, route_rows
+from marsh import BRASSES, CLUES, FULL, LAYERS, POCKETS, RAW_TURNS, REVERSE_CUTS, composite, proof, rotate, route_rows
 from play import Expedition
 
 ROOT = Path(__file__).resolve().parent
@@ -14,6 +14,10 @@ def gameplay():
         assert not g.done
         msg = g.act(cmd)
         assert msg and g.walk == ["B2"] and not g.finds
+    # A walk out and back by ordinary moves must not poison the next two legs.
+    for loc in ("B1", "B2", "D2"):
+        result = g.act("go " + loc)
+    assert "No single path" in result and g.walk == ["B2", "B1", "B2"]
     for i,clue in enumerate(CLUES):
         rows = list(route_rows(g.walk[0], clue))
         # Play every false branch without bypassing the normal commands.
@@ -28,8 +32,15 @@ def gameplay():
             assert g.walk[-1] == r['via']
             g.act("return")
             assert len(g.finds) == i and len(g.walk) == 1
-        for site in [win["via"], win["end"]]:
-            g.act("go " + site)
+        detour = next(r['via'] for r in rows if r['via'] != win['via'])
+        for site in (detour,win['start']):
+            g.act("go "+site)
+        g.act("go "+win["via"])
+        if i == 0:
+            # Reverse a side trip after the crossing, then resume from the mid-post.
+            for site in ("D2","C2"):
+                g.act("go "+site)
+        g.act("go "+win["end"])
         g.act("stamp")
         assert len(g.finds) == i+1
     assert "quarter" in g.act("press 34 4 -2 x")
@@ -42,10 +53,13 @@ def gameplay():
     assert "star" in g.act("look") and "disagrees" in g.act("search star")
     g.act("go D2")
     assert "disagrees" in g.act("search star")
-    assert "fifth box" in g.act("search tooth") and g.done
-    return dict(incorrect_walks_rejected=8, retry="back and return", invalid_commands=10,
+    assert "Cut confirmed" in g.act("search tooth") and not g.done
+    assert "other marks" in g.act("search tooth porter") and not g.done
+    assert "tooth" in g.act("pockets")
+    assert "fifth box" in g.act("search tooth raker") and g.done
+    return dict(incorrect_walks_rejected=8, retry="back and return", ordinary_detours_accepted=4, mid_bridge_retrace_accepted=True, invalid_commands=10,
                 rotated_stamp_rejected=True, reverse_approach_rejected=True, wrong_cut_rejected=True,
-                closing_entry=["C2","D2","tooth"], completed=True)
+                closing_entry=["C2","D2","tooth","raker"], wrong_pocket_rejected=True, completed=True)
 
 
 def paper():
@@ -87,7 +101,7 @@ def paper():
             normalized.append(rotate(raw,-RAW_TURNS[i]))
         printed_brasses=[]
         for i,(_,_,_,expected) in enumerate(BRASSES):
-            plate=mask(plaques,47+(i%2)*263,204+(i//2)*199,11.5)
+            plate=mask(plaques,91+(i%2)*263,204+(i//2)*199,13.5)
             assert plate==expected
             printed_brasses.append(plate)
         assembled=set.union(*normalized)
@@ -95,7 +109,34 @@ def paper():
         assert [i for i,p in enumerate(printed_brasses) if assembled==p]==[1]
         wrong=set.union(rotate(normalized[0],1),*normalized[1:])
         assert wrong==mask(art,336,210,15) and wrong not in printed_brasses
-        return dict(pdf_pages=[6,2], grayscale_dpi=216, printed_masks_read=12,
+        # Read each actual map icon against the separately printed legend, including both approaches.
+        survey = render(book, 1)
+        def glyph_at(x,y):
+            return tuple(survey.getpixel((round(3*(x+(i-3)*1.65)),round(3*(y+(j-3)*1.65)))) < 155
+                         for j in range(7) for i in range(7))
+        labels=sorted(cut for marks in POCKETS.values() for cut in marks)
+        glyphs={glyph_at(52+(i%5)*104,742+(i//5)*27):name for i,name in enumerate(labels)}
+        assert len(glyphs) == 10
+        observed=[]
+        for i,(a,b,cut,_) in enumerate(BRASSES):
+            post=lambda site:(82+107*(ord(site[0])-65),195+89*(int(site[1])-1))
+            x1,y1=post(a); x2,y2=post(b)
+            dx,dy=(x2-x1)/107,(y2-y1)/89
+            near=glyphs[glyph_at(x1+dx*24,y1+dy*24)]
+            far=glyphs[glyph_at(x2-dx*24,y2-dy*24)]
+            assert far==cut and near==REVERSE_CUTS[i]
+            observed.append(dict(approach=[a,b],here=far,reverse=near))
+        import re
+        assert not any(re.search(r"\b"+cut+r"\b",book[4].get_text(),re.IGNORECASE) for cut in labels)
+        for crew,marks in POCKETS.items():
+            assert crew.upper() in book[2].get_text() and ", ".join(marks) in book[2].get_text()
+        assert len(set(len(p) for p in printed_brasses))==1
+        assert all(len(a^b)==2 for i,a in enumerate(printed_brasses) for b in printed_brasses[i+1:])
+        for i in range(4):
+            partial=set.union(*(p for j,p in enumerate(normalized) if j!=i))
+            assert sum(partial <= p for p in printed_brasses)==2
+        return dict(pdf_pages=[6,2], printed_map_observations=observed, crew_pockets_read=3,
+                    plate_page_contains_cuts=False, printed_plate_populations=[len(p) for p in printed_brasses], grayscale_dpi=216, printed_masks_read=12,
                     registration_mark_pairs_read=5, matching_printed_plate="C2 to D2",
                     wrong_example_changed_cells=len(wrong.symmetric_difference(assembled)))
 

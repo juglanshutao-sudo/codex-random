@@ -24,6 +24,23 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(data["design"]["last_reserved_slot"], 5)
         self.assertEqual(data["targets"], {"eligible_count": 3, "label_endpoint": 3})
 
+    def test_compact_support_and_layout_context(self):
+        args = ("layout", "--count", "4", "--draw", "2", "--gap", "3", "--after", "2")
+        compact = json.loads(call(*args, "--json", "--law", "compact").stdout)
+        full = json.loads(call(*args, "--json", "--law", "full").stdout)
+        self.assertEqual(compact["estimators"], full["estimators"])
+        self.assertEqual(compact["law"]["support_runs_inclusive"], [[2, 2], [6, 7]])
+        self.assertEqual(compact["law"]["first_probability"], full["law"][0]["probability"])
+        self.assertEqual(compact["law"]["last_probability"], full["law"][-1]["probability"])
+        self.assertIn("Unused slots=3 | after 2 copies | last reserved slot=7", call(*args).stdout)
+
+    def test_preflight_and_oversize_input(self):
+        for args in (("layout", "--count", "50001", "--draw", "1"),
+                     ("witness", "1" + "0"*100)):
+            proc = call(*args)
+            self.assertEqual((proc.returncode, proc.stdout), (2, ""))
+            self.assertIn("supported", proc.stderr)
+
     def test_input_errors(self):
         for raw in ("abc", '{"labels":[],"k":1}', '{"labels":[4,4],"k":1}',
                     '{"labels":[1,2],"k":0}', '{"labels":[true],"k":1}',

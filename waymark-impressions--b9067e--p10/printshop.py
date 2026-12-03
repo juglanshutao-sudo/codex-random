@@ -4,10 +4,9 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import simpleSplit
-from marsh import (BASE, BRASSES, BRIDGES, CLUES, COLORS, FIXTURES, FULL, LAYERS, NAMES,
-                   RAW_TURNS, SIZE, START, WAYBILLS, composite, rotate, rotate_cell,
+from marsh import ( BRASSES, BRIDGES, CLUES, COLORS, FIXTURES, FULL, LAYERS, NAMES,
+                   POCKETS, RAW_TURNS, REVERSE_CUTS, START, WAYBILLS, composite, rotate, rotate_cell,
                    route_rows)
-from play import REVERSE_CUTS
 
 ROOT = Path(__file__).resolve().parent
 W, H = A4
@@ -171,7 +170,7 @@ def guide_cover(p):
         ("01", "Lay out the field book", "Print its six A4 pages single-sided at the same scale. Use a pencil and a token. Cut stamps only if you want to trace them. Keep the separate keeper's key closed."),
         ("02", "Read the land", "Put your token on B2 on page 2. Each line between neighboring posts is one length. Page 3 lists what faces you before each crossing. Read the first waybill on page 4."),
         ("03", "Leave an impression", "Record both legs and the fixture on your waybill. Claim that numbered stamp on page 6. Begin the next waybill where you stopped. You may retrace any walk."),
-        ("04", "Find the unlisted box", "Register the stamps on the press bed on page 4. Compare your print with page 5, then walk to the matching bridge foot and check its cut. Open the key after your final entry."),
+        ("04", "Find the unlisted box", "Register the stamps on the press bed on page 4. Compare your print with page 5, then walk the matching crossing on the map. Read the far-foot cut, choose its crew pocket on page 3 and complete your closing entry."),
     ]
     y=512
     for n,title,body in steps:
@@ -180,6 +179,38 @@ def guide_cover(p):
         p.para(75,y+17,body,467,10.5,14)
         y+=64
     p.end()
+
+
+# Seven-column engravings are shared by the actual survey faces and the map legend.
+CUT_GLYPHS = {
+    "cup":   (".......","#.....#","#.....#",".#...#.","..###..","...#...",".#####."),
+    "eye":   (".......","..###..",".#...#.","#..#..#",".#...#.","..###..","......."),
+    "fork":  ("#..#..#","#..#..#",".#.#.#.","..###..","...#...","...#...","...#..."),
+    "loop":  ("..###..",".#...#.","#.....#","#.....#","#.....#",".#...#.","..###.."),
+    "nick":  (".......",".......","#.....#",".#...#.","..#.#..","...#...","......."),
+    "reed":  (".....##","....##.","...#...","##.#...",".###...","...#...","...#..."),
+    "shell": ("..###..",".#.#.#.","#..#..#","#.###.#",".#.#.#.","..###..","..###.."),
+    "star":  ("...#...","...#...","#######",".#####.","..###..",".##.##.","#.....#"),
+    "tooth": (".......","##...##","#.#.#.#","#..#..#","#.....#","#######","......."),
+    "wheel": ("..###..",".#.#.#.","#..#..#","#######","#..#..#",".#.#.#.","..###.."),
+}
+
+
+def cut_glyph(p, x, y, name):
+    # The white field keeps colored pan wash and path rules out of the carving.
+    p.rect(x-8, y-8, 16, 16, "#ffffff", MUTE, .45)
+    for row, bits in enumerate(CUT_GLYPHS[name]):
+        for col, bit in enumerate(bits):
+            if bit == "#":
+                p.rect(x+(col-3.5)*1.65, y+(row-3.5)*1.65, 1.65, 1.65, INK)
+
+
+def footprint_positions(a, b):
+    def post(site):
+        return 82+(ord(site[0])-65)*107, 195+(int(site[1])-1)*89
+    x1,y1=post(a); x2,y2=post(b)
+    dx,dy=(x2-x1)/107,(y2-y1)/89
+    return (x1+dx*24,y1+dy*24), (x2-dx*24,y2-dy*24)
 
 
 def map_page(p):
@@ -222,9 +253,16 @@ def map_page(p):
                 width=p.c.stringWidth(FIXTURES[site],ITAL,10)+7
                 p.rect(x-width/2,y+11,width,12,"#ffffff")
                 p.text(x,y+20,FIXTURES[site],ITAL,10,INK,"center")
-    p.line(42,682,W-42,682,MIST)
-    p.text(43,711,"Keeper's legend",SERIF,19)
-    p.para(43,735,"Outlined boxes are posts. A word below a post names its fixture; unlabelled posts are bare. Two rails across a line mark a named clue bridge. The other paths include small unmarked footbridges.",492,11,16)
+    for i,(a,b,cut,_) in enumerate(BRASSES):
+        near,far=footprint_positions(a,b)
+        cut_glyph(p,*near,REVERSE_CUTS[i])
+        cut_glyph(p,*far,cut)
+    p.text(43,676,"Read the far foot",SERIF,19)
+    p.para(43,697,"Post labels name fixtures; an unlabelled post is bare. On the last walk, follow the chosen crossing with your token. Read the small carving nearest the post you arrive at. Identify it here.",508,10.6,14)
+    for i,name in enumerate(sorted(CUT_GLYPHS)):
+        x,y=52+(i%5)*104,742+(i//5)*27
+        cut_glyph(p,x,y,name)
+        p.text(x+14,y+3.5,name,SANS,10)
     p.end()
 
 
@@ -240,10 +278,15 @@ def registry(p):
         p.text(170,y+13,f"{a} to {b}  /  {ab}",MONO,11)
         p.text(360,y+13,f"{b} to {a}  /  {ba}",MONO,11)
         y+=34
-    p.rect(42,621,W-84,121,PALE)
-    p.text(58,648,"Practice at the map margin",SERIF,20)
-    p.para(58,671,"Imagine entering E4 from E5. You are heading north; left now points west to D4. On the return journey you arrive at E5 facing south; left now points east, off the survey.",470,11,16)
-    p.text(58,725,"Use the heading on the first leg when turning at its far post.",ITAL,12,BLUE)
+    p.text(43,621,"Practice at the map margin",SERIF,19)
+    p.para(43,642,"Enter E4 from E5. You face north, so left points west to D4. Walking back into E5, you face south; left now points east, off the survey.",506,10.7,14)
+    p.rect(42,685,W-84,95,PALE)
+    p.text(55,708,"The three crew pockets",SERIF,18,BLUE)
+    p.para(55,726,"Each bridge foot has three pockets. Lift the one belonging to the crew that cut its mark.",483,10,13)
+    for j,(crew,marks) in enumerate(POCKETS.items()):
+        x=55+j*165
+        p.text(x,750,crew.upper(),BOLD,9,BLUE)
+        p.text(x,766,", ".join(marks),SANS,9.5)
     p.end()
 
 
@@ -260,26 +303,23 @@ def waybills(p):
     p.para(43,571,"Use stamps 1 to 4 from page 6. Turn each square until its triangle is at the upper left and its ring at the upper right. Keep the printed side facing you.",292,11,16)
     p.para(43,633,"With plain paper, rotate each slip and copy its filled squares into this bed. Or trace four layers on thin paper, including both corner marks, then stack them against a window. Every inked cell counts once.",292,11,16)
     p.text(43,731,"Closing entry",BOLD,11)
-    p.text(43,752,"FROM ______   TO ______   CUT ____________",MONO,10)
+    p.text(43,750,"WALK _______________________________________",MONO,9)
+    p.text(43,769,"FAR-FOOT CUT ____________   CREW POCKET ____________",MONO,9)
     stamp(p,382,568,14,set(),corners=True)
     p.end()
 
 
 def candidates(p):
-    p.page("brass index", "Five bridge rubbings", "The keeper catalogued the brass plates upright. Match every filled and empty square. Read the approach and record the far-foot cut only after walking it on the map.")
+    p.page("brass index", "Five bridge rubbings", "The keeper catalogued the brass plates upright. Match every filled and empty square. Choose the matching approach. Return to the map on page 2 for the last walk.")
     for i,(a,b,cut,art) in enumerate(BRASSES):
         x,y=43+(i%2)*263,161+(i//2)*199
         p.line(x,y,x+242,y,MIST)
         p.text(x,y+26,f"{a} to {b}",SERIF,21)
-        stamp(p,x+4,y+43,11.5,art)
-        p.text(x+122,y+60,"FAR-FOOT CUT",BOLD,8,BLUE)
-        p.text(x+122,y+83,cut,SERIF,15)
-        p.text(x+122,y+107,"On return",ITAL,11)
-        p.text(x+122,y+124,REVERSE_CUTS[i],SANS,11)
+        stamp(p,x+48,y+43,13.5,art)
     x,y=306,559
     p.line(x,y,x+242,y,MIST)
     p.text(x,y+28,"Walk it back",SERIF,20)
-    p.para(x,y+54,"From the last stamped post use any connected paths to the first post of the matching approach. Take its final crossing in the order shown. Write its two posts and far-foot cut in your closing entry.",230,11,16)
+    p.para(x,y+54,"From the last stamped post use any connected paths to the first post of the matching approach. Cross it in the order shown. Read the carving nearest your arrival post on the map. Use the pocket register on page 3. Record your walk, the cut and the crew before opening the key.",230,11,16)
     p.end()
 
 
@@ -316,22 +356,27 @@ def key(p):
         start=winner
     p.para(43,756,"For each waybill, three named bridges leave the start. Two show the engraved mark on entry. Of those two, only one relative turn reaches the specified fixture.",499,10.5,14)
     p.end()
-    p.page("last box", "Beneath the bridge foot", "From D4, one valid return is D4 > D3 > C3 > C2 > D2. The final crossing faces east. Its far-foot cut is a tooth. Walking back shows a star.")
+    p.page("last box", "Beneath the bridge foot", "From D4, one valid return is D4 > D3 > C3 > C2 > D2. The final crossing faces east. The carving beside D2 is a tooth. The register names the raker. The star at C2 belongs to the porter and faces the return approach.")
     p.text(43,175,"Correct register",SERIF,23)
     p.text(315,175,"One wrong turn",SERIF,23)
     stamp(p,64,210,15,FULL,corners=True,style="composite")
     stamp(p,336,210,15,composite((1,0,0,0)),corners=True)
-    p.para(43,390,"Turn the four printed slips clockwise by 3, 1, 2 and 0 quarter-turns. The joined image shows a two-bay trestle, a forked flagstaff and irregular feet.",241,11,15)
-    p.para(315,390,"Here Rack is an extra quarter-turn clockwise. The flag tip disappears and a new cell fills D5 below a break in the deck. No brass carries this carving.",239,11,15)
+    p.para(43,390,"Turn the four printed slips clockwise by 3, 1, 2 and 0 quarter-turns. The joined image shows a two-bay trestle, a flagstaff and four foundation teeth.",241,11,15)
+    p.para(315,390,"Here Rack is an extra quarter-turn clockwise. The displaced cells break the outline of the deck and alter the foundation. No brass carries this carving.",239,11,15)
     p.line(42,470,W-42,470,MIST)
     p.text(43,505,"Distinguishing cuts",SERIF,23)
-    p.para(43,529,"Columns run A to I; rows run 1 to 9 from the top of the stamp. Compared with the complete bridge, four brass plates each lack one square.",500,11,16)
-    for i,txt in enumerate(["A2 to A1 lacks H2, the tip of the upper flag.", "E4 to E3 lacks A8, the left foot extension.",
-                            "E6 to E5 lacks I8, the right foot extension.", "A6 to B6 lacks E5, a cell in the central pier."]):
+    p.para(43,529,"Columns run A to I; rows run 1 to 9 from the top of the stamp. The five bridge plates all carry four foundation teeth. Each chooses four of five positions along the bottom row. The registered print has teeth at A9, E9, G9 and I9.",500,11,16)
+    for i,txt in enumerate(["A2 to A1 sets its first tooth at C9 instead of A9.", "E4 to E3 exchanges E9 for C9.",
+                            "E6 to E5 exchanges G9 for C9.", "A6 to B6 exchanges I9 for C9."]):
         p.text(44,581+i*21,txt,SANS,11)
-    p.rect(42,683,W-84,84,PALE)
-    p.text(57,711,"Inside the lid",SERIF,18,BLUE)
-    p.para(57,738,"For the hands that lifted the last pan. Leave your own mark beside theirs.",475,13,16,ITAL)
+    p.rect(42,683,W-84,93,PALE)
+    # The bonus box's own collectible seal: sun, horizon and a salt pan in relief.
+    p.circ(91,729,31,BLUE)
+    p.circ(91,720,7,PALE)
+    for yy,half in [(728,22),(733,19),(738,15),(743,11)]:
+        p.line(91-half,yy,91+half,yy,PALE,1.6)
+    p.text(139,711,"The keeper's fifth stamp",SERIF,18,BLUE)
+    p.para(139,737,"Inside the raker's pocket: a sun above a salt pan. For the hands that lifted the last pan. Leave your own mark beside theirs.",386,12.5,16,ITAL)
     p.end()
 
 

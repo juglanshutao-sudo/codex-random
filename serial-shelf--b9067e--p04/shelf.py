@@ -2,16 +2,46 @@
 import argparse
 import json
 import sys
+from decimal import Decimal
 from fractions import Fraction
 from math import comb
 from pathlib import Path
 
 
+MAX_COPIES = 50_000
+LABEL_LIMIT = 10 ** 100
+FULL_BUDGET = 16 * 1024 ** 2
+
+
+def decimal_count(value):
+    """Keep small counts numeric. Encode long counts without process-wide changes."""
+    return value if value.bit_length() <= 2000 else str(Decimal(value))
+
+
+def exact(value):
+    numerator = decimal_count(value.numerator)
+    return str(numerator) if value.denominator == 1 else f"{numerator}/{decimal_count(value.denominator)}"
+
+
+def support_runs(labels):
+    runs = []
+    for label in labels:
+        if runs and runs[-1][1] == label - 1:
+            runs[-1][1] = label
+        else:
+            runs.append([label, label])
+    return runs
+
+
 def checked_labels(values):
     if not isinstance(values, list) or not values:
         raise ValueError("labels must be a nonempty list")
+    if len(values) > MAX_COPIES:
+        raise ValueError(f"supported list length is 1..{MAX_COPIES}")
     if any(type(x) is not int or x < 1 for x in values):
         raise ValueError("labels must be positive integers")
+    if max(values) >= LABEL_LIMIT:
+        raise ValueError("supported labels have at most 100 decimal digits")
     if len(set(values)) != len(values):
         raise ValueError("labels must be unique")
     return sorted(values)
@@ -26,15 +56,32 @@ def checked_k(k, n):
 def layout(n, gap, after):
     if n < 1 or gap < 0 or not 0 <= after <= n:
         raise ValueError("use count >= 1, gap >= 0 and 0 <= after <= count")
+    if n > MAX_COPIES or n + gap >= LABEL_LIMIT:
+        raise ValueError(f"supported count is 1..{MAX_COPIES}, reserved slots up to 100 digits")
     return [r if r <= after else r + gap for r in range(1, n + 1)]
 
 
-def analyze(labels, k):
+def analyze(labels, k, law_mode="auto"):
     labels = checked_labels(labels)
     n = len(labels)
     checked_k(k, n)
     total = comb(n, k)
-    law = []
+    if law_mode not in ("auto", "full", "compact"):
+        raise ValueError("law mode must be auto, full or compact")
+    # ceil(log10(2) * bits), with a rational upper bound on log10(2).
+    digits = (total.bit_length() * 30103 + 99999) // 100000
+    row_allowance = 256 + 3 * digits + len(str(labels[-1]))
+    oversized = (n - k + 1) * row_allowance > FULL_BUDGET
+    if oversized and law_mode == "full":
+        raise ValueError("full law exceeds the 16 MiB row budget; rerun with --law compact")
+    compact = law_mode == "compact" or (law_mode == "auto" and oversized)
+    if compact:
+        law = {"encoding": "rank-binomial-v1", "first_rank": k,
+               "support_runs_inclusive": support_runs(labels[k - 1:]),
+               "first_probability": exact(Fraction(1, total)),
+               "last_probability": exact(Fraction(k, n))}
+    else:
+        law = []
     sum_m = sum_m2 = 0
     # At rank k there is exactly one subset. Advance the binomial coefficient
     # C(r-1,k-1) -> C(r,k-1) with integer arithmetic.
@@ -43,8 +90,9 @@ def analyze(labels, k):
         m = labels[rank - 1]
         sum_m += ways * m
         sum_m2 += ways * m * m
-        law.append({"rank": rank, "maximum": m, "subsets": ways,
-                    "probability": str(Fraction(ways, total))})
+        if not compact:
+            law.append({"rank": rank, "maximum": m, "subsets": decimal_count(ways),
+                        "probability": exact(Fraction(ways, total))})
         ways = ways * rank // (rank - k + 1)
     mu = Fraction(sum_m, total)
     variance = Fraction(sum_m2, total) - mu ** 2
@@ -56,9 +104,9 @@ def analyze(labels, k):
         risks = {}
         for key, target in targets.items():
             bias = mean - target
-            risks[key] = {"bias": str(bias), "mse": str(scale ** 2 * variance + bias ** 2)}
-        estimates[name] = {"mean": str(mean), "risk": risks}
-    return {"targets": targets, "k": k, "total_subsets": total, "law": law,
+            risks[key] = {"bias": exact(bias), "mse": exact(scale ** 2 * variance + bias ** 2)}
+        estimates[name] = {"mean": exact(mean), "risk": risks}
+    return {"targets": targets, "k": k, "total_subsets": decimal_count(total), "law": law,
             "estimators": estimates}
 
 
@@ -105,9 +153,20 @@ def render(report):
     target = report["targets"]
     print(f"Eligible count N={target['eligible_count']} | label endpoint L={target['label_endpoint']} "
           f"| k={report['k']} | subsets={report['total_subsets']}")
-    print("maximum   rank    subsets   probability")
-    for row in report["law"]:
-        print(f"{row['maximum']:7} {row['rank']:6} {row['subsets']:10}   {row['probability']}")
+    if "design" in report:
+        d = report["design"]
+        print(f"Unused slots={d['gap']} | after {d['after']} copies | "
+              f"last reserved slot={d['last_reserved_slot']}")
+    law = report["law"]
+    if isinstance(law, dict):
+        print(f"Compact law: ranks {law['first_rank']}..{target['eligible_count']}, "
+              f"P(r)=C(r-1,k-1)/C(N,k)")
+        print(f"Possible maxima (inclusive runs): {law['support_runs_inclusive']}")
+        print(f"First probability={law['first_probability']} | last={law['last_probability']}")
+    else:
+        print("maximum   rank    subsets   probability")
+        for row in law:
+            print(f"{row['maximum']:7} {row['rank']:6} {row['subsets']:>10}   {row['probability']}")
     print("estimator   target             mean         bias          mse")
     for name, result in report["estimators"].items():
         for key, risks in result["risk"].items():
@@ -128,12 +187,15 @@ def main():
     sample.add_argument("labels", nargs="+", type=int)
     for p in (manifest, design, sample):
         p.add_argument("--json", action="store_true", help="emit exact machine-readable fractions")
+    for p in (manifest, design):
+        p.add_argument("--law", choices=("auto", "compact", "full"), default="auto",
+                       help="auto switches to a lossless rank encoding for large tables")
     args = parser.parse_args()
     try:
         if args.mode == "analyze":
-            data = analyze(*read_manifest(args.manifest))
+            data = analyze(*read_manifest(args.manifest), law_mode=args.law)
         elif args.mode == "layout":
-            data = analyze(layout(args.count, args.gap, args.after), args.draw)
+            data = analyze(layout(args.count, args.gap, args.after), args.draw, args.law)
             data["design"] = {"count": args.count, "gap": args.gap, "after": args.after,
                               "last_reserved_slot": args.count + args.gap}
         else:

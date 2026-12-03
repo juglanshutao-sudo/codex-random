@@ -1,9 +1,8 @@
 """A screen-reader-friendly expedition through the saltworks. Python 3.10+."""
 from marsh import (BRASSES, BRIDGES, CLUES, COMPASS, FIXTURES, LAYERS, NAMES,
-                   RAW_TURNS, SIZE, START, WAYBILLS, composite, neighbor,
+                   POCKETS, RAW_TURNS, REVERSE_CUTS, SIZE, START, WAYBILLS, composite, neighbor,
                    rotate, rotate_cell, route_rows)
 
-REVERSE_CUTS = ("eye", "star", "fork", "nick", "cup")
 HELP = """look       Read the fixture here, exits and the engraving facing you.
 clue       Read the current waybill.
 go C2      Walk one edge to an adjacent post. Directions like 'go east' work too.
@@ -12,7 +11,8 @@ stamp      Inspect this fixture after following both instructions.
 album      Read the paper stamps collected, including their printed corners.
 press 0 1 2 3   Turn each collected stamp clockwise by the specified quarter turns.
 brasses    Read the five candidate brass rubbings, their approaches and cells.
-search CUT Check the cut on the far foot after approaching a candidate.
+pockets    Read which crew used each far-foot mark.
+search CUT CREW   Lift the named crew pocket under the matching bridge foot.
 log        Read earned finds and current walk.  quit   End the session."""
 INTRO = """THE FIFTH IMPRESSION / Keeper's field book
 Start at B2. Recover four stamps, then carry their combined picture back to
@@ -53,7 +53,7 @@ class Expedition:
             return f"Waybill {i+1}. {WAYBILLS[i]}"
         return ("Register all stamps triangle northwest and ring northeast. Combine filled cells. "
                 "Compare the entire rubbing with 'brasses'. Walk from your fourth find to the "
-                "matching face; 'look' for the far-foot cut, then 'search CUT'.")
+                "matching face. Read its cut with 'look', identify its crew with 'pockets', then 'search CUT CREW'.")
 
     def look(self):
         here = self.walk[-1]
@@ -84,7 +84,7 @@ class Expedition:
         if not words:
             return "Type 'look' to survey this post, or 'help'."
         cmd, *args = words
-        if cmd in ("help", "look", "clue", "album", "brasses", "log", "return", "back", "stamp") and args:
+        if cmd in ("help", "look", "clue", "album", "brasses", "pockets", "log", "return", "back", "stamp") and args:
             return f"Use '{cmd}' by itself."
         if cmd == "help":
             return HELP
@@ -94,6 +94,8 @@ class Expedition:
             return self.clue()
         if cmd == "album":
             return "\n".join(stamp_text(i) for i in range(len(self.finds))) or "The album is empty."
+        if cmd == "pockets":
+            return "\n".join(f"{crew} pocket: " + ", ".join(marks) for crew,marks in POCKETS.items())
         if cmd == "brasses":
             return "\n".join(f"Approach {a} to {b}. {cell_names(plate)}"
                              for a, b, _, plate in BRASSES)
@@ -121,8 +123,17 @@ class Expedition:
             i = len(self.finds)
             if i == 4:
                 return "The four stamps are in your album. Type 'clue' for the last walk."
+            # Remove physically retraced edges on this leg while keeping the entire log.
+            leg = [self.walk[0]]
+            for site in self.walk[1:]:
+                if site == self.walk[0]:
+                    leg = [site]
+                elif len(leg) > 1 and site == leg[-2]:
+                    leg.pop()
+                else:
+                    leg.append(site)
             routes = route_rows(self.walk[0], CLUES[i])
-            if not any(self.walk == [r['start'], r['via'], r['end']] and r['face_ok']
+            if not any(leg == [r['start'], r['via'], r['end']] and r['face_ok']
                        and r['goal_ok'] for r in routes):
                 return ("No impression. Check the bridge, its near face, the turn and the fixture. "
                         "Use 'back' to retrace one edge or 'return' to start this leg again.")
@@ -137,18 +148,22 @@ class Expedition:
             self.rubbing = composite([r + int(a) for r, a in zip(RAW_TURNS, args)])
             return "Pressed cells, upright. " + cell_names(self.rubbing)
         if cmd == "search":
-            if len(args) != 1:
-                return "Read the far-foot cut and use 'search CUT'."
+            if len(args) not in (1, 2):
+                return "Read the far-foot cut, consult 'pockets', and use 'search CUT CREW'."
             if self.rubbing is None:
                 return "Register the four stamps in the press first."
-            if len(self.walk) >= 2 and any(
+            if len(self.walk) < 2 or not any(
                 (a, b) == tuple(self.walk[-2:]) and cut == args[0] and plate == self.rubbing
                 for a, b, cut, plate in BRASSES):
-                self.done = True
-                return ("Under the bridge foot: the fifth box. Its cover reads "
-                        "'For the hands that lifted the last pan.' Your walk is entered.\n" +
-                        self.act("log"))
-            return "The rubbing, approach or cut disagrees. Recheck the album and this bridge face."
+                return "The rubbing, approach or cut disagrees. Recheck the album and this bridge face."
+            if len(args) == 1:
+                return "Cut confirmed. Read 'pockets' and enter 'search CUT CREW' to choose a pocket."
+            if args[0] not in POCKETS.get(args[1], ()):
+                return "That crew uses other marks. Check 'pockets' and try the far-foot cut again."
+            self.done = True
+            return ("Under the bridge foot: the fifth box. Its stamp shows the keeper's sun above a salt pan. "
+                    "The lid reads 'For the hands that lifted the last pan.' Your walk is entered.\n" +
+                    self.act("log"))
         return "Unknown command. Type 'help'."
 
 

@@ -43,12 +43,13 @@ BASE = (
     ".#..#..#.",
     ".#..#..#.",
     ".#..#..#.",
-    "###.#####",
-    ".........",
+    "#########",
+    "#...#.#.#",
 )
 FULL = {(x, y) for y, line in enumerate(BASE) for x, ch in enumerate(line) if ch == "#"}
 # Each surviving letter identifies a complete carving, including a tell.
-TELLS = ((7, 1), (0, 7), (8, 7), (4, 4))
+TELLS = ((0, 8), (4, 8), (6, 8), (8, 8))
+SPARE = (2, 8)
 LAYERS = [set() for _ in range(4)]
 for i, cell in enumerate(sorted(FULL.difference(TELLS), key=lambda p: (p[1], p[0]))):
     LAYERS[i % 4].add(cell)
@@ -56,12 +57,20 @@ for i, cell in enumerate(TELLS):
     LAYERS[i].add(cell)
 # Survey catalog, clockwise from the upper-left of the map.
 BRASSES = [
-    ("A2", "A1", "loop", FULL - {TELLS[0]}),
+    ("A2", "A1", "loop", (FULL | {SPARE}) - {TELLS[0]}),
     ("C2", "D2", "tooth", FULL),
-    ("E4", "E3", "reed", FULL - {TELLS[1]}),
-    ("E6", "E5", "wheel", FULL - {TELLS[2]}),
-    ("A6", "B6", "shell", FULL - {TELLS[3]}),
+    ("E4", "E3", "reed", (FULL | {SPARE}) - {TELLS[1]}),
+    ("E6", "E5", "wheel", (FULL | {SPARE}) - {TELLS[2]}),
+    ("A6", "B6", "shell", (FULL | {SPARE}) - {TELLS[3]}),
 ]
+
+# The directional field survey lives on the map. The archive lists workers' pockets separately.
+REVERSE_CUTS = ("eye", "star", "fork", "nick", "cup")
+POCKETS = {
+    "porter": ("cup", "loop", "star"),
+    "boiler": ("nick", "reed", "shell"),
+    "raker": ("eye", "fork", "tooth", "wheel"),
+}
 
 
 def neighbor(site, bearing):
@@ -125,7 +134,14 @@ def proof():
         compatible = [b for a, b, face, plaque in BRASSES if positive <= plaque]
         assert len(compatible) == 2
         withheld.append(compatible)
-    return dict(stages=stages, tested_orientations=256, matches=results, missing_stamp_candidates=withheld)
+    art = [shape for _, _, _, shape in BRASSES]
+    union = set.union(*art)
+    distances = [len(a ^ b) for i, a in enumerate(art) for b in art[i+1:]]
+    populations = [len(p) for p in art]
+    assert len(set(populations)) == 1 and all(len(union - p) == 1 for p in art)
+    assert distances == [2] * 10
+    return dict(stages=stages, tested_orientations=256, matches=results, missing_stamp_candidates=withheld,
+                candidate_ink_counts=populations, union_size=len(union), pairwise_distances=distances)
 
 
 if __name__ == "__main__":

@@ -5,10 +5,17 @@
   "category": "F",
   "title": "看了几张书签能推断印量",
   "core_mechanism": "在无放回抽样中按总体秩计算最大号概率，以独立全子集枚举核验其对可抽件数和标签端点的偏差、均方误差，构造不同原始印量的相容清单。",
-  "keywords": ["有限总体", "空号", "无放回抽样", "顺序统计量", "端点", "印量"],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "keywords": [
+    "有限总体",
+    "空号",
+    "无放回抽样",
+    "顺序统计量",
+    "端点",
+    "印量"
+  ],
+  "version": "V3",
+  "status": "awaiting_independent_recheck",
   "run": "python3 shelf.py analyze examples/sparse.json",
   "demo": "evidence/risk.png",
-  "review": "review/README.md"
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P04/README.md"
 }
