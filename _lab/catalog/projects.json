@@ -9163,6 +9163,25 @@
     "path": "fog-mixer--993475da--p15"
   },
   {
+    "title": "折城街",
+    "summary": "平行折台阶在平面纸片与三维折开姿态间双向映射，检查切线相交与面板冲突",
+    "category": "D",
+    "status": "已通过独立终审",
+    "source": "fold-alley--39ef7443--p15/project.json",
+    "source_sha256": "d501ef9ae98305b5332a0be9f7f88c08f1c187abda9b3c75377515d4691caebc",
+    "project_id": "20261202-39ef7443-P15",
+    "version": "V3",
+    "review": "docs/reviews/visual-final.md",
+    "demo": "examples/mercer-lane.pdf",
+    "run": "python -m http.server 8015 --bind 127.0.0.1",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "fold-alley",
+      "折城街"
+    ],
+    "path": "fold-alley--39ef7443--p15"
+  },
+  {
     "title": "Fold Allowance · 书芯进退尺",
     "summary": "每手独立生成单页镜像位移，支持纸厚估算、单侧/整跨页标定与逐张折样观测插值。以带裁切标、物理量尺及逐层输入出处的 PDF 和 CSV 交付。",
     "category": "D",
@@ -13992,6 +14011,25 @@
     "run": "make demo",
     "batch_id": "20261202-ad336fbe1d",
     "path": "line-interval--ad33--p13"
+  },
+  {
+    "title": "三尺列线图",
+    "summary": "把可分离相加关系映至三条投影标尺，用共线交点读数并以数值反解验证印样",
+    "category": "D",
+    "status": "已通过独立终审",
+    "source": "line-of-three--39ef7443--p12/project.json",
+    "source_sha256": "5cd52919c7393d15629b175254a6eeae85fcb2f77255e93b9a0317bc40da0d18",
+    "project_id": "20261202-39ef7443-P12",
+    "version": "V4",
+    "review": "docs/reviews/arts-v4.md",
+    "demo": "demo/ink/budget/budget.pdf",
+    "run": "python press.py read demo/ink/plate.svg 4 5",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "line-of-three",
+      "三尺列线图"
+    ],
+    "path": "line-of-three--39ef7443--p12"
   },
   {
     "title": "谱线窗界",
@@ -22032,6 +22070,25 @@
       "证书切片"
     ],
     "path": "proof-slice--7f42--p16"
+  },
+  {
+    "title": "诗篇调指谱",
+    "summary": "将起音、诵音、中止和终结公式约束到两个半节，区分重音前后音节和可延长诵音",
+    "category": "D",
+    "status": "已通过独立终审",
+    "source": "psalm-pointer--39ef7443--p11/project.json",
+    "source_sha256": "7fc554c83dc2763133b52e9b70e566a628e746faf75b31a38c64bb8863bb3434",
+    "project_id": "20261202-39ef7443-P11",
+    "version": "V3",
+    "review": "docs/reviews/arts-final.md",
+    "demo": "demo/echo/drill.wav",
+    "run": "python pointer.py verify demo/held-light --parent demo/held-still",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "psalm-pointer",
+      "诗篇调指谱"
+    ],
+    "path": "psalm-pointer--39ef7443--p11"
   },
   {
     "title": "脉冲归相 · Pulse Fold",

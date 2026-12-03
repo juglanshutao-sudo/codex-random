@@ -810,7 +810,7 @@
 - [让时终点](../../yardstick-finish--7cefd08fc5--p06/) · 已完成。给俱乐部计时表补上起航组、圈数和本地让时系数，重算每位选手的成绩。 · yardstick-finish [体验](../../yardstick-finish--7cefd08fc5--p06/evidence/dusk.txt) [审查](../../yardstick-finish--7cefd08fc5--p06/REVIEW.md)
 - [Zone Transition Lens](../../zone-transition-lens--423832--p06/) · 研发与独立复验通过。对每个地方时反解 UTC 候选，依日志顺序传播可行路径，区分唯一、歧义和无解并给见证 [体验](../../zone-transition-lens--423832--p06/evidence/rollback.txt) [审查](../../zone-transition-lens--423832--p06/REVIEW.md)
 
-## 创作工具（183）
+## 创作工具（186）
 
 - [剪辑版本间的字幕重定时 · Anchor Retime](../../anchor-retime--fd6--p07/) · 独立复验通过。Piecewise monotone rational time mapping of WebVTT cue boundaries and inline word timestamps with byte-preserving edits and a per-band audit. [体验](../../anchor-retime--fd6--p07/evidence/observations-after.json) [审查](../../anchor-retime--fd6--p07/REVIEW.md)
 - [石线随流 · Andamento Studio](../../andamento-studio--f76466f912--p12/) · 已完成研发与独立终验。开放中心线弧长分割、曲线偏移、折返/碰撞留空与逐片修订 · andamento、镶嵌、矢量艺术、曲率、石片 [体验](../../andamento-studio--f76466f912--p12/index.html) [审查](../../andamento-studio--f76466f912--p12/../_lab/batches/20261202-f76466f912/reviews/P12/README.md)
@@ -862,6 +862,7 @@
 - [Fold Atelier · 屈折纸工坊](../../flexagon-atelier--bcb7c28963--p10/) · 已完成。三面六角 flexagon 三角纸带的正反面置换、旋转与翻面模拟 [体验](../../flexagon-atelier--bcb7c28963--p10/evidence/print-A4.pdf) [审查](../../flexagon-atelier--bcb7c28963--p10/docs/reviews/README.md)
 - [抛接谱工房](../../flight-word--c345--p15/) · 研发与独立复验通过。按周期置换分解道具轨迹并检测同时着手冲突 · siteswap、周期置换、抛接谱 [体验](../../flight-word--c345--p15/evidence/v3/501-a/paths.svg) [审查](../../flight-word--c345--p15/review/README.md)
 - [Flip Register](../../flip-register--55f5--p11/) · 已完成。在索引色画板逐格画动画，整笔撤销并导出带透明帧的 PNG 图集 [体验](../../flip-register--55f5--p11/index.html) [审查](../../flip-register--55f5--p11/../_lab/batches/20261201-55f5acddbf/reviews/P11-visualqa.md)
+- [折城街](../../fold-alley--39ef7443--p15/) · 已通过独立终审。平行折台阶在平面纸片与三维折开姿态间双向映射，检查切线相交与面板冲突 · fold-alley、折城街 [体验](../../fold-alley--39ef7443--p15/examples/mercer-lane.pdf) [审查](../../fold-alley--39ef7443--p15/docs/reviews/visual-final.md)
 - [Fold Allowance · 书芯进退尺](../../fold-allowance--2a9598--p15/) · V3 已通过独立复验。每手独立生成单页镜像位移，支持纸厚估算、单侧/整跨页标定与逐张折样观测插值。以带裁切标、物理量尺及逐层输入出处的 PDF 和 CSV 交付。 · 爬移补偿、骑马订、折手、印前、PDF、纸厚、标尺 [体验](../../fold-allowance--2a9598--p15/example/output/proof.pdf) [审查](../../fold-allowance--2a9598--p15/../_lab/batches/20261202-2a9598eba2c8/acceptance/P15.md)
 - [双面家书](../../foldback-cloth--55ca86--p09/) · 已完成。以两套经纬与换层约束求逐综提花和镜读反面，以交织回算检验织稿 [体验](../../foldback-cloth--55ca86--p09/index.html) [审查](../../foldback-cloth--55ca86--p09/../_lab/batches/20261202-55ca865826/reviews/P09/)
 - [无声放映](../../foley-room--62de97--p14/) · 已通过独立复验。逐事件调度、合成拟音与声像混合，输出带时间点的制作清单 [体验](../../foley-room--62de97--p14/evidence/ferry/master.wav) [审查](../../foley-room--62de97--p14/reviews/README.md)
@@ -896,6 +897,7 @@
 - [末行来信 · Last Words](../../last-words--d79ca99cb0--p16/) · V3 已通过独立复验。将原诗的词依序锁定在另一首诗的每一行末，校对并输出双篇读本。 [体验](../../last-words--d79ca99cb0--p16/index.html) [审查](../../last-words--d79ca99cb0--p16/REVIEW.md)
 - [景深随身卡](../../lens-contact--c792--p16/) · 研发与独立复验通过。按实际放大与观看条件制作景深卡，标出近远界和无穷远 [体验](../../lens-contact--c792--p16/evidence/ridge.pdf) [审查](../../lens-contact--c792--p16/../_lab/batches/20261201-c79237b0b4/reviews/P16-review.md)
 - [柱镜校样台](../../lenticular-proof--2791--p16/) · 已完成。亚像素栅距与相位驱动的列采样，分离视角重读校验 [体验](../../lenticular-proof--2791--p16/demo/contact.png) [审查](../../lenticular-proof--2791--p16/reviews/README.md)
+- [三尺列线图](../../line-of-three--39ef7443--p12/) · 已通过独立终审。把可分离相加关系映至三条投影标尺，用共线交点读数并以数值反解验证印样 · line-of-three、三尺列线图 [体验](../../line-of-three--39ef7443--p12/demo/ink/budget/budget.pdf) [审查](../../line-of-three--39ef7443--p12/docs/reviews/arts-v4.md)
 - [透光浮雕制版 · 夜鹭](../../litho-lamp--18dc73--p15/) · 已完成 · 独立复验通过。反演厚度与线性透光率的分段标定曲线，将逐像素结果三角化为闭合实体，并从输出厚度正向预测亮度与端点裁切。 [体验](../../litho-lamp--18dc73--p15/demo/proof.jpg) [审查](../../litho-lamp--18dc73--p15/docs/retest.md)
 - [经纬提综单 · Loom Lift](../../loom-lift--7f42--p08/) · 研发与独立复验通过。解析穿综、绑脚与踏盘，展开升降梭口并定位经纬浮长 · WIF、提综、浮长 [体验](../../loom-lift--7f42--p08/examples/packet/pick-sheet.pdf) [审查](../../loom-lift--7f42--p08/reviews/README.md)
 - [Margin Choir](../../margin-choir--4e0021--p10/) · completed。Compile author cue/recording pairs into a single extended audio-description edit map that holds images during overflow, retimes captions and renders an accessible deliverable. · audio description、extended video、source time mapping、WebVTT、short film [体验](../../margin-choir--4e0021--p10/edition/described.mp4) [审查](../../margin-choir--4e0021--p10/reviews/final.md)
@@ -936,6 +938,7 @@
 - [Tower Lines · 钟序蓝线谱](../../projects/tower-lines--386df166--p15/) · 研发与独立复验通过。逐变固定位置与相邻交换展开全段，按首次重复提供真实性见证，绘制铃路 [体验](../../projects/tower-lines--386df166--p15/editions/turn-at-the-quay.pdf) [审查](../../projects/tower-lines--386df166--p15/reviews/README.md)
 - [Umbrella Type](../../projects/umbrella-type--88bb--p15/) · 研发及独立复验通过。基于六杆伞骨展开或收拢的机械运动给字母排定显隐，输出按帧接触表与动画文件 · 机械字幕、伞骨、动图、透明图层、接触表 [体验](../../projects/umbrella-type--88bb--p15/evidence/pocket-weather/loop.gif) [审查](../../projects/umbrella-type--88bb--p15/docs/review.md)
 - [转盘密窗](../../projects/volvelle-desk--8c7d55fa--p11/) · 已通过独立验收。按角度布置读数扇区、设计遮罩窗口与定位孔，编译成可剪装印件 [体验](../../projects/volvelle-desk--8c7d55fa--p11/sample/print.pdf) [审查](../../projects/volvelle-desk--8c7d55fa--p11/reviews/README.md)
+- [诗篇调指谱](../../psalm-pointer--39ef7443--p11/) · 已通过独立终审。将起音、诵音、中止和终结公式约束到两个半节，区分重音前后音节和可延长诵音 · psalm-pointer、诗篇调指谱 [体验](../../psalm-pointer--39ef7443--p11/demo/echo/drill.wav) [审查](../../psalm-pointer--39ef7443--p11/docs/reviews/arts-final.md)
 - [四次开窗的信 · Quarterturn Letter](../../quarterturn-letter--1a2cc0--p12/) · V3 已通过独立终验。6×6 方阵按九个四元旋转轨道各开一孔，四向行优先排字。修改四段文稿、方向与开孔，打印同尺度字页和纸窗，实际套合后逐向阅读。 [体验](../../quarterturn-letter--1a2cc0--p12/index.html) [审查](../../quarterturn-letter--1a2cc0--p12/reviews/acceptance.md)
 - [渐变迁印](../../ramp-porter--6e2fc8--p07/) · 完成。解释分段中点、曲线与 HSV 路径，自适应细分为 SVG 色标并评估导出误差 [体验](../../ramp-porter--6e2fc8--p07/evidence/proof-quayside.png) [审查](../../ramp-porter--6e2fc8--p07/REVIEW.md)
 - [Reed Atlas](../../reed-atlas--e903cee0--p06/) · 研发及独立复验通过。Rational duration parser maps written notes to six-hole patterns and synchronized MIDI [体验](../../reed-atlas--e903cee0--p06/examples/estuary/sheet-01.svg) [审查](../../reed-atlas--e903cee0--p06/REVIEW.md)

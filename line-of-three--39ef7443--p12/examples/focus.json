@@ -1,0 +1,68 @@
+{
+  "title": "The focus bench",
+  "note": "A thin-lens gauge for real object and image distances.",
+  "formula": "1 / object + 1 / image = 1 / focal length",
+  "axes": {
+    "A": {
+      "name": "Object distance",
+      "unit": "cm",
+      "kind": "reciprocal",
+      "gain": 1,
+      "offset": 0,
+      "domain": [
+        12,
+        100
+      ]
+    },
+    "B": {
+      "name": "Image distance",
+      "unit": "cm",
+      "kind": "reciprocal",
+      "gain": 1,
+      "offset": 0,
+      "domain": [
+        10,
+        60
+      ]
+    },
+    "C": {
+      "name": "Focal length",
+      "unit": "cm",
+      "kind": "reciprocal",
+      "gain": -1,
+      "offset": 0,
+      "domain": [
+        5,
+        40
+      ]
+    }
+  },
+  "paper_mm": [
+    216,
+    279
+  ],
+  "min_tick_mm": 1.25,
+  "contact_mm": [
+    0.25,
+    0.4
+  ],
+  "target_abs": 0.2,
+  "checks": [
+    [
+      12,
+      10
+    ],
+    [
+      30,
+      30
+    ],
+    [
+      48,
+      24
+    ],
+    [
+      100,
+      60
+    ]
+  ]
+}

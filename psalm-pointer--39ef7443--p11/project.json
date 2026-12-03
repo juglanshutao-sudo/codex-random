@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "诗篇调指谱",
+  "project_id": "20261202-39ef7443-P11",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P11",
+  "category": "D",
+  "purpose": "给领唱者把有重音标记的歌词配到诗篇调公式，保留演唱依据",
+  "core_mechanism": "将起音、诵音、中止和终结公式约束到两个半节，区分重音前后音节和可延长诵音",
+  "user_action": "给半节分音节和标重音，选择调式并重新排谱",
+  "input_output": "带重音歌词与乐句公式 → 逐音节配谱、调错提示、可检查输出",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "64c1365eede06fb275e3510ec45e3969b65da6ec",
+  "owner": "/root/p11",
+  "path": "psalm-pointer--39ef7443--p11",
+  "run": "python pointer.py verify demo/held-light --parent demo/held-still",
+  "demo": "demo/echo/drill.wav",
+  "review": "docs/reviews/arts-final.md",
+  "keywords": [
+    "psalm-pointer",
+    "诗篇调指谱"
+  ]
+}
