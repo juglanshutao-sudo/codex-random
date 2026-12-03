@@ -1,0 +1,259 @@
+[
+  {
+    "slot": "P01",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "dea5c9751b709f5ac290f1029d6f6fbabda2172a",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "src/analyze.py",
+      "demo/atrazine-june.csv",
+      "--out",
+      "OUTPUT/june"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 1096,
+    "stderr_bytes": 1859,
+    "stdout_sha256": "35991a6eac3fb0b0c0c0d5935787fcab34af79d7eaa006dc9142008734037b64"
+  },
+  {
+    "slot": "P02",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "02ab6abed0f3775db6cc2c7fb5c9031851aeace8",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "consensus.py",
+      "demo/five_labs.csv",
+      "--scale",
+      "1",
+      "--reference",
+      "10"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 1044,
+    "stderr_bytes": 0,
+    "stdout_sha256": "e110f76d2dda44d269bd014abbca0c154359000eff36a790401fceb0a4f262a5"
+  },
+  {
+    "slot": "P03",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "d0d26f61f9f7475d7370c7b998576245bbbc7389",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "wilks.py",
+      "audit",
+      "demo/duplicates.csv",
+      "--position",
+      "1",
+      "--target",
+      "latent",
+      "--rounding",
+      "floor",
+      "--step",
+      ".1"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 602,
+    "stderr_bytes": 0,
+    "stdout_sha256": "c680a34b5a32d691844fbca4f2533b294f162f5cf8235500c312e3be56b7deee"
+  },
+  {
+    "slot": "P04",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "f107dc38cabce848712a8f8991f0aa9ea799828b",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "wedge.py",
+      "inspect",
+      "demo/service.json",
+      "--mask",
+      "A shutdown"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 2127,
+    "stderr_bytes": 0,
+    "stdout_sha256": "5b1ecfddc3a9f8c7d0ea08303a31df87115935440411e134c6f2c089b668a355"
+  },
+  {
+    "slot": "P05",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "ad89420b990109e52e25f919941feddcbd2004ef",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "seamseed.py",
+      "data/ge-wlf.ms3",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 22259,
+    "stderr_bytes": 0,
+    "stdout_sha256": "dd004dcc57a71118487833d015e2dbd804b1293294095827eb5873923ce8ef37"
+  },
+  {
+    "slot": "P06",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "e913b6da00b0c50e65c095de41835fa5eb0c5416",
+    "argv": [
+      "sh",
+      "tools/replay.sh",
+      "OUTPUT/gage"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "slot": "P07",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "0dec1be65cc07f4b542d9c1f72fe91cef9a18bfc",
+    "argv": [
+      "/usr/bin/python3",
+      "shoal.py",
+      "samples/D00158_MB_VR_MLLW_7of11.bag",
+      "--out",
+      "OUTPUT/bag",
+      "--threshold",
+      "25"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 445,
+    "stderr_bytes": 0,
+    "stdout_sha256": "e5f8b1cc48daf38df0169fe4e708a49ba7e8f399b0f371f413a250316dd73581"
+  },
+  {
+    "slot": "P08",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "04b9e6ae3deb7245d08845e57d2d19842beaeb9f",
+    "argv": [
+      "/usr/bin/python3",
+      "witness.py",
+      "samples/control/two-inks.pdf",
+      "samples/control/job.json",
+      "--out",
+      "OUTPUT/ink"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 88,
+    "stderr_bytes": 0,
+    "stdout_sha256": "5163075478ae25ad4350c3ba23693e505ea1e22a4a865bbdbd3ea07b75c4203a"
+  },
+  {
+    "slot": "P09",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "7dbe9f4578a680fe8e5469f8ae10ae2a01c0de84",
+    "argv": [
+      "node",
+      "scripts/model-check.cjs"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 4945,
+    "stderr_bytes": 0,
+    "stdout_sha256": "598768077b9345967af02332e07dbf71a61ba060b66a645b1936d6237b17f14e"
+  },
+  {
+    "slot": "P10",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "1edb424576c3415f484e6e29245b2af6cdaca402",
+    "argv": [
+      "node",
+      "evidence/check.js"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 637,
+    "stderr_bytes": 0,
+    "stdout_sha256": "6eae5c9a989930a58c5659e42fceb3e5ef153a6abb26b993b29906f5ef256a62"
+  },
+  {
+    "slot": "P11",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "28ce89858101012da36b4778a37a4d1121aa9a74",
+    "argv": [
+      "node",
+      "tests/model.js"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 1483,
+    "stderr_bytes": 0,
+    "stdout_sha256": "fd163028b2677379c179a8a2998e921db5ce9fc77dc8800389f7d591fb4ccf9f"
+  },
+  {
+    "slot": "P12",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "29843fa6fd980fcc2576606254435a0aea8d742d",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "src/rail.py",
+      "night",
+      "N5",
+      "M23"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 1231,
+    "stderr_bytes": 0,
+    "stdout_sha256": "3f6be4ee5f544efeaf603a00425ddae16ea6d99b1b97fbad9fba88409841c547"
+  },
+  {
+    "slot": "P13",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "3a2523798a78f2ad54bff234ed3c32a48c2976c7",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "tools/replay.py",
+      "OUTPUT/duet"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 712,
+    "stderr_bytes": 0,
+    "stdout_sha256": "25931c3c0e1aaa7ba8d05bee078f5c522447fac812ab57b8251038cccd8c3d83"
+  },
+  {
+    "slot": "P14",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "b4abf03085f0ddb87c9815f69f103cae4a4ac8ae",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "demo/replay.py"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 2734,
+    "stderr_bytes": 0,
+    "stdout_sha256": "81dc12f9eb2a533f57d3ce80f8a467601b862ce4f08c39aaa5e5530f15ba4e79"
+  },
+  {
+    "slot": "P15",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "9f352ad9fea534bc766767743dfb22555c1f9f20",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "clock.py",
+      "dispatch",
+      "examples/after.json",
+      "demo/after.policy.json",
+      "--observations",
+      "demo/ready4.jsonl"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 369,
+    "stderr_bytes": 0,
+    "stdout_sha256": "0430abda3edf602337af39da9534f2c5019f5e3ce7227e6ad86dd28eaa1124a0"
+  },
+  {
+    "slot": "P16",
+    "commit": "1e9c0f7da1a382c33d6efcbd82fc1394723cef6e",
+    "project_tree": "742c7042c1919ee8c029272f3713452b8cf4f86c",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "folio.py",
+      "demo/dependency.dl",
+      "demo/stream.jsonl",
+      "--verify",
+      "--at",
+      "3"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 1699,
+    "stderr_bytes": 0,
+    "stdout_sha256": "fd9a138733833c132443f4114f2f27de8f5d3b4db030f09af1e53835bbf114f4"
+  }
+]
