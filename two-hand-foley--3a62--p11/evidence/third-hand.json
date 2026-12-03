@@ -61,7 +61,7 @@
         }
       ]
     },
-    "rule": "All listed choices were searched. A hand and a prop can each serve one cue per half-open [take,free) interval.",
+    "rule": "All choices for this core are incompatible as a set. Each hand and prop is exclusive on [take,free). Shared hands require bench distance times reach_ms_per_cell between cues.",
     "interval": [
       1750,
       2000
@@ -72,6 +72,7 @@
       "01",
       "04",
       "10"
-    ]
+    ],
+    "reach_ms_per_cell": 0
   }
 }

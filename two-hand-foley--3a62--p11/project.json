@@ -7,7 +7,10 @@
   "core_mechanism": "带时间窗的拿取、放下、敲擦摇奏事件由约束搜索排到左右手；不可能的排演给出冲突证据，同一谱生成可试听排练带与道具位置表",
   "main_user_action": "阅读并修改一段原创拟音动作谱，排练单人双手能演出的声音短剧",
   "inputs_outputs": "道具、手部占用、事件窗口→可执行排练谱、合成声剧、反例",
-  "title": "双手拟音剧场",
-  "status": "立项",
-  "version": "V0"
+  "title": "双手拟音剧场 · 死信窗口",
+  "status": "V3 awaiting independent recheck",
+  "version": "V3",
+  "demo": "demo/rehearsal.wav",
+  "review": "REVIEW.md",
+  "run": "python foley.py scores/seated.json --out my-first-take"
 }

@@ -1,0 +1,77 @@
+{
+  "replay_bytes": {
+    "plan.json": "a3a03bc0274b3da4c66c5d21be225f10b5b3f4a080b0679fbabd54b3d3eee965",
+    "rehearsal.wav": "04caa7ed1aa931210b64574a37e076ffea4c647cf7bab2950228290eb7c3f847",
+    "schedule.csv": "3e5b217a4e16543c650c6497da6e18a52cdb956ec52f83ca03781950e4e2c8e1",
+    "score.pdf": "c88b14a397709aeb75bace23df7d3c92e141b7b1321d347c9eb94296205bf369"
+  },
+  "seated_decoded_pcm": "SHA256=9958bff73e2ba66847fbb5ce37b923febec0d7d0b1c247d9da113be744783085",
+  "long_regression": {
+    "strokes": 44,
+    "last_offset": "1.419",
+    "last_section": "Turn the paper 59000",
+    "pages": 3
+  },
+  "refused_export_exit": 1,
+  "existing_audio_after_refusal": "prior take",
+  "edited_bell_ms": 31250,
+  "chromium_version": "156.0.8078.79",
+  "playback": [
+    {
+      "file": "two-hand-foley--3a62--p11/demo/rehearsal.wav",
+      "sha256": "04caa7ed1aa931210b64574a37e076ffea4c647cf7bab2950228290eb7c3f847",
+      "duration": 60,
+      "windows": [
+        {
+          "start": 10.5,
+          "advanced": 0.5340589999999992,
+          "maxRms": 0
+        },
+        {
+          "start": 24,
+          "advanced": 0.5340589999999992,
+          "maxRms": 0.10588993948378148
+        },
+        {
+          "start": 40.8,
+          "advanced": 0.5224490000000017,
+          "maxRms": 0.018378782767949613
+        },
+        {
+          "start": 51,
+          "advanced": 0.5282539999999969,
+          "maxRms": 0.04313330130181046
+        }
+      ],
+      "pauseHeld": true
+    },
+    {
+      "file": "two-hand-foley--3a62--p11/demo/seated.flac",
+      "sha256": "b7efebc589c2e7eb10e4067fafb47dc6e2d7fbddff481c88f76f86fb25da520b",
+      "duration": 60,
+      "windows": [
+        {
+          "start": 10.5,
+          "advanced": 0.5340589999999992,
+          "maxRms": 0
+        },
+        {
+          "start": 24,
+          "advanced": 0.5350150000000014,
+          "maxRms": 0.10588993948378148
+        },
+        {
+          "start": 40.8,
+          "advanced": 0.5307030000000026,
+          "maxRms": 0.10564363251673226
+        },
+        {
+          "start": 51,
+          "advanced": 0.5279930000000022,
+          "maxRms": 0.04341847353883917
+        }
+      ],
+      "pauseHeld": true
+    }
+  ]
+}

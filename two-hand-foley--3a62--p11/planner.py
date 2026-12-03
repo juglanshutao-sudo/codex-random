@@ -1,5 +1,4 @@
 """Finite 250 ms grid search for a single tabletop performer's two hands."""
-from itertools import combinations
 import math
 
 TICK = 250
@@ -78,13 +77,48 @@ def domains(score):
     return options
 
 
-def clash(a,b):
-    if a['free']<=b['take'] or b['free']<=a['take']:
-        return False
-    return a['prop']==b['prop'] or any(h in b['hand'] for h in a['hand'])
+def distance(props, a, b):
+    first, second = props[a['prop']], props[b['prop']]
+    return abs(first['x']-second['x']) + abs(first['y']-second['y'])
 
 
-def search(remaining, budget):
+def conflict(a, b, props, travel):
+    """Distance between any two same-hand cues is a necessary bound by triangle inequality."""
+    shared = ''.join(h for h in a['hand'] if h in b['hand'])
+    first, second = sorted((a, b), key=lambda c: (c['take'], c['id']))
+    gap = second['take'] - first['free']
+    if gap < 0 and (shared or a['prop'] == b['prop']):
+        return 'occupied'
+    if shared and gap < distance(props, a, b) * travel:
+        return 'travel'
+    return None
+
+
+def rehearsal(score, schedule, travel):
+    props = score['props']
+    transitions = []
+    for hand in ('L', 'R'):
+        part = sorted((r for r in schedule if hand in r['hand']), key=lambda r:r['take'])
+        for previous, current in zip(part, part[1:]):
+            steps = distance(props, previous, current)
+            gap = current['take'] - previous['free']
+            transitions.append(dict(hand=hand, previous=previous['id'], cue=current['id'],
+                origin=props[previous['prop']]['station'], destination=props[current['prop']]['station'],
+                freed=previous['free'], take=current['take'], hit=current['hit'], cells=steps,
+                setup=current['hit']-current['take'], gap=gap, required=steps*travel, spare=gap-steps*travel))
+    choices = domains(score)
+    windows = {}
+    for c in score['cues']:
+        if c['window'][0] == c['window'][1]:
+            continue
+        others = [r for r in schedule if r['id'] != c['id']]
+        accepted = {r['hit'] for r in choices[c['id']]
+                    if all(not conflict(r, other, props, travel) for other in others)}
+        windows[c['id']] = dict(window=c['window'], target=c['target'], playable=sorted(accepted))
+    return dict(reach_ms_per_cell=travel, transitions=transitions, fixed_neighbour_windows=windows)
+
+
+def search(remaining, budget, props, travel):
     if not remaining:
         return []
     if budget[0] == 0:
@@ -92,41 +126,67 @@ def search(remaining, budget):
     budget[0]-=1
     key=min(remaining,key=lambda k:(len(remaining[k]),k))
     for plan in remaining[key]:
-        reduced={k:[b for b in opts if not clash(plan,b)] for k,opts in remaining.items() if k!=key}
+        reduced={k:[b for b in opts if not conflict(plan,b,props,travel)] for k,opts in remaining.items() if k!=key}
         if all(reduced.values()):
-            suffix=search(reduced,budget)
+            suffix=search(reduced,budget,props,travel)
             if suffix is not None:
                 return [plan]+suffix
     return None
 
 
-def solve(score,budget=100000):
+def solve(score,budget=100000,travel=None):
     validate(score)
+    if travel is None:
+        travel = score.get("reach_ms_per_cell", 0)
+    if type(travel) is not int or not 0 <= travel <= 4000 or travel % TICK:
+        raise ScoreError('travel must be 0..4000 ms per bench cell, on the 250 ms grid')
+    props=score['props']
     opts=domains(score)
     visits=[budget]
     try:
-        schedule=search(opts,visits)
+        schedule=search(opts,visits,props,travel)
     except SearchLimit:
         return dict(status='unknown', reason='search budget exhausted', budget=budget)
     if schedule is not None:
-        return dict(status='feasible', tick_ms=TICK, schedule=sorted(schedule,key=lambda r:(r['hit'],r['id'])), visited=budget-visits[0])
+        return dict(status='feasible', tick_ms=TICK, schedule=sorted(schedule,key=lambda r:(r['hit'],r['id'])), visited=budget-visits[0], rehearsal=rehearsal(score,schedule,travel))
     # Remove irrelevant cues while retaining an independently replayable failing subsystem.
     core=dict(opts)
     minimal=True
     for key in opts:
         trial={k:v for k,v in core.items() if k!=key}
         try:
-            if search(trial,visits) is None:
+            if search(trial,visits,props,travel) is None:
                 core=trial
         except SearchLimit:
             minimal=False
             break
     witness=dict(cues=list(core), deletion_minimal=minimal, candidates=core,
-                 rule='All listed choices were searched. A hand and a prop can each serve one cue per half-open [take,free) interval.')
+                 rule='All choices for this core are incompatible as a set. Each hand and prop is exclusive on [take,free). Shared hands require bench distance times reach_ms_per_cell between cues.')
     for tick in range(0, score['length'], TICK):
         mandatory=[k for k,v in core.items() if v and all(c['take']<=tick<c['free'] for c in v)]
         required=sum(min(len(c['hand']) for c in core[k]) for k in mandatory)
         if required>2:
             witness.update(interval=[tick,tick+TICK], required_hands=required, available_hands=2, mandatory=mandatory)
             break
+    witness['reach_ms_per_cell'] = travel
+    if len(core) == 2:
+        first, second = core.values()
+        if first and second:
+            counts = {'occupied': 0, 'travel': 0}
+            best = None
+            for a in first:
+                for b in second:
+                    reason = conflict(a, b, props, travel)
+                    counts[reason] += 1
+                    if reason == 'travel':
+                        earlier, later = sorted((a,b), key=lambda r:r['take'])
+                        gap = later['take'] - earlier['free']
+                        cells = distance(props,a,b)
+                        shortage = cells * travel - gap
+                        if best is None or shortage < best['short_by']:
+                            best = dict(previous=earlier['id'], cue=later['id'], freed=earlier['free'],
+                                        take=later['take'], cells=cells, gap=gap, required=cells*travel, short_by=shortage)
+            witness['pair_failures'] = counts
+            if best:
+                witness['closest_travel_pair'] = best
     return dict(status='infeasible', tick_ms=TICK, certificate=witness)
