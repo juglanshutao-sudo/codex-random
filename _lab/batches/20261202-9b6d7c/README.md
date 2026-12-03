@@ -14,12 +14,12 @@
 | P08 水文站率定换版复算簿 | 实用软件 | 分别按半开生效期匹配两套历史率定安排，以相邻展开格点复算有理数流量差，按交接边界对账观测、缺行和最大有符号变化。 | 研发与独立终验通过 | [运行与源码](../../../gauge-revision--9b6d7c--p08/README.md) · [体验](../../../gauge-revision--9b6d7c--p08/evidence/v3-handoff/impact.md) · [复验](../../../gauge-revision--9b6d7c--p08/reviews/practice-final.md) |
 | P09 散场后搬琴 | 游戏 | 通过整体平移与端点枢转，在完整 2×2 净空内将有向双格钢琴搬到指定朝向；复盘可逐步比较几何障碍与最短剩余步数。 | 研发与独立终验通过 | [运行与源码](../../../last-piano-turn--9b6d7c--p09/README.md) · [体验](../../../last-piano-turn--9b6d7c--p09/demo/study-detour.json) · [作品复验](../../../last-piano-turn--9b6d7c--p09/reviews/arts-final.md) |
 | P10 一把尺，三种步速 | 艺术 | 两慢拍等分三击，保持击点间隔完成 80→120→80 的节拍转调 | 研发与独立终验通过 | [运行与源码](../../../one-length-three-clocks--9b6d7c--p10/README.md) · [体验](../../../one-length-three-clocks--9b6d7c--p10/audio/01-one-length.wav) · [作品复验](../../../one-length-three-clocks--9b6d7c--p10/reviews/arts-final.md) |
-| P11 桌布上的空位 | 艺术 | 同源有符号曲线生成带纸厚留隙的双面纸模，并以坡面侧光呈现三个晚上的餐桌。从裁模终件回测套准，另以可调偏位的碗底曲线试条记录连续显形与回弹。 | 待终验 | [运行与源码](../../../cloth-remembers--9b6d7c--p11/README.md) · [体验](../../../cloth-remembers--9b6d7c--p11/art/triptych.jpg) |
-| P12 夜班的圆 | A | 制作一部约一分钟的无对白原创动画。夜班洗衣房的滚筒、门卫的手电、早餐摊的锅盖、首班车的车轮把一次旋转传给下一位劳动者，最后一镜第一次让四个人同框。 | 在研 | [立项](briefs/P12.json) |
-| P13 剪枝的归属 | G | 逻辑程序学习者在微型 Horn 子句程序中移动一次 cut，逐次枚举答案，查明它清除了哪些回溯候选。 | 在研 | [立项](briefs/P13.json) |
-| P14 闭圈乘法 | G | 代数学学习者按顺序叠放平面配对图，找出消失在接缝中的闭圈，并判定两个生成元词是否在通用参数下等值。 | 在研 | [立项](briefs/P14.json) |
+| P11 桌布上的空位 | 艺术 | 同源有符号曲线生成带纸厚留隙的双面纸模，并以坡面侧光呈现三个晚上的餐桌。从裁模终件回测套准，另以可调偏位的碗底曲线试条记录连续显形与回弹。 | 研发与独立终验通过 | [运行与源码](../../../cloth-remembers--9b6d7c--p11/README.md) · [体验](../../../cloth-remembers--9b6d7c--p11/art/triptych.jpg) · [作品复验](../../../cloth-remembers--9b6d7c--p11/reviews/arts-final.md) |
+| P12 夜班的圆 | 艺术 | 原创二维城市劳动短片用三个硬切同时延续圆心轨迹、半径和非对称标记的角速度，结尾连续拉远使四位劳动者同框；从编码后原帧再制竖屏剪辑观察册。 | 待终验 | [运行与源码](../../../the-round-shift--9b6d7c--p12/README.md) · [体验](../../../the-round-shift--9b6d7c--p12/output/the-round-shift-v2.mp4) |
+| P13 剪枝的归属 | 基础系统 | 源码顺序深度优先 SLD、按调用刷新变量、带 occurs-check 的有限树合一、调用边界剪枝与分支证明恢复 | 待终验 | [运行与源码](../../../cut-scope--9b6d7c--p13/README.md) · [体验](../../../cut-scope--9b6d7c--p13/evidence/proofs.txt) |
+| P14 闭圈乘法 | 基础系统 | 上下粘合两张平面配对图，用具名边追踪外端通路和纯内圈；每圈贡献形式因子 δ。按基图归并稀疏整数多项式得到和式乘积及相消。 | 待终验 | [运行与源码](../../../loop-product--9b6d7c--p14/README.md) · [体验](../../../loop-product--9b6d7c--p14/examples/first.svg) |
 | P15 开行时钟 | F | 体系结构课程使用者给单个内存银行的只读请求安排到达时刻，观察同一组访问在队首先服务和打开行命中优先两种规则下的逐项等待。 | 在研 | [立项](briefs/P15.json) |
-| P16 方格航线 | F | 几何学习者改变方格的左右、上下粘合，发射一条有理方向的直线，求它第一次返回起始状态的时间或首次触及顶点的位置。 | 在研 | [立项](briefs/P16.json) |
+| P16 方格航线 | 工程与科研 | 有理时刻合并格线相交，计算单回合穿边词在方格上的置换轨道；同刻触及两边时从角点等价类取得首触证书。 | 待终验 | [运行与源码](../../../square-voyages--9b6d7c--p16/README.md) · [体验](../../../square-voyages--9b6d7c--p16/static/order-study.html) |
 
 ## 从源码运行
 
@@ -100,6 +100,34 @@ ffplay -nodisp -autoexit audio/01-one-length.wav
 ```sh
 cd cloth-remembers--9b6d7c--p11
 python -m pip install -r requirements.txt && python src/edition.py && python src/check.py && python src/registration.py && python src/press_trial.py
+```
+
+**P12 夜班的圆**
+
+```sh
+cd the-round-shift--9b6d7c--p12
+python3 src/verify.py && python3 src/compare.py && python3 src/verify_study.py
+```
+
+**P13 剪枝的归属**
+
+```sh
+cd cut-scope--9b6d7c--p13
+python3 cut_scope.py examples/proofs.pl 'out(X,Y)' --trace --proofs --next
+```
+
+**P14 闭圈乘法**
+
+```sh
+cd loop-product--9b6d7c--p14
+python -B loop.py --input examples/first.json
+```
+
+**P16 方格航线**
+
+```sh
+cd square-voyages--9b6d7c--p16
+python3 voyage.py --serve 7416
 ```
 
 
