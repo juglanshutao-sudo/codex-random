@@ -2,6 +2,8 @@
 
 16 项 V3 均已通过独立复验。本批含 4 项探索研发、4 项有公开工作流程依据的实用软件、4 款游戏、1 件互动视觉作品和 3 个教学系统。每项的运行说明均位于各自源码目录。
 
+[GitHub 发布回执、逐项远端校验和本批下载命令](receipts/README.md)
+
 | 槽位 | 类别 | 项目 | 核心机制 | 研发状态 | 入口 |
 |---|---|---|---|---|---|
 | P01 | F | 翻面试验台 · Foldover Bench | ±1 分部析因列积、有符号别名、精确秩与可估参数诊断 | 已通过独立复验 | [运行说明](../../../foldover-bench--f3af00c7--p01/README.md) · [样例 / 演示](../../../foldover-bench--f3af00c7--p01/results/followup/separate.json) · [审查证据](../../../foldover-bench--f3af00c7--p01/REVIEW.md) |
