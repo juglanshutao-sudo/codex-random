@@ -11,7 +11,7 @@ args.add_argument('--record',action='store_true')
 record=args.parse_args().record
 rows=[]
 def shot(page,name):
-    if record: page.screenshot(path=root/'evidence'/(name+'.png'),full_page=True)
+    if record: page.screenshot(path=root/'evidence'/'v3'/(name+'.png'),full_page=True)
 def insert(page,code):
     page.locator('#clear').click()
     page.locator('#strip button').first.focus()
@@ -53,6 +53,24 @@ with sync_playwright() as pw:
         insert(page,code);report=complete(page)
         assert '送达 ★★★' in report,report
         rows.append({'route':i+1,'case':'good','report':report})
+        if i==0:
+            assert page.locator('#logEvents tr').count()==2
+            assert page.locator('#logEvents tr').first.inner_text().split()==['本趟','0.27','s','3.34','s','3.61','s']
+            assert '未持续至终点' in page.locator('#logEvents tr').last.inner_text()
+            page.get_by_role('button',name='上趟末次超幅，4.80 s').click()
+            assert '8.5%（超限）' in page.locator('#priorSample').inner_text()
+            page.get_by_role('button',name='本趟末段起稳，3.61 s').click()
+            page.locator('#inspectTime').focus()
+            for _ in range(10): page.keyboard.press('ArrowRight')
+            assert page.locator('#inspectStamp').inner_text()=='3.71 s'
+            assert '15.3%（超限）' in page.locator('#priorSample').inner_text()
+            rows.append({'shared_time':page.locator('#inspectStamp').inner_text(),'current':page.locator('#currentSample').inner_text(),'prior':page.locator('#priorSample').inner_text(),'events':page.locator('#logEvents').inner_text()})
+            if record:page.locator('#logbook').screenshot(path=root/'evidence'/'v3'/'comparison.png')
+            page.locator('#changedBeats button').first.click()
+            assert page.locator('#inspectStamp').inner_text()=='0.60 s'
+            page.locator('#clear').click()
+            assert page.locator('#logbook').is_hidden()
+            page.locator('#undo').click();complete(page)
         if i==1:shot(page,'arrival')
         if i<2:
             page.locator('#report .next').click()
@@ -80,6 +98,14 @@ with sync_playwright() as pw:
     assert not mob.evaluate("document.documentElement.scrollWidth>innerWidth")
     shot(mob,'mobile');report=complete(mob);assert '送达 ★★★' in report
     rows.append({'viewport':'375×812','touch':'edit, undo, step','report':report,'overflow':False})
+    library(mob,'bad')
+    assert '暂未送达' in complete(mob)
+    mob.get_by_role('button',name='上趟末段起稳，3.61 s').tap()
+    mob.locator('#inspectTime').focus();mob.keyboard.press('ArrowRight')
+    assert mob.locator('#inspectStamp').inner_text()=='3.62 s'
+    assert not mob.evaluate("document.documentElement.scrollWidth>innerWidth")
+    if record:mob.locator('#logbook').screenshot(path=root/'evidence'/'v3'/'comparison-mobile.png')
+    rows.append({'mobile_shared_time':mob.locator('#inspectStamp').inner_text(),'current':mob.locator('#currentSample').inner_text(),'prior':mob.locator('#priorSample').inner_text()})
     assert not errors,errors
     b.close()
 print(json.dumps({'browser_errors':errors,'runs':rows},ensure_ascii=False,indent=2))

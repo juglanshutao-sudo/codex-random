@@ -11,7 +11,7 @@ let seq=[],cursor=0,trace=[],tick=0,playing=false,raf=0,base=0,history=[],last=n
 const l=()=>levels[li],state=()=>trace[tick],pct=x=>(100*x).toFixed(1)+'%',unit=x=>(Math.abs(x)<.00001?0:x).toFixed(2);
 function save(){drafts[li]=seq.slice();try{localStorage.setItem(saveKey,JSON.stringify({level:li,drafts,best}));}catch{}}
 function halt(){playing=false;cancelAnimationFrame(raf);}
-function rewind(){halt();tick=0;completed=false;trace=E.replay(l(),seq);$('report').replaceChildren();$('report').className='report';}
+function rewind(){logPanel.hidden=true;halt();tick=0;completed=false;trace=E.replay(l(),seq);$('report').replaceChildren();$('report').className='report';}
 function edit(next,at){
   if(seq.some((v,i)=>v!==next[i])){history.push({seq:seq.slice(),cursor});if(history.length>80)history.shift();}
   seq=next;cursor=at;rewind();save();render();
@@ -32,9 +32,19 @@ function load(i){
 }
 function wave(){
   const c=$('wave'),r=c.getBoundingClientRect(),w=c.width=Math.max(10,Math.round(r.width*2)),h=c.height=Math.max(10,Math.round(r.height*2)),g=c.getContext('2d');
-  g.strokeStyle='#b6bca7';g.setLineDash([4,4]);g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.setLineDash([]);
-  const span=180,start=Math.max(0,tick-span);g.strokeStyle='#a14c35';g.lineWidth=2;g.beginPath();
-  for(let i=start;i<=tick;i++){let x=w*(i-start)/span,y=h/2-trace[i].slope*h*1.3;if(i===start)g.moveTo(x,y);else g.lineTo(x,y);}g.stroke();
+  const span=180,start=Math.max(0,tick-span),level=l();
+  const top=Math.max(.25,...trace.slice(start,tick+1).map(sample=>sample.amp*1.1));
+  const ordinate=value=>h-3-(h-6)*value/top,edge=ordinate(level.limit);
+  g.fillStyle='#dfe9d4';g.fillRect(0,edge,w,h-edge);
+  g.strokeStyle='#5a775f';g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();g.moveTo(0,edge);g.lineTo(w,edge);g.stroke();g.setLineDash([]);
+  g.strokeStyle='#963d29';g.lineWidth=2.5;g.beginPath();
+  for(let i=start;i<=tick;i++){
+    const x=3+(w-6)*(i-start)/span,y=ordinate(trace[i].amp);
+    if(i===start)g.moveTo(x,y);else g.lineTo(x,y);
+  }
+  g.stroke();g.fillStyle=g.strokeStyle;g.beginPath();g.arc(3+(w-6)*(tick-start)/span,ordinate(state().amp),2.8,0,Math.PI*2);g.fill();
+  c.setAttribute('aria-label','非负液面摆幅 '+pct(state().amp)+'，允许上限 '+pct(level.limit)+'，'+(state().amp>level.limit?'超限':'限内'));
+
 }
 function render(){
   const level=l(),s=state(),drive=level.beats*E.BEAT,p=Math.floor(tick/E.BEAT),done=tick===trace.length-1;
@@ -47,20 +57,24 @@ function render(){
   document.querySelectorAll('[data-cmd]').forEach(b=>b.disabled=playing);
   $('spill').textContent='已洒 '+pct(s.lost);
   $('instructions').textContent=li===0&&seq.join()===decode(TeaRoutes[0].fail).join()&&!completed?'先试跑这张练习谱。车停准后，看看茶是否稳住。点拍格再选指令即可改谱。':'点选拍格，再选指令。键盘用 ← → 选拍，1 / 2 / 3 填入前推、滑行、反推。';
+  const checks=E.judge(level,s).checks;
   const rows=[
-    ['桌边 '+level.target.toFixed(2)+' ±0.16 m',unit(s.x)+' m'],
-    ['车速 ≤0.04 m/s',unit(s.v)+' m/s'],
-    ['余茶 ≥'+pct(level.min),pct(s.fill)],
-    ['稳住 ≥0.30 s',(s.quiet/E.HZ).toFixed(2)+' s']
+    ['桌边 '+level.target.toFixed(2)+' ±0.16 m',unit(s.x)+' m',checks.position,'未到位'],
+    ['速率 ≤0.04 m/s',unit(Math.abs(s.v))+' m/s',checks.speed,s.v<0?'后退 · 超限':'前进 · 超限'],
+    ['余茶 ≥'+pct(level.min),pct(s.fill),checks.tea,'不足'],
+    ['稳住 ≥0.30 s',(s.quiet/E.HZ).toFixed(2)+' s',checks.rest,'待稳']
   ];
-  $('targets').innerHTML=rows.map(([a,b])=>'<li><span>'+a+'</span><b>'+b+'</b></li>').join('');
-  $('amp').textContent=pct(s.amp)+' / '+pct(level.limit);
+  $('targets').innerHTML=rows.map(([a,b,ok,fail])=>'<li><span>'+a+'</span><b>'+b+'</b><small class="'+(ok?'within':'outside')+'">'+(ok?'达标':fail)+'</small></li>').join('');
+  const ok=s.amp<=level.limit;
+  $('amp').textContent=pct(s.amp)+' · '+(ok?'限内':'超限');
+  $('amp').className=ok?'within':'outside';
+  $('waveLimit').textContent='限值 '+pct(level.limit);
   $('marker').style.left=Math.max(0,Math.min(100,5+85*s.x/level.target))+'%';$('destination').style.left='90%';
   paintTeaScene($('art'),level,s);wave();
 }
 function finish(){
   if(completed)return;halt();completed=true;
-  const level=l(),s=state(),r=E.judge(level,s);comparison=last;last={amp:s.amp,fill:s.fill};
+  const level=l(),s=state(),r=E.judge(level,s);comparison=last;last=summarizeTeaRun(level,seq,trace);
   if(r.win){best[li]=Math.max(best[li],r.stars);save();levelsUI();}
   const report=$('report');report.className='report '+(r.win?'success':'fail');
   const title=document.createElement('strong');title.textContent=r.win?'送达 '+('★'.repeat(r.stars))+'☆'.repeat(3-r.stars):'暂未送达';report.replaceChildren(title);
@@ -72,6 +86,7 @@ function finish(){
   report.append(r.win?'余茶 '+pct(s.fill)+'，已洒 '+pct(s.lost)+'，在桌边稳住 '+(s.quiet/E.HZ).toFixed(2)+' 秒。':problems.join('。')+'。');
   if(comparison){const p=document.createElement('p');p.textContent='与上趟比较　摆幅 '+pct(comparison.amp)+' → '+pct(s.amp)+'　余茶 '+pct(comparison.fill)+' → '+pct(s.fill);report.append(p);}
   if(r.win){const b=document.createElement('button');b.className='next';b.textContent=li<2?'下一杯 →':'返回首站 ↺';b.onclick=()=>load((li+1)%3);report.append(b);}
+  showRunLog(level,last,comparison);
 }
 function frame(now){if(!playing)return;const t=Math.min(trace.length-1,Math.floor((now-base)*E.HZ/1000));if(t!==tick){tick=t;render();}
   if(tick===trace.length-1){finish();render();return;}raf=requestAnimationFrame(frame);}

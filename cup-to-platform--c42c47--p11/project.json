@@ -4,9 +4,10 @@
   "core_mechanism": "逐拍编排加速度，固定步长推进液面阻尼振荡、越沿扣量与停车观察窗，按桌位、车速、余茶及连续停稳时间交付。",
   "project_id": "20261202-c42c47b00d5e-P11",
   "batch_id": "20261202-c42c47b00d5e",
-  "version": "V1",
-  "status": "awaiting_review",
+  "version": "V3",
+  "status": "awaiting_independent_recheck",
   "run": "python3 -m http.server 8111 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "reviews/README.md"
+  "review": "reviews/README.md",
+  "verify": "node checks/physics.cjs && node checks/meters.cjs && node checks/events.cjs && python3 checks/meters.py && python3 checks/browser.py"
 }

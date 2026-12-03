@@ -2,7 +2,7 @@
 
 在夜车的餐车过道里，先给茶水车写一段推行节拍，再目送它走完整程。轮子停下时，留意杯沿和送茶单上的摆幅。第一杯的练习谱会在正确桌位停下，却来不及把茶稳住。
 
-![松间月桌面游戏画面](evidence/desktop.png)
+![松间月桌面游戏画面](evidence/v3/desktop.png)
 
 ## 开一趟车
 
@@ -16,6 +16,12 @@ python3 -m http.server 8111 --bind 127.0.0.1
 2. 点一个拍格，再填前推、滑行或反推。每填一格，光标前移。键盘用左右键选格、1/2/3 填指令；拍格获焦时空格试跑或暂停。空格子按滑行执行。撤回恢复上次编辑前的谱与光标。
 3. 盯住送茶单的四项门槛。停稳一星，余茶高于门槛至少 2.5 个百分点再得一星，最终摆幅低至上限的 58% 再得一星。通关可接下一单，也可随时选关。
 4. 打开「玩法与回放」，可把成功谱、失手谱载入空白时间带。也可导出当前车谱 JSON，清空后重新导入。[现成的松间月三星谱](examples/songjian.json) 可直接导入。各关保留自己的草稿和最高星数。
+
+## 用两趟车找出失败的时刻
+
+在第一关运行失手谱，再打开「玩法与回放」载入通关谱并运行。结算下方会显示两趟各自的摆幅曲线、改动拍、首次溢出、末次超幅和末段起稳时刻。点击事件可跳转，两行读数会同时更新。把回看光标放在滑杆上，用左右键每次前后移动 0.01 秒。
+
+两趟均在 0.27 秒首次洒水。失手谱抵达 4.80 秒终点时仍在超幅；成功谱 3.34 秒最后一次超幅，进入停车观察窗后，从 3.61 秒开始累积连续稳定时间。将两趟停在 3.71 秒，失手谱摆幅为 15.3%，成功谱为 6.1%，后者已有 0.11 秒连续合格。[同一时刻的实测画面](evidence/v3/comparison.png)
 
 ## 为什么同一桌位有两个结局
 
@@ -40,16 +46,19 @@ python3 -m http.server 8111 --bind 127.0.0.1
 | [NASA NTRS，Experimentally determined pendulum analogy…](https://ntrs.nasa.gov/citations/19650010318)，读取公开记录 API 的题名与摘要 | 用摆类比球形和扁球形罐体的推进剂晃动 | 三种原创杯型各取一个主模态用于游戏；无特定实杯实验标定 |
 | [Yorimichi Games，Brimming Beer Run v1.0.0](https://yorimichi-games.com/en/nami-beer/)，读取官方游戏页说明 | 实时拖托盘，30 秒内送啤酒，急动溢出，送达与洒出计分 | 可编辑、撤回、导入整段固定拍谱；停止推车后仍走物理时钟，保持状态才算交付 |
 
-核对历史登记 `20261201-f33702-P11` Cantilever Club 的逐手悬挑支承判定，以及 `20261201-a77c75db-P09`《冰壶末局》的投掷、摩擦和圆体碰撞计分。本作的可操作变量是跨拍加速度序列，结局同时取决于车体和余振历史。场景、程序、配色、六条谱与实测截图均为本项目原创 V1，许可见 [LICENSE](LICENSE)。中文和西文使用系统字体，不分发字库。
+核对历史登记 `20261201-f33702-P11` Cantilever Club 的逐手悬挑支承判定，以及 `20261201-a77c75db-P09`《冰壶末局》的投掷、摩擦和圆体碰撞计分。本作的可操作变量是跨拍加速度序列，结局同时取决于车体和余振历史。场景、程序、配色、六条谱与各阶段实测截图均为本项目原创，许可见 [LICENSE](LICENSE)。中文和西文使用系统字体，不分发字库。
 
 ## 复验与阶段记录
 
-物理检查和浏览器检查默认只向标准输出写结果。浏览器检查使用 Python Playwright 及 /usr/bin/chromium，自行启动并关闭临时端口。仅在明确重新采集时使用 `--record` 更新三张截图。
+物理检查和浏览器检查默认只向标准输出写结果。浏览器检查使用 Python Playwright 及 /usr/bin/chromium，自行启动并关闭临时端口。仅在明确重新采集时使用 `--record` 更新 evidence/v3/ 内的截图。
 
 ```sh
 node checks/physics.cjs
 node checks/explore.cjs
+node checks/meters.cjs
+node checks/events.cjs
+python3 checks/meters.py
 python3 checks/browser.py
 ```
 
-物理假设、基线、变量、原始证据和局限见 [阶段记录](STAGES.md)。[浏览器操作记录](evidence/browser-v1.json) · [手机运行截图](evidence/mobile.png) · [送达后对比](evidence/arrival.png)。
+物理假设、基线、变量、原始证据和局限见 [阶段记录](STAGES.md)。[V3 浏览器操作记录](evidence/v3/browser.json) · [手机运行截图](evidence/v3/mobile.png) · [送达后对比](evidence/v3/comparison.png)。V1 原始截图和操作记录保留在 evidence/ 顶层。
