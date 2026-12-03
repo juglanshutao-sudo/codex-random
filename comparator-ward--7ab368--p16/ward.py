@@ -1,6 +1,7 @@
 """Finite comparator-network repair puzzles. A wire's bitset contains all input rows."""
 import argparse
 import hashlib
+from functools import lru_cache
 import itertools
 import json
 import math
@@ -88,9 +89,15 @@ def trace(row, layers):
     return history
 
 
+@lru_cache(maxsize=9)
+def binary_columns(n):
+    return tuple(sum(1 << i for i in range(1 << n) if (i >> j) & 1)
+                 for j in reversed(range(n)))
+
+
 def inspect(n, layers):
     count = 1 << n
-    wires = [sum(1 << i for i in range(count) if (i >> j) & 1) for j in reversed(range(n))]
+    wires = list(binary_columns(n))
     for layer in layers:
         for a,b in layer:
             wires[a], wires[b] = wires[a] & wires[b], wires[a] | wires[b]
@@ -145,28 +152,62 @@ def certificate(p, value, changes):
                         "verification":result}}
 
 
-def solve(p):
+def assignments(p):
     slots = list(p["slots"])
+    for indices in itertools.product(*(range(len(p["slots"][k]["choices"])) for k in slots)):
+        yield {k:i for k,i in zip(slots,indices) if i}
+
+
+def solve(p, explain=False):
     counts = dict(enumerated=0, over_budget=0, conflicts=0, solutions=0)
     best, opt = None, []
-    for indices in itertools.product(*(range(len(p["slots"][k]["choices"])) for k in slots)):
+    closest, extra = None, None
+    by_edits = {}
+    for changes in assignments(p):
+        edits = len(changes)
+        in_budget = edits <= p["budget"]
         counts["enumerated"] += 1
-        changes = {k:i for k,i in zip(slots,indices) if i}
-        if len(changes) > p["budget"]:
+        if not in_budget:
             counts["over_budget"] += 1
-            continue
+            if not explain:
+                continue
         try:
             layers = materialize(p,changes)
         except ValueError:
-            counts["conflicts"] += 1
+            if in_budget:
+                counts["conflicts"] += 1
             continue
-        if inspect(p["wires"],layers)["failed"] == 0:
+        check = inspect(p["wires"],layers)
+        if explain:
+            level = by_edits.setdefault(edits, {"legal_assignments":0, "repairs":0})
+            level["legal_assignments"] += 1
+            if check["failed"] == 0:
+                level["repairs"] += 1
+                if extra is None or edits < len(extra):
+                    extra = changes
+            if in_budget:
+                score = (check["failed"], edits)
+                if closest is None or score < closest[0]:
+                    closest = (score, changes, layers, check)
+        if in_budget and check["failed"] == 0:
             counts["solutions"] += 1
-            if best is None or len(changes)<best:
-                best, opt = len(changes), []
-            if len(changes)==best:
+            if best is None or edits < best:
+                best, opt = edits, []
+            if edits == best:
                 opt.append(changes)
-    return dict(counts, minimum_edits=best, minimum_choices=opt)
+    result = dict(counts, minimum_edits=best, minimum_choices=opt)
+    if explain:
+        _, changes, layers, check = closest
+        witness = check["first_witness"]
+        result["diagnosis"] = {
+            "closest_within_budget":{"changes":changes, **check,
+                "counterexample_trace":trace(list(map(int,witness)),layers) if witness else None},
+            "by_edits":by_edits,
+            "minimum_budget_for_given_slots":len(extra) if extra is not None else None,
+            "extra_budget_required":max(0,len(extra)-p["budget"]) if extra is not None else None,
+            "example_with_adequate_budget":extra,
+        }
+    return result
 
 
 def save_ticket(path, document):
@@ -192,7 +233,7 @@ def save_ticket(path, document):
 def main():
     ap = argparse.ArgumentParser(description="比较器修理间 · 查看、跟踪、提交修线和验票")
     sub = ap.add_subparsers(dest="action", required=True)
-    for action in ("inspect","trace","submit","verify","solve"):
+    for action in ("inspect","trace","submit","verify","solve","diagnose"):
         parser = sub.add_parser(action)
         parser.add_argument("puzzle")
         if action in ("trace","submit"):
@@ -209,8 +250,8 @@ def main():
                       budget=p["budget"], slots=p["slots"])
     elif args.action == "trace":
         result = show_trace(p,args.input)
-    elif args.action == "solve":
-        result = solve(p)
+    elif args.action in ("solve","diagnose"):
+        result = solve(p, explain=args.action=="diagnose")
     elif args.action == "verify":
         old = read(args.certificate)
         require(isinstance(old,dict), "无效证书")

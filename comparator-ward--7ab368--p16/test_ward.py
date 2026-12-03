@@ -83,6 +83,23 @@ class WardTest(unittest.TestCase):
         self.assertEqual(doc["output"], ["-9", "8", "1E-19", "8"])
         self.assertEqual(doc["binary_witness"]["input"], "0101")
 
+    def test_budget_diagnosis_vs_scalar(self):
+        from exam import wrong
+        p = ward.puzzle(HERE / "examples" / "04-short.json")
+        d = ward.solve(p, explain=True)["diagnosis"]
+        self.assertEqual(d["extra_budget_required"], 1)
+        self.assertEqual(d["minimum_budget_for_given_slots"], 2)
+        candidate = d["closest_within_budget"]
+        layers = ward.materialize(p, candidate["changes"])
+        wrong_rows = [r for r in itertools.product((0,1),repeat=5) if wrong(r,layers)]
+        self.assertEqual(wrong_rows, [(1,0,0,0,0)])
+        self.assertEqual(candidate["counterexample_trace"][-1], [0,0,0,1,0])
+        p["slots"].pop("B")
+        d = ward.solve(p, explain=True)["diagnosis"]
+        self.assertIsNone(d["minimum_budget_for_given_slots"])
+        self.assertIsNone(d["extra_budget_required"])
+        self.assertGreater(d["closest_within_budget"]["failed"], 0)
+
     def test_search_counts(self):
         r = invoke("solve", TUTORIAL)
         self.assertEqual(r.returncode, 0, r.stderr)
