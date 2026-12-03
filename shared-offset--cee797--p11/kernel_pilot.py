@@ -26,8 +26,9 @@ def measure(path):
                     os._exit(2)
                 os.set_inheritable(alias, True)
                 os.write(write_reply, os.read(alias, 1) + os.read(branch, 1))
-            finally:
-                os._exit(0)
+            except BaseException:
+                os._exit(3)
+            os._exit(0)
         os.close(read_gate)
         os.close(write_reply)
         first = os.read(fd, 1)
