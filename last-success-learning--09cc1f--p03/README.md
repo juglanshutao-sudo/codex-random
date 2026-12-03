@@ -9,9 +9,10 @@
 ```bash
 python3 -B run.py demo samples/shift.json
 python3 -B run.py verify
-python3 -B -m unittest -v test_study
+python3 -B -m unittest -v test_study test_revision
 python3 -B run.py study --out reproduction
 python3 -B audit_results.py reproduction
+python3 -B extension.py --base reproduction --out reproduction-multisample
 ```
 
 更改样本预算、曲线或窗口可探索新问题。以下命令比较三个预算及两种分布，输出区间只描述自己的实验配置。
@@ -52,6 +53,10 @@ python3 -B run.py study --out study-small --lengths 24 --curves ramp spike --bud
 
 **混合错位反例。** 设一轮的唯一成功以 1/3 概率出现在第一个时刻，以 2/3 概率出现在第二个时刻。若把这两个边际概率当作独立试验，赔率法将等到时刻 2，实际胜率为 2/3。直接从时刻 1 接受首次成功的胜率为 1。这是范围外的解析反例；主实验八种长度与曲线组合都保持时刻独立。[混合反例的计算](results/full/mixture.json)
 
+## 后续文献对照
+
+多样本后缀规则可与逐位置、邻域合并和经验后缀规则使用同样多的历史。对 48 个时刻和 16 条历史，固定 ε=0.10 的多样本规则相对邻域合并，在尖峰上提高 2.972 个百分点，在渐变上降低 1.412 个百分点。这是独立标注的事后比较。扩展提供三个 ε 的整个 32 格矩阵、逐训练原始结果，以及对训练和测试同时积分得到的解析期望。[多样本实验与复现](EXTENSION.md)
+
 ## 数据与适用范围
 
 - 每行原始数据标识长度 n、曲线 curve、历史预算 m、重复号 rep，并保存四个阈值 t_* 和四个真实分布下的胜率 win_*。同一重复内的历史可以从保存的种子与实验入口再生。[原始数据，gzip 压缩 CSV](results/full/raw.csv.gz) · [配置](results/full/config.json)
@@ -59,4 +64,4 @@ python3 -B run.py study --out study-small --lengths 24 --curves ramp spike --bud
 - 每个已知概率基准保存完整概率向量、赔率阈值、赔率值、DP 值与全零概率。[已知概率上界](results/full/oracles.json)
 - 这些合成机会曲线可用于研究阈值估计的误差。样本量交叉位置取决于背景概率、尖峰强度和固定窗口，四个预算无法定位两点之间的精确交叉点。近似区间描述重复训练的不确定性；外推到依赖、漂移或其他生成机制需要额外实验。代码、样本与输出均为本项目生成，外部论文只作算法及模型参照，未分发外部数据或论文内容。
 
-批次 20261202-09cc1fc359，P03，负责人 /root/p03。V1 已提交独立评审。阶段目标、验证命令和结果见 [阶段记录](EVIDENCE.md)。
+批次 20261202-09cc1fc359，P03，负责人 /root/p03。V3 修订已冻结，等待独立复验。阶段目标、验证命令和结果见 [阶段记录](EVIDENCE.md)。

@@ -13,7 +13,7 @@ def main():
     p.add_argument("--k", type=int, default=3)
     p.add_argument("--q", default="2/3")
     p.add_argument("--method", choices=["whole", "window", "dp"], default="window")
-    p.add_argument("--mode", choices=["exact", "float"], default="exact")
+    p.add_argument("--mode", choices=["exact", "exact-prefix", "float"], default="exact")
     p.add_argument("--seed", type=int, default=17)
     p.add_argument("--batch", type=int, default=8)
     p.add_argument("--trace", type=int, default=12)

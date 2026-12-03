@@ -1,0 +1,81 @@
+{
+  "paper_example": {
+    "n": 10,
+    "k": 3,
+    "large": [
+      4
+    ],
+    "residual": 6,
+    "completions": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "paper_rank_27_one_based": [
+      1,
+      1,
+      3,
+      5
+    ],
+    "published_x": 0.6665914979119437,
+    "w_0": 1.0,
+    "positive_only_max_w": 0.8886884501769777,
+    "published_positive_only_gate_r6": 0.6910462662932139,
+    "full_support_gate_r6": 0.6141248353927032,
+    "positive_only_gate_r0": 1.1252537374609237,
+    "r0_possible_large_parts": [
+      10
+    ],
+    "exact_gate_r6_at_q_2_3": "448/729"
+  },
+  "rejected_corruptions": {
+    "q": "line 2: q/seed/position differs from design schedule",
+    "position": "line 2: q/seed/position differs from design schedule",
+    "seed": "line 2: q/seed/position differs from design schedule",
+    "theory_p": "line 2: theoretical rate differs from design",
+    "k": "line 2: unexpected/duplicate design cell (32, 'cold', 1, 0, 'window', 257)",
+    "sample_ns": "line 2: invalid cost or negative counter",
+    "attempts": "line 2: inconsistent attempt accounting",
+    "missing": "missing 1 planned measurements",
+    "duplicate": "line 902: unexpected/duplicate design cell (32, 'cold', 1, 0, 'window', 1)",
+    "wrong_legal_position": "line 2: q/seed/position differs from design schedule"
+  }
+}

@@ -2,31 +2,51 @@
 import argparse
 import csv
 import json
+import math
+from fractions import Fraction
 import statistics
 from collections import defaultdict
 from pathlib import Path
 
-from experiment import BLOCKS, METHODS, cells
+from experiment import BLOCKS, FIELDS, cells, schedule, theory
 
 
-def analyze(directory):
+def analyze(directory, study='v1'):
     groups = defaultdict(dict)
-    planned = {(n, tilt, b, block, method, n if method == "dp" else k)
-               for n, _, tilt, _, b in cells() for block in range(BLOCKS) for method, k in METHODS}
+    planned = {}
+    for n, ti, tilt, q, b in cells(study):
+        rates = {k: theory(n, k, q) for k in (0, 1, 2, 4, 8)}
+        for block in range(BLOCKS):
+            seed, methods = schedule(n, ti, b, block)
+            for position, (method, k) in enumerate(methods):
+                key = (n, tilt, b, block, method, n if method == "dp" else k)
+                planned[key] = (q, seed, position, 1.0 if method == "dp" else rates[k])
     with (directory / "raw.csv").open() as f:
-        for row in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        if tuple(reader.fieldnames or ()) != FIELDS:
+            raise ValueError("raw CSV header does not match schema")
+        for row in reader:
             n, b, block, k = map(int, [row["n"], row["batch"], row["block"], row["k"]])
             method, tilt = row["method"], row["tilt"]
-            planned.remove((n, tilt, b, block, method, k))
+            key = (n, tilt, b, block, method, k)
+            if key not in planned:
+                raise ValueError(f"line {reader.line_num}: unexpected/duplicate design cell {key}")
+            q, seed, position, rate = planned.pop(key)
+            if Fraction(row["q"]) != q or int(row["position"]) != position or int(row["seed"]) != seed:
+                raise ValueError(f"line {reader.line_num}: q/seed/position differs from design schedule")
             col = {f: int(row[f]) for f in ("seed", "total_ns", "build_ns", "sample_ns",
                                              "attempts", "accepted", "overshoot", "weight_reject",
                                              "bits", "retained_bytes")}
-            assert col["build_ns"] + col["sample_ns"] == col["total_ns"]
-            assert col["attempts"] == col["overshoot"] + col["weight_reject"] + b
-            assert col["accepted"] == b
+            if min(col.values()) < 0 or col["build_ns"] + col["sample_ns"] != col["total_ns"]:
+                raise ValueError(f"line {reader.line_num}: invalid cost or negative counter")
+            if col["attempts"] != col["overshoot"] + col["weight_reject"] + b or col["accepted"] != b:
+                raise ValueError(f"line {reader.line_num}: inconsistent attempt accounting")
             col["theory_p"] = float(row["theory_p"])
+            if not math.isclose(col["theory_p"], rate, rel_tol=1e-12, abs_tol=0):
+                raise ValueError(f"line {reader.line_num}: theoretical rate differs from design")
             groups[(n, tilt, b, method, k)][block] = col
-    assert not planned
+    if planned:
+        raise ValueError(f"missing {len(planned)} planned measurements")
     comparisons = []
     for (n, tilt, b, method, k), rows in groups.items():
         if method != "window":
@@ -61,6 +81,10 @@ def analyze(directory):
                "strict_primary_window": [r["batch"] for r in primary if r["beats_both"]] == [32],
                "primary": primary, "double_baseline_wins": len(wins),
                "win_counts_by_batch": {b: sum(r["batch"] == b for r in wins) for b in (1, 32, 512)}}
+    if study == "large-batch":
+        summary.pop("strict_primary_window")
+        summary.pop("primary")
+        summary["study"] = "post-hoc B=512 full grid"
     (directory / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
 
@@ -68,4 +92,9 @@ def analyze(directory):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, required=True)
-    print(json.dumps(analyze(p.parse_args().input), indent=2))
+    p.add_argument("--study", choices=["v1", "large-batch"], default="v1")
+    args = p.parse_args()
+    try:
+        print(json.dumps(analyze(args.input, args.study), indent=2))
+    except (OSError, ValueError, ZeroDivisionError) as error:
+        p.exit(2, f"audit failed: {error}\n")

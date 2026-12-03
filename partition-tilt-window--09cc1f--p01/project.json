@@ -10,6 +10,10 @@
   "delta": "历史 bead-partition（20261201-fd6c785e3e-P06）检查既有 NDX 成员集合。本题产生整数分拆，比较条件采样、拒绝率和均匀性。",
   "refs": [
     {
+      "url": "https://arxiv.org/html/1608.07922#S5.SS1",
+      "observation": "DeSalvo 2016 §5.1 给出 1…k 建表补全和 k=3 例。本项目复算零余量的上界，比较批量摊销和两种有理随机源原语的实际成本。"
+    },
+    {
       "url": "https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/probabilistic-divideandconquer-a-new-exact-simulation-method-with-integer-partitions-as-an-example/85C6175903F96D32609D1BF6820A4664",
       "observation": "Arratia 与 DeSalvo 用整数分拆展示概率分治改善拒绝成本。本题单独测有限窗口大小、可重用预计算和实际批量的交叉点。"
     },
@@ -24,8 +28,8 @@
   ],
   "batch": "20261202-09cc1fc359",
   "owner": "/root/p01",
-  "version": "V1",
-  "status": "ready_for_independent_review",
+  "version": "V3",
+  "status": "ready_for_independent_reverification",
   "form": "Python 3 标准库 CLI 与可复现实验",
   "keywords": [
     "integer partitions",
@@ -38,7 +42,13 @@
   "reproduce": [
     "python -B verify.py",
     "python -B experiment.py --output rerun",
-    "python -B analyze.py --input rerun"
+    "python -B analyze.py --input rerun",
+    "python -B revision_checks.py",
+    "python -B experiment.py --study large-batch --output rerun-large",
+    "python -B analyze.py --study large-batch --input rerun-large",
+    "python -B prefix_checks.py",
+    "python -B exact_costs.py --output rerun-exact",
+    "python -B exact_costs.py --output rerun-exact --analyze-only --verify-samples"
   ],
   "versions": {
     "V0": {
@@ -69,6 +79,39 @@
         "evidence/summary.json",
         "evidence/environment.json"
       ]
+    },
+    "V2": {
+      "code": [
+        "analyze.py",
+        "experiment.py",
+        "revision_checks.py"
+      ],
+      "evidence": [
+        "FOLLOWUP.md",
+        "evidence/v2-audit.json",
+        "evidence/v2-large/raw.csv",
+        "evidence/v2-large/paired.csv",
+        "evidence/v2-large/summary.json"
+      ],
+      "outcome": "十种原始记录篡改触发审计失败。432 条浮点 B=512 记录中 48 个配对均未双胜。"
+    },
+    "V3": {
+      "code": [
+        "sampler.py",
+        "run.py",
+        "prefix_checks.py",
+        "exact_costs.py"
+      ],
+      "evidence": [
+        "samples/prefix.json",
+        "evidence/v3-prefix-tests.json",
+        "evidence/v3-exact/raw.csv",
+        "evidence/v3-exact/costs.csv",
+        "evidence/v3-exact/paired.json",
+        "evidence/v3-exact/replay.json",
+        "evidence/v3-regression.json"
+      ],
+      "outcome": "增加 exact-prefix 有理阈值，548864 个数位区间通过，120 条代表配置精确抽样记录逐个复放。"
     }
   }
 }

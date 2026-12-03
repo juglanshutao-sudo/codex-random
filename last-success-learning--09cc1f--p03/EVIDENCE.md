@@ -20,3 +20,15 @@
 | `python3 -B run.py study --lengths 24 --curves ramp spike --budgets 1,8,32 --repeats 128 --radius 2 --seed 17 --out <临时目录>` | 6 个格点、768 条记录，可从标准参数之外运行，自定义实验另行标记 |
 
 原始数据、判据、非预设对比和适用范围见 [使用与结果](README.md)。工具为 Python 标准库、概率枚举、单元测试、实际论文网页查询及 Superpowers 的完成前验证指引。尚待独立评审、修正复验及参照差距改进。作者未签发独立通过结论。
+
+## V2 · 可证伪的主结论审计
+
+乙审在 V1 的副本中改动 hypothesis.json 的 verdict 和 confirming_budgets 后，原审计仍以 0 退出。作者在修改前复制完整数据并按该方式改动，复现退出 0。新版审计直接从 raw.csv.gz 的逐次 pooled−position 差重算每个主比较的差值及校正区间，再按协议独立推导方向、达标预算和总判定，逐项与 hypothesis.json 比对。审计条件显式抛出错误，在 Python 优化模式下也执行。原始完整数据、效应值、预定方案与主判据未修改。[修订审计](audit_results.py) · [八项主比较回读](results/audit.json)
+
+实际运行 `python3 -B -m unittest -v test_study test_revision`。15 项通过。测试真实归档的篡改副本，以及自定义运行的上下界、均值、预算清单、临界值、显著水平和非预定状态。覆写主判定的命令行审计现以非零退出并指出 verdict 不符。`python3 -B run.py verify` 再验 24,552 条路径，最大差异 1.67×10⁻¹⁵。
+
+## V3 · 同预算的论文基线和参数敏感性
+
+甲审指出 V1 的文献参照 ASLS 只用一条历史。新增 Yoshinaga–Kawase §4 的多样本规则，在同预算、同训练历史下与原四种规则配对比较；同时实现精确的训练阈值分布积分，以全部训练样本枚举交叉验证小实例。V1 的四规则结果与 V3 三个 ε 的事后对照保存在不同目录。[参数选择、理论条件、边界与实测差距](EXTENSION.md)
+
+实际运行 `python3 -B extension.py --base results/full --out results/multisample`，产生 96 个 ε 与格点组合、98,304 条逐次记录、384 项配对差。分别运行原矩阵和扩展矩阵的完整复现命令，按文件名和二进制内容比较归档及重跑结果。原矩阵八个文件、扩展矩阵五个文件均逐字节一致。全零、低发生率、必有末次成功三种情形的赔率及 DP 基准复验通过。V3 源码和数据已冻结，等待独立复验。

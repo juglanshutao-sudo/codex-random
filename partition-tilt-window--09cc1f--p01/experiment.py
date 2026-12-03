@@ -20,12 +20,22 @@ FIELDS = ("n", "tilt", "q", "batch", "block", "position", "seed", "method", "k",
           "bits", "retained_bytes", "theory_p")
 
 
-def cells():
+def cells(study='v1'):
     for n in (32, 64, 128, 256):
         for ti, (tilt, c) in enumerate((("cold", 1.15), ("central", 1.0), ("warm", 0.85))):
             q = Fraction(round(1000 * math.exp(-c * math.pi / math.sqrt(6 * n))), 1000)
-            for batch in ([1, 32, 512] if (n, tilt) == (128, "central") else [1, 32]):
+            batches = [1, 32, 512] if (n, tilt) == (128, "central") else [1, 32]
+            if study == "large-batch":
+                batches = [512]
+            for batch in batches:
                 yield n, ti, tilt, q, batch
+
+
+def schedule(n, ti, batch, block):
+    seed = 910200000 + 100000 * n + 10000 * ti + batch * 10 + block
+    methods = METHODS.copy()
+    random.Random(seed + 70000000).shuffle(methods)
+    return seed, methods
 
 
 def theory(n, k, q):
@@ -36,17 +46,15 @@ def theory(n, k, q):
     return math.exp(logp + sum(math.log1p(-math.exp(j * logq)) for j in range(k + 1, n + 1)))
 
 
-def measure(output):
+def measure(output, study='v1'):
     output.mkdir(parents=True, exist_ok=True)
     with (output / "raw.csv").open("w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(FIELDS)
-        for n, ti, tilt, q, batch in cells():
+        for n, ti, tilt, q, batch in cells(study):
             rates = {k: theory(n, k, q) for _, k in METHODS}
             for block in range(BLOCKS):
-                seed = 910200000 + 100000 * n + 10000 * ti + batch * 10 + block
-                methods = METHODS.copy()
-                random.Random(seed + 70000000).shuffle(methods)
+                seed, methods = schedule(n, ti, batch, block)
                 for pos, (method, k) in enumerate(methods):
                     rng = CountedRandom(seed)
                     start = time.process_time_ns()
@@ -69,4 +77,6 @@ def measure(output):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
-    measure(p.parse_args().output)
+    p.add_argument("--study", choices=["v1", "large-batch"], default="v1")
+    args = p.parse_args()
+    measure(args.output, args.study)

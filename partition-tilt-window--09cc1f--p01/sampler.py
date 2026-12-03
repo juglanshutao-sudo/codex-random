@@ -28,11 +28,28 @@ def bernoulli(rng, num, den):
     return num == den or (num > 0 and rng.randrange(den) < num)
 
 
+def prefix_threshold(num, den):
+    """Cache the first hexadecimal digit and the remaining exact fraction."""
+    digit, remainder = divmod(num << 4, den)
+    return digit, remainder, den
+
+
+def prefix_bernoulli(rng, threshold):
+    digit, remainder, den = threshold
+    if digit == 16 or (digit == 0 and remainder == 0):
+        return digit == 16
+    while True:
+        draw = rng.getrandbits(4)
+        if draw != digit or remainder == 0:
+            return draw < digit
+        digit, remainder = divmod(remainder << 4, den)
+
+
 class Sampler:
     def __init__(self, n, k, q, method="window", mode="exact"):
         if not 0 <= k <= n <= 256:
             raise ValueError("require 0 <= k <= n <= 256")
-        if method not in ("whole", "window", "dp") or mode not in ("exact", "float"):
+        if method not in ("whole", "window", "dp") or mode not in ("exact", "exact-prefix", "float"):
             raise ValueError("invalid method or mode")
         q = Fraction(q)
         if not 0 < q < 1:
@@ -45,10 +62,14 @@ class Sampler:
         if self.k:
             w = integer_weights(self.rows[-1], q)
             self.maximum = max(w)
-            self.w = w if mode == "exact" else [v / self.maximum for v in w]
-        if mode == "exact":
+            self.w = w if mode != "float" else [v / self.maximum for v in w]
+            if mode == "exact-prefix":
+                self.gates = [prefix_threshold(v, self.maximum) for v in w]
+        if mode != "float":
             self.continue_odds = [(q.numerator**j, q.denominator**j)
                                   for j in range(self.k + 1, n + 1)]
+            if mode == "exact-prefix":
+                self.continue_odds = [prefix_threshold(num, den) for num, den in self.continue_odds]
         else:
             qf = float(q)
             if not 0 < qf < 1:
@@ -70,6 +91,13 @@ class Sampler:
         if self.mode == "exact":
             for j, (num, den) in enumerate(self.continue_odds, self.k + 1):
                 while bernoulli(rng, num, den):
+                    total += j
+                    if total > self.n:
+                        return parts, total
+                    parts.append(j)
+        elif self.mode == "exact-prefix":
+            for j, threshold in enumerate(self.continue_odds, self.k + 1):
+                while prefix_bernoulli(rng, threshold):
                     total += j
                     if total > self.n:
                         return parts, total
@@ -116,8 +144,12 @@ class Sampler:
                         parts = large
                 else:
                     prob = self.w[r]
-                    ok = (bernoulli(rng, prob, self.maximum) if self.mode == "exact"
-                          else (prob == 1.0 or (prob > 0 and rng.random() < prob)))
+                    if self.mode == "exact":
+                        ok = bernoulli(rng, prob, self.maximum)
+                    elif self.mode == "exact-prefix":
+                        ok = prefix_bernoulli(rng, self.gates[r])
+                    else:
+                        ok = prob == 1.0 or (prob > 0 and rng.random() < prob)
                     if ok:
                         small = unrank(self.rows, r, rng.randrange(self.rows[-1][r]))
                         parts = small + large
@@ -132,7 +164,7 @@ class Sampler:
                     elif not self.k:
                         gate = float(r == 0)
                     else:
-                        gate = self.w[r] / self.maximum if self.mode == "exact" else self.w[r]
+                        gate = self.w[r] / self.maximum if self.mode != "float" else self.w[r]
                     record = {"attempt": attempts, "residual_at_stop": r, "outcome": reason,
                               "large_parts_seen_before_overshoot" if r < 0 else "large_parts": large,
                               "conditional_gate_probability": gate}
