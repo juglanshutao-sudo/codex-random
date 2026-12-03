@@ -1,0 +1,16 @@
+{
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P13",
+  "slot": "P13",
+  "title": "借还街区",
+  "category": "B",
+  "core_mechanism": "在连通无向街区图上安放拨款并承诺额度，对手可重复选点提款，玩家通过可逆的整数拉普拉斯借贷清债。",
+  "status": "v1_complete",
+  "version": "V1",
+  "demo": "index.html",
+  "run": "python -m http.server 48113 --bind 127.0.0.1",
+  "keywords": ["单人策略游戏", "图除子", "借还", "全称覆盖", "Dhar 烧图", "整数拉普拉斯"],
+  "author": "Codex · P13",
+  "samples": ["examples/in-progress.json", "examples/completed-shift.json", "examples/bridge-market.json"],
+  "evidence": ["evidence/v0.jsonl", "evidence/oracle.jsonl", "evidence/play-session.json", "evidence/blind-desktop.png", "evidence/blind-mobile.png"]
+}
