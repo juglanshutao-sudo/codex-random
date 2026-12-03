@@ -79,6 +79,7 @@ try:
                 page.keyboard.press('Enter')
             else:
                 page.click(f'[data-pos="{dest}"]')
+                if page.locator('#take-piece').is_visible():page.click('#take-piece')
         assert '获胜' in page.locator('.turn-head h2').inner_text()
         actual=page.evaluate("JSON.parse(localStorage.getItem('missing-six.match.v1'))")
         assert actual==sample
@@ -126,6 +127,7 @@ try:
             n=second.locator(f'[data-pos="{source}"] .token').inner_text()
             second.click(f'[data-piece="{n}"]')
             second.click(f'[data-pos="{dest}"]')
+            if second.locator('#take-piece').is_visible():second.click('#take-piece')
         assert '清空对手' in second.locator('#action p').inner_text()
         assert second.evaluate("JSON.parse(localStorage.getItem('missing-six.match.v1'))")==solo
         assert not errors,errors

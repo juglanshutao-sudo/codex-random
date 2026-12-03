@@ -73,3 +73,14 @@ dialog{max-width:min(510px,calc(100% - 24px));width:510px;padding:22px 24px;bord
 @media(max-width:480px){footer{display:block}footer span:last-child{display:none}}
 
 .matrix .num{min-height:17px;height:17px;align-self:center}
+
+.intent-actions{display:grid;gap:8px;margin-top:16px}.intent-actions button{text-align:left}
+
+#compare-ply{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:4px;padding:5px;font:inherit;font-size:13px}
+.slips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 8px}
+.slip{border:1px solid #cccabc;border-left:4px solid #6f8174;background:#f4f3e9;padding:11px 10px;display:grid;gap:3px}
+.slip.line{background:#f8eedc;border-left-color:#ad6d36}
+.slip strong{font:600 18px/1.45 var(--serif)}.slip small,.slip span{font-size:12px;color:#4b554d}
+.diff-label{margin-top:11px;font-size:13px;font-weight:600}.odds-diffs{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.odds-diffs span{font-size:12px;border:1px solid var(--line);padding:2px 5px;border-radius:3px}.odds-diffs b{color:var(--green)}
+@media(max-width:500px){body:has(#tab-branch:not([hidden])) .brand span{display:none}}

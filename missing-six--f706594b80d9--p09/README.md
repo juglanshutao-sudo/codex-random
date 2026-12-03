@@ -17,7 +17,7 @@ python -m http.server 8009 --bind 127.0.0.1
 1. 两人同屏操作，琥珀先手。可以直接掷骰，也可点「调整布阵」，在每方起始三角中依次点两枚棋互换。
 2. 同号棋在场时必须走它。缺号时选仍在场的最近较小号或最近较大号，再点亮格落子。一枚棋独存时直接落子。
 3. 琥珀向右、下或右下走一格；白瓷反向。落点有棋就吃掉，敌我皆可。先到对角或清空对方立即获胜。
-4. 键盘用 Tab 到棋盘，方向键浏览格子，Enter 或空格落子。需要切换可动号码时，也可使用行动面板上的号码按钮。
+4. 键盘用 Tab 到棋盘，方向键浏览格子，Enter 或空格落子。当同一格既可改选又可收己子，棋桌会列出这两个动作。Enter 默认改选，Escape 取消，也可直接使用面板上的号码按钮。
 
 ## 训练室
 
@@ -34,18 +34,34 @@ python -m http.server 8009 --bind 127.0.0.1
 
 JSON 文件可离线交换。回放链接把棋谱放在网址的片段中；双方需能打开同一游戏地址。本地服务器地址只在当前设备可用，两台设备各自启动游戏时可交换 JSON。导入会验证整盘合法性，只在回放区打开，保留接收方当前棋桌。浏览器禁止保存或剪贴板访问时，界面会提供导出或手动复制。
 
+## 走同一骰面的另一条路
+
+棋谱停在有棋可走的任一手，点「从此处开变例」。棋桌保存同屏对局，变例另存一条可续走的练习线。要直接试用，打开「棋谱 → 导入 / 分享 → 示例：第六手收己子」。[可导入的变例文件](examples/variation.json)
+
+![第六手同骰 4，原谱吃敌 2 号，变例收己 3 号](evidence/branch.png)
+
+示例在第 5 手之后分岔。第 6 手的原谱走 C4 → B3 吃掉琥珀 2 号。变例让白瓷 5 号走 C5 → C4 收掉自己的 3 号，白瓷 5 号的可动机会从原谱的 2/6 变为 3/6。打开示例时第 7 手的骰 6 已经取出，可以直接落子。
+
+- 同手数沿用原谱的骰 1 至 6，包括原谱末尾已掷未走的骰。变例只剩一子时免掷。若原谱该手免掷或已无骰，变例需要用骰时才掷新骰。各手按双方交替的手数对齐。
+- 「同手对照」列出两种走法、收子及落子方各号行动机会的变化。手数菜单可回查以前的决定。「回看原谱」可核对完整原线。
+- 点击「导出 / 导入变例」可保存 JSON 或回放链接。接收方可继续落子。每份变例内含直接原谱、分岔手数、实走路线与待走骰面。重新分岔会明确提示是否替换本地练习线，可以事先导出多条路线。旧版普通棋谱仍可打开。
+
 ## 复核
 
-从此目录运行。前两项只需 Node.js 18 或更高版本。浏览器复验需要 Python 3、Python Playwright、Chromium 和本机临时端口；可用环境变量 `CHROMIUM` 指定可执行文件。测试会重新生成截图。
+从此目录运行。前三项只需 Node.js 18 或更高版本。浏览器复验需要 Python 3、Python Playwright、Chromium 和本机临时端口；可用环境变量 `CHROMIUM` 指定可执行文件。测试会重新生成截图。
 
 ```sh
 node tests/risk.mjs
 node tests/game.mjs
+node tests/variations.mjs
 python tests/browser.py
+python tests/variations_browser.py
 ```
 
+- [V1 独立评审与歧义复现](reviews/product.md)、[V2 修改前实测](evidence/v2-before.txt)与[明确的两种操作](evidence/intent.png)
+- [V3 骰源与分岔边界](evidence/v3-engine.txt)、[V2/V3 浏览器实测](evidence/v3-browser.txt)、[手机变例对照](evidence/branch-mobile.png)
 - [阶段、实验、参照和设计取舍](evidence/notes.md)
 - [378 个规则对照](evidence/v0.txt)、[两盘逐手及三道残局结果](evidence/v1-engine.txt)、[浏览器操作记录](evidence/v1-browser.txt)
 - [桌面](evidence/desktop.png)、[触屏](evidence/mobile.png)、[训练结果](evidence/study.png)、[终局回放](evidence/replay.png)
 
-原作 *EinStein würfelt nicht!* 的设计者为 Ingo Althöfer。本版的棋盘、等高线、棋子、骰面图、课程、示例棋谱及中文文字均为本项目制作。当前为本地双人标准规则版本。独立评审路径由批次协调者记录在 [project.json](project.json)。
+原作 *EinStein würfelt nicht!* 的设计者为 Ingo Althöfer。本版的棋盘、等高线、棋子、骰面图、课程、示例棋谱及中文文字均为本项目制作。当前为本地双人标准规则版本。当前收录的独立评审对应 V1。V2 与 V3 的作者复测记录列于上方。
