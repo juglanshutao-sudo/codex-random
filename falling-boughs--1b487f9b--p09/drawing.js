@@ -22,14 +22,13 @@ const TideDrawing=(()=>{
     }
     out+='</g><g transform="translate(77 68)"><circle r="20" fill="#e9d6b4"/><circle r="20" fill="url(#sun)" stroke="#b8794e" stroke-width=".65"/><path d="M-30 9h23m6 0h24m-40 5h17m5 0h26" stroke="'+paper+'" stroke-width="2"/></g>';
     out+='<g stroke="#626f60" fill="none" stroke-linecap="round" stroke-width="1.1"><path d="M114 82q4-2 8 2q2-5 7-4M132 67q3-1 6 2q1-4 5-4M105 94q3-1 5 1q1-3 4-3"/></g>';
-    out+='<g transform="translate(524 48)" stroke="#707b68" fill="none" stroke-width=".75"><circle r="14"/><path d="M0-20v40m-20-20h40M-9-9l18 18m-18 0L9-9"/><path d="m0-17 4 17-4-2-4 2z" fill="#586d60"/><text y="-24" text-anchor="middle" fill="#536556" stroke="none" font-size="8" font-family="monospace">N</text></g>';
     out+=line(rock,'fill="#d7d4b9" stroke="#71816e" stroke-width="1.45"');out+='<g clip-path="url(#cliff)" fill="none" stroke="#859079" stroke-width=".85">'+stratum.map(d=>line(d,'')).join('')+'</g>';
     out+='<g stroke="#75836f" fill="none" stroke-width=".8" opacity=".8">';
     for(let j=0;j<27;j++){
       const x=156+((j*71)%285),y=301+((j*11)%15);
       out+=line('M'+x+' '+y+'q3-1 6 0','');
     }
-    out+='</g><g font-family="monospace" font-size="7" letter-spacing="1.2" fill="#728171"><text x="18" y="336">L.W.M.</text><text x="561" y="336" text-anchor="end">TIDAL SECTION</text></g>';
+    out+='</g>';
     return out;
   }
   const backdrop=shore();
@@ -50,7 +49,7 @@ const TideDrawing=(()=>{
       if(e.side==='R')g+=line(d,'fill="none" stroke="#f0c7a6" stroke-width="2.4" stroke-dasharray="4 7" stroke-linecap="round"');
       g+='</g>';
       const can=interactive&&side===e.side,at='translate('+x+' '+y+')';
-      badges+='<g '+(can?'class="edge-hit" data-edge="'+e.i+'" tabindex="0" role="button" aria-label="预览 '+e.key+'" aria-pressed="'+active+'"':'')+'>'+ (can?line(d,'fill="none" stroke="transparent" stroke-width="25"'):'')+'<g transform="'+at+'" opacity="'+(falls?.5:1)+'"><rect x="-13" y="-8" width="26" height="16" rx="3" fill="'+(active?'#e6bd6a':paper)+'" stroke="'+color+'" stroke-width="1.1"/><text y="3.3" text-anchor="middle" font-weight="700" font-size="10.4" font-family="monospace" fill="'+color+'">'+e.key+'</text></g></g>';
+      badges+='<g '+(can?'class="edge-hit" data-edge="'+e.i+'" tabindex="0" role="button" aria-label="预览 '+e.key+'" aria-pressed="'+active+'"':'')+'>'+ (can?line(d,'fill="none" stroke="transparent" stroke-width="25"'):'')+'<g transform="'+at+'" opacity="'+(falls?.5:1)+'"><g class="edge-label"><rect x="-13" y="-8" width="26" height="16" rx="3" fill="'+(active?'#e6bd6a':paper)+'" stroke="'+color+'" stroke-width="1.1"/><text y="3.3" text-anchor="middle" font-weight="700" font-size="10.4" font-family="monospace" fill="'+color+'">'+e.key+'</text></g></g></g>';
     }
     for(const i of points){const [x,y]=pt(data,i); if(!data.roots.includes(i))joints+='<circle cx="'+x+'" cy="'+y+'" r="3.3" fill="'+paper+'" stroke="#485a4e" stroke-width="1.7"/>';}
     for(const i of data.roots){const [x,y]=pt(data,i);joints+='<g transform="translate('+x+' '+y+')"><path d="M-9 2l6-7h6l6 7z" fill="#344f46"/><path d="M-11 4h22m-18 3h14" stroke="#344f46" stroke-width="1.5"/></g>';}

@@ -44,7 +44,19 @@
       }
       scores.set(key,best); return best;
     }
-    return {data,edges,full,alive,legal,cut,solve};
+    // The first cut is the player's hypothesis. Every subsequent move is optimal.
+    function variation(mask,side,firstEdge) {
+      const states=[{mask,side}];
+      let i=firstEdge;
+      do {
+        const {next,fallen}=cut(mask,i,side);
+        mask=next;side=other(side);
+        states.push({mask,side,edge:i,fallen});
+        i=solve(mask,side).i;
+      } while(i!==null);
+      return {firstEdge,states,winner:other(side)};
+    }
+    return {data,edges,full,alive,legal,cut,solve,variation};
   }
   function other(s){ return s==='B'?'R':'B'; }
   function replay(b,first,ids) {

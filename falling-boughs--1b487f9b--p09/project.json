@@ -1,13 +1,20 @@
 {
   "title": "潮线最后一枝",
   "category": "B",
-  "core_mechanism": "在双色有根图上轮流剪去己色枝，从全部地脚重算可达边并同时脱落，穷尽有限局面求双方最优应手",
+  "core_mechanism": "在双色有根图上轮流剪去己色枝，从全部地脚重算可达边并同时脱落，穷尽有限局面求双方最优应手，可从同一待决局面对照两条合法收官线",
   "project_id": "20261202-1b487f9b-P09",
   "batch_id": "20261202-1b487f9b",
   "owner": "/root/p09",
-  "keywords": ["组合游戏","双色剪枝","地面可达","残局","同机双人","棋谱回放"],
-  "status": "V2_corrected",
-  "version": "V2",
+  "keywords": [
+    "组合游戏",
+    "双色剪枝",
+    "地面可达",
+    "残局",
+    "同机双人",
+    "棋谱回放"
+  ],
+  "status": "awaiting_independent_final_review",
+  "version": "V3",
   "run": "python3 -m http.server 3209 --bind 127.0.0.1",
   "demo": "index.html",
   "review": "reviews/"

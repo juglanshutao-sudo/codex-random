@@ -3,7 +3,7 @@
  const $=id=>document.getElementById(id);
  const names={B:'蓝方',R:'红方'},storageKey='tideline-game-v1';
  const boards=TideLevels.map(TideGame.board);
- let state,turns,selection=null,cursor=null,timer=null;
+ let state,turns,selection=null,cursor=null,timer=null,trial=null;
  const fresh=(level=0,mode='cpu',human='B',first='B')=>({format:'tide-record-1',level:boards[level].data.id,mode,human,first,moves:[]});
  function validate(record){
    if(!record||record.format!=='tide-record-1'||!['cpu','duo'].includes(record.mode)||!['B','R'].includes(record.human)||!['B','R'].includes(record.first))throw Error('对局设置无效');
@@ -15,7 +15,7 @@
  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{}};
  function install(next,persist=true){
    const nextTurns=validate(next);
-   clearTimeout(timer);timer=null;state=next;turns=nextTurns;cursor=null;selection=null;
+   clearTimeout(timer);timer=null;state=next;turns=nextTurns;cursor=null;selection=null;trial=null;
    if(persist)save();render();
  }
  function add(i){
@@ -44,25 +44,78 @@
    if(cursor!==null||(state.mode==='cpu'&&t.side!==state.human)||!b.legal(t.mask,t.side).some(e=>e.i===i))return;
    selection=i;render();
  }
+ function stepButtons(index,last,change){
+   const group=$('choices');group.replaceChildren();
+   for(const [label,delta,disabled] of [['上一手',-1,index===0],['下一手',1,index===last]]){
+     const btn=document.createElement('button');
+     btn.textContent=label;btn.disabled=disabled;btn.dataset.step=String(delta);
+     btn.onclick=()=>change(delta);group.append(btn);
+   }
+ }
+ function restoreStep(step) {
+   if(!step)return;
+   const same=$('choices').querySelector('[data-step="'+step+'"]:not(:disabled)');
+   (same||$('choices').querySelector('button:not(:disabled)')||$('action')).focus({preventScroll:true});
+ }
+ function startTrial(){
+   if(selection===null)return;
+   const b=board(),{mask,side}=turns.at(-1);
+   const chosen=b.variation(mask,side,selection);
+   const others=b.legal(mask,side).filter(e=>e.i!==selection);
+   // Prefer a counterexample producing a different winner, otherwise compare the best alternative.
+   const lines=others.map(e=>b.variation(mask,side,e.i));
+   const best=b.solve(mask,side).i;
+   const alternative=lines.find(l=>l.winner!==chosen.winner)||lines.find(l=>l.firstEdge===best)||lines[0];
+   trial={lines:alternative?[chosen,alternative]:[chosen],branch:0,index:1};
+   render();
+   $('choices').querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+ }
+ function renderTrial(focusedStep){
+   const b=board(),line=trial.lines[trial.branch],t=line.states[trial.index],last=line.states.length-1;
+   const {mask,side}=t, done=trial.index===last;
+   $('counts').innerHTML='<span>蓝 '+b.legal(mask,'B').length+'</span><span>红 '+b.legal(mask,'R').length+'</span>';
+   $('diagram').innerHTML=TideDrawing.plate(b,mask,side,null,[],false);
+   $('turn-no').textContent='推演 '+trial.index+' / '+last+' 手';
+   $('player-mark').className=(done?line.winner:side)==='R'?'redmark':'';
+   $('turn').textContent=done?'推演终局 · '+names[line.winner]+'胜':'试走收官';
+   $('turn-help').textContent='从当前局面试剪。首手之后，双方都走精确应手。';
+   stepButtons(trial.index,last,delta=>{trial.index+=delta;render();});
+   $('forecast-title').textContent=trial.index===0?'落剪前':('第 '+trial.index+' 手 · '+b.edges[t.edge].key);
+   $('forecast-body').textContent=trial.index===0?(trial.lines.length>1?'两条路线从这个相同局面出发。':'当前局面只有这一种落剪。'):eventText(t)+(done?names[side]+'已经无枝可走。':'轮到'+names[side]+'。');
+   $('explore').hidden=true;$('branches').hidden=false;$('branches').replaceChildren();
+   trial.lines.forEach((v,j)=>{
+     const btn=document.createElement('button');btn.dataset.branch=String(j);
+     btn.setAttribute('aria-pressed',String(trial.branch===j));
+     btn.textContent=(j===0?'原选 ':'对照 ')+b.edges[v.firstEdge].key+' · '+names[v.winner]+'胜 / '+(v.states.length-1)+' 手';
+     btn.onclick=()=>{trial.branch=j;trial.index=1;render();$('branches').children[j].focus({preventScroll:true});};
+     $('branches').append(btn);
+   });
+   $('action').disabled=false;$('action').textContent='结束推演，返回落剪';
+   $('action').onclick=()=>{trial=null;render();$('explore').focus({preventScroll:true});};
+   document.querySelector('.cmd-foot').hidden=true;
+   restoreStep(focusedStep);
+ }
+ $('explore').onclick=startTrial;
  function render(){
    const focusedStep=document.activeElement?.dataset.step;
    clearTimeout(timer);timer=null;
+   if(trial){renderTrial(focusedStep);return;}
+   $('branches').hidden=true;document.querySelector('.cmd-foot').hidden=false;
    const b=board(),d=b.data,n=boards.indexOf(b),index=cursor??turns.length-1,current=turns[index],{mask,side}=current;
    const legal=b.legal(mask,side),over=!legal.length,computer=state.mode==='cpu'&&side!==state.human&&!over,replay=cursor!==null;
    const preview=selection!==null&&!replay?b.cut(mask,selection,side):null;
    $('level-no').textContent='礁盘 '+String(n+1).padStart(2,'0')+' / 05';
    $('level-name').textContent=d.name+' · '+d.theme;
+   $('level-note').textContent=d.note;
    $('counts').innerHTML='<span>蓝 '+b.legal(mask,'B').length+'</span><span>红 '+b.legal(mask,'R').length+'</span>';
    $('diagram').innerHTML=TideDrawing.plate(b,mask,side,selection,preview?.fallen||[],!replay&&!computer&&!over);
    $('turn-no').textContent=(replay?'复盘 ':over?'已结束 · ':'第 ')+(replay?index+' / '+(turns.length-1):over?index+' 手':(index+1)+' 手');
    $('player-mark').className=(over?TideGame.other(side):side)==='R'?'redmark':'';
    $('turn').textContent=replay?'棋谱回放':over?names[TideGame.other(side)]+'胜出':names[side]+'落剪';
-   $('turn-help').textContent=replay?'按手数前后查看棋盘与掉枝。':over?names[side]+'已无接地的己方枝。':computer?'电脑正在选择应手。':(state.mode==='cpu'?'你执'+names[side][0]+'，电脑执'+names[TideGame.other(side)][0]+'。':'同机双人。')+'点选棋枝或枝号预览。';
+   $('turn-help').textContent=replay?(index===0?'当前是开局。按「下一手」查看落剪。':'棋盘显示第 '+index+' 手落剪后的余枝。'):over?names[side]+'已无接地的己方枝。':computer?'电脑正在选择应手。':(state.mode==='cpu'?'你执'+names[side][0]+'，电脑执'+names[TideGame.other(side)][0]+'。':'同机双人。')+'点选棋枝或枝号预览。';
    $('choices').innerHTML='';
    if(replay){
-     for(const [label,delta,disabled] of [['上一手',-1,index===0],['下一手',1,index===turns.length-1]]){
-       const btn=document.createElement('button');btn.textContent=label;btn.disabled=disabled;btn.dataset.step=String(delta);btn.onclick=()=>{cursor+=delta;render()};$('choices').append(btn);
-     }
+     stepButtons(index,turns.length-1,delta=>{cursor+=delta;render();});
    }else if(!over&&!computer){
      for(const e of legal){const btn=document.createElement('button');btn.textContent=e.key;btn.dataset.choice=e.i;btn.setAttribute('aria-label','选择 '+e.key);btn.setAttribute('aria-pressed',String(e.i===selection));$('choices').append(btn);}
    }
@@ -73,10 +126,8 @@
    const act=$('action');act.disabled=!replay&&!over&&(selection===null||computer);
    act.textContent=replay?'返回当前对局':over?'重玩本关':selection===null?'选枝后落剪':'确认剪下 '+b.edges[selection].key;
    act.onclick=()=>{if(replay){cursor=null;render();}else if(over){reopen();}else if(selection!==null){add(selection);}};
-   if(replay&&focusedStep){
-     const same=$('choices').querySelector('[data-step="'+focusedStep+'"]:not(:disabled)');
-     (same||$('choices').querySelector('button:not(:disabled)')||$('action')).focus({preventScroll:true});
-   }
+   if(replay)restoreStep(focusedStep);
+   $('explore').hidden=!preview;
    $('undo').textContent=state.mode==='cpu'?'撤销我的落剪':'撤销上一手';
    $('undo').disabled=undoIndex()===null;
    $('book').textContent='对局棋谱'+(state.moves.length?' · '+state.moves.length:'');
