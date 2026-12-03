@@ -45,6 +45,12 @@ const Draft = (() => {
   }
   const groupText = row => groups(row).map(g=>'卡 '+g.first+(g.first===g.last?'':'–'+g.last)+' '+g.turn).join('　');
   const esc = text => String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  return {sample,validate,groups,groupText,convention,esc};
+  function bookmark(value) {
+    if(!value||value.format!=='four-hole-progress/1')throw Error('无法识别织造进度');
+    const project=validate(value.project);
+    if(!Number.isSafeInteger(value.done)||value.done<0||value.done>999*project.picks.length)throw Error('已织梭数超出 999 轮范围');
+    return {format:'four-hole-progress/1',project,done:value.done};
+  }
+  return {sample,validate,bookmark,groups,groupText,convention,esc};
 })();
 if (typeof module!=='undefined') module.exports=Draft;

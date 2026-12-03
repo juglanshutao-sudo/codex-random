@@ -26,6 +26,17 @@ const LOOM = (() => {
     }
     return {rows, peaks, end: state};
   }
-  return {step, simulate, labels};
+  // Compute the next physical pick after whole repeats, without materializing
+  // previous rows. Whole repeats shift twist and hole phase by opposite signs.
+  function atPick(project,done) {
+    const m=project.picks.length;
+    if(!Number.isSafeInteger(done)||done<0||done>=999*m) throw Error('进度超出 999 轮范围');
+    const rounds=Math.floor(done/m),index=done%m;
+    const net=project.cards.map((_,i)=>project.picks.reduce((sum,row)=>sum+(row[i]==='F'?1:-1),0));
+    let states=project.cards.map((card,i)=>({twist:rounds*net[i],phase:wrap(card.start-rounds*net[i]),turn:rounds?project.picks.at(-1)[i]:undefined}));
+    for(let j=0;j<=index;j++)states=states.map((state,i)=>step(project.cards[i],state,project.picks[j][i]));
+    return {round:rounds+1,pick:index+1,states};
+  }
+  return {step, simulate, labels,atPick};
 })();
 if (typeof module !== 'undefined') module.exports = LOOM;

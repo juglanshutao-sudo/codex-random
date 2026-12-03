@@ -87,6 +87,34 @@ function modal(title,html) {
 function settings() {
   modal('工程设置','<form id="settingsform"><div class="fields"><label>织样名称<input id="pname" value="'+esc(project.name)+'" maxlength="60" required></label><label>卡片数（1–40）<input id="count" type="number" min="1" max="40" step="1" value="'+project.cards.length+'" required></label><label>每轮梭数（1–128）<input id="length" type="number" min="1" max="128" step="1" value="'+project.picks.length+'" required></label></div><p class="hint">新增卡沿用最右卡的穿法和转序，新增梭沿用末梭；缩短时裁去尾部。</p><button class="primary">应用设置</button></form>');
 }
+let done=0;
+const progressKey=key+'-work';
+function persistWork() {
+  const record={format:'four-hole-progress/1',project,done};
+  try{localStorage.setItem(progressKey,JSON.stringify(record));}
+  catch{note('浏览器无法保留进度，可下载进度文件。');}
+  return record;
+}
+function workBody(){
+  const limit=project.picks.length*999;
+  const info=done<limit?LOOM.atPick(project,done):null;
+  const text=info?'<p class="work-round">第 '+info.round+' 轮 · 第 '+num(info.pick)+' 梭</p><h3>'+groupText(project.picks[info.pick-1])+'</h3><p>按上方转卡后，过纬一次，再记为已织。</p>':'<h3>999 轮已全部完成</h3>';
+  const detail=info?'<details><summary>本梭转后 · 各卡表孔与净转数</summary><ol>'+info.states.map(s=>'<li>表孔 '+s.hole+' · '+esc(project.palette[s.color].name)+' · 净转 '+signed(s.twist)+(s.reverse?' · 换向':'')+'</li>').join('')+'</ol></details>':'';
+  return '<div class="work-reader"><p>'+esc(project.name)+' · 已织 <b id="done">'+done+'</b> 梭</p>'+text+'<div class="modebuttons"><button class="primary" id="nextwork" '+(info?'':'disabled')+'>记为已织，下一梭</button><button id="prevwork" '+(done?'':'disabled')+'>退回一梭</button></div>'+detail+'<button id="bookmark">下载工程与进度</button><p class="hint">下次从同一工程打开织机跟谱可续织。换设备时从“打开工程”读回进度文件。</p></div>';
+}
+function openWork(){
+  done=0;
+  try{
+    const record=Draft.bookmark(JSON.parse(localStorage.getItem(progressKey)));
+    if(JSON.stringify(record.project)===JSON.stringify(project))done=record.done;
+  }catch{}
+  modal('织机跟谱',workBody());
+}
+function advanceWork(delta){
+  done=Math.max(0,Math.min(999*project.picks.length,done+delta));
+  persistWork();byId('dialog-content').innerHTML=workBody();
+  (byId(delta>0?'nextwork':'prevwork').disabled?byId(delta>0?'prevwork':'nextwork'):byId(delta>0?'nextwork':'prevwork')).focus();
+}
 function paletteDialog() {
   modal('编辑线色','<form id="colorsform"><div class="fields">'+project.palette.map((y,i)=>'<label class="swatch-row"><input aria-label="色线 '+(i+1)+' 色值" type="color" value="'+y.hex+'"><input aria-label="色线 '+(i+1)+' 名称" type="text" maxlength="20" value="'+esc(y.name)+'" required></label>').join('')+'</div><button class="primary">应用线色</button></form>');
 }
@@ -132,6 +160,10 @@ document.addEventListener('click',e=>{
     note('已更新第 '+(pick+1)+' 梭，卡 '+(from+1)+' 至 '+(to+1)+' 转 '+way);return;
   }
   switch(b.id){
+    case 'weave':openWork();break;
+    case 'nextwork':advanceWork(1);break;
+    case 'prevwork':advanceWork(-1);break;
+    case 'bookmark':download(JSON.stringify(persistWork(),null,2),'.progress.json','application/json');break;
     case 'settings':settings();break;
     case 'palette':paletteDialog();break;
     case 'fliprep':rep=1-rep;draw();break;
@@ -150,7 +182,10 @@ document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.id==='file') {
     const f=t.files[0];t.value='';if(!f)return;
-    try{if(f.size>1024*1024)throw Error('文件超过 1 MiB'); const p=Draft.validate(JSON.parse(await f.text()));project=p;groupFrom=1;groupTo=null;card=0;pick=0;rep=0;note('已打开 '+p.name);saveLocal();draw();}
+    try{if(f.size>1024*1024)throw Error('文件超过 1 MiB'); const raw=JSON.parse(await f.text());
+      const saved=raw?.format==='four-hole-progress/1'?Draft.bookmark(raw):null;
+      const p=saved?saved.project:Draft.validate(raw);project=p;
+      if(saved){done=saved.done;persistWork();}groupFrom=1;groupTo=null;card=0;pick=0;rep=0;note('已打开 '+p.name);saveLocal();draw();if(saved)openWork();}
     catch(err){note('打开失败：'+err.message);}
   }else if(t.id==='cardno'){card=Number(t.value);draw();}
   else if(t.id==='pickno'){pick=Number(t.value);draw();}

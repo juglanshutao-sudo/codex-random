@@ -5,3 +5,5 @@
 @media(max-width:370px){.brand b{font-size:15px}.mast{padding:8px}.folio{letter-spacing:0}.thread-key{gap:5px}}
 
 #rowguide{position:absolute;left:50%;transform:translateX(-50%);width:var(--band);border-block:1px dashed white;box-shadow:inset 0 1px #563a38,inset 0 -1px #563a38;pointer-events:none}
+
+.modebuttons{display:flex;gap:8px;flex-wrap:wrap}.work-reader{padding:14px 0 0;max-width:34em;line-height:1.6}.work-reader h3{font-size:24px;margin:4px 0 10px}.work-round{font-weight:bold;color:#883f31}.work-reader .modebuttons{margin:14px 0}.work-reader details{margin:12px 0}.work-reader li{font:14px/1.6 system-ui}.work-reader ol{columns:2}.work-reader #bookmark{margin-top:6px}

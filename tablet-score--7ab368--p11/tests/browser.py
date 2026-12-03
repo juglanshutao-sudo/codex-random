@@ -73,6 +73,28 @@ def run(browser, url, width, capture):
         page.locator('[data-pack="F"]').click()
         with page.expect_download() as dl: page.locator("#save").click()
         assert json.loads(Path(dl.value.path()).read_text())["picks"][4]=="FFFBFF"
+        page.locator("#weave").click()
+        assert page.locator("#done").inner_text()=="0"
+        for _ in range(6):
+            page.locator("#nextwork").click()
+        assert "第 2 轮 · 第 02 梭" in page.locator(".work-round").inner_text()
+        page.locator("#prevwork").click()
+        with page.expect_download() as dl: page.locator("#bookmark").click()
+        checkpoint=Path(tmp)/"checkpoint.json";dl.value.save_as(checkpoint)
+        assert json.loads(checkpoint.read_text())["done"]==5
+        if capture:
+            page.screenshot(path=ROOT/"evidence"/("mobile-v3-weave.png" if width<400 else "desktop-v3-weave.png"))
+        page.reload();page.locator("#weave").click()
+        assert page.locator("#done").inner_text()=="5"
+        page.locator("#close").click()
+        page.locator("#file").set_input_files(checkpoint)
+        page.locator("#done").wait_for()
+        assert "第 2 轮 · 第 01 梭" in page.locator(".work-round").inner_text()
+        page.locator("#close").click()
+        invalid=json.loads(checkpoint.read_text());invalid['done']=-1
+        page.locator("#file").set_input_files({"name":"invalid.json","mimeType":"application/json","buffer":json.dumps(invalid).encode()})
+        page.wait_for_function("document.querySelector('#status').textContent.includes('打开失败')")
+        page.locator("#weave").click();assert page.locator("#done").inner_text()=="5"
     assert not errs,errs
     page.close()
     return {"width":width,"savedCards":len(fields["cards"]),"firstRow":fields["picks"][0],"errors":errs}

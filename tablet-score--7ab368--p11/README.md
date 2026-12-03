@@ -21,3 +21,7 @@
 | [Tablet Weaving Draft Designer 作者教程](https://www.tabletweavingintheoryandpractice.co.uk/2021/02/getting-most-from-tablet-weaving-draft.html) | 阅读逐孔转角、经线穿向、草图格式和工作流；与自生成实操作业单逐行对照 |
 
 程序、图形、示例及合成素材为本批原创，随附 [MIT 许可](LICENSE)。参考链接为原作者的资料。
+
+## 在织机旁续织
+
+打开“织机跟谱”，按大字工作单完成这一梭，再按“记为已织”。可退回一梭纠正记录，展开明细可核对各卡表孔、换向及已累积的四分之一转。跨越整轮后孔位及捻转连续。相同工程在本地刷新后可接着做。要更换设备，请下载含工程和进度的 JSON，另一台设备从“打开工程”读入。上限为 999 轮。改变设计后开启新的跟谱进度。[手机跟谱画面](evidence/mobile-v3-weave.png)。
