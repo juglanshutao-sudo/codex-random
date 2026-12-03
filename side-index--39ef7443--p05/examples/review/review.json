@@ -1,0 +1,154 @@
+{
+  "schema": "side-index.review/1",
+  "access_id": "河埠访谈 · 双盒示例",
+  "inputs": {
+    "manifest_sha256": "40f41a3bb9169ba5e1094a9a6500c97cd16fcd9b864e2199a1b68f1776a4c33e",
+    "index_sha256": "0ac9001d527aa16ab91949dd3645c34bab25d338731c974349dc2a8859510668"
+  },
+  "status": "review",
+  "sides": [
+    {
+      "id": "1A",
+      "duration": "00:09:00",
+      "start": "00:00:00",
+      "source": "转录日志 T1-A，第 1 页；1A.wav"
+    },
+    {
+      "id": "1B",
+      "duration": "00:07:00",
+      "start": "00:09:00",
+      "source": "转录日志 T1-B，第 1 页；1B.wav"
+    },
+    {
+      "id": "2A",
+      "duration": "00:10:00",
+      "start": "00:16:00",
+      "source": "转录日志 T2-A，第 2 页；2A.wav"
+    },
+    {
+      "id": "2B",
+      "duration": "00:06:00",
+      "start": "00:26:00",
+      "source": "转录日志 T2-B，第 2 页；2B.wav"
+    }
+  ],
+  "input_entries": 7,
+  "resolved": 5,
+  "ambiguous": 2,
+  "conflict": null,
+  "entries": [
+    {
+      "id": "R01",
+      "local": "00:03:00",
+      "anchor": "1A",
+      "title": "渡船的名字",
+      "synopsis": "船身木牌的写法",
+      "source": "索引卡 1 正面第 1 行",
+      "status": "resolved",
+      "candidates": [
+        {
+          "side": "1A",
+          "access": "00:03:00"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "local": "00:08:00",
+      "anchor": null,
+      "title": "第一班渡船",
+      "synopsis": "晨间乘客与货物",
+      "source": "索引卡 1 正面第 2 行",
+      "status": "resolved",
+      "candidates": [
+        {
+          "side": "1A",
+          "access": "00:08:00"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "local": "00:02:00",
+      "anchor": null,
+      "title": "码头的钟声",
+      "synopsis": "靠岸的信号",
+      "source": "索引卡 1 背面第 1 行",
+      "status": "resolved",
+      "candidates": [
+        {
+          "side": "1B",
+          "access": "00:11:00"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "local": "00:03:00",
+      "anchor": "1B",
+      "title": "摆渡收费",
+      "synopsis": "票价记在船工簿上",
+      "source": "索引卡 1 背面第 2 行",
+      "status": "resolved",
+      "candidates": [
+        {
+          "side": "1B",
+          "access": "00:12:00"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "local": "00:01:00",
+      "anchor": null,
+      "title": "河水涨落",
+      "synopsis": "水尺由谁读数",
+      "source": "索引卡 2 第 1 行",
+      "status": "ambiguous",
+      "candidates": [
+        {
+          "side": "2A",
+          "access": "00:17:00"
+        },
+        {
+          "side": "2B",
+          "access": "00:27:00"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "local": "00:04:00",
+      "anchor": null,
+      "title": "汛期停航",
+      "synopsis": "轮船渡口的通知办法",
+      "source": "索引卡 2 第 2 行",
+      "status": "ambiguous",
+      "candidates": [
+        {
+          "side": "2A",
+          "access": "00:20:00"
+        },
+        {
+          "side": "2B",
+          "access": "00:30:00"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "local": "00:05:00",
+      "anchor": "2B",
+      "title": "最后一趟渡船",
+      "synopsis": "谈停航那天的岸上情形",
+      "source": "索引卡 2 第 3 行",
+      "status": "resolved",
+      "candidates": [
+        {
+          "side": "2B",
+          "access": "00:31:00"
+        }
+      ]
+    }
+  ]
+}

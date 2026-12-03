@@ -343,7 +343,7 @@
 - [烛影小剧场](../../wick-press--4326--p16/) · 已完成 · 已整合验证。Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放 · Mastermind、重复色、最坏分支、回放 [体验](../../wick-press--4326--p16/evidence/desktop.png) [审查](../../wick-press--4326--p16/../_lab/batches/20261201-43268cd3/reviews/P16-final.md)
 - [会晃的夜宵](../../wobblewaiter--aab35e--p14/) · V3 独立复验通过。乐手只在休止时接盘。侍者要在另一只盘子将倾时作决定，再从同一拍接手重演。 · 回合游戏、转盘平衡、节拍窗口、分岔回演 [体验](../../wobblewaiter--aab35e--p14/artifacts/comparison.png) [审查](../../wobblewaiter--aab35e--p14/docs/delivery.md)
 
-## 实用独立软件（443）
+## 实用独立软件（444）
 
 - [双坐标体素尺](../../affine-crosscheck--1b487f9b--p05/) · 研发与独立复验通过。从四元数、体素尺度与 qfac 重建 qform，对比 sform 的基向量、手性和八角点距离，区分未知坐标系 · NIfTI-1、qform、sform、四元数、影像归档 [体验](../../affine-crosscheck--1b487f9b--p05/evidence/V3-demo.txt) [审查](../../affine-crosscheck--1b487f9b--p05/reviews/README.md)
 - [音色循环账 · aiff-loopledger](../../aiff-loopledger--fen--p06/) · 已完成。按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置 [体验](../../aiff-loopledger--fen--p06/samples/release.wav) [审查](../../aiff-loopledger--fen--p06/../_lab/batches/20261201-fen-781d/reviews/P06-final.md)
@@ -696,6 +696,7 @@
 - [Sheet Provenance](../../sheet-provenance--33f78d6c--p06/) · 已交付。用逐行来源标识连接统一表与各源的结构描述 · 需求、C、sheet-provenance [体验](../../sheet-provenance--33f78d6c--p06/examples/palmer/observations.zip) [审查](../../sheet-provenance--33f78d6c--p06/reviews/README.md)
 - [Shelf Return](../../shelf-return--fd6--p08/) · 独立复验通过。Exact LC filing keys and longest nondecreasing shelf anchors with a barcode-addressed minimum-relocation witness [体验](../../shelf-return--fd6--p08/evidence/rescan-transcript.txt) [审查](../../shelf-return--fd6--p08/REVIEW.md)
 - [浅滩双栅](../../shoal-pair--55ca86--p07/) · 已完成。配对读取BAG高程与不确定度及填充值，按连通片输出缺值与异常证据 [体验](../../shoal-pair--55ca86--p07/demo/v3/fixed-runs/regions.csv) [审查](../../shoal-pair--55ca86--p07/../_lab/batches/20261202-55ca865826/reviews/P07/)
+- [磁带换面索引](../../side-index--39ef7443--p05/) · 已通过独立终审。通过前后向动态规划只保留能构成整段索引的面号分配；对歧义给出不同完整路径见证，对唯一位置投影母带时码 · side-index、磁带换面索引 [体验](../../side-index--39ef7443--p05/examples/review/resolved.csv) [审查](../../side-index--39ef7443--p05/docs/reviews/practical-final.md)
 - [目镜漂移标定簿 · Sidereal Crossing](../../sidereal-crossing--1369b9aa2b--p07/) · 已完成。关跟踪恒星过场计时按赤纬校正，逐光路出具可追溯真视场标定卡 · 天文观测、目镜、真视场、漂移法 [体验](../../sidereal-crossing--1369b9aa2b--p07/evidence/v3/published-scenario.txt) [审查](../../sidereal-crossing--1369b9aa2b--p07/../_lab/batches/20261202-1369b9aa2b/reviews/P07/README.md)
 - [Sieve Passport](../../sieve-passport--a93e6c--p07/) · 已验收。累计通过率及对数粒径内插，量程外分位删失 · sieve、passport [体验](../../sieve-passport--a93e6c--p07/index.html) [审查](../../sieve-passport--a93e6c--p07/docs/reviews/README.md)
 - [Sky Sentence](../../sky-sentence--b19e--p08/) · 已完成。按 talker/signal、序号及时间分组重组多句观测 [体验](../../sky-sentence--b19e--p08/evidence/v1-trimble.jsonl) [审查](../../sky-sentence--b19e--p08/reviews/README.md)

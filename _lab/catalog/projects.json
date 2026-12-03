@@ -25698,6 +25698,25 @@
     "path": "shuttle-score"
   },
   {
+    "title": "磁带换面索引",
+    "summary": "通过前后向动态规划只保留能构成整段索引的面号分配；对歧义给出不同完整路径见证，对唯一位置投影母带时码",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "side-index--39ef7443--p05/project.json",
+    "source_sha256": "cfbd0367a6538630b44ff06e2a7ef65314c6b2f5289fa12e7e86b161c29a8343",
+    "project_id": "20261202-39ef7443-P05",
+    "version": "V3",
+    "review": "docs/reviews/practical-final.md",
+    "demo": "examples/review/resolved.csv",
+    "run": "python3 side_index.py check examples/river.json examples/river.csv",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "side-index",
+      "磁带换面索引"
+    ],
+    "path": "side-index--39ef7443--p05"
+  },
+  {
     "title": "包络线何时偏离原调制波",
     "summary": "并列计算 FFT 包络、带符号谱线和已知频率拟合，测量载波交界附近的有限窗误差。",
     "category": "F",

@@ -1,0 +1,101 @@
+{
+  "schema": "side-index.review/1",
+  "access_id": "河埠访谈 · 双盒示例",
+  "inputs": {
+    "manifest_sha256": "40f41a3bb9169ba5e1094a9a6500c97cd16fcd9b864e2199a1b68f1776a4c33e",
+    "index_sha256": "72649d061c33c8e182b33f450bc4f29a09b39ac24cb19832666c3db1304d1dc5"
+  },
+  "status": "contradiction",
+  "sides": [
+    {
+      "id": "1A",
+      "duration": "00:09:00",
+      "start": "00:00:00",
+      "source": "转录日志 T1-A，第 1 页；1A.wav"
+    },
+    {
+      "id": "1B",
+      "duration": "00:07:00",
+      "start": "00:09:00",
+      "source": "转录日志 T1-B，第 1 页；1B.wav"
+    },
+    {
+      "id": "2A",
+      "duration": "00:10:00",
+      "start": "00:16:00",
+      "source": "转录日志 T2-A，第 2 页；2A.wav"
+    },
+    {
+      "id": "2B",
+      "duration": "00:06:00",
+      "start": "00:26:00",
+      "source": "转录日志 T2-B，第 2 页；2B.wav"
+    }
+  ],
+  "input_entries": 7,
+  "resolved": 0,
+  "ambiguous": null,
+  "conflict": {
+    "entry": "R06",
+    "source": "索引卡 2 第 2 行",
+    "local": "00:04:00",
+    "anchor": "1A",
+    "previous_entry": "R05",
+    "previous_reachable_sides": [
+      "2A",
+      "2B"
+    ],
+    "side_checks": [
+      {
+        "side": "1A",
+        "reasons": [
+          "side_order_or_clock_reset"
+        ]
+      },
+      {
+        "side": "1B",
+        "reasons": [
+          "different_anchor",
+          "side_order_or_clock_reset"
+        ]
+      },
+      {
+        "side": "2A",
+        "reasons": [
+          "different_anchor"
+        ]
+      },
+      {
+        "side": "2B",
+        "reasons": [
+          "different_anchor"
+        ]
+      }
+    ],
+    "intervals": {
+      "first_failed_prefix_count": 6,
+      "first_prefix_core": {
+        "from_id": "R04",
+        "to_id": "R06",
+        "card_count": 3,
+        "from_source": "索引卡 1 背面第 2 行",
+        "to_source": "索引卡 2 第 2 行",
+        "from_row": 4,
+        "to_row": 6
+      },
+      "minimum_card_count": 3,
+      "shortest_windows": [
+        {
+          "from_id": "R04",
+          "to_id": "R06",
+          "card_count": 3,
+          "from_source": "索引卡 1 背面第 2 行",
+          "to_source": "索引卡 2 第 2 行",
+          "from_row": 4,
+          "to_row": 6
+        }
+      ]
+    }
+  },
+  "entries": []
+}
