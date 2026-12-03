@@ -1,0 +1,54 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P08",
+  "slot": "P08",
+  "writer": "/root/p08",
+  "path": "ssd-batchwater--aab35e--p08",
+  "category": "C",
+  "selection": {
+    "slug": "ssd-batchwater",
+    "name": "骨料仓的逐盘水量回算",
+    "goal": "混凝土拌和站计量人员按投料时刻还原各仓适用含水检测，核对湿骨料应称量和另加水量。",
+    "operation": "导入 SSD 配方和带时刻的烘干基含水样，按盘匹配只在当时可用的样本，核对干固体与有效水，导出每仓秤量和用水依据。",
+    "mechanism": "按仓和投料时刻作历史样本匹配，用饱和面干质量及吸水率还原烘干固体量，再以实测总含水率推算湿秤量。每仓自由水从设计用水中扣除，核查干固体与有效水两条守恒式。",
+    "input_output": "配方、逐仓吸水率、带生效时刻的含水样、盘次 → 湿料秤量、加水量、所用样本、未覆盖/冲突样本诊断及双守恒残差",
+    "hard": [
+      "按仓、时间、生效条件关联样本，拒绝同刻冲突。",
+      "吸水差导致自由水可为负，双守恒需在显示舍入之前验证。"
+    ],
+    "uncertainty": "须明确烘干基分母和设计水口径；样龄策略属配置。负加水应显示无法按当前方案计量。合成夹具、机构示例与真实生产签发分别报告。",
+    "validation": "SSD砂505kg/吸水1%、石1020kg/2%、水180kg。08:00砂4%、10:30砂6%、07:45石0.5%、11:00石3%。10:00砂/石/补水520/1005/180kg；10:30为530/1005/170kg；每盘总量1705kg。同刻生效，未来样本不可用。",
+    "evidence": [
+      "ACI E1-16 §3.3.5.2, §3.3.6",
+      "https://www.concrete.org/Portals/0/Files/PDF/E1-16v3.pdf#page=16",
+      "公开的湿砂、湿石、补水算例及按烘干基和 SSD 基分别计算的依据。"
+    ],
+    "references": [
+      [
+        "ACI E1-16 §3.3.5.2, §3.3.6",
+        "https://www.concrete.org/Portals/0/Files/PDF/E1-16v3.pdf#page=16",
+        "公开的湿砂、湿石、补水算例及按烘干基和 SSD 基分别计算的依据。"
+      ],
+      [
+        "WSDOT FOP AASHTO T255",
+        "https://www.wsdot.wa.gov/publications/manuals/fulltext/M46-01/t255.pdf#page=6",
+        "湿减干除以最终干重，料盘去皮并干至恒重。"
+      ],
+      [
+        "National Precast Concrete Association",
+        "https://precast.org/blog/aggregate-moisture-content-testing/",
+        "料堆深度及天气会改变水分，投料前需取代表样并调整。"
+      ],
+      [
+        "Iowa DOT IM527",
+        "https://ia.iowadot.gov/erl/archiveoct2023/IM/content/527.htm",
+        "有分项含水校正与逐车配料时间、分项水量的票据字段。"
+      ]
+    ],
+    "conditions": "须明确烘干基分母和设计水口径；样龄策略属配置。负加水应显示无法按当前方案计量。合成夹具、机构示例与真实生产签发分别报告。",
+    "value": "混凝土拌和站计量人员按投料时刻还原各仓适用含水检测，核对湿骨料应称量和另加水量。",
+    "read_at": "2026-12-03",
+    "first_hand_scope": "公开工作流、方法与机构算例。合成验收夹具已在 V8 检验。"
+  },
+  "distinct_from_related_projects": "Cone Density 从现场湿料换算灌砂法干密度，Flow Cup 求土工液塑限。本项还原拌和现场每仓每盘的配方称量和有效水。"
+}

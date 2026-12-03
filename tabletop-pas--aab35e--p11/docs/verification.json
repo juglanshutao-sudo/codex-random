@@ -1,0 +1,51 @@
+{
+  "environment": "JavaScript V8 isolate",
+  "v0": {
+    "samples": 101,
+    "pivotError_cm": 8.881784197001252e-16
+  },
+  "v1": {
+    "sections": 6,
+    "events": 46,
+    "frames": 9217,
+    "stageSeconds": 120,
+    "studySeconds": 160,
+    "handoffs": 6,
+    "minimumOverlapBeats": 0.5,
+    "pivotErrorCm": 1.7763568394002505e-15,
+    "maximumReachCm": 11.98,
+    "maximumSpeedCmPerSecond": 5.712,
+    "rows": {
+      "duet": 46,
+      "hand-a": 46,
+      "hand-b": 46
+    },
+    "ticks": 98,
+    "audio": {
+      "stage": {
+        "bytes": 1920044,
+        "seconds": 120,
+        "nonzeroPCM": 53014
+      },
+      "study": {
+        "bytes": 2560044,
+        "seconds": 160,
+        "nonzeroPCM": 53014
+      }
+    }
+  },
+  "logicalDOM": [
+    "opening",
+    "1 second = .8 beats",
+    "slow",
+    "section four overlap",
+    "turn",
+    "previous",
+    "loop",
+    "end",
+    "replay",
+    "download action"
+  ],
+  "actualBrowserAtAuthorHandoff": "pending runner",
+  "humanPerformance": "not performed"
+}

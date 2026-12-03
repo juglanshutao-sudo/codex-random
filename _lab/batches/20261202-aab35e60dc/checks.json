@@ -1,4 +1,47 @@
 {
-  "description": "Check the public standard Linux test runner before running submitted project programs.",
-  "tasks": []
+  "revision": 2,
+  "tasks": [
+    {
+      "directory": "bcf-rounds--aab35e--p05",
+      "commands": [
+        [
+          "python3",
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "directory": "tabletop-pas--aab35e--p11",
+      "commands": [
+        [
+          "node",
+          "scripts/verify.cjs"
+        ],
+        [
+          "node",
+          "scripts/browser-check.cjs",
+          "evidence/ci"
+        ]
+      ],
+      "capture": [
+        "evidence/ci/desktop.png",
+        "evidence/ci/mobile.png",
+        "evidence/ci/overlap.png"
+      ]
+    },
+    {
+      "directory": "spoolshift--aab35e--p16",
+      "commands": [
+        [
+          "node",
+          "test.js"
+        ],
+        [
+          "node",
+          "cli.js",
+          "--demo"
+        ]
+      ]
+    }
+  ]
 }

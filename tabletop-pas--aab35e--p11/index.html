@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#29372e"><title>交班 · 一支铅笔的双手桌舞</title><link rel="stylesheet" href="style.css"><script defer src="score.js"></script><script defer src="sound.js"></script><script defer src="stage.js"></script></head>
+<body>
+<header class="mast"><div><p class="eyebrow">双人桌面舞谱　／　演出与排练</p><h1>交<span>班</span></h1></div><div class="credits"><b>一支铅笔，两只手。</b><p>六段 · 九十六拍 · 二分钟</p><a href="#paper">桌垫与纸谱 ↘</a></div></header>
+<main>
+<section class="studio" aria-label="俯视排练台">
+<div class="draw-column"><div class="stagebar"><b>桌面俯视</b><span id="contact"></span></div>
+<svg id="table" viewBox="0 0 240 150" role="img" aria-label="铅笔与两只手的俯视动作"><defs><clipPath id="edge"><rect width="240" height="150"/></clipPath><g id="handshape"><path d="M-40 54 L-37 39 Q-34 35 -29 30 Q-24 26 -22 20 L-18 12 Q-16 9 -14 11 Q-13 12 -14 15 L-16 21 L-11 11 Q-9 8 -7 10 Q-6 11 -7 14 L-10 21 L-4 6 Q-2 1 -1 -1.2 Q.3 -3 1.6 -1.7 Q3 -1 2.4 2 L.2 13 Q-1 17 1 18 Q3 19 5 15 L8 10 Q10 7 12 9 Q13 10 12 13 L8 24 Q5 30 -3 34 L-13 40 L-21 54Z"/><path class="crease" d="M-16 29q6 -6 13 -5m-18 -1l4 -7m7 6l3 -6M-35 38l18 8"/></g></defs>
+<rect width="240" height="150" fill="#eee7d4"/><g id="marks"></g>
+<g clip-path="url(#edge)"><g id="pen"><path d="M-75 -2.3h139l11 2.3-11 2.3h-139z" fill="#c69032" stroke="#393525" stroke-width=".5"/><path d="M-75 -1.25h139" stroke="#fae3a0" stroke-width="1"/><path d="m64 -2.3 11 2.3-11 2.3z" fill="#bd946b"/><path d="m71.5 -.75 3.5 .75-3.5 .75z" fill="#262c26"/><path d="M-45 -2.3v4.6m90-4.6v4.6" stroke="#252c24" stroke-width="2"/><path d="M0 -2.3v4.6" stroke="#fffbed" stroke-width="2"/></g>
+<g id="handL" class="hand left"><use href="#handshape"/><circle class="pad" r="2"/></g><g id="handR" class="hand right"><g transform="scale(-1 1)"><use href="#handshape"/></g><circle class="pad" r="2"/></g>
+</g><text x="120" y="146" text-anchor="middle" class="seat">两人并排坐在这一边 ↓</text></svg>
+<div class="legend"><span class="lmark">甲　左席 · 右手</span><span class="rmark">乙　右席 · 左手</span><span>实心指腹＝接触</span></div>
+</div>
+<div class="notation">
+<div class="sectionline"><span>当前段落</span><span id="sectionno"></span></div>
+<h2 id="sectionname"></h2><p id="direction"></p>
+<div class="now"><div><small>起拍</small><strong id="count"></strong></div><div><small>此刻动作</small><b id="move"></b></div></div>
+<div class="parts"><p><b class="lmark">甲</b><span id="leftcue"></span></p><p><b class="rmark">乙</b><span id="rightcue"></span></p></div>
+<div class="next"><small>下一动作</small> <span id="next"></span></div>
+</div>
+</section>
+<section class="transport" aria-label="演出控制">
+<div class="transportrow"><button id="play" class="primary" type="button">▶ 开演</button><button id="prev" type="button">上个动作</button><button id="step" type="button">下个动作</button><span id="clock">0:00 / 2:00</span></div>
+<label class="progress">全曲进度 <input id="seek" type="range" min="0" max="96" step=".125" value="0"></label>
+<div class="prefs"><label>速度 <select id="tempo"><option value="stage">演出 · 48 BPM</option><option value="study">慢练 · 36 BPM</option></select></label><label><input id="repeat" type="checkbox"> 循环本段</label><label><input id="audible" type="checkbox"> 拍点音</label><button id="wav" type="button">下载此速度音轨 ↓</button></div><p id="notice" role="status"></p>
+</section>
+<nav id="scenes" class="scenes" aria-label="选择练习段落"></nav>
+<section class="learn" id="paper"><div><p class="eyebrow">上桌排练</p><h2>先摆好这支笔。</h2></div><div><p>两人并排坐，甲在左席用右手，乙在右席用左手。把一支约 15 cm 的铅笔平放在桌垫「西」站，笔尖朝右。用两小段纸胶带标出离笔心各 4.5 cm 的握点。</p><p>甲的食指按住左握点，乙停在乙歇点。推笔时保持角度，转笔时轴指原地轻按，用拇指或对方指腹拨动笔身。接手在动作末拍落指，让手在动作开头退回。全程轻触笔侧。</p><p>独自熟悉动作可用「下个动作」静读。有同伴时各拿一份分谱，约好速度，同时数一到十六。循环练习会直接还原段首站位，回到起始手位再练。</p>
+<div class="downloads"><a href="parts/mat.html">打印 1∶1 桌垫 ↗</a><a href="parts/duet.html">合谱 ↗</a><a href="parts/hand-a.html">甲手分谱 ↗</a><a href="parts/hand-b.html">乙手分谱 ↗</a></div></div></section>
+</main><footer>交班　／　双人桌面舞谱 <span>铅笔・指腹・桌面</span></footer><noscript>请开启 JavaScript 观看演示。桌垫与纸谱链接可直接使用。</noscript>
+</body></html>
