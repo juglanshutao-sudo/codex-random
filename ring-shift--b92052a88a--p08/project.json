@@ -11,9 +11,13 @@
   ],
   "project_id": "20261202-b92052a88a-P08",
   "batch_id": "20261202-b92052a88a",
-  "status": "v3-ready-for-independent-retest",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python3 ring_shift.py data/injected.csv --out results-first",
   "demo": "demo/injected",
-  "review": null
+  "review": "REVIEW.md",
+  "reviewed_commit": "37ef454f2f3472fec12fc7e0114cb89018d5e97e",
+  "independent_reviewers": [
+    "/root"
+  ]
 }

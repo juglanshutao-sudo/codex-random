@@ -10,9 +10,13 @@
   ],
   "project_id": "20261202-b92052a88a-P09",
   "batch_id": "20261202-b92052a88a",
-  "status": "V3 ready for independent retest",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python -B archive.py play --solo --seed 17",
   "demo": "evidence/demo.txt",
-  "review": "../_lab/batches/20261202-b92052a88a/reviews/P09/"
+  "review": "REVIEW.md",
+  "reviewed_commit": "4b21775b5fc6454fb22ddcf3cd74cb0331dd7539",
+  "independent_reviewers": [
+    "/root"
+  ]
 }

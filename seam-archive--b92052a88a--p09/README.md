@@ -55,3 +55,5 @@ Two design problems drove the rules. First, both players needed to read the same
 ## Materials
 
 Original abstract game, text, vector sheet and seeded synthetic deals. Field numbers identify game setups. No geological observations or third-party artwork are included. Program and verifier use the Python standard library, tested on CPython 3.12.14 (PSF License). Inkscape 1.4 (GPL-2.0-or-later) rasterized the bundled preview; it is optional for play. Rebuild the preview with `inkscape evidence/field-17.svg --export-filename=evidence/field-17.png --export-width=796`. The broad labels ruststone, shale and chalk serve as fictional game symbols.
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)
