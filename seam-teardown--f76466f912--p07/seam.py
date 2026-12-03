@@ -123,13 +123,18 @@ def template(p):
     return result
 
 
-def csv_text(rows, fields, protect=False):
+def csv_text(rows, fields, protect=False, numeric_columns=()):
     buf = io.StringIO(newline="")
     w = csv.DictWriter(buf, fieldnames=fields, lineterminator="\n")
     w.writeheader()
     for row in rows:
         if protect:
-            row = {k: "'" + v if isinstance(v,str) and v.lstrip().startswith(("=","+","-","@")) else v for k,v in row.items()}
+            row = dict(row)
+            for field, value in row.items():
+                if field in numeric_columns or not isinstance(value, str):
+                    continue
+                if value.lstrip().startswith(("=", "+", "-", "@")):
+                    row[field] = "'" + value
         w.writerow(row)
     return buf.getvalue()
 
@@ -283,11 +288,15 @@ def archive(path, results, plan_bytes, csv_bytes):
     blobs = {"plan.json":plan_bytes, "original.csv":csv_bytes,
              "report.json":json.dumps(results,ensure_ascii=False,indent=2),
              "worksheet.txt":summary(results)}
-    for key, columns in (("points",list(results["points"][0])),
-                         ("sample_minima",list(results["sample_minima"][0])),
-                         ("readings",COLUMNS+["line","normalized","normalized_unit","status"]),
-                         ("issues",["kind","where","detail"])):
-        blobs[key+".csv"] = csv_text(results[key],columns,protect=True)
+    # Only program-generated numeric strings bypass spreadsheet text escaping.
+    tables = [
+        ("points", list(results["points"][0]), ("calculated_mm", "optical_mm")),
+        ("sample_minima", list(results["sample_minima"][0]), ("calculated_min_mm", "optical_min_mm")),
+        ("readings", COLUMNS + ["line","normalized","normalized_unit","status"], ("normalized",)),
+        ("issues", ["kind","where","detail"], ()),
+    ]
+    for key, columns, numeric_columns in tables:
+        blobs[key+".csv"] = csv_text(results[key], columns, protect=True, numeric_columns=numeric_columns)
     blobs["inputs.sha256"] = "".join(f"{hashlib.sha256(blobs[name]).hexdigest()}  {name}\n" for name in ("plan.json","original.csv"))
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         name = tmp.name

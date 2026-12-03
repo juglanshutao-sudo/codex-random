@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from decimal import Decimal
 from pathlib import Path
 
 import seam
@@ -121,6 +122,37 @@ class WorksheetTests(unittest.TestCase):
                 self.assertIn("PROJ-04",minima[1]["minimum_sources"])
             self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
             self.assertEqual(out.read_bytes(),orig)
+
+    def test_negative_export_numeric_columns_and_original_text(self):
+        plan = copy.deepcopy(self.plan)
+        plan["end_plate"].update(value="10", unit="mil")
+        data = (EX/"negative-overlap.csv").read_bytes()
+        # The operator's transcription is preserved for review, even when invalid.
+        data = data.replace(b"300,tightness,90", b"300,tightness,-pending")
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)/"inspection.zip"
+            pfile, cfile = Path(tmp)/"plan.json", Path(tmp)/"readings.csv"
+            pfile.write_text(json.dumps(plan))
+            cfile.write_bytes(data)
+            run = subprocess.run([sys.executable, "-B", str(ROOT/"seam.py"), "inspect",
+                                  str(pfile), str(cfile), "--export", str(dest)],capture_output=True)
+            self.assertEqual(run.returncode, 1)
+            with zipfile.ZipFile(dest) as bundle:
+                def read_rows(name):
+                    return list(csv.DictReader(io.StringIO(bundle.read(name).decode())))
+                report = json.loads(bundle.read("report.json"))
+                self.assertEqual(bundle.read("original.csv"), data)
+                self.assertEqual(report["points"][0]["calculated_mm"], "-0.794")
+                self.assertEqual(report["sample_minima"][0]["calculated_min_mm"], "-0.794")
+                self.assertIn(b"calculated -0.794", bundle.read("worksheet.txt"))
+                for name, field in (("points","calculated_mm"), ("sample_minima","calculated_min_mm")):
+                    with self.subTest(csv=name):
+                        exported = read_rows(name+".csv")[0][field]
+                        self.assertEqual(Decimal(exported), Decimal(report[name][0][field]))
+                readings = read_rows("readings.csv")
+                self.assertEqual(readings[0]["instrument"], "'@MIC-07")
+                invalid = next(r for r in readings if r["status"] == "invalid")
+                self.assertEqual(invalid["value"], "'-pending")
 
     def test_missing_number_and_fraction(self):
         for value in (b"NaN",b"-2",b"inf",b"1e99",b"2.0x"):
