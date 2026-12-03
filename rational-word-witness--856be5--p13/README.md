@@ -47,7 +47,7 @@ python3 rww.py evaluate examples/account-regression.json '["deposit","tick"]'
 | `evaluate MODEL '["event"]'` | `evaluated` 附两侧权重、左减右的差以及含空前缀的完整轨迹 |
 | `verify MODEL PROOF` | `verified` 附核验的结论及绑定模型的 SHA-256 |
 
-三条命令均支持 `--work N`。有效结论和核验成功的退出码均为 0，错误输入或证书为 2，资源不足且未得到本次操作结论为 3。JSON 结果写入标准输出。输入权重先约分再生成模型标识，改变字母表次序会改变标识。
+所有命令均支持 `--work N`。有效结论和核验成功的退出码均为 0，错误输入或证书为 2，资源不足且未得到本次操作结论为 3。JSON 结果写入标准输出。输入权重先约分再生成模型标识，改变字母表次序会改变标识。
 
 ## 判定与核验的依据
 
@@ -56,6 +56,20 @@ python3 rww.py evaluate examples/account-regression.json '["deposit","tick"]'
 等价证书将每个基行绑定到产生它的原始前缀。`verify.py` 重放这些前缀、核验独立性与零终投影，再重建初向量，并对每个字母和每个基行重算矩阵作用、检查闭包坐标。由归纳可知任意词的行都属于此空间，因此其终投影恒为零。
 
 反例核验另用反向列向量。长度 k 的列空间由所有恰长 k 的后缀作用于终列张成。核验器逐层检查所有更短长度，再在首个不同位置检查每个次序更早的字母与其余后缀。只有最短性、同长次序和完整数值重放全部吻合才接受。`verify.py` 不依赖比较器模块。
+
+## 给模型作者的结构诊断
+
+`trim` 列出各侧原状态编号（从 0 开始）。`kept[k]` 是精简模型第 k 个坐标在原模型中的编号。`unreachable` 从任意非零初权出发均不可达，`reachable_without_final` 可从初始到达，却不能沿任何非零边进入非零终权。任一有贡献的完整路径上的每个状态必须同时通过两项检查，因此删去其余状态对每一个词、每一侧的**精确权重**均无影响。如果一侧没有保留状态，输出一个初权、终权和自环权均为 0 的占位状态，使模型满足原有输入规范。不同非零路径之间的线性相消仍可能使模型进一步缩小。
+
+```sh
+python3 rww.py trim examples/support-trim.json > support.json
+python3 rww.py verify-trim examples/support-trim.json support.json
+python3 rww.py trim examples/support-trim.json --model-only > compact.json
+python3 rww.py compare compact.json > compact-witness.json
+python3 rww.py verify compact.json compact-witness.json
+```
+
+样例的左侧从四个坐标保留原编号 1，右侧两个坐标均不可达。交接包内含精简模型、原及新模型摘要和坐标分类。核验器独立从矩阵迭代到固定点，逐项验证映射、初终边界、每个保留的转移系数以及空侧的占位状态。产生的精简模型可继续比较、求值和交换证书。原始反例的状态轨迹始终沿用原坐标，核验最短性时才转入受支持的路径坐标。[结构诊断样例](examples/support-trim.json) · [可交换的映射包](evidence/v3/support-package.json) · [精简模型](evidence/v3/projected.json)
 
 ## 资源范围与证据
 
