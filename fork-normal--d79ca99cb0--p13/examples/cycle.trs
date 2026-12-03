@@ -1,0 +1,5 @@
+# All critical pairs can join. The system has infinite reduction sequences.
+splitA: a -> b
+splitB: a -> c
+loopB: b -> a
+loopC: c -> a

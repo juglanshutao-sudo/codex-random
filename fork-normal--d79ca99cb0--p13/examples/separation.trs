@@ -1,0 +1,3 @@
+# Reusing ?x across rules must not couple the variables.
+outer: f(?x,g(?y)) -> ?x
+inner: f(h(?x),?x) -> ?x
