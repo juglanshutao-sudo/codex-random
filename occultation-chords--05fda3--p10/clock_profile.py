@@ -5,7 +5,7 @@ import bisect
 import json
 from pathlib import Path
 
-from chords import PARAMS, assess, contact_delta, exposure_delta, load_event, models_in_grid, need, pair, roots
+from chords import PARAMS, assess, crossing, dec, contact_delta, exposure_delta, load_event, models_in_grid, need, pair
 
 
 def remaining(lo, hi, exclusions):
@@ -29,11 +29,12 @@ def remaining(lo, hi, exclusions):
 
 
 def group_profile(stations, model, prior):
+    prior=tuple(map(dec,prior))
     lo,hi=prior
     bounds=[]
     forbidden=[]
     for s in stations:
-        times=roots(s,model)
+        times=crossing(s,model)
         if s['kind']=='positive':
             if times is None:
                 return dict(allowed=[],reason=f"{s['id']}: no positive crossing",contacts=bounds,frames=[])
@@ -43,14 +44,14 @@ def group_profile(stations, model, prior):
                 lo,hi=max(lo,a),min(hi,b)
         elif times:
             left,right=times
-            q=s['threshold']
+            q=dec(s['threshold'])
             if right-left<q:
                 continue
             # Any feasible shift stays within the prior, so skip distant frames.
             first=bisect.bisect_left(s['ends'],left-prior[1])
             for idx in range(first,len(s['frames'])):
                 a,b=s['frames'][idx]
-                if a>right-prior[0]:
+                if dec(a)>right-prior[0]:
                     break
                 blocked=exposure_delta(left,right,a,b,q)
                 if blocked is None:
@@ -96,13 +97,13 @@ def profile(raw, config, out):
             baseline=all(not assess(s,model) for _,ss in groups.values() for s in ss)
             profiles={k:group_profile(ss,model,prior) for k,(prior,ss) in groups.items()}
             possible=all(g['allowed'] for g in profiles.values())
-            universal=all(g['allowed']==[[*groups[k][0],True,True]] for k,g in profiles.items())
+            universal=all(g['allowed']==[[*map(dec,groups[k][0]),True,True]] for k,g in profiles.items())
             counts['original_allowed']+=int(baseline)
             counts['possible']+=int(possible)
             counts['all_offsets']+=int(universal)
             row=dict(model=dict(zip(PARAMS,model)),zero_extra_correction=baseline,possible=possible,
                      all_offsets=universal,clocks=profiles)
-            out_rows.write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')
+            out_rows.write(json.dumps(row,ensure_ascii=False,separators=(',',':'),default=float)+'\n')
     (out/'clock-summary.json').write_text(json.dumps(dict(event=raw['event'],groups=config['groups'],**counts),
                                                    indent=2,ensure_ascii=False)+'\n')
     return counts

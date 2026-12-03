@@ -8,12 +8,15 @@ test_shared_clock_across_midnight (test_chords.ChordTests.test_shared_clock_acro
 test_support_union_two_disconnected_shapes (test_chords.ChordTests.test_support_union_two_disconnected_shapes) ... ok
 test_closed_exclusions_open_survivor_and_singleton (test_projection_clock.GeometryAndTimingTests.test_closed_exclusions_open_survivor_and_singleton) ... ok
 test_direct_overlap_on_grid_and_all_boundaries (test_projection_clock.GeometryAndTimingTests.test_direct_overlap_on_grid_and_all_boundaries) ... ok
+test_frame_one_ulp_short_and_different_impact_parameter (test_projection_clock.GeometryAndTimingTests.test_frame_one_ulp_short_and_different_impact_parameter) ... ok
 test_invalid_duplicate_clock_and_reversed_prior (test_projection_clock.GeometryAndTimingTests.test_invalid_duplicate_clock_and_reversed_prior) ... ok
 test_published_contact_calibration_and_membership (test_projection_clock.GeometryAndTimingTests.test_published_contact_calibration_and_membership) ... ok
 test_records_share_one_clock (test_projection_clock.GeometryAndTimingTests.test_records_share_one_clock) ... ok
 test_two_frames_block_complementary_halves (test_projection_clock.GeometryAndTimingTests.test_two_frames_block_complementary_halves) ... ok
+test_whole_frame_decimal_and_limiting_thresholds (test_projection_clock.GeometryAndTimingTests.test_whole_frame_decimal_and_limiting_thresholds) ... ok
+test_zero_tolerance_345_and_one_microsecond_outside (test_projection_clock.GeometryAndTimingTests.test_zero_tolerance_345_and_one_microsecond_outside) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 2.222s
+Ran 17 tests in 13.070s
 
 OK

@@ -4,6 +4,8 @@ import argparse
 import bisect
 import csv
 from datetime import datetime, timedelta
+from decimal import Decimal, localcontext
+from functools import lru_cache
 import itertools
 import json
 import math
@@ -12,6 +14,12 @@ import sys
 
 PARAMS = ("f", "g", "a", "b", "angle_deg")
 LIMIT = 300_000
+
+
+@lru_cache(maxsize=16384)
+def dec(x):
+    """Interpret input coordinates, seconds and thresholds as written decimal values."""
+    return x if isinstance(x,Decimal) else Decimal(str(x))
 
 
 def number(x):
@@ -73,14 +81,14 @@ def load_event(raw):
             obs = [(utc(x)-epoch).total_seconds() for x in s["contacts_utc"]]
             err = pair(s["tolerance_s"])
             need(len(obs) == 2 and obs[0] < obs[1] and min(err) >= 0, f"{name} contact order/tolerance")
-            station.update(obs=[t+shift for t in obs], err=err, raw=s["contacts_utc"])
+            station.update(obs=[float(dec(t)+dec(shift)) for t in obs], err=err, raw=s["contacts_utc"])
         elif s["kind"] == "negative":
             threshold = number(s["detect_s"])
             need(threshold > 0, "detect_s must be positive")
             frames = [pair(x) for x in s["live_s"]]
             need(all(a < b for a,b in frames), "exposure must have positive duration")
             need(all(b <= c for (_,b),(c,_) in zip(frames,frames[1:])), "exposures must be ordered and disjoint")
-            frames = [(a+shift,b+shift) for a,b in frames]
+            frames = [(float(dec(a)+dec(shift)),float(dec(b)+dec(shift))) for a,b in frames]
             station.update(threshold=threshold, frames=frames, ends=[b for _,b in frames])
         else:
             raise ValueError(f"{name}: unknown station kind")
@@ -89,43 +97,86 @@ def load_event(raw):
     return candidates, stations, epoch
 
 
+@lru_cache(maxsize=512)
+def orientation(angle):
+    # Half-turn symmetry and exact quadrantal directions also cover cardinal tangencies.
+    if angle==0:
+        return Decimal(1),Decimal(0)
+    if angle==90:
+        return Decimal(0),Decimal(1)
+    if angle in (45,135):
+        # Equal components give an exact direction; the conic includes their norm.
+        return Decimal(1 if angle==45 else -1),Decimal(1)
+    with localcontext() as ctx:
+        ctx.prec=65
+        pi=Decimal("3.141592653589793238462643383279502884197169399375105820974944592307816")
+        acute=dec(angle) if angle<90 else 180-dec(angle)
+        x=pi*acute/180
+        cos_term=cosine=Decimal(1)
+        sin_term=sine=x
+        for n in range(1,96):
+            cos_term*= -x*x/((2*n)*(2*n-1))
+            sin_term*= -x*x/((2*n+1)*(2*n))
+            cosine+=cos_term
+            sine+=sin_term
+            if max(abs(cos_term),abs(sin_term))<Decimal('1e-66'):
+                break
+        return (cosine if angle<90 else -cosine),sine
+
+
+def crossing(station, model):
+    """Solve in scaled length coordinates; keep guard digits through boundary checks."""
+    f,g,a,b,angle=model
+    with localcontext() as ctx:
+        ctx.prec=50
+        x,y=dec(station['p'][0])-dec(f),dec(station['p'][1])-dec(g)
+        u,v=map(dec,station['v'])
+        if a==b:
+            radius2=dec(a)**2
+        else:
+            co,si=orientation(angle)
+            a,b=dec(a),dec(b)
+            x,y=b*(co*x+si*y),a*(-si*x+co*y)
+            u,v=b*(co*u+si*v),a*(-si*u+co*v)
+            radius2=(a*b)**2*(co*co+si*si)
+        speed2=u*u+v*v
+        dot=x*u+y*v
+        cross=x*v-y*u
+        discriminant=radius2*speed2-cross*cross
+        if discriminant<=0:
+            return None
+        half=discriminant.sqrt()
+        return (-dot-half)/speed2,(-dot+half)/speed2
+
+
 def roots(station, model):
-    """Closest approach in unit-circle coordinates; avoids distant-origin cancellation."""
-    f,g,a,b,angle = model
-    co, si = math.cos(math.radians(angle)), math.sin(math.radians(angle))
-    x,y = station["p"][0]-f, station["p"][1]-g
-    u,v = station["v"]
-    x,y = (co*x+si*y)/a, (-si*x+co*y)/b
-    u,v = (co*u+si*v)/a, (-si*u+co*v)/b
-    speed = math.hypot(u,v)
-    along, across = (x*u+y*v)/speed, (x*v-y*u)/speed
-    if abs(across) >= 1:
-        return None
-    half = math.sqrt((1-abs(across))*(1+abs(across)))
-    return (-along-half)/speed, (-along+half)/speed
+    times=crossing(station,model)
+    return tuple(map(float,times)) if times else None
 
 
 def contact_delta(predicted, recorded, error):
-    residual=predicted-recorded
-    return residual-error,residual+error
+    residual=dec(predicted)-dec(recorded)
+    err=dec(error)
+    return residual-err,residual+err
 
 
 def exposure_delta(left,right,a,b,threshold):
-    """Closed clock-shift interval that yields at least threshold overlap."""
-    if min(right-left,b-a)<threshold:
+    """Closed clock-shift interval meeting the single-frame threshold, in decimal seconds."""
+    left,right,a,b,q=map(dec,(left,right,a,b,threshold))
+    if min(right-left,b-a)<q:
         return None
-    return left+threshold-b,right-threshold-a
+    return left+q-b,right-q-a
 
 
 def assess(station, model):
-    times = roots(station, model)
+    times = crossing(station, model)
     if station["kind"] == "positive":
         if times is None:
             return "no-crossing"
         for key, pred, actual, error in zip(("ingress","egress"),times,station["obs"],station["err"]):
             lo,hi=contact_delta(pred,actual,error)
             if not lo<=0<=hi:
-                return f"{key} residual={pred-actual:+.6f}s"
+                return f"{key} residual={pred-dec(actual):+.6f}s"
     elif times:
         start,end = times
         frames = station["frames"]
@@ -133,7 +184,7 @@ def assess(station, model):
             a,b = frames[i]
             if a >= end:
                 break
-            duration = min(b,end)-max(a,start)
+            duration = min(dec(b),end)-max(dec(a),start)
             blocked=exposure_delta(start,end,a,b,station["threshold"])
             if blocked and blocked[0]<=0<=blocked[1]:
                 return f"live frame {i+1} [{a:.6f},{b:.6f}] overlap={duration:.6f}s"

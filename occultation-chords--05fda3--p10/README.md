@@ -52,7 +52,7 @@ python clock_profile.py examples/chariklo.json examples/chariklo-clock-groups.js
 
 `clock-summary.json` 对照零附加修正、至少一个可行修正组合和所有修正组合均可行的模型数。`clock-models.jsonl` 列出通过组外固定记录的每个模型及共钟的可行分段。`allowed` 中每段为 [下限,上限,含下限,含上限]；`contacts` 列出每次接触要求的闭区间，`frames` 列出会导致单帧检出的排除闭区间及一基帧号。零修正作为固定基线单独计算，即便所给先验未包含零。
 
-Chariklo 的三倍带首末轨迹例中，对 Windhoek C14 再扰动 ±0.25 s，会让 1,462 个模型在某个修正下可行，仅 857 个在整个扰动范围均可行。[区间推导、开闭边界与两例实测](docs/evidence/V3.md)
+Chariklo 的三倍带首末轨迹例中，对 Windhoek C14 再扰动 ±0.25 s，会让 1,462 个模型在某个修正下可行，仅 857 个在整个扰动范围均可行。[区间推导、开闭边界与两例实测](docs/evidence/V3.md) · [整帧与零容差复验](docs/evidence/threshold-fix.md)
 
 ## 输入契约
 

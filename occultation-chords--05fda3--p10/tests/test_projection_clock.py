@@ -70,6 +70,45 @@ class GeometryAndTimingTests(unittest.TestCase):
             self.assertEqual(inside(0,got['allowed']),all(not assess(s,m) for s in self.stations))
         self.assertGreaterEqual(through,772)
 
+    def test_whole_frame_decimal_and_limiting_thresholds(self):
+        from chords import load_event
+        for frame,q,prior_shift,base,model in (
+            ([3.,3.5],.5,-.5,[0,7],(0,3,5,5,0)),
+            ([.2,.3],.1,0,[0,0],(0,0,2,1,0)),
+        ):
+            for threshold,excluded in ((math.nextafter(q,0),True),(q,True),
+                                       (math.nextafter(q,math.inf),False)):
+                with self.subTest(frame=frame,q=threshold):
+                    raw=read_case('mirror.json')
+                    raw['stations'][1].update(live_s=[frame],fg_km=base,detect_s=threshold,
+                                               clock_add_s=prior_shift)
+                    station=load_event(raw)[1][1]
+                    self.assertEqual(bool(assess(station,model)),excluded)
+                    self.assertEqual(group_profile([station],model,(0,0))['allowed']==[],excluded)
+
+    def test_zero_tolerance_345_and_one_microsecond_outside(self):
+        raw=read_case('mirror.json')
+        raw['stations'][0].update(fg_km=[0,7],clock_add_s=0,tolerance_s=[0,0],
+            contacts_utc=['2025-12-31T23:59:57Z','2026-01-01T00:00:03Z'])
+        model=(0,3,5,5,0)
+        for stamp,valid in [('2025-12-31T23:59:57Z',True),('2025-12-31T23:59:57.000001Z',False)]:
+            raw['stations'][0]['contacts_utc'][0]=stamp
+            station=load_event(raw)[1][0]
+            self.assertEqual(roots(station,model),(-3,3))
+            self.assertEqual(not assess(station,model),valid)
+            self.assertEqual(bool(group_profile([station],model,(0,0))['allowed']),valid)
+
+    def test_frame_one_ulp_short_and_different_impact_parameter(self):
+        raw=read_case('mirror.json')
+        raw['stations'][1].update(live_s=[[math.nextafter(2.5,math.inf),3]],detect_s=.5,clock_add_s=0)
+        station=load_event(raw)[1][1]
+        self.assertEqual(assess(station,(0,3,5,5,0)),'')
+        raw['stations'][1].update(live_s=[[2.5,3]],fg_km=[0,math.nextafter(7,math.inf)])
+        station=load_event(raw)[1][1]
+        self.assertLess(roots(station,(0,3,5,5,0))[1],3)
+        self.assertEqual(assess(station,(0,3,5,5,0)),'')
+        self.assertTrue(group_profile([station],(0,3,5,5,0),(0,0))['allowed'])
+
     def test_invalid_duplicate_clock_and_reversed_prior(self):
         cfg=read_case('clock-lab-groups.json')
         cfg['groups'].append({'clock':'second','records':['exposure'],'delta_s':[0,0]})
