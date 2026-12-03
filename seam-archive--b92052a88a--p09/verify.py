@@ -8,6 +8,8 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from archive import load
+from endgame_check import main as check_endgames
+from pencil import trace
 from game import State, Survey, WELLS, legal, play, scores
 
 ROOT = Path(__file__).resolve().parent
@@ -49,6 +51,7 @@ def pencil(survey, moves):
     return tuple(totals),tuple("".join(c) for c in columns)
 
 def main():
+    check_endgames()
     for path in sorted((ROOT/"examples").glob("field-*.json")):
         survey,moves,state=load(path)
         assert state.closing==2 and len(moves)<=14
@@ -69,6 +72,13 @@ def main():
             moves.append(move)
             state=play(survey,state,move)
             assert pencil(survey,moves)==(scores(survey,state),state.wells)
+            marks, receipts = trace(survey,moves)
+            live = tuple("".join(m.rock for m in marks if m.well==w and not m.collected) for w in WELLS)
+            balance = tuple(sum(r.amount for r in receipts if r.player==p) for p in range(2))
+            assert (balance,live)==(scores(survey,state),state.wells)
+            for receipt in receipts:
+                assert all(m.collected==receipt.number for m in receipt.marks)
+                assert [m.rock for m in receipt.marks]==[m.rock for m in marks if m.collected==receipt.number]
             stored=sum(len(core) for entries in state.archive for _,core in entries)
             assert stored+sum(map(len,state.wells))==5+2*state.used
         assert not legal(state) and state.used==8 and 10<=len(moves)<=14
@@ -84,7 +94,7 @@ def main():
         assert "unavailable move" in log and load(target)[1]==moves[:3]
         assert "Blue plays" in cli("play","--solo","--resume",target,inputs="quit\n")
         log=cli("play","--resume",target,"--save",target,inputs="\n".join(moves[3:])+"\n")
-        assert "Amber wins (11–8)" in log and load(target)[1]==moves
+        assert "Amber wins (11–7)" in log and load(target)[1]==moves
         cli("replay",target,"--turn","15",good=False)
         data["moves"].append("core A")
         target.write_text(json.dumps(data))
@@ -97,6 +107,20 @@ def main():
         assert sheet.read_bytes()==(ROOT/"evidence/field-17.svg").read_bytes()
         svg=ElementTree.parse(sheet).getroot()
         assert (svg.get("width"),svg.get("height"))==("210mm","297mm")
+        closing=ROOT/"examples/closing-29.json"
+        decision=ROOT/"examples/decision-29.json"
+        assert "Suggested move: lay D" in cli("play","--resume",decision,inputs="hint\nquit\n")
+        report=cli("ledger",closing)
+        assert report==(ROOT/"evidence/field-29-ledger.txt").read_text()
+        assert "rows 4 → 6    SR  +3" in report and "Amber 13   Blue 7" in report
+        assert "Amber 5   Blue 1" in cli("ledger",closing,"--turn",10)
+        cli("sheet",sheet,"--record",closing,"--filled")
+        assert sheet.read_bytes()==(ROOT/"evidence/field-29-scored.svg").read_bytes()
+        cli("sheet",sheet,"--record",closing,"--filled","--turn",9)
+        assert "RECORDED FIELD  /  TURN 9" in sheet.read_text()
+        cli("sheet",sheet,"--filled",good=False)
+        cli("ledger",closing,"--turn",14,good=False)
+    print("PASS • seed 29 exact recommendation, consecutive scored contacts across blank rows, filled/partial sheets and per-turn receipts")
     print(f"PASS • 3 complete transcripts, independent per-turn paper scoring on 128 random games ({tied} draws), material conservation, limits and closing")
     print("PASS • solo, hot-seat, invalid moves, atomic save/resume, record rejection, replay and A4 sheet")
 

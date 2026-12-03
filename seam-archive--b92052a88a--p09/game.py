@@ -100,12 +100,33 @@ def estimate(survey, state):
         prospects.append(max((price(core, survey.tariffs(p)) for core in state.wells if core), default=0))
     return margin + 4*(prospects[0]-prospects[1]) + 7*(state.permits[0]-state.permits[1])
 
-def recommend(survey, state, depth=2):
-    """Adversarial lookahead. Ties follow printed action/well order."""
-    def value(s, remaining):
-        if remaining == 0 or s.closing == 2:
-            return estimate(survey, s)
-        choose = min if s.player else max
-        return choose(value(play(survey, s, m), remaining-1) for m in legal(s))
+def recommend(survey, state):
+    """Search every finish once one strip remains or at most four turns remain."""
+    if state.closing == 2:
+        raise ValueError("game over")
+    strips = 8 - state.used
+    remaining_drills = sum(state.permits) if strips else 0
+    bound = strips + remaining_drills + 2 - state.closing
+    depth = bound if strips <= 1 or bound <= 4 else 2
+
+    def search(position, horizon, alpha, beta):
+        if position.closing == 2 or horizon == 0:
+            return estimate(survey, position)
+        maximizing = position.player == 0
+        best = -float("inf") if maximizing else float("inf")
+        for move in legal(position):
+            following = play(survey, position, move)
+            value = search(following, horizon - 1, alpha, beta)
+            if maximizing:
+                best = max(best, value)
+                alpha = max(alpha, best)
+            else:
+                best = min(best, value)
+                beta = min(beta, best)
+            if alpha >= beta:
+                break
+        return best
+
     choose = min if state.player else max
-    return choose(legal(state), key=lambda m: value(play(survey, state, m), depth-1))
+    return choose(legal(state), key=lambda m: search(play(survey, state, m), depth - 1,
+                                                    -float("inf"), float("inf")))

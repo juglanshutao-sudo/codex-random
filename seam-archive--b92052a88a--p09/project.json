@@ -2,11 +2,16 @@
   "title": "岩芯双簿 · Seam Archive",
   "category": "B",
   "core_mechanism": "Orient public two-material strips over adjacent ordered wells, then compete to extract directional contacts with a limited drilling budget.",
-  "keywords": ["stratigraphy", "pen and paper", "directed contacts", "shared stacks"],
+  "keywords": [
+    "stratigraphy",
+    "pen and paper",
+    "directed contacts",
+    "shared stacks"
+  ],
   "project_id": "20261202-b92052a88a-P09",
   "batch_id": "20261202-b92052a88a",
-  "status": "V1 ready for independent review",
-  "version": "V1",
+  "status": "V3 ready for independent retest",
+  "version": "V3",
   "run": "python -B archive.py play --solo --seed 17",
   "demo": "evidence/demo.txt",
   "review": "../_lab/batches/20261202-b92052a88a/reviews/P09/"

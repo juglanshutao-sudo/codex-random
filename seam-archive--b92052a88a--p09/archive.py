@@ -139,8 +139,13 @@ def main():
     p = modes.add_parser("replay")
     p.add_argument("record")
     p.add_argument("--turn", type=int)
+    p = modes.add_parser("ledger", help="itemize each collected contact by its original strip rows")
+    p.add_argument("record")
+    p.add_argument("--turn", type=int)
     p = modes.add_parser("sheet")
     p.add_argument("output")
+    p.add_argument("--filled", action="store_true", help="annotate the sheet using the supplied replay")
+    p.add_argument("--turn",type=int, help="stop a filled sheet after this turn")
     choice = p.add_mutually_exclusive_group()
     choice.add_argument("--seed",type=int,default=17)
     choice.add_argument("--record",help="print starting board from an existing record")
@@ -154,8 +159,15 @@ def main():
         live(survey,moves,state,args.solo,args.save)
     elif args.mode=="sheet":
         from sheet import render
-        survey = load(args.record)[0] if args.record else Survey.deal(args.seed)
-        Path(args.output).write_text(render(survey))
+        if (args.filled and not args.record) or (args.turn is not None and not args.filled):
+            raise ValueError("--filled requires --record; --turn requires --filled")
+        if args.record:
+            survey,moves,_=load(args.record)
+        else:
+            survey,moves=Survey.deal(args.seed),[]
+        if args.turn is not None and not 0<=args.turn<=len(moves):
+            raise ValueError("turn outside record")
+        Path(args.output).write_text(render(survey,moves[:args.turn] if args.filled else None))
         print("A4 printable board:",args.output)
     else:
         if args.mode=="demo":
@@ -174,6 +186,10 @@ def main():
         turn=getattr(args,"turn",None)
         if turn is not None and not 0<=turn<=len(moves):
             raise ValueError("turn outside record")
+        if args.mode=="ledger":
+            from pencil import ledger
+            print(ledger(survey,moves[:turn]))
+            return
         for i,move in enumerate(moves[:turn],1):
             print(f"{i:2}. {NAMES[state.player]:5} {move}")
             state=play(survey,state,move)
