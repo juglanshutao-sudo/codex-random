@@ -26,6 +26,12 @@ def main():
     assert all(r["rows"][0]["code"] == "integer-limit" for r in runtime["modes"])
     assert [[c["name"] for c in r["rows"][0]["calls"]] for r in runtime["modes"]] == [
         ["report", "amplify"], ["report", "amplify"]]
+    branches = query("examples/route-shadow.scm", "4:26")
+    assert branches["status"] == "different"
+    rows = [m["rows"][0] for m in branches["modes"]]
+    assert rows[0]["target"]["at"] == rows[1]["target"]["at"]
+    assert rows[0]["calls"][-1]["definition_at"] != rows[1]["calls"][-1]["definition_at"]
+    print("PASS common final binding reached through distinct shadowed macro definitions")
     print("PASS duty stamp 6:19: formal declaration / substitution use / actual expression for both hops")
     print("PASS macro call 3:43: definition site 2:11 or 4:15; macro declaration reverse usages 2 vs 0")
     print("PASS formal declaration and placeholder: both applications, resulting binding and compound actual positions")

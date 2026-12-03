@@ -1,6 +1,6 @@
 # 采样还原式 · Probe Polynomial
 
-在素域上查询一个只能给出函数值的系统，能从几次调用中还原哪些幂次和系数？本地工具先开出几何探针清单，再把返回值转换为稀疏单变量多项式。每个留出点都会列出观测值、预测值与模 p 残差。
+在素域上查询一个只能给出函数值的系统，能从几次调用中还原哪些幂次和系数？本地工具先开出几何探针清单，再把返回值转换为稀疏单变量多项式。每个留出点都会列出观测值、预测值与模 p 残差。接收方还可用原始采样表独立核验报告。
 
 ## 先试一次
 
@@ -27,6 +27,10 @@ python probe.py recover - --json < examples/observations.json
 ```
 
 样例生成器也演示了如何把一个本地函数接成黑盒，直接代入幂级数并填表。输入只能使用整数域元素 0 至 p−1，负的系数先取模。素数 p 支持 2 至 2³¹−1；g 取 1 至 p−1。指数区间为闭区间，端点允许 0 至 2³¹−1，宽度至多 65,536 个指数；0 ≤ t ≤ min(64, 区间宽度)，每组记录至多 4,096 行。
+
+### 自动选择尚未测量的点
+
+`python probe.py plan --p 7 --g 3 --exponents 0 3 --max-terms 2 --holdout-count 3` 会在训练的 1、3、2、6 之外开出 0、4、5。自动选择按数值升序，适合可控制取点的黑盒；若坐标有实验意义，可继续显式使用 `--holdout`。要求超过可用坐标数时，工具以退出码 1 解释容量，stdout 为空。每份恢复报告列出 `distinct_training_points` 与全部输入用完后尚可测量的 `fresh_field_points`。同一个训练坐标若出现相互矛盾的值，报告中的 `conflicting_rows` 为从零起算的两个行号。
 
 ## 怎样判断结果
 
@@ -56,11 +60,28 @@ python probe.py recover examples/alias.json
 
 模型条件不可由有限的额外样本自动证明。例如任意多项式加上全部已测点对应一次因子的乘积后，仍在这些点获得同样读数。素域上 xᵖ−x 更是在全域上取零。这里恢复的是声明模型内的形式多项式。时间由短序列递推、区间寻根和 s 阶模消元主导；忽略整数位宽，核心开销为 O(t² + W·s + s³)，W 是区间宽度。逐点回放另计。
 
+## 独立核验收到的恢复报告
+
+将原始采样表和候选报告分别交给接收方，直接运行：
+
+```sh
+python probe.py check examples/observations.json evidence/v1/recovered.json
+python probe.py check examples/one-changed.json evidence/v3/one-changed-report.json --json
+```
+
+第一条会核实 3 项、6 个训练值和 3 个留出值；第二条返回 `valid_certificate` 与 `candidate_status: holdout_mismatch`，失败行是从零计数的第 2 行。后者说明收到的报告诚实记录了观测与候选的冲突。若据此自动接受拟合，调用方应同时检查 `valid_certificate` 和所需的 `candidate_status`。
+
+核验端读取候选中的项，检查预算、指数区间与顺序、gᵉ、非零系数以及各根一次因子的乘积，再从原表逐点取幂检查观测、预测、残差与结论。满足可辨条件的模型只需提供一个与训练吻合的候选，即可用上面的 Vandermonde 唯一性论证。核验器与恢复器共用输入范围校验，独立实行多项式求值；过程无需再次求最短递推、扫描指数或解方程。复现程序实际禁用了这三个求解函数，并验了由独立代码生成的 254 份报告。原 V1 报告也可直接核验。
+
+`check` 支持 `checked`、`training_only`、`holdout_mismatch` 的完整候选；混叠、短序列和训练不一致等诊断没有可逐点核验的完整拟合候选，会返回 `unsupported_certificate`。若改动一个根、系数或残差，`invalid_certificate` 会指向第一处差异。核验通过退出 0，证据不符或不支持退出 1，输入文件错误退出 2。两个文件均可单独以 `-` 从标准输入读取。原始采样表由接收方保管，这项核验针对数值一致性。[独立消费实测](evidence/v3/results.txt)
+
 ## 复现
 
 ```sh
 python evidence/v0/dictionary.py
 python verify.py
+python evidence/v2/check.py
+python evidence/v3/check.py
 python examples/make.py --out /tmp/probe-polynomial-samples
 python probe.py recover /tmp/probe-polynomial-samples/observations.json
 ```
@@ -68,7 +89,3 @@ python probe.py recover /tmp/probe-polynomial-samples/observations.json
 GF(5)、g=2、指数 0..3、t=2 时，625 种四次观测中只有 113 种来自预算内多项式。对照程序用独立的系数笛卡尔积与整数幂求全字典，核对每个恢复值和每个拒绝结果。[实测日志](evidence/v1/oracle.txt) · [实际参考与差距](REFERENCES.md) · [阶段记录](STAGES.md)
 
 项目代码和合成例子均为本批原创，未拷贝参照实现或论文图表。无第三方运行依赖。
-
-### 自动选择尚未测量的点
-
-`python probe.py plan --p 7 --g 3 --exponents 0 3 --max-terms 2 --holdout-count 3` 会在训练的 1、3、2、6 之外开出 0、4、5。自动选择按数值升序，适合可控制取点的黑盒；若坐标有实验意义，可继续显式使用 `--holdout`。要求超过可用坐标数时，工具以退出码 1 解释容量，stdout 为空。每份恢复报告列出 `distinct_training_points` 与全部输入用完后尚可测量的 `fresh_field_points`。同一个训练坐标若出现相互矛盾的值，报告中的 `conflicting_rows` 为从零起算的两个行号。

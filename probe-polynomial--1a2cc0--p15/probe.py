@@ -96,6 +96,11 @@ def reject_duplicate_keys(pairs):
     return result
 
 
+def load_json(path):
+    raw = sys.stdin.read() if path == "-" else Path(path).read_text(encoding="utf-8")
+    return json.loads(raw, object_pairs_hook=reject_duplicate_keys)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Recover an exact sparse polynomial and inspect held-out probes.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -111,13 +116,30 @@ def main():
     solve = sub.add_parser("recover", help="recover and check an observed JSON probe sheet")
     solve.add_argument("input", help="JSON file or - to read stdin")
     solve.add_argument("--json", action="store_true", help="machine-readable report")
+    inspect = sub.add_parser("check", help="verify a received candidate against its original observations without fitting")
+    inspect.add_argument("input", help="original observations JSON file or -")
+    inspect.add_argument("report", help="candidate report JSON file or -")
+    inspect.add_argument("--json", action="store_true", help="machine-readable verification result")
     args = parser.parse_args()
     try:
         if args.command == "plan":
             print(json.dumps(plan(args), indent=2))
             return 0
-        raw = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")
-        report = recover(json.loads(raw, object_pairs_hook=reject_duplicate_keys))
+        if args.command == "check":
+            from certificate import check
+            if args.input == args.report == "-":
+                raise ValueError("only one of observations and report can use standard input")
+            result = check(load_json(args.input), load_json(args.report))
+            if args.json:
+                print(json.dumps(result, indent=2))
+            elif result["status"] == "valid_certificate":
+                print(f"证书核验通过  [{result['candidate_status']}]")
+                print(f"已直接复算 {result['verified_terms']} 项、{result['verified_training']} 个训练值、"
+                      f"{result['verified_holdout']} 个留出值；留出失败行 {result['failed_holdout_rows']}")
+            else:
+                print(f"{result['status']}   {result['reason']}")
+            return 0 if result["status"] == "valid_certificate" else 1
+        report = recover(load_json(args.input))
         if args.json:
             print(json.dumps(report, indent=2))
         else:

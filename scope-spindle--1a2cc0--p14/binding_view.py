@@ -95,12 +95,12 @@ def inspect_mode(result, point):
 def signatures(rows):
     """Compare the observed lookup by source call path, independent of mode-local ID numbering."""
     def path(frames):
-        return tuple(f["at"] for f in frames)
+        return tuple((f["at"], f["definition_at"]) for f in frames)
     def route(hops):
         return tuple((h["formal_at"], h["use_at"], h["actual_at"]) for h in hops)
     return Counter((row["kind"], row["at"], path(row["calls"]), row.get("code"),
                     row.get("target", {}).get("at"), path(row.get("target_calls", ())),
-                    route(row.get("target_route", ())),
+                    route(row["route_steps"]), route(row.get("target_route", ())),
                     tuple(item["at"] for item in row.get("uses", ())),
                     tuple((r["at"], r["binding_at"]) for r in row.get("reads", ()))) for row in rows)
 
