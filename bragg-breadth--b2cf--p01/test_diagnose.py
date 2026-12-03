@@ -29,6 +29,15 @@ class DiagnosticTests(unittest.TestCase):
                 result, = run(config, Path(folder))
             self.assertEqual(result[2], 'no_valid_pair' if narrow == 1e-20 else 'numerical_conditioning_only')
 
+    def test_subresolution_disturbances(self):
+        for noise, bias in ((1e-20, 0), (0, 1e-20), (1e-15, 0)):
+            config = dict(self.cfg, sample_noise_mrad=noise, standard_noise_mrad=0,
+                          bias_mrad=[bias], strain_ue=[400], trials=3,
+                          spans_deg=[1e-12,100], narrow_deg=1e-12, wide_deg=100)
+            with TemporaryDirectory() as folder:
+                result, = run(config, Path(folder))
+            self.assertNotEqual(result[2], 'supported')
+
     def test_only_used_inputs_invalidate_method(self):
         rows = peaks(self.cfg, angles_for_span(100), 400, 0, [(0,0)]*6)
         rows[-1]['standard_rad'] = -0.001

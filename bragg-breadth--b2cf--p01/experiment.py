@@ -6,7 +6,7 @@ from dataclasses import asdict
 import gzip
 import io
 import json
-from math import floor, isfinite
+from math import floor, inf, isfinite, radians, sin, ulp
 from pathlib import Path
 import sys
 
@@ -62,7 +62,25 @@ def write_rows(path, columns, rows):
         out.writerows(rows)
 
 
-def assess(narrow, wide, *, exact_corrected_model=False):
+def conditioning_resolution(cfg, baseline, strain):
+    """First-order fit sensitivity to roundoff in the transformed six-peak observations."""
+    x = [sin(radians(row['two_theta_deg'] / 2)) for row in baseline]
+    mean = sum(x) / len(x)
+    spread = sum((value - mean)**2 for value in x)
+    if not spread:
+        return inf, inf
+    # Include subtraction of the instrumental width and the angular transform.
+    magnitude = max(max(row['sample_rad'], row['standard_rad']) for row in baseline)
+    dy = 32 * (ulp(magnitude) + abs(4e-6 * strain) * max(ulp(value) for value in x))
+    slope_error = dy * sum(abs(value - mean) for value in x) / spread
+    intercept_error = dy + abs(mean) * slope_error
+    intercept = cfg['shape_factor'] * cfg['wavelength_nm'] / cfg['size_nm']
+    size_error = (cfg['size_nm'] * intercept_error / (intercept - intercept_error)
+                  if intercept_error < intercept else inf)
+    return size_error, slope_error * 250000
+
+
+def assess(narrow, wide, *, exact_corrected_model=False, resolution=(0, 0)):
     targets = ['d_med_nm', 'e_med_ue']
     if any(row[key] is None for row in (narrow, wide) for key in targets):
         return 'no_valid_pair'
@@ -73,6 +91,9 @@ def assess(narrow, wide, *, exact_corrected_model=False):
     # With exact synthetic observations any residual is numerical, even for an ill-conditioned fit.
     if exact_corrected_model:
         return 'numerical_conditioning_only'
+    if any(narrow[k] - wide[k] <= guard for k, guard in zip(targets, resolution) if guard > 0):
+        if all(wide[k] <= 0.8 * narrow[k] for k in targets):
+            return 'numerical_conditioning_only'
     if (all(narrow[k] > floors[k] and wide[k] <= 0.8 * narrow[k] for k in targets) and
             wide['invalid_fraction'] <= narrow['invalid_fraction'] + 0.02 + 1e-15):
         return 'supported'
@@ -86,6 +107,8 @@ def run(cfg, outdir):
     write_rows(outdir / 'draws.csv', ['trial', 'peak_index', 'sample_z', 'standard_z'],
                ([i, j, *pair] for i, noise in enumerate(noise_bank) for j, pair in enumerate(noise)))
     summary = {}
+    resolution = {}
+    disturbed = {}
     failure_peaks = []
     first_seen = set()
     with (outdir / 'trials.csv.gz').open('wb') as disk:
@@ -97,9 +120,15 @@ def run(cfg, outdir):
                     for bias in cfg['bias_mrad']:
                         for span in cfg['spans_deg']:
                             angles = angles_for_span(span)
+                            baseline = peaks(cfg, angles, strain, 0, [(0, 0)] * len(angles))
+                            resolution[strain, span] = conditioning_resolution(cfg, baseline, strain)
+                            changed = False
                             stats = {}
                             for trial, noise in enumerate(noise_bank):
                                 rows = peaks(cfg, angles, strain, bias, noise)
+                                if not changed:
+                                    changed = any(r['corrected_rad'] != b['corrected_rad']
+                                                  for r, b in zip(rows, baseline))
                                 for method, fit in compare(rows, cfg).items():
                                     key = (strain, bias, span, method)
                                     ds, es, count = stats.setdefault(method, ([], [], Counter()))
@@ -115,6 +144,7 @@ def run(cfg, outdir):
                                         first_seen.add((*key, fit.reason))
                                         for j, row in enumerate(rows):
                                             failure_peaks.append([*key, trial, fit.reason, j, *row.values()])
+                            disturbed[strain, bias, span] = changed
                             for method, (ds, es, count) in stats.items():
                                 n = len(noise_bank)
                                 summary[strain, bias, span, method] = dict(
@@ -132,8 +162,10 @@ def run(cfg, outdir):
         for bias in cfg['bias_mrad']:
             pair = [summary[strain, bias, span, 'corrected'] for span in (cfg['narrow_deg'], cfg['wide_deg'])]
             metrics = ['valid', 'invalid_fraction', 'd_med_nm', 'e_med_ue']
-            exact = cfg['sample_noise_mrad'] == cfg['standard_noise_mrad'] == bias == 0
-            decisions.append([strain, bias, assess(*pair, exact_corrected_model=exact), *[r[k] for r in pair for k in metrics]])
+            spans = (cfg['narrow_deg'], cfg['wide_deg'])
+            exact = not any(disturbed[strain, bias, span] for span in spans)
+            guard = tuple(sum(values) for values in zip(*(resolution[strain, span] for span in spans)))
+            decisions.append([strain, bias, assess(*pair, exact_corrected_model=exact, resolution=guard), *[r[k] for r in pair for k in metrics]])
     columns = ['strain_ue', 'bias_mrad', 'decision'] + [p + k for p in ('narrow_', 'wide_') for k in metrics]
     write_rows(outdir / 'decisions.csv', columns, decisions)
     return decisions
