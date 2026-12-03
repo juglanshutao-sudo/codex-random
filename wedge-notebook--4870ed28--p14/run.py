@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+import explain
 import oracle
 import wedge
 
@@ -29,8 +30,9 @@ def product(names):
 def expression(terms):
     pieces = []
     for q, names in terms:
-        sign = "−" if q.startswith("-") else "+"
-        magnitude = q.lstrip("-")
+        coefficient = wedge.fraction(q)
+        sign = "−" if coefficient < 0 else "+"
+        magnitude = str(abs(coefficient))
         term = magnitude
         if names:
             term = ("" if magnitude == "1" else magnitude + " ") + product(names)
@@ -65,6 +67,51 @@ def trace_line(event):
     return "  ·  ".join(parts)
 
 
+
+def show_coordinate(doc):
+    name = product(doc["blade"])
+    print(f"{doc['cell']} [{doc['space']}] · 基片 {name}")
+    if not doc["contributions"]:
+        print("  没有可贡献这一基片的输入项，系数为 0")
+    for row in doc["contributions"]:
+        if doc["op"] == "wedge":
+            factors = " ∧ ".join("(" + expression([row[key]]) + ")" for key in ("left","right"))
+            print(f"  {factors} · 逆序数 {row['swaps']} · 贡献 {row['delta']} · 累计 {row['subtotal']}")
+        else:
+            matrix = "[" + ", ".join("[" + ", ".join(r) + "]" for r in row["matrix"]) + "]"
+            print(f"  来源 {product(row['origin'])} · 系数 {row['weight']}")
+            print(f"    行按来源、列按 {name} · det({matrix}) = {row['minor']}")
+            for event in row["products"]:
+                print("    " + trace_line(dict(stage="末步展开", blade=doc["blade"], **event)))
+            if not row["origin"]:
+                print("    零次形式使用空子式，其行列式为 1")
+            elif not row["products"]:
+                print("    逐行代入后，没有乘积落到这一基片")
+            print(f"    {row['weight']} × {row['minor']} = {row['delta']} · "
+                  f"楔积代入 {row['trace_delta']} · 累计 {row['subtotal']}")
+    print(f"系数合计 {doc['coefficient']} · 已与单元结果核对")
+
+
+def verify(book, report, path):
+    oracle.check(book, report)
+    if path:
+        stored = load(path)
+        expected = report
+        partial = isinstance(stored, dict) and stored.get("format") == explain.FORMAT
+        if partial:
+            expected = explain.coordinate(book, report, stored.get("cell"), stored.get("blade"))
+        # Serialized comparison also distinguishes a JSON boolean from the number 1.
+        if json.dumps(stored, sort_keys=True) != json.dumps(expected, sort_keys=True):
+            raise ValueError("已有证书与算本重放不一致")
+        if partial:
+            print(f"通过 · {expected['cell']} 的基片 {product(expected['blade'])} · "
+                  f"{len(expected['contributions'])} 个来源与证书逐项一致")
+            return
+    events = sum(len(c["trace"]) for c in report["cells"])
+    print(f"通过 · {len(report['cells'])} 个单元独立对拍，{events} 条轨迹" +
+          ("与证书逐条一致" if path else "已生成"))
+
+
 def main():
     parser = argparse.ArgumentParser(description="楔积演算本 · 有理数外代数与逐项核算")
     subs = parser.add_subparsers(dest="mode", required=True)
@@ -73,23 +120,26 @@ def main():
     mode = calc.add_mutually_exclusive_group()
     mode.add_argument("--trace", metavar="CELL", help="显示指定单元的每条运算")
     mode.add_argument("--json", action="store_true", help="输出含所有单元与轨迹的证书")
-    verify = subs.add_parser("verify", help="按子式独立复算各单元，并可核对已有证书")
-    verify.add_argument("book")
-    verify.add_argument("certificate", nargs="?")
+    check = subs.add_parser("verify", help="独立复算各单元，核对完整或单个基片的证书")
+    check.add_argument("book")
+    check.add_argument("certificate", nargs="?")
+    inspect = subs.add_parser("explain", help="展开楔积或拉回结果的一个基片系数")
+    inspect.add_argument("book")
+    inspect.add_argument("cell")
+    inspect.add_argument("blade", metavar="BASIS", nargs="*", help="按空间顺序输入基名，留空查询标量")
+    inspect.add_argument("--json", action="store_true", help="输出这一基片的可核验证书")
     args = parser.parse_args()
     try:
         book = load(args.book)
         report = wedge.run(book)
         if args.mode == "verify":
-            oracle.check(book, report)
-            if args.certificate:
-                # Canonical JSON distinguishes a JSON boolean from the number 1.
-                dump = lambda obj: json.dumps(obj, sort_keys=True, ensure_ascii=False)
-                if dump(load(args.certificate)) != dump(report):
-                    raise ValueError("已有证书与算本重放不一致")
-            events = sum(len(c["trace"]) for c in report["cells"])
-            print(f"通过 · {len(report['cells'])} 个单元独立对拍，{events} 条轨迹" +
-                  ("与证书逐条一致" if args.certificate else "已生成"))
+            verify(book, report, args.certificate)
+        elif args.mode == "explain":
+            doc = explain.coordinate(book, report, args.cell, args.blade)
+            if args.json:
+                print(json.dumps(doc, ensure_ascii=False, indent=2))
+            else:
+                show_coordinate(doc)
         elif args.json:
             print(json.dumps(report, ensure_ascii=False, indent=2))
         else:
