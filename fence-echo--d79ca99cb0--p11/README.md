@@ -51,3 +51,9 @@ python check_audio.py
 播放 [四秒对听 WAV](listen/gate-audition/pair.wav)。第 0、1 秒是第二乐章第一记 heel 在原位和路线第 16 秒位置的完整声音。第 2、3 秒只听这两个位置的围栏回声。四次共用一次敲击的音色、力度与母带增益。原位置左耳第一道回声到达于 11.42 ms，换位置后是 16.62 ms。[分段和双耳路径时刻](listen/gate-audition/timing.json)
 
 `python audition.py score/02-missing-teeth.json 1 16 my-pair` 可生成自己的 WAV 与时刻表。第二个参数按谱中次序从 1 开始数，第三个参数选择同一乐章内任意秒的走位。每组留出足够的回声尾音再播放下一组。
+
+### 自制谱中的密集路线与长提示
+
+每个乐章有独立页码。节点较少时，可从主谱右侧的小表读出走位。节点数超过六个或数字较宽时，主谱列出坐标表所在页，附页逐行给出时刻、敲击者与听者的平面位置。超过三行的动作提示也有专用提示页；换页时会重印当下的时刻并标记 *continued*。地图根据木条及两人路线取景，可使用负坐标或高于 5 米的纵坐标。
+
+绘制中文谱可安装 Noto Sans CJK。使用 CFF 轮廓的该字体时，还需 Poppler 的 `pdftocairo`，用于把可选择的中文文字嵌入 PDF。印谱回归测试使用 Poppler 的 `pdftotext`，运行 `python -m unittest -v test_score`。
