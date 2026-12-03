@@ -1,12 +1,19 @@
 {
- "batch_id":"20261202-cfd2505b6a",
- "project_id":"20261202-cfd2505b6a-P08",
- "title":"两锅之间",
- "category":"C",
- "core_mechanism":"事件锚定分段时轴，保留原始时钟与缺测遮罩，在对照相位积分温差并报告可比较覆盖范围",
- "keywords":["咖啡烘焙","复烘","Artisan CSV","事件锚定","覆盖率","温差积分"],
- "status":"v1-ready-for-review",
- "version":"1.0.0",
- "run":"python -B roast.py examples/A.csv examples/B.csv",
- "demo":"sample-report/sheet.svg"
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P08",
+  "title": "两锅之间",
+  "category": "C",
+  "core_mechanism": "事件锚定分段时轴，保留原始时钟与缺测遮罩，在对照相位积分温差并报告可比较覆盖范围",
+  "keywords": [
+    "咖啡烘焙",
+    "复烘",
+    "Artisan CSV",
+    "事件锚定",
+    "覆盖率",
+    "温差积分"
+  ],
+  "status": "V2 修正待复验",
+  "version": "V2",
+  "run": "python -B roast.py examples/A.csv examples/B.csv",
+  "demo": "sample-report/sheet.svg"
 }

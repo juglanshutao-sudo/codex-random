@@ -47,16 +47,25 @@ def read_rows(path, delim=None):
         if d not in ('\t',';',','):
             raise ValueError('delimiter 只接受制表符、逗号或分号')
         f.seek(0)
-        return [[cell.strip() for cell in line] for line in csv.reader(f, delimiter=d) if any(cell.strip() for cell in line)]
+        reader = csv.reader(f, delimiter=d)
+        rows = []
+        start = 1
+        for cells in reader:
+            if any(cell.strip() for cell in cells):
+                rows.append((start, [cell.strip() for cell in cells]))
+            start = reader.line_num + 1
+        if not rows:
+            raise ValueError(f'{path} 没有有效记录')
+        return rows
 
 def read_profile(path, cfg, config_dir):
     valid = {'name','time','temperature','unit','event','event_labels','events_file','event_time','event_name','delimiter','missing'}
     if not isinstance(cfg, dict) or set(cfg) - valid:
         raise ValueError(f'{path} 的映射含未知字段或格式错误')
     rows = read_rows(path, cfg.get('delimiter'))
-    native = any(v.lower().startswith('unit:') for v in rows[0]) and len(rows) >= 2 and 'Time1' in rows[1]
-    meta = dict(cell.split(':',1) for cell in rows.pop(0) if ':' in cell) if native else {}
-    head = rows.pop(0)
+    native = any(v.lower().startswith('unit:') for v in rows[0][1]) and len(rows) >= 2 and 'Time1' in rows[1][1]
+    meta = dict(cell.split(':',1) for cell in rows.pop(0)[1] if ':' in cell) if native else {}
+    _, head = rows.pop(0)
     def column(key, default, optional=False):
         wanted = cfg.get(key, default)
         if wanted not in head:
@@ -79,7 +88,10 @@ def read_profile(path, cfg, config_dir):
         if native and re.fullmatch(r'\d+:60', raw):
             rollover.append({'source':origin, 'literal':raw})
             return (int(raw.split(':')[0])+1)*60.0
-        return clock(raw)
+        try:
+            return clock(raw)
+        except ValueError as exc:
+            raise ValueError(f'{path} {origin}：{exc}') from exc
     labels = cfg.get('event_labels',{})
     if not isinstance(labels,dict) or any(v not in EVENTS for v in labels.values()):
         raise ValueError('event_labels 必须从原标记映射至 CHARGE、DRYe、FCs、DROP')
@@ -96,7 +108,7 @@ def read_profile(path, cfg, config_dir):
     if not isinstance(missing, list):
         raise ValueError('missing 必须是缺测值列表')
     tokens = {'', 'na', 'nan', 'n/a', 'null', *(str(v).lower() for v in missing)}
-    for n, row in enumerate(rows, start=3 if native else 2):
+    for n, row in rows:
         if ti >= len(row):
             raise ValueError(f'{path} 第 {n} 行缺少时刻')
         t = source_clock(row[ti], f'{head[ti]} 行 {n}')
@@ -123,18 +135,22 @@ def read_profile(path, cfg, config_dir):
     if 'events_file' in cfg:
         ep = config_dir / cfg['events_file']
         er = read_rows(ep)
-        eh = er.pop(0)
+        _, eh = er.pop(0)
         try:
             name_i = eh.index(cfg.get('event_name','event'))
             time_i = eh.index(cfg.get('event_time','time'))
         except ValueError:
             raise ValueError(f'{ep} 需要事件名和原时刻两列，现有 {eh}') from None
-        for i, row in enumerate(er, 2):
+        for i, row in er:
             if max(name_i,time_i) >= len(row):
                 raise ValueError(f'{ep} 第 {i} 行缺列')
             ev = labels.get(row[name_i]) or event_name(row[name_i])
             if ev:
-                register(ev, clock(row[time_i]), f'{ep.name} 行 {i}')
+                try:
+                    stamp = clock(row[time_i])
+                except ValueError as exc:
+                    raise ValueError(f'{ep} 第 {i} 行：{exc}') from exc
+                register(ev, stamp, f'{ep.name} 行 {i}')
     missing_ev = [ev for ev in EVENTS if ev not in src]
     if missing_ev:
         raise ValueError(f'{path} 缺少事件 {", ".join(missing_ev)}；可在 events_file 补录原时刻')

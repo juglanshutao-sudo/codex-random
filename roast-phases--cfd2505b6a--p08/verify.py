@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,6 +38,18 @@ def check(folder,upstream):
     assert [s['delta_s'] for s in mapped['phases']]==[10,0,0]
     assert all(s['mean_abs_C']<1e-11 for s in mapped['phases'])
     print('PASS 外置事件、中文列与双温标：首段 10 → 20 秒、三阶段相位温差为零。')
+    local = folder/'inputs'
+    shutil.copytree(md, local)
+    side = local/'events-A.csv'
+    lines = side.read_text().splitlines()
+    lines.insert(2, '')
+    # A quoted, two-line unrecognised note is a single logical record.
+    lines.insert(3, '"observer\nremark",5')
+    side.write_text('\n'.join(lines)+'\n')
+    moved = run(local/'baseline.csv',local/'repeat.csv',folder/'gapped','--map',str(local/'columns.json'))
+    assert moved['A']['events']['DRYe']['sources']==['events-A.csv 行 6']
+    assert moved['phases']==mapped['phases']
+    print('PASS 外置事件物理行：空行和两行引用记录后，DRYe 精确定位至第 6 行。')
     test = folder/'missing.csv'
     s = a.read_text().replace('DRYe:04:35','DRYe:').replace('DRY End','')
     test.write_text(s)
