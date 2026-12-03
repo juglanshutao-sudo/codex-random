@@ -1,0 +1,24 @@
+{
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P04",
+  "title": "从器型共存矩阵恢复相对年代",
+  "category": "F",
+  "core_mechanism": "枚举反向等价类并最小化出现区间内缺口，配对比较 Jaccard 双端贪心和年代误差",
+  "keywords": [
+    "考古学",
+    "出现序列",
+    "二值矩阵",
+    "等分候选",
+    "锚点定向",
+    "模拟对照"
+  ],
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
+  "run": "python seriate.py solve examples/chain.csv --anchor Mica Ochre",
+  "demo": "evidence/v2/study/comparison.png",
+  "review": "reviews/README.md",
+  "conclusion": "短延续无扰动的40个冻结种子中，代表序和贪心的平均错序对数分别为1.075与1.225，胜平负3/34/3；漏报反例中两法均零缺口而年代误差为10与2。五期实料存在12个最优反向类。",
+  "applicability": "2–8组合与1–128器型的二值表；模拟结果限定于7组合、12个连续区间器型和独立格点翻转。",
+  "reviewed_commit": "01dad5ee8e63323728b016de22a87949f6736d5b",
+  "conclusion_status": "在声明范围内获得支持"
+}

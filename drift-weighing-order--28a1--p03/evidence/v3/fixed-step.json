@@ -1,0 +1,64 @@
+{
+  "mode": "step",
+  "tolerance": "1/8",
+  "candidates": [
+    {
+      "m": 3,
+      "step": "1",
+      "order": "ABBABAAB",
+      "duration": "55/8",
+      "moment_1": "1/8",
+      "moment_2": "57/64",
+      "formula_bias": "93/2560",
+      "replay_bias": "93/2560",
+      "status": "容限内"
+    },
+    {
+      "m": 4,
+      "step": "1",
+      "order": "ABBABAABBAABABBA",
+      "duration": "15",
+      "moment_1": "1/8",
+      "moment_2": "121/64",
+      "formula_bias": "413/2560",
+      "replay_bias": "413/2560",
+      "status": "超出容限"
+    },
+    {
+      "m": 5,
+      "step": "1",
+      "order": "ABBABAABBAABABBABAABABBAABBABAAB",
+      "duration": "247/8",
+      "moment_1": "1/8",
+      "moment_2": "249/64",
+      "formula_bias": "1053/2560",
+      "replay_bias": "1053/2560",
+      "status": "超出容限"
+    },
+    {
+      "m": 6,
+      "step": "1",
+      "order": "ABBABAABBAABABBABAABABBAABBABAABBAABABBAABBABAABABBABAABBAABABBA",
+      "duration": "63",
+      "moment_1": "1/8",
+      "moment_2": "505/64",
+      "formula_bias": "2333/2560",
+      "replay_bias": "2333/2560",
+      "status": "超出容限"
+    }
+  ],
+  "shortest_within_tolerance": {
+    "m": 3,
+    "order": "ABBABAAB",
+    "times": [
+      "1/8",
+      "1",
+      "2",
+      "25/8",
+      "4",
+      "41/8",
+      "49/8",
+      "7"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+beat 4, offset seconds: 0 1 2
+constant beat 8 arrivals: 8 7 6
+A->B @4 then B->A @8: 1 -2 sum: -1
+switch outer rates at beat 6, arrivals @8: 7 7 7
+long test samples, one rounding: 15750730036 stepwise: 15751015751 error: 285715

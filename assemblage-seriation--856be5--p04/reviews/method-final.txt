@@ -1,0 +1,11 @@
+complete raw comparison 320 matrices, 2,520 undirected representatives per matrix
+counterexample 9 1 0
+perturbed-counterexample 14 10 2
+conditioned [] survivors 24 best (12, ['S-BO', 'S-EM'], 12, 12)
+conditioned [('S-KU', 'S-VA')] survivors 12 best (6, ['S-BO', 'S-EM'], 6, 6)
+conditioned [('S-KU', 'S-VA'), ('S-BO', 'S-EM')] survivors 6 best (3, ['S-BO', 'S-NI'], 3, 3)
+conditioned [('S-KU', 'S-VA'), ('S-BO', 'S-EM'), ('S-BO', 'S-NI')] survivors 3 best (2, ['S-BO', 'S-KU'], 2, 1)
+conditioned [('S-KU', 'S-VA'), ('S-BO', 'S-EM'), ('S-BO', 'S-NI'), ('S-BO', 'S-KU')] survivors 2 best (1, ['S-EM', 'S-KU'], 1, 1)
+conditioned unique [('S-KU', 'S-VA'), ('S-BO', 'S-EM'), ('S-BO', 'S-NI'), ('S-BO', 'S-KU'), ('S-EM', 'S-KU')]
+contradictory dating evidence {'status': 'inconsistent_with_all_optima', 'minimum_gaps': 0, 'survivors': 0}
+malformed quoted CSV 2 next_pair.py: error: unexpected end of data

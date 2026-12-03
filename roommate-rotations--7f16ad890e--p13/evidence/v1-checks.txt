@@ -1,0 +1,6 @@
+n=2 (1), n=4 (6^4=1296), complete coverage {'stable': 1249, 'impossible-phase-1': 48}
+n=6, samples=256, seed stream=20261202 {'stable': 235, 'impossible-phase-1': 19, 'impossible-phase-2': 2}
+n=8, samples=80, seed stream=20261202 {'stable': 70, 'impossible-phase-1': 9, 'impossible-phase-2': 1}
+n=10, samples=16, seed stream=20261202 {'stable': 15, 'impossible-phase-1': 1}
+n=12,64,128 constructed mutual-first-choice perfect profiles checked
+CLI save/replay, bounded step, tamper, duplicate key, unstable and invalid matching checked

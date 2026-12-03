@@ -1,0 +1,51 @@
+{
+  "name": "slipway-verses",
+  "title": "船台留声 · Slipway Verses",
+  "category": "A",
+  "core_mechanism": "以船台即将关闭的一夜为题写四首六行中文诗。六行各自是一条独立翻页轴，四个版本依次承担时间、地点、劳动、声音、遗留物和告别；每行共享句法角色，读者可从 4^6 首组合中逐行翻出自己的版本。六位页码可双向还原选本。",
+  "owner": "/root/p12",
+  "project_id": "20261203-28a1b902efaa-P12",
+  "slot": "P12",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "slipway-verses--28a1--p12",
+  "path": "slipway-verses--28a1--p12",
+  "keywords": [
+    "combinatorial poetry",
+    "split-page poetry",
+    "Queneau",
+    "cut-up sonnets",
+    "flip strips",
+    "permutational poetry",
+    "Oulipo",
+    "翻条诗",
+    "组合诗",
+    "整行换页",
+    "集句"
+  ],
+  "version": "V3",
+  "status": "已通过独立终审",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "REVIEW.md",
+  "research": false,
+  "evidence": [
+    "samples/cut-leaves.pdf",
+    "samples/bookplate-122213.pdf",
+    "samples/readings.txt",
+    "evidence/v3/desktop.jpg",
+    "evidence/v3/touch.jpg",
+    "evidence/v3/raster.txt",
+    "evidence/v3/browser.txt"
+  ],
+  "validated_commit": "b9c1778014099cbd2e3b2497c390b6ecd6e5e6bf",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root",
+        "verdict": "passed",
+        "commit": "b9c1778014099cbd2e3b2497c390b6ecd6e5e6bf"
+      }
+    ]
+  }
+}

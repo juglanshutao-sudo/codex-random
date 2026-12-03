@@ -1,0 +1,51 @@
+{
+  "name": "bedding-untilt",
+  "title": "地层倾斜还原簿 · Bedding Untilt",
+  "category": "C",
+  "core_mechanism": "按采样点的倾向与倾角绕走向轴旋转实测磁方向，得到地层坐标。对每站的单位向量相加，输出地理坐标和校正坐标的平均偏角、倾角、合向量长度与样本量。",
+  "owner": "/root/p10",
+  "project_id": "20261203-28a1b902efaa-P10",
+  "slot": "P10",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "bedding-untilt--28a1--p10",
+  "keywords": [
+    "bedding-untilt",
+    "paleomagnetic",
+    "palaeomagnetic",
+    "bedding tilt correction",
+    "Fisher mean",
+    "stratigraphic coordinates",
+    "bedding dip direction"
+  ],
+  "version": "V3",
+  "status": "已通过独立终审",
+  "run": "python3 -B audit_examples.py",
+  "demo": "demo/pmagpy/samples.csv",
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "bedding-untilt--28a1--p10",
+  "validated_commit": "901991489210c2196e2d7d29ef70039a520793ee",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root",
+        "verdict": "passed",
+        "commit": "901991489210c2196e2d7d29ef70039a520793ee"
+      }
+    ]
+  },
+  "demand_evidence": {
+    "rationale": "1990 年 Northern Cady Mountains 研究已进入 MagIC。PmagPy 教学材料直接从该研究的站点数据区分地理、地层校正两套坐标并计算方向均值。",
+    "sources": "BRIEF.json"
+  },
+  "demonstrations": [
+    "demo/pmagpy/samples.csv",
+    "demo/pmagpy/stations.csv",
+    "demo/jan_mayen/stations.csv",
+    "evidence/v1-audit.log",
+    "evidence/v2-fault.log",
+    "evidence/v3-stations.csv",
+    "evidence/v3-members.csv"
+  ]
+}

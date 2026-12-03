@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "font": {
+    "file": "AxisProof.ttf",
+    "face": 0,
+    "sha256": "c719c6e3f6d705222b39779d2cc163cac4055f4f49b791898f857c33052c5199",
+    "name": "Caret Folio Axis Proof",
+    "units_per_em": 1000
+  },
+  "summary": {
+    "has_GDEF": true,
+    "has_LigCaretList": true,
+    "has_GSUB": true,
+    "type4_outputs": 1,
+    "GDEF_coverage": 1,
+    "scope": "ligatures",
+    "scope_rows": 1,
+    "other_rows_excluded": 0,
+    "shown_findings": {}
+  },
+  "rows": [
+    {
+      "glyph": "fi",
+      "gid": 3,
+      "basis": [
+        "LigCaretList",
+        "liga"
+      ],
+      "gdef_coverage_index": 0,
+      "carets": [
+        {
+          "format": 3,
+          "design_coordinate": 300,
+          "adjustment": {
+            "kind": "variation-index",
+            "outer": 0,
+            "inner": 0,
+            "status": "valid"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "components": [
+            "f",
+            "i"
+          ],
+          "lookup": 0,
+          "subtable": 0,
+          "rule_in_set": 0,
+          "extension": false,
+          "lookup_flag": 0,
+          "direct_feature_tags": [
+            "liga"
+          ]
+        }
+      ],
+      "direct_boundary_counts": [
+        1
+      ],
+      "findings": [],
+      "harfbuzz": {
+        "positions": [
+          360
+        ],
+        "comparison": "count-matches"
+      }
+    }
+  ],
+  "harfbuzz": {
+    "version": "10.2.0",
+    "direction": "ltr",
+    "axes": {
+      "wght": 650.0
+    },
+    "scale": [
+      1000,
+      1000
+    ],
+    "ppem": [
+      0,
+      0
+    ]
+  }
+}

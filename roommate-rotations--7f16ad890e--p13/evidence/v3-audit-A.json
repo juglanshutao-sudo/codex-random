@@ -1,0 +1,63 @@
+{
+  "status": "impossible",
+  "steps": 8,
+  "rotations": 1,
+  "deleted_edges": 12,
+  "phase": 2,
+  "empty": [
+    "A",
+    "B",
+    "C"
+  ],
+  "row": {
+    "person": "A",
+    "remaining": [],
+    "cuts": [
+      {
+        "step": 3,
+        "candidate": "D",
+        "receiver": "A",
+        "kept": "C",
+        "cut": "D",
+        "kept_original_rank": 2,
+        "cut_original_rank": 3
+      },
+      {
+        "step": 3,
+        "candidate": "E",
+        "receiver": "A",
+        "kept": "C",
+        "cut": "E",
+        "kept_original_rank": 2,
+        "cut_original_rank": 4
+      },
+      {
+        "step": 3,
+        "candidate": "F",
+        "receiver": "A",
+        "kept": "C",
+        "cut": "F",
+        "kept_original_rank": 2,
+        "cut_original_rank": 5
+      },
+      {
+        "step": 8,
+        "candidate": "C",
+        "receiver": "A",
+        "kept": "B",
+        "cut": "C",
+        "kept_original_rank": 1,
+        "cut_original_rank": 2
+      },
+      {
+        "step": 8,
+        "candidate": "B",
+        "receiver": "B",
+        "kept": "C",
+        "cut": "A",
+        "kept_original_rank": 1,
+        "cut_original_rank": 2
+      }
+    ]
+  }
+}

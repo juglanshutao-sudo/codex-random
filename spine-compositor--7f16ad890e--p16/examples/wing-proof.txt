@@ -1,0 +1,41 @@
+Soundings
+
+below the belLhouse
+            wArms the rim
+           riNgs from
+           weT plank
+      moon shEll
+  folds last Receipt
+        he peNcils the depth of the river
+
+Verified 7 lines · 100% · LANTERN
+Source night-ledger.txt · SHA-256 92595a00abe53c4293016eec77d6b7d3e9889a472460b7969c5637856b1822a7
+Offsets are zero-based Unicode code points; line and column are one-based.
+01  L  bellhouse  [10,19)  @13  L1 C14
+    left wing  Below  [0,5)  L1 C1
+    left wing  the  [6,9)  L1 C7
+02  A  warms  [31,36)  @32  L1 C33
+    right wing  the  [37,40)  L1 C38
+    right wing  rim  [41,44)  L1 C42
+    L→A  'house' + 'w'  excludes al  OK
+03  N  rings  [71,76)  @73  L2 C17
+    right wing  from  [104,108)  L2 C48
+    A→N  'rms the rim' + 'ri'  excludes an  OK
+04  T  wet  [130,133)  @132  L3 C17
+    right wing  plank  [134,139)  L3 C19
+    N→T  'gs from' + 'we'  excludes nt  OK
+05  E  shell  [175,180)  @177  L4 C13
+    left wing  moon  [159,163)  L3 C44
+    T→E  ' plank' + 'moon sh'  excludes et  OK
+06  R  receipt  [258,265)  @258  L5 C29
+    left wing  folds  [243,248)  L5 C14
+    left wing  last  [253,257)  L5 C24
+    E→R  'll' + 'folds last '  excludes er  OK
+07  N  pencils  [301,308)  @303  L6 C18
+    left wing  he  [298,300)  L6 C13
+    right wing  the  [309,312)  L6 C24
+    right wing  depth  [313,318)  L6 C28
+    right wing  of  [319,321)  L6 C34
+    right wing  the  [322,325)  L6 C37
+    right wing  river  [326,331)  L6 C41
+    R→N  'eceipt' + 'he pe'  excludes nr  OK

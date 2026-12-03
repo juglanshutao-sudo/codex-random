@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P15",
+  "slot": "P15",
+  "title": "巡边卷轴",
+  "category": "G",
+  "core_mechanism": "奇点最短路精确配对增广并构造保留边ID的欧拉巡回，给出成本分解",
+  "user_action": "图算法使用者为无向多重图规划覆盖闭行",
+  "inputs_outputs": "带权路网 → 重走边与最短巡边闭行",
+  "directory": "route-spool--7f16ad890e--p15",
+  "owner": "/root/p15",
+  "keywords": [
+    "图论",
+    "巡边",
+    "邮路"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "120ae8371434bb45830373f5bcfe63a50f162567",
+  "run": "python spool.py verify examples/quay.json evidence/v1/quay.plan.json",
+  "demo": "evidence/v1/quay.plan.json",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P15-final.md"
+}

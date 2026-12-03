@@ -1,0 +1,68 @@
+{
+  "slug": "cupyard-sprint",
+  "mechanism": "把桌面、嵌套杯列、金字塔承托位和左右手各自持有的杯建成游戏状态。抓取时按持杯组拆分，放杯时检查底座或两只支承杯；先从一侧依次搭好三站，再沿同一方向收回三列。三杯和六杯的拆放动作不同。错角释放触发掉杯，须把杯收回才能继续。",
+  "action": "在练习桌上拆一列六杯，摆成三、二、一层再收起；随后选择左手领或右手领，从松手开始跑 3-3-3 或 3-6-3，挑战自己的上次成绩并重看掉杯的位置。",
+  "io": "站位、手别、抓取数量、目标位、释放时刻 → 可见杯形、失误与回收、上下叠分段、游戏用时及按输入时间播放的手部轨迹。",
+  "difference": "对照本批 Poule Proof 是对击剑赛果数据进行复核；此处以实际输入拆放十二只虚拟杯，手的占用、下层支承、前后阶段和失误回收决定成绩。对照系统组 Ground Cut 的状态与目标亦独立。",
+  "risks": "只按固定顺序点按钮会退化成节奏记忆；必须能选手别、杯组、站位与落点，并让挡住支承位和跨站失误产生实质后果。浏览器计时与实体竞赛用时不可混作同一榜单。",
+  "unknown": "双手独立的桌面控件在键盘与触屏上能否自然形成不同抓握策略；用一把键盘和一台可触摸设备分别完成一次练习。触摸未经实机观察时要在能力说明中保留边界。",
+  "verify": "完成合法的三杯及六杯结构正例，另核对无双支承、拿空列、双手争抢一杯、提前收叠、掉杯恢复与终点双手空置；每次动作之后在桌面、两手及掉落区合计杯数。按录下的事件从头重放应得到同样的局面、掉杯和分段用时。",
+  "value": "玩家可以看出一次掉杯怎样浪费整段时间，并用另一只手的分杯方法重跑同一赛道。",
+  "refs": [
+    {
+      "name": "World Sport Stacking Association · Rules & Regulations",
+      "url": "https://www.thewssa.com/about/rule-book/",
+      "observation": "官方规则页说明赛项动作约束，并列举特定过渡期间双手各碰一堆的判罚及修订；站与阶段都有明确意义。",
+      "gap": "规则页不提供受操作反馈的虚拟桌面。"
+    },
+    {
+      "name": "Speed Stacks · Beginner Lesson 3",
+      "url": "https://www.speedstacks.com/teach/lessons/beginner_6-stack-and-3-6-3/",
+      "observation": "三六三教学明确拆解六杯的 3-2-1 抓持方式，并要求动作流畅及收最后三杯时的单手操作。",
+      "gap": "课程对应实体器材，本作可逐输入重看左右手各自持有哪些杯。"
+    },
+    {
+      "name": "WSSA Japan · Official Rule Guide",
+      "url": "https://www.wssajapan.com/rule/",
+      "observation": "日本协会以动作阶段讲述重要规则，单列循环式 3-6-3 到 6-6 等换形节点。",
+      "gap": "规则说明没有从一个可恢复的虚拟掉杯现场继续跑同一次计时。"
+    }
+  ],
+  "terms": [
+    "sport stacking",
+    "cup stacking",
+    "speed stacks",
+    "cup pyramid",
+    "3-6-3",
+    "3-3-3",
+    "upstack",
+    "downstack",
+    "stacking cups",
+    "竞技叠杯",
+    "速叠杯",
+    "竞速叠杯",
+    "飞叠杯",
+    "双手分杯"
+  ],
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P09",
+  "slot": "P09",
+  "name": "cupyard-sprint",
+  "title": "十二只杯子的冲刺 · Cupyard Sprint",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261203-28a1b902efaa/P09/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1792,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "玩家可以看出一次掉杯怎样浪费整段时间，并用另一只手的分杯方法重跑同一赛道。",
+  "main_user_action": "在练习桌上拆一列六杯，摆成三、二、一层再收起；随后选择左手领或右手领，从松手开始跑 3-3-3 或 3-6-3，挑战自己的上次成绩并重看掉杯的位置。",
+  "core_mechanism": "把桌面、嵌套杯列、金字塔承托位和左右手各自持有的杯建成游戏状态。抓取时按持杯组拆分，放杯时检查底座或两只支承杯；先从一侧依次搭好三站，再沿同一方向收回三列。三杯和六杯的拆放动作不同。错角释放触发掉杯，须把杯收回才能继续。",
+  "inputs_outputs": "站位、手别、抓取数量、目标位、释放时刻 → 可见杯形、失误与回收、上下叠分段、游戏用时及按输入时间播放的手部轨迹。",
+  "distinct_from_related_projects": "对照本批 Poule Proof 是对击剑赛果数据进行复核；此处以实际输入拆放十二只虚拟杯，手的占用、下层支承、前后阶段和失误回收决定成绩。对照系统组 Ground Cut 的状态与目标亦独立。",
+  "project_path": "cupyard-sprint--28a1--p09",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

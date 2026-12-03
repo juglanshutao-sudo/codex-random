@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Two desks prepare a programme for release. An editor can advance captions
+     separately, publish after both desks sign off, or abort the whole batch. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" name="Release desk">
+  <parallel id="desk">
+    <transition event="advance abort" target="withdrawn"/>
+    <transition event="done.state.desk" target="published"/>
+    <state id="picture">
+      <state id="p_wait">
+        <onexit><raise event="audit.picture.left"/></onexit>
+        <transition event="go" target="p_stage"><raise event="audit.picture.go"/></transition>
+      </state>
+      <state id="p_stage">
+        <onentry><raise event="picture.loaded"/></onentry>
+        <transition target="p_check"/>
+      </state>
+      <state id="p_check"><transition event="finish" target="p_ok"/></state>
+      <final id="p_ok"/>
+    </state>
+    <state id="caption">
+      <state id="c_wait">
+        <onexit><raise event="audit.caption.left"/></onexit>
+        <transition event="go" target="c_load"><raise event="audit.caption.go"/></transition>
+      </state>
+      <state id="c_load"><transition event="picture.loaded" target="c_check"/></state>
+      <state id="c_check"><transition event="advance" target="c_ok"/></state>
+      <final id="c_ok"/>
+    </state>
+  </parallel>
+  <final id="published"/>
+  <final id="withdrawn"/>
+</scxml>

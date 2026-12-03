@@ -1,0 +1,28 @@
+{
+  "slot": "P16",
+  "slug": "azimuth-scene",
+  "title": "Azimuth Scene",
+  "category": "D",
+  "purpose": "耳机声景作者给单声道素材编写水平移动轨迹，使用自选左右耳方向脉冲响应渲染可试听的立体声作品。",
+  "action": "导入单声道 PCM WAV、方位角与双耳 IR 对照表和时间关键帧；渲染移动和静止片段，比较相同素材经过不同方向响应后的左右耳成品。",
+  "mechanism": "在环形方位表上对相邻实测方向计算插值权重，按逐采样输出时间交叉混合两路已卷积的双耳信号；每路 FIR 包含两耳时延与谱形。分块处理要保留滤波尾部和跨块权重相位。定义跨 0 度的方向及轨迹端点规则。",
+  "io": "单声道素材、成对 WAV 或双声道 WAV 形式的方向响应、增益与方位关键帧 → PCM 立体声 WAV、尾长/峰值/方向使用报告和可复现的场景清单。",
+  "differences": "Decay Room（decay-room--a27f--p11）把已有脉冲响应积成能量衰减并拟合混响指标；Mono Fold（mono-fold--a9f31e--p05）诊断既有立体声折叠抵消。本项把声源与左右耳方向响应卷积，真正合成移动声景。 Phase Frontload（phase-frontload--2c70a828--p04，#1211）从同幅度构造最小相位滤波器；本项直接使用两耳方向响应合成轨迹。 同期 Ear Loom（ear-loom--2c70a828--p12，#1219）逐拍给左右耳分派音高，本题用方向滤波器和卷积尾合成定位线索。",
+  "challenges": [
+    "跨越 359°→1° 和跨块插值时保持相同滤波权重、方向选择与响应尾部。",
+    "带不同两耳起始延时的测量响应交叉混合可能产生梳状着色，需分别验证静止角精确性与移动轨迹连续性。"
+  ],
+  "uncertainty": "不同听者、耳机及测量集的定位感受不同。以可复现的双耳滤波结果验收，标明内置示例滤波器的实测或合成来源。",
+  "validation": "单位脉冲在有样本的固定方位应逐点还原原始左右 IR；以低速直接时变 FIR 作为小场景独立预言机。检查镜像耳交换、方向拼缝、尾长、源文件采样率不匹配、零输入，以及两种块长等价。",
+  "requirements": "提供可听的原创短声景、方向轨迹图表或清单、能导入用户自有响应的格式说明。实测与程序生成的响应分开标注。SOFA 文档定义双耳方向滤波测量，OpenAL Soft 文档展示以此渲染耳机音频的实际使用。",
+  "value": "凭可编辑轨迹反复输出同一空间作品；作者能单独试听素材、两个端点与连续经过的方位。",
+  "sources": [
+    "https://sofacoustics.org/mediawiki/index.php/SimpleFreeFieldHRIR",
+    "https://github.com/kcat/openal-soft/blob/master/docs/hrtf.txt"
+  ],
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P16",
+  "owner": "/root/p16",
+  "project_path": "azimuth-scene--856be5--p16",
+  "claim_sequence": 1723
+}

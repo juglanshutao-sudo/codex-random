@@ -1,0 +1,103 @@
+{
+  "order": "ABBABAAB",
+  "group_size": 4,
+  "readings": [
+    {
+      "i": 0,
+      "block": "A",
+      "t": "0",
+      "reading": "5013/5"
+    },
+    {
+      "i": 1,
+      "block": "B",
+      "t": "1",
+      "reading": "8015/8"
+    },
+    {
+      "i": 2,
+      "block": "B",
+      "t": "2",
+      "reading": "2003/2"
+    },
+    {
+      "i": 3,
+      "block": "A",
+      "t": "3",
+      "reading": "40059/40"
+    },
+    {
+      "i": 4,
+      "block": "B",
+      "t": "4",
+      "reading": "2003/2"
+    },
+    {
+      "i": 5,
+      "block": "A",
+      "t": "5",
+      "reading": "40079/40"
+    },
+    {
+      "i": 6,
+      "block": "A",
+      "t": "6",
+      "reading": "5013/5"
+    },
+    {
+      "i": 7,
+      "block": "B",
+      "t": "7",
+      "reading": "8027/8"
+    }
+  ],
+  "moments": [
+    {
+      "k": 0,
+      "sum_A": "4",
+      "sum_B": "4",
+      "raw_difference": "0",
+      "mean_difference": "0",
+      "coefficient": "5/2",
+      "bias_term": "0"
+    },
+    {
+      "k": 1,
+      "sum_A": "14",
+      "sum_B": "14",
+      "raw_difference": "0",
+      "mean_difference": "0",
+      "coefficient": "-3/4",
+      "bias_term": "0"
+    },
+    {
+      "k": 2,
+      "sum_A": "70",
+      "sum_B": "70",
+      "raw_difference": "0",
+      "mean_difference": "0",
+      "coefficient": "1/8",
+      "bias_term": "0"
+    },
+    {
+      "k": 3,
+      "sum_A": "368",
+      "sum_B": "416",
+      "raw_difference": "-48",
+      "mean_difference": "-12",
+      "coefficient": "0",
+      "bias_term": "0"
+    }
+  ],
+  "tested_through": 3,
+  "first_nonzero": 3,
+  "means": {
+    "A": "80173/80",
+    "B": "16033/16"
+  },
+  "true_A_minus_B": "1/10",
+  "estimated_A_minus_B": "1/10",
+  "observed_bias": "0",
+  "predicted_bias": "0",
+  "certificate_matches": true
+}

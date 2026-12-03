@@ -1,0 +1,31 @@
+/tmp/practical-repeat-08-xnj2df_k
+> fieldcard.py modal examples/chelmsford.csv --json /tmp/practical-repeat-08-xnj2df_k/a.json --svg /tmp/practical-repeat-08-xnj2df_k/a.svg => 0 field 6
+> fieldcard.py counts examples/edges.csv --json /tmp/practical-repeat-08-xnj2df_k/dir --svg /tmp/practical-repeat-08-xnj2df_k/a.svg => 2 fieldcard: /tmp/practical-repeat-08-xnj2df_k/dir: expected a writable regular output file
+existing JSON and SVG True True
+> fieldcard.py counts examples/edges.csv --json /tmp/practical-repeat-08-xnj2df_k/dir --svg /tmp/practical-repeat-08-xnj2df_k/fresh.svg => 2 fieldcard: /tmp/practical-repeat-08-xnj2df_k/dir: expected a writable regular output file
+fresh SVG left? False
+> fieldcard.py counts examples/edges.csv --json /tmp/practical-repeat-08-xnj2df_k/a.json --svg /tmp/practical-repeat-08-xnj2df_k/a.svg => 1 boundary 2 | field 2 | out_of_scope 3 | composite 1 | invalid 2
+both replaced True True samples 10
+test_reported_precision) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.178s
+
+OK
+
+
+V3 independent checks
+fieldcard: independent reviewer simulated second rename failure
+fieldcard: independent reviewer simulated second rename failure
+Independent SciPy 1.17.0 HiGHS LP; 5 mineral variables + open-endpoint slack; feasibility tolerance 1e-7.
+coupled ['3b', '7*', '8*'] scope flags []
+closure-point ['7*'] scope flags []
+four-fields ['3a', '3b', '7*', '8*'] scope flags []
+M-threshold ['3a', '3b', '7*', '8*'] scope flags ['M_ge_90']
+trace-quartz ['8'] scope flags []
+strict-trace-edge ['10*'] scope flags []
+Observed 30 samples, 510 field-membership comparisons matched.
+Final target is directory: failed, original JSON/SVG bytes intact.
+existing injected second rename: rollback recovered.
+first-publication injected second rename: rollback recovered.
+Successful valid+invalid batch: 10 rows, SVG present True

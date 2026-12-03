@@ -1,0 +1,92 @@
+{
+  "checked": [
+    {
+      "name": "两声过廊",
+      "enumeratedScores": 256,
+      "checkedTail": "10",
+      "minimumStrikes": 2,
+      "example": [
+        1,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "name": "折返的短句",
+      "enumeratedScores": 1024,
+      "checkedTail": "01",
+      "minimumStrikes": 3,
+      "example": [
+        0,
+        1,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "name": "同拍入场",
+      "enumeratedScores": 4096,
+      "checkedTail": "001",
+      "minimumStrikes": 4,
+      "example": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "三重拱券",
+      "enumeratedScores": 4096,
+      "checkedTail": "001",
+      "minimumStrikes": 4,
+      "example": [
+        0,
+        0,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "黑场起奏",
+      "enumeratedScores": 16384,
+      "checkedTail": "0101",
+      "minimumStrikes": 5,
+      "example": [
+        3,
+        2,
+        0,
+        2,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "末班谢幕",
+      "enumeratedScores": 65536,
+      "checkedTail": "1001",
+      "minimumStrikes": 6,
+      "example": [
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "invalidDefinitions": 10,
+  "invalidScores": 3,
+  "impossibleTail": true,
+  "zeroStockEmpty": true
+}

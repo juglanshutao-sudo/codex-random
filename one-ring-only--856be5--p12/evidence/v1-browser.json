@@ -1,0 +1,114 @@
+{
+  "checks": [
+    "loopback-only entry loads the opening puzzle",
+    "rules dialog opens",
+    "keyboard toggles and moves focus",
+    "inventory refusal preserves original score",
+    "draft restores after offline reload",
+    "hint locates first remaining correction",
+    "opening puzzle solved via normal controls",
+    "real Web Audio output lamp / 4 oscillators",
+    "real Web Audio output A / 2 oscillators",
+    "real Web Audio output B / 2 oscillators",
+    "real Web Audio output both / 4 oscillators",
+    "muted replay advances through tails and restores edited draft",
+    "chapter 2 solved including tail beats at optimum 3",
+    "coincident arrivals display both origins and extinguish the lamp",
+    "chapter 3 solved including tail beats at optimum 4",
+    "chapter 4 solved including tail beats at optimum 4",
+    "chapter 5 solved including tail beats at optimum 5",
+    "chapter 6 solved including tail beats at optimum 6",
+    "export includes authored puzzle and current score",
+    "invalid JSON yields a recoverable error",
+    "invalid score rejected",
+    "custom tail-only impossible challenge detected",
+    "imported score is playable and answer can be inspected",
+    "custom puzzle and solved replay restored after reload",
+    "touch, mute and hint work at 390px with reduced motion",
+    "390px viewport has no horizontal overflow",
+    "touch-only play completes a level",
+    "320px viewport has no horizontal overflow",
+    "no browser exceptions"
+  ],
+  "browserErrors": [],
+  "desktop": [
+    1366,
+    900
+  ],
+  "touch": [
+    390,
+    844
+  ],
+  "origins": "127.0.0.1 static server; all external requests blocked",
+  "measurements": {
+    "lamp": {
+      "events": [
+        [
+          "sine",
+          660
+        ],
+        [
+          "sine",
+          660
+        ],
+        [
+          "sine",
+          660
+        ],
+        [
+          "sine",
+          660
+        ]
+      ],
+      "peak": 0.14747150242328644
+    },
+    "A": {
+      "events": [
+        [
+          "sine",
+          174.6
+        ],
+        [
+          "sine",
+          174.6
+        ]
+      ],
+      "peak": 0.1418575942516327
+    },
+    "B": {
+      "events": [
+        [
+          "triangle",
+          392
+        ],
+        [
+          "triangle",
+          392
+        ]
+      ],
+      "peak": 0.14576449990272522
+    },
+    "both": {
+      "events": [
+        [
+          "sine",
+          174.6
+        ],
+        [
+          "sine",
+          174.6
+        ],
+        [
+          "triangle",
+          392
+        ],
+        [
+          "triangle",
+          392
+        ]
+      ],
+      "peak": 0.14330019056797028
+    }
+  },
+  "audio": "real AudioContext graph, analyser peak > 0.001; emitted oscillator count by mode"
+}

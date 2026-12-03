@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>浮墨水盘 · Ink Basin</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="seal" aria-hidden="true"><i></i><i></i><i></i></span><div><h1>浮墨水盘</h1><span class="latin">Ink Basin</span></div></div>
+  <nav aria-label="工序文件"><button id="load">打开工序</button><button id="save">下载工序 JSON<small id="saveScope"></small></button><button id="print" class="primary">拓印 PNG <span aria-hidden="true">↗</span><small id="printScope"></small></button></nav>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+<main>
+  <div class="board">
+    <div class="surfaceheading"><div class="plateTitle"><label for="title">版样</label><input id="title" maxlength="60" autocomplete="off" aria-label="版样名称"></div><output id="position" class="measure" aria-label="当前画面位置"></output></div>
+    <div class="tray"><div class="paper">
+      <canvas id="art" width="720" height="480" role="img" aria-label="水盘画面" tabindex="0" aria-describedby="keyhint"></canvas>
+      <svg id="guide" viewBox="0 0 900 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div></div>
+    <div class="under"><p id="hint">在水盘上轻点一次，落下一滴墨。</p><span id="busy" role="status"></span></div>
+    <div class="timeline"><div class="row"><h2>工序回看</h2><button class="text" id="edit">编辑此步 ↗</button></div><div class="scrub"><output id="stepCount" for="stage"></output><input type="range" id="stage" min="0" value="0" aria-label="查看工序步骤"><button class="text" id="end">至末步</button></div></div>
+  </div>
+  <aside>
+    <section><h2>施墨工具</h2><div class="tools" role="group" aria-label="选择工具">
+      <button id="drop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-1.6 3.4-7 8.2-7 12.2a7 7 0 0 0 14 0c0-4-5.4-8.8-7-12.2z"/><path d="M8.1 15.1c0 2.3 1.7 3.7 3.1 4"/></svg>落墨</button>
+      <button id="comb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12 5 5L9 20M6 13l5 5m-2-8 5 5m-2-8 5 5m-2-8 5 5"/></svg>拖梳</button>
+    </div></section>
+    <section id="dropSettings"><div class="row"><h2>墨色</h2><span id="inkName"></span></div><div id="colors" class="swatches" role="group" aria-label="选取墨色"></div>
+      <div class="row dial"><label for="radius">墨滴半径</label><output id="rval" for="radius"></output></div><input type="range" id="radius" min="6" max="160" value="45">
+    </section>
+    <section id="combSettings" hidden><div class="row"><label for="teeth">梳齿数</label><select id="teeth"><option>1</option><option>3</option><option selected>5</option><option>7</option><option>9</option></select></div><div class="row dial"><label for="pitch">梳齿间距</label><output id="pval" for="pitch"></output></div><input type="range" id="pitch" min="16" max="150" value="65"></section>
+    <section class="undoarea"><div class="row"><h2>版样管理</h2><span id="stored"></span></div><div class="pair"><button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button></div><div class="pair secondary"><button id="blank">新建空盘</button><button id="sample">载入《潮眼》</button></div></section>
+    <details><summary>键盘操作</summary><p id="keyhint">Tab 聚焦水盘，方向键移动，按住 Shift 加快。Enter 落墨；拖梳时按两次 Enter 定起点、终点。Esc 取消起笔。</p></details>
+  </aside>
+</main>
+<footer><p id="status" role="status"></p><span>PNG · 1350 × 900 · 每像素 4 点</span></footer>
+<dialog id="inspect"><form id="editForm"><div class="row"><h2 id="dialogTitle">编辑工序</h2><button type="button" id="closeEdit" aria-label="关闭并取消修改">×</button></div><div id="fields"></div><div class="pair"><button type="button" id="earlier">前移一步</button><button type="button" id="later">后移一步</button></div><div class="row actions"><button type="button" id="remove">删除此步</button><button type="submit" id="apply" class="primary">应用修改</button></div></form></dialog>
+<script src="engine.js"></script><script src="plates.js"></script><script src="studio.js"></script></body></html>

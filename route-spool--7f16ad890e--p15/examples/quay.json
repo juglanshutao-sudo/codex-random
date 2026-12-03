@@ -1,0 +1,11 @@
+{
+  "directed": false,
+  "start": "Depot",
+  "edges": [
+    {"id": "west", "u": "Depot", "v": "Lock", "weight": 2},
+    {"id": "towpath", "u": "Lock", "v": "Crane", "weight": 1},
+    {"id": "catwalk", "u": "Lock", "v": "Crane", "weight": 6},
+    {"id": "east", "u": "Crane", "v": "Pier", "weight": 2},
+    {"id": "platform", "u": "Crane", "v": "Crane", "weight": 0}
+  ]
+}

@@ -1,0 +1,24 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/20261203-28a1b902efaa/catch-age-key--28a1--p08/prepare_spot.py input
+原始 403 尾，读龄 72 尾，8 个一英寸档
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/20261203-28a1b902efaa/catch-age-key--28a1--p08/prepare_spot.py input
+准备失败：输出目录已存在，请指定新目录：input。请指定可写父目录下的新目录名。
+exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/20261203-28a1b902efaa/catch-age-key--28a1--p08/prepare_spot.py input/ages.csv/subdir
+准备失败：[Errno 17] File exists: 'input/ages.csv'。请指定可写父目录下的新目录名。
+exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/20261203-28a1b902efaa/catch-age-key--28a1--p08/catch_age.py input/lengths.csv bad.csv result
+输入或输出错误：bad.csv 第 3–4 行 CSV 格式错误（unexpected end of data）
+exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/20261203-28a1b902efaa/catch-age-key--28a1--p08/catch_age.py input/lengths.csv input/ages.csv result
+VMRC-2002-Spot：总体 403 尾，已读 72 尾，已分配 403 尾，待补读档含 0 尾
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/20261203-28a1b902efaa/catch-age-key--28a1--p08/audit_spot.py audit
+原始 403 尾，读龄 72 尾，8 个一英寸档
+对照 403 尾：体长多重集合一致，72 个保留读龄的长度与年龄计数均相容。
+覆盖体长档内有 403 尾；完整 6 个年龄类，保留 5 个。
+各龄期望与对照之差的绝对值之和为 47.8 尾，组成总变差距离为 0.05930521091811414。
+exit 0
+bytewise identical: input and examples/spot (2 files)
+bytewise identical: result and evidence/v1/spot (4 files)
+bytewise identical: audit and evidence/v3/spot-audit (3 files)

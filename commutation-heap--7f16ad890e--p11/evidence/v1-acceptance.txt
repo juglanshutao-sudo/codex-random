@@ -1,0 +1,12 @@
+walk (all steps)
+{"step": 1, "at": 2, "pair_before": ["read:blue", "read:amber"], "window_start": 0, "after": ["open", "read:blue", "read:amber", "read:blue", "commit"]}
+{"step": 2, "at": 1, "pair_before": ["read:blue", "read:amber"], "window_start": 0, "after": ["open", "read:amber", "read:blue", "read:blue", "commit"]}
+{"shown": 2, "total": 2, "complete": true}
+conflict {"kind": "projection", "letters": ["commit", "read:blue"], "left": ["read:blue", "commit"], "right": ["commit", "read:blue"], "first_difference": 0}
+missing {"kind": "projection", "letters": ["read:blue"], "left": ["read:blue", "read:blue"], "right": ["read:blue"], "first_difference": 1}
+Sage fixture [['b'], ['a', 'd'], ['a'], ['b', 'c']]
+input contract: empty, no/full independence, Unicode tokens, repeated reverse pairs, bad JSON and self-pairs passed
+tampered reports rejected=10; final case: trace: dependent crossing at destination 0
+long word: 24000 tokens/side, 12000 moves, 144000000 legal adjacent swaps verified
+large alphabet: 12000 distinct dependent events, reversed, two-letter projection found
+PASS

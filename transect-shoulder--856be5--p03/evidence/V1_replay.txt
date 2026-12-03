@@ -1,0 +1,4 @@
+'distance_m\n' -> exit 0, empty survey accepted
+'distance_m\n-3\n' -> exit 2, input/output error: distance_m must be finite and in [0,width_m]
+'other\n3\n' -> exit 2, input/output error: CSV requires the distance_m column in metres
+8 count checks, 87 replayed replicates, 5 equivalent likelihoods, independent CSV refit: OK

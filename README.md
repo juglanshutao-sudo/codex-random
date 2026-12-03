@@ -85,6 +85,10 @@
 
 [芽在圈里、最后一筐床单等 16 项作品与实验](_lab/batches/20261202-cee797083aff/report.md)
 
+[本批 16 项作品、演示与独立复验 · 20261202-7f16ad890e](_lab/batches/20261202-7f16ad890e/report.md)
+
+[船台留声、双手叠杯及同批 16 项作品的运行与独立验证](_lab/batches/20261203-28a1b902efaa/report.md)
+
 [批次 0c9c263bc407：16 项可体验作品、研究结果与独立评审](_lab/batches/20261202-0c9c263bc407/README.md)
 
 [错格积分、两盏灯的纸戏、共闩九连环等 16 项作品与独立验证](_lab/batches/20261202-05fda3b412/gallery.md)

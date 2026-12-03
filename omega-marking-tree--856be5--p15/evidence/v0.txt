@@ -1,0 +1,7 @@
+exclusive: 25 concrete states through depth 12
+[0, 0, 0, 3, 0] (0, 1, 0, 3, 0) via ['choose_a', 'make_a', 'make_a', 'make_a']
+[0, 0, 0, 0, 4] (0, 0, 1, 0, 4) via ['choose_b', 'make_b', 'make_b', 'make_b', 'make_b']
+[0, 0, 0, 1, 1] unseen
+pipeline: 39 concrete states through depth 12
+[0, 3] (1, 3) via ['supply', 'supply', 'supply', 'supply', 'supply', 'assemble', 'assemble', 'assemble']
+[4, 2] (4, 2) via ['supply', 'supply', 'supply', 'supply', 'supply', 'assemble', 'assemble']

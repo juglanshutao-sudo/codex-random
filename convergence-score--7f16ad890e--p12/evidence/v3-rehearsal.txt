@@ -1,0 +1,13 @@
+A window: frames 88000 anchor frame 40000 sum-vs-mix max LSB 1
+Glass solo: dominant frequency 880.000 Hz, expected 880
+Wire solo: dominant frequency 442.667 Hz, expected 440
+Reed solo: dominant frequency 218.667 Hz, expected 220
+carry-in: first stereo sample [3017, 3667], gain-scaled full WAV vs clip max error 1.0445 LSB
+same theme note, inter-voice onset spreads (ms): {'before': 564.583333, 'meeting': 0.0, 'after': 651.5625}
+full rehearsal: 399040 frames, 2 meetings, exact original mix, stem-sum max LSB 1
+Glass curve reversed: predecessor 5843 -> 6815
+all three main attacks preserve tick 7440
+canon: --anchor must be between 1 and 2
+canon: --before and --after require --anchor
+canon: --before and --after must be finite, between 0.001 and 120 seconds
+altered source -> canon: take differs from its saved check.json

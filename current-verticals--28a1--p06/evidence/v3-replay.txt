@@ -1,0 +1,28 @@
+acceptance widths_m= ['1', '3', '4', '2'] area_m2= 10 flow_m3_s= 8
+paired widths_m= ['1', '3', '4', '2'] area_m2= 10 flow_m3_s= 8
+reverse widths_m= ['1', '3', '4', '2'] area_m2= 10 flow_m3_s= -4
+净流量 8 m³/s  断面面积 10 m²
+按绝对部分流量回查：V01（第 3 行，6 m³/s，占绝对部分流量和 75%）
+净流量 -4 m³/s  断面面积 10 m²
+按绝对部分流量回查：V01（第 3 行，-6 m³/s，占绝对部分流量和 75%）
+净流量 2.0822963042506752 m³/s  断面面积 13.3450571808 m²
+按绝对部分流量回查：ft-34（第 15 行，0.1354366455648768 m³/s，占绝对部分流量和 6.5042%）
+复算 73.535600，原表 73.390000，差额 +0.145600 ft³/s。最大分区绝对差 0.049400 ft³/s，回查 ft-40。
+test_methods_equivalent (test_gauging.FieldBookTests.test_methods_equivalent) ... ok
+test_normal_entrypoint (test_gauging.FieldBookTests.test_normal_entrypoint) ... ok
+test_publication (test_gauging.FieldBookTests.test_publication) ... ok
+test_reject_invalid_transcription (test_gauging.FieldBookTests.test_reject_invalid_transcription) ... ok
+test_reverse_and_ties (test_gauging.FieldBookTests.test_reverse_and_ties) ... ok
+test_stagnation (test_gauging.FieldBookTests.test_stagnation) ... ok
+test_widths_ends_and_areas (test_gauging.FieldBookTests.test_widths_ends_and_areas) ... ok
+test_id_join_with_reordered_si_reference (test_gauging.ReconciliationTests.test_id_join_with_reordered_si_reference) ... ok
+test_real_sheet_residuals (test_gauging.ReconciliationTests.test_real_sheet_residuals) ... ok
+test_concurrent_empty_dest_and_missing_parents (test_gauging.ReviewRegressionTests.test_concurrent_empty_dest_and_missing_parents) ... ok
+test_cross_line_record (test_gauging.ReviewRegressionTests.test_cross_line_record) ... ok
+test_peak_external_and_cancellation (test_gauging.ReviewRegressionTests.test_peak_external_and_cancellation) ... ok
+test_unterminated_quote_line_span (test_gauging.ReviewRegressionTests.test_unterminated_quote_line_span) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.420s
+
+OK
