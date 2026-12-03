@@ -71,3 +71,5 @@ python verify_sfizz.py --receive meatbass.zip
 按系统设置 TMPDIR（Unix）或 TEMP/TMP（Windows）可选定收件测试卷。接收探针输出该卷实测的 NFC/NFD 和大小写等价性，在新路径解开乐器，对照全部上游对象，定位并恢复故意从临时库中删去的第三份录音。若仅有一台机器，可运行 `python verify_sfizz.py` 完成单机往返。已有上游样例目录时，可用 `--source 路径` 离线构建。第三方音源不随源码分发。
 
 独立评审以及本项目的固定用例检查路径、映射行和录音字节。本项目内的探针不启动播放器。操作系统和卷语义以对应运行日志为准，Linux 上的运行不能证明 macOS 或 Windows 的实际结果。[sfizz 固定输入](https://github.com/sfztools/sfizz/tree/f5c6e29f23b8057867c08e88f5f6ac6738baa30b/tests/TestFiles/SpecificBugs/MeatBassPizz)
+
+Linux 发送的同一个乐器 ZIP 已在 macOS 15 和 Windows 2025 上实际重开，两端恢复第三个采样后均通过全库存校验。两端与发送方记录了相同 SHA-256。[三系统日志](../_lab/batches/20261202-aab35e60dc/runs/instrument-transfer.md)

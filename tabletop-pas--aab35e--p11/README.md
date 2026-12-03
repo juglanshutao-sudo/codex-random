@@ -45,3 +45,11 @@ render 命令会重生纸谱、桌垫、练习卡及两条 WAV 文件。browser-
 ## 创作与验收
 
 设计比较、V0 试验和 V1 检查记录见 [制作手记](docs/creation.md) 与[逐项数值](docs/verification.json)。V2 修复和 V3 练习的复验范围另见 [V2 修复](docs/revision-v2.md) 与 [V3 记录](docs/revision-v3.md)。动作、手形绘图、桌垫与声音程序为本次原创。任务简报所列 Rainer、De Mey、Burrows 与 Fargion 的作品为题材参照；本项目未采样其音乐、影像或舞谱。动作可达范围以平面坐标估算，尚无真人盲谱排演记录。
+
+受管理的 Chrome 若限制本地文件地址，可在项目目录运行以下命令，在第二个终端启动复验。
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+# 第二个终端也位于本项目目录
+P11_BASE_URL=http://127.0.0.1:8000/ node scripts/browser-check.cjs ./evidence/browser-check
+```

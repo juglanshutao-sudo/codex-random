@@ -13,12 +13,16 @@
     "Hilbert transform",
     "amplitude modulation",
     "finite window",
-    "Bedrosian theorem"
+    "Bedrosian theorem",
+    "Hilbert 包络",
+    "侧带折叠",
+    "有限窗",
+    "调幅"
   ],
-  "run": "node cli.js case --fm 30 --out my-case",
+  "run": "node cli.js boundary --out near-dc",
   "verify": "python3 verify.py",
   "version": "V3",
-  "status": "V3 深化与数值复跑完成",
+  "status": "V3 独立复验通过",
   "conclusion": "在声明范围内获得支持",
   "evidence": [
     "evidence/v0.json",
@@ -36,7 +40,14 @@
     "evidence/v3/boundary.csv",
     "evidence/v3/paired-samples.csv",
     "evidence/v3/validation.json",
-    "evidence/v3/boundary.svg"
+    "evidence/v3/boundary.svg",
+    "docs/delivery.md"
   ],
-  "demo": "evidence/v1/sweep.svg"
+  "demo": "evidence/v3/boundary.svg",
+  "schema_version": "1.0",
+  "title": "包络线何时偏离原调制波",
+  "path": "sideband-fold--aab35e--p04",
+  "core_mechanism": "并列计算 FFT 包络、带符号谱线和已知频率拟合，测量载波交界附近的有限窗误差。",
+  "review": "docs/delivery.md",
+  "owner": "/root/p04"
 }

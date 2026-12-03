@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P05",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P05",
+  "category": "C",
+  "name": "BIM 两轮协调议程",
+  "title": "BIM 两轮协调议程",
+  "path": "bcf-rounds--aab35e--p05",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "对照两个 BCF 导出的议题、评论和附件变化，按议程行回查原包中的成员与哈希。",
+  "run": "python3 -m bcf_rounds examples/buildingSMART/assignment-before.bcf examples/buildingSMART/assignment-after.bcf --out meeting",
+  "demo": "examples/buildingSMART/SOURCES.md",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "BCF-XML 3.0",
+    "BIM 协调",
+    "议题变更",
+    "归档回查"
+  ],
+  "owner": "/root/p05",
+  "evidence": [
+    "examples/buildingSMART/assignment-after.bcf",
+    "docs/delivery.md"
+  ]
+}

@@ -7,7 +7,7 @@
   "path": "leafcast-dose--aab35e--p07",
   "writer": "/root/p07",
   "stage": "V3",
-  "status": "awaiting_independent_retest",
+  "status": "V3 独立复验通过",
   "exploratory": false,
   "demand_driven": true,
   "entrypoint": "node leafcast.cjs inspect examples/two-leaf.json",
@@ -19,7 +19,22 @@
     "evidence/print-check.txt",
     "evidence/teaching-1to1.pdf",
     "evidence/overlap-1to1.svg",
-    "evidence/futernick.txt"
+    "evidence/futernick.txt",
+    "docs/delivery.md"
   ],
-  "limitations": "文献数值回放与合成掩模已验证。缺损语义、原件与实际沉积仍需修复师实测。"
+  "limitations": "文献数值回放与合成掩模已验证。缺损语义、原件与实际沉积仍需修复师实测。",
+  "schema_version": "1.0",
+  "title": "补纸槽的浆量单",
+  "version": "V3",
+  "core_mechanism": "用试片换算各叶所需浆量，在同一坐标框内标记纸张轮廓和缺损掩模重叠的位置。",
+  "run": "node leafcast.cjs inspect examples/overlap.json --format json",
+  "demo": "evidence/teaching-1to1.pdf",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "补纸槽",
+    "浆量",
+    "缺损掩模",
+    "试片标定"
+  ],
+  "owner": "/root/p07"
 }

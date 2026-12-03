@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P02",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P02",
+  "category": "F",
+  "name": "虚部示踪仪",
+  "title": "虚部示踪仪",
+  "path": "imaginary-step--aab35e--p02",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "沿表达式传播微小虚部，找出实轴结果相同的程序从哪一步开始给出不同斜率。",
+  "run": "node cli.js point --case tilted --x 2 --alpha 1 --k 20",
+  "demo": "evidence/v3/nonzero-error.png",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "复步导数",
+    "虚部传播",
+    "数值微分",
+    "下溢"
+  ],
+  "owner": "/root/p02",
+  "evidence": [
+    "evidence/alpha-grid.csv",
+    "docs/delivery.md"
+  ]
+}

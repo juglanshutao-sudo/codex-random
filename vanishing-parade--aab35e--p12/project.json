@@ -8,7 +8,7 @@
   "title": "少一把伞",
   "category": "A",
   "version": "V3",
-  "status": "V3 作者回归通过，待独立复验",
+  "status": "V3 独立复验通过",
   "entry": "index.html",
   "summary": "两条实体纸带移一孔，撑伞者从六变五或七变六。套印原件追踪身份，再由两站线尾补回缺失的伞骨。",
   "keywords": [
@@ -17,7 +17,10 @@
     "身份追踪",
     "守恒",
     "逆问题",
-    "SVG"
+    "SVG",
+    "逐笔追踪",
+    "纸带平移",
+    "补画逆题"
   ],
   "artifacts": [
     "print",
@@ -29,7 +32,9 @@
     "evidence/quay-1.png",
     "docs/iterations.md",
     "evidence/trace-mat.json",
-    "evidence/screens/mobile-quay-trace.png"
+    "evidence/screens/mobile-quay-trace.png",
+    "print/quay-blank.svg",
+    "docs/delivery.md"
   ],
   "commands": [
     "node scripts/v0.js",
@@ -44,6 +49,13 @@
     "artwork": "V1 独立盲数通过；V2 舞台太阳为定点数值",
     "browser": "Chromium 离线本地资源，桌面/手机共十二张截图",
     "hardware": "底板与纸样的 SVG 尺寸通过；未验证实体打印、剪贴或操作手感",
-    "independent_review": "V1 无标注图片经独立盲数、V2 复验通过；V3 待独立审查"
-  }
+    "independent_review": "V3 两套作品经独立浏览器、纸样与追线复验，见 docs/delivery.md。"
+  },
+  "schema_version": "1.0",
+  "name": "少一把伞",
+  "core_mechanism": "平移上纸带后，伞队由六变五或七变六。锁住一笔，可在两站查出它转到了哪位旅人。",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "evidence/screens/desktop-quay-trace.png",
+  "review": "docs/delivery.md",
+  "owner": "/root/p12"
 }

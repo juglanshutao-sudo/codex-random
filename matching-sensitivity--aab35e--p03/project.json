@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P03",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P03",
+  "category": "F",
+  "name": "资格调度台",
+  "title": "资格调度台",
+  "path": "matching-sensitivity--aab35e--p03",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "撤销一条员工与岗位之间的资格，显示最多能保住几岗及最少几人需要换岗。",
+  "run": "python3 serve.py",
+  "demo": "evidence/v3/structure-1280.png",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "二分匹配",
+    "改派人数",
+    "资格撤销",
+    "交替路径"
+  ],
+  "owner": "/root/p03",
+  "evidence": [
+    "evidence/structure.csv",
+    "docs/delivery.md"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P01",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P01",
+  "category": "F",
+  "name": "同团到场与订位上限",
+  "title": "同团到场与订位上限",
+  "path": "group-overbook--aab35e--p01",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "把具有同样个体到场率和两两相关的两种团体模型放到同一张损失表，比较各自接多少人。",
+  "run": "python3 booking.py serve",
+  "demo": "evidence/v3/same-moments.png",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "订位上限",
+    "相关到场",
+    "期望损失",
+    "同矩模型"
+  ],
+  "owner": "/root/p01",
+  "evidence": [
+    "data/family-cross.csv",
+    "docs/delivery.md"
+  ]
+}

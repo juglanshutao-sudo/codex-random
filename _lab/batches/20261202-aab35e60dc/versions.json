@@ -1,0 +1,411 @@
+[
+  {
+    "slot": "P01",
+    "project_id": "20261202-aab35e60dc-P01",
+    "title": "同团到场与订位上限",
+    "category": "F",
+    "claim_event": "20261202-aab35e60dc-P01-01",
+    "claim_sequence": 1816,
+    "owner": "/root/p01",
+    "path": "group-overbook--aab35e--p01",
+    "v1_v2_v3_author_trees": [
+      "1cf42f90eba54cfa539c49db0f65559a7a6c6721",
+      "a79e7d609e5d8e86138a2c2cb9b2fa7f9e4ba2ae",
+      "cd5d8a86ca69217594352e342187b5897300e1d5"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "c7e98a63d1845c6a0e0261ffb056be3e66c4067b",
+    "first_core_run": 47094940569,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-sources.md",
+      "reviews/final-method.md",
+      "reviews/final-replay.md"
+    ],
+    "run": "python3 booking.py serve",
+    "demo": "group-overbook--aab35e--p01/evidence/v3/same-moments.png",
+    "limits": "group-overbook--aab35e--p01/docs/delivery.md"
+  },
+  {
+    "slot": "P02",
+    "project_id": "20261202-aab35e60dc-P02",
+    "title": "虚部示踪仪",
+    "category": "F",
+    "claim_event": "20261202-aab35e60dc-P02-01",
+    "claim_sequence": 1817,
+    "owner": "/root/p02",
+    "path": "imaginary-step--aab35e--p02",
+    "v1_v2_v3_author_trees": [
+      "b3760e6762bfc63cc19e1c46546009c29a399702",
+      "1dea3a452689dc4062c6fa8dafe989d3908a60c4",
+      "d078472dad9abfd47d535ad0cf6fa981eefcb1df"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "6853ceac3d0c42b38437462d0c8f293c48fb096a",
+    "first_core_run": 47095759083,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-sources.md",
+      "reviews/final-method.md",
+      "reviews/final-replay.md"
+    ],
+    "run": "node cli.js point --case tilted --x 2 --alpha 1 --k 20",
+    "demo": "imaginary-step--aab35e--p02/evidence/v3/nonzero-error.png",
+    "limits": "imaginary-step--aab35e--p02/docs/delivery.md"
+  },
+  {
+    "slot": "P03",
+    "project_id": "20261202-aab35e60dc-P03",
+    "title": "资格调度台",
+    "category": "F",
+    "claim_event": "20261202-aab35e60dc-P03-01",
+    "claim_sequence": 1818,
+    "owner": "/root/p03",
+    "path": "matching-sensitivity--aab35e--p03",
+    "v1_v2_v3_author_trees": [
+      "93d1940aa0cae72d4d6e661bc6cbb36f9aaaf820",
+      "e0354e7785f27d9e84217d8087c1f99f02668bcc",
+      "8fa7bb04ce84e5c97005853606ba0d01342fd79d"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "793079129d2379598eef388a0751b04920599c70",
+    "first_core_run": 47095759083,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-sources.md",
+      "reviews/final-method.md",
+      "reviews/final-replay.md"
+    ],
+    "run": "python3 serve.py",
+    "demo": "matching-sensitivity--aab35e--p03/evidence/v3/structure-1280.png",
+    "limits": "matching-sensitivity--aab35e--p03/docs/delivery.md"
+  },
+  {
+    "slot": "P04",
+    "project_id": "20261202-aab35e60dc-P04",
+    "title": "包络线何时偏离原调制波",
+    "category": "F",
+    "claim_event": "20261202-aab35e60dc-P04-01",
+    "claim_sequence": 1819,
+    "owner": "/root/p04",
+    "path": "sideband-fold--aab35e--p04",
+    "v1_v2_v3_author_trees": [
+      "091f312fa11ca2de88479fe8d2da9a2f8bebb62a",
+      "abad4caa4745965a289944728b7d6e2bc926c3d6",
+      "ec2356bd1a39bbd5da2021d5bcaf3203683a422b"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "c0cc6d0d1275b575529a535e8a92b15720d6ab7c",
+    "first_core_run": 47096095896,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-sources.md",
+      "reviews/final-method.md",
+      "reviews/final-replay.md"
+    ],
+    "run": "node cli.js boundary --out near-dc",
+    "demo": "sideband-fold--aab35e--p04/evidence/v3/boundary.svg",
+    "limits": "sideband-fold--aab35e--p04/docs/delivery.md"
+  },
+  {
+    "slot": "P05",
+    "project_id": "20261202-aab35e60dc-P05",
+    "title": "BIM 两轮协调议程",
+    "category": "C",
+    "claim_event": "20261202-aab35e60dc-P05-01",
+    "claim_sequence": 1820,
+    "owner": "/root/p05",
+    "path": "bcf-rounds--aab35e--p05",
+    "v1_v2_v3_author_trees": [
+      "d9519a451b270f790b7302b801daa60cfaeab6b5",
+      "027cfbd2e64d84979bec2f6b98f882be27450086",
+      "348a95ae3d5f9ddf7919b7d65ca75fc26114934c"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "348a95ae3d5f9ddf7919b7d65ca75fc26114934c",
+    "first_core_run": 47096095896,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-practical.md"
+    ],
+    "run": "python3 -m bcf_rounds examples/buildingSMART/assignment-before.bcf examples/buildingSMART/assignment-after.bcf --out meeting",
+    "demo": "bcf-rounds--aab35e--p05/examples/buildingSMART/SOURCES.md",
+    "limits": "bcf-rounds--aab35e--p05/docs/delivery.md"
+  },
+  {
+    "slot": "P06",
+    "project_id": "20261202-aab35e60dc-P06",
+    "title": "SFZ 乐器交付包",
+    "category": "C",
+    "claim_event": "20261202-aab35e60dc-P06-01",
+    "claim_sequence": 1821,
+    "owner": "/root/p06",
+    "path": "sfz-portpack--aab35e--p06",
+    "v1_v2_v3_author_trees": [
+      "b7084c1b9a508667f4e8146a1f0c326168a0e471",
+      "230dd8b28bdede1dd35039285d70140529f28741",
+      "fe7fb50786b4b07121a611b6e52e3c0238104a42"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "fe7fb50786b4b07121a611b6e52e3c0238104a42",
+    "first_core_run": 47096095896,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-practical.md"
+    ],
+    "run": "python3 sfzpack.py pack examples/library Keys/Studio.sfz studio.zip",
+    "demo": "sfz-portpack--aab35e--p06/docs/progress.md",
+    "limits": "sfz-portpack--aab35e--p06/docs/delivery.md"
+  },
+  {
+    "slot": "P07",
+    "project_id": "20261202-aab35e60dc-P07",
+    "title": "补纸槽的浆量单",
+    "category": "C",
+    "claim_event": "20261202-aab35e60dc-P07-01",
+    "claim_sequence": 1871,
+    "owner": "/root/p07",
+    "path": "leafcast-dose--aab35e--p07",
+    "v1_v2_v3_author_trees": [
+      "733b4babfbaa045753f54e2004e5881da6e5165b",
+      "e524008e21a8fd13658cca31343a93dbd1a661df",
+      "ef8cb74eb23e11bf7aa63391e17bbbb6aecef140"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "ef8cb74eb23e11bf7aa63391e17bbbb6aecef140",
+    "first_core_run": 47096889565,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-practical.md"
+    ],
+    "run": "node leafcast.cjs inspect examples/overlap.json --format json",
+    "demo": "leafcast-dose--aab35e--p07/evidence/teaching-1to1.pdf",
+    "limits": "leafcast-dose--aab35e--p07/docs/delivery.md"
+  },
+  {
+    "slot": "P08",
+    "project_id": "20261202-aab35e60dc-P08",
+    "title": "骨料仓的逐盘水量回算",
+    "category": "C",
+    "claim_event": "20261202-aab35e60dc-P08-01",
+    "claim_sequence": 1872,
+    "owner": "/root/p08",
+    "path": "ssd-batchwater--aab35e--p08",
+    "v1_v2_v3_author_trees": [
+      "6624bb28fbcaef5f26136dfa8f41e470eb13b751",
+      "11c611fa9275811a4ad3215ead554fc2ea559841",
+      "9ad064dea9032a1e59731ff0a05b5ecd2d71030a"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "9ad064dea9032a1e59731ff0a05b5ecd2d71030a",
+    "first_core_run": 47096889565,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-practical.md"
+    ],
+    "run": "node batchwater.cjs examples/overlap.json",
+    "demo": "ssd-batchwater--aab35e--p08/evidence/recovery.json",
+    "limits": "ssd-batchwater--aab35e--p08/docs/delivery.md"
+  },
+  {
+    "slot": "P09",
+    "project_id": "20261202-aab35e60dc-P09",
+    "title": "候潮杯",
+    "category": "A",
+    "claim_event": "20261202-aab35e60dc-P09-01",
+    "claim_sequence": 1822,
+    "owner": "/root/p09",
+    "path": "ambiguous-rim--aab35e--p09",
+    "v1_v2_v3_author_trees": [
+      "42ee7953d1d8bf595a79a7fbcb392f88b062d4bc",
+      "620ed00104cf5c1e897a3fd6cf11620399cdb9f2",
+      "c4de614eaa441fcb61155bc75d1c5ca7b890a945"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "3c31d112360a5cac7f2d0f06b5c0c3887c337763",
+    "first_core_run": 47097519533,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-works.md"
+    ],
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "demo": "ambiguous-rim--aab35e--p09/patterns/ebbing.pdf",
+    "limits": "ambiguous-rim--aab35e--p09/docs/delivery.md"
+  },
+  {
+    "slot": "P10",
+    "project_id": "20261202-aab35e60dc-P10",
+    "title": "遗词渡口",
+    "category": "B",
+    "claim_event": "20261202-aab35e60dc-P10-01",
+    "claim_sequence": 1823,
+    "owner": "/root/p10",
+    "path": "heirloom-lexicon--aab35e--p10",
+    "v1_v2_v3_author_trees": [
+      "05de472ff341f05468dc0d5a88e9e69cf5f916a4",
+      "21db7a96f85a5e7aeeeb6e1696197dd7ce66affc",
+      "0953179c4b94c9f246962828c172deab046787bd"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "03f9ed32ee631b1ce3c8eb19fac90c0286fb2c04",
+    "first_core_run": 47094940569,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-works.md"
+    ],
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "demo": "heirloom-lexicon--aab35e--p10/evidence/browser/mist.pdf",
+    "limits": "heirloom-lexicon--aab35e--p10/docs/delivery.md"
+  },
+  {
+    "slot": "P11",
+    "project_id": "20261202-aab35e60dc-P11",
+    "title": "交班",
+    "category": "A",
+    "claim_event": "20261202-aab35e60dc-P11-01",
+    "claim_sequence": 1824,
+    "owner": "/root/p11",
+    "path": "tabletop-pas--aab35e--p11",
+    "v1_v2_v3_author_trees": [
+      "053719fe2d8689cd6d680b77b1260ef6c068e46e",
+      "471b8cc4ad3657e46efb023490d98cc19e4b85a7",
+      "28c5f3f3961014daf17299f53fd324db3e819241"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "e71034cfb5b8a653258c83e63674d0f7d1b69fe5",
+    "first_core_run": 47094940569,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-p11.md"
+    ],
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "demo": "tabletop-pas--aab35e--p11/evidence/v3/paper-practice.pdf",
+    "limits": "tabletop-pas--aab35e--p11/docs/delivery.md"
+  },
+  {
+    "slot": "P12",
+    "project_id": "20261202-aab35e60dc-P12",
+    "title": "少一把伞",
+    "category": "A",
+    "claim_event": "20261202-aab35e60dc-P12-01",
+    "claim_sequence": 1825,
+    "owner": "/root/p12",
+    "path": "vanishing-parade--aab35e--p12",
+    "v1_v2_v3_author_trees": [
+      "f90a581cc10f83ebb65b6b556e8f89a7ea3f6cef",
+      "b4d9c6cb85c1b86cf441a6ac0ad1f6dbf461ac94",
+      "54edcde78a1c71c900b3fd45180b396bd0182928"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "a20096304e49343a1d1590d2e74f72e9587ebaf9",
+    "first_core_run": 47100464451,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-works.md"
+    ],
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "demo": "vanishing-parade--aab35e--p12/evidence/screens/desktop-quay-trace.png",
+    "limits": "vanishing-parade--aab35e--p12/docs/delivery.md"
+  },
+  {
+    "slot": "P13",
+    "project_id": "20261202-aab35e60dc-P13",
+    "title": "双读谱",
+    "category": "D",
+    "claim_event": "20261202-aab35e60dc-P13-01",
+    "claim_sequence": 1826,
+    "owner": "/root/p13",
+    "path": "mensurglass--aab35e--p13",
+    "v1_v2_v3_author_trees": [
+      "41bda9a8571588c4134a7393677bd19d66baa8b3",
+      "59270ddd42d54c03cf5129f2b65f53d682f4ca2b",
+      "0cb2fc137967e4d3d099f2bf6859122ea09b05d8"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "0cb2fc137967e4d3d099f2bf6859122ea09b05d8",
+    "first_core_run": null,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-works.md"
+    ],
+    "run": "node cli.cjs shell",
+    "demo": "mensurglass--aab35e--p13/examples/reed/mix.wav",
+    "limits": "mensurglass--aab35e--p13/docs/delivery.md",
+    "first_core_evidence": "355a70e757b124f2fbd2075b482f9e096efaf1ff；原生 Node 与独立 MIDI/PCM 复验见 reviews/final-works.md。"
+  },
+  {
+    "slot": "P14",
+    "project_id": "20261202-aab35e60dc-P14",
+    "title": "会晃的夜宵",
+    "category": "B",
+    "claim_event": "20261202-aab35e60dc-P14-01",
+    "claim_sequence": 1846,
+    "owner": "/root/p14",
+    "path": "wobblewaiter--aab35e--p14",
+    "v1_v2_v3_author_trees": [
+      "13a5bf9e0cd377bb5f33aeedd18dbea32fecd0bb",
+      "124a17d28363f73ff4b8ae3b2fa6f38f3924cf1b",
+      "68cc794a8fbe6598125a9bc559ff3b3bc7ae1b9b"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "9e8376253861ca88c7716b2892cf70792232205f",
+    "first_core_run": 47098916260,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-games.md"
+    ],
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "demo": "wobblewaiter--aab35e--p14/artifacts/comparison.png",
+    "limits": "wobblewaiter--aab35e--p14/docs/delivery.md"
+  },
+  {
+    "slot": "P15",
+    "project_id": "20261202-aab35e60dc-P15",
+    "title": "图书发行地域声明核对",
+    "category": "C",
+    "claim_event": "20261202-aab35e60dc-P15-01",
+    "claim_sequence": 1847,
+    "owner": "/root/p15",
+    "path": "onix-rights--aab35e--p15",
+    "v1_v2_v3_author_trees": [
+      "5ec026b5be3e55265ecb959ea7504ec592030f16",
+      "72f4595fb2845d7e2e942d693e88206cfc56d4b7",
+      "f1c979c62c3fb6ee9f283c0fe085ad6f92d2242b"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "67e8e261ba80fea848ed437dcef691d68d3e53ff",
+    "first_core_run": 47098605248,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-practical.md"
+    ],
+    "run": "python3 rights.py audit examples/03-conflict.xml examples/mixed/atlantic.xml examples/mixed/pacific.xml --countries CA,NZ --out mixed-report",
+    "demo": "onix-rights--aab35e--p15/docs/evidence/review-390.png",
+    "limits": "onix-rights--aab35e--p15/docs/delivery.md"
+  },
+  {
+    "slot": "P16",
+    "project_id": "20261202-aab35e60dc-P16",
+    "title": "磁带库的夜班",
+    "category": "B",
+    "claim_event": "20261202-aab35e60dc-P16-01",
+    "claim_sequence": 1827,
+    "owner": "/root/p16",
+    "path": "spoolshift--aab35e--p16",
+    "v1_v2_v3_author_trees": [
+      "b82511579474c2fbf4fad0a0cb9b9b348480f8f5",
+      "957927153c4e999a9c29d053c0fe0abbe7ec691f",
+      "30d8ed6ec418bd766081b46fd7f6182ccd6e3d00"
+    ],
+    "reviewed_source_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+    "candidate_project_tree": "8d406454ae97a5bc7d195ce3b303f25574e0c58e",
+    "first_core_run": 47095759083,
+    "shared_final_run": 47115896871,
+    "final_reviews": [
+      "reviews/final-games.md"
+    ],
+    "run": "node cli.js --replay examples/experiment.json",
+    "demo": "spoolshift--aab35e--p16/docs/comparison-390.webp",
+    "limits": "spoolshift--aab35e--p16/docs/delivery.md"
+  }
+]
