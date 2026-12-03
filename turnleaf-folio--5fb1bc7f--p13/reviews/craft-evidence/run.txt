@@ -1,0 +1,34 @@
+$ node tools/build.cjs examples/tidebook.json /tmp/lab41-craft-v1-wwhq5y2y/review-13/a exit 0 Wrote workshop, duplex sheets, recipe and 5 readings to /tmp/lab41-craft-v1-wwhq5y2y/review-13/a
+$ node tools/build.cjs /tmp/lab41-craft-v1-wwhq5y2y/review-13/b.json /tmp/lab41-craft-v1-wwhq5y2y/review-13/b exit 0 Wrote workshop, duplex sheets, recipe and 4 readings to /tmp/lab41-craft-v1-wwhq5y2y/review-13/b
+phone 390 ['收进', 'L-B-2.2', '', '读页第 2 行、第 2 列，从上往下依次查找。']
+conflict L-B-1.3
+《收灯》第 1 行 1 列要求「夜色」；《衣襟》第 1 行 1 列要求「暮色」
+print disabled True JSON enabled True
+same origin second: embedded= 另一册 visible= 退潮以后 states= 5
+explicitly reopened 另一册 ['另一册 / FOLIO', '04 / 04', '左乙', 'L-B-1.2', '右甲', 'R-B-1.1', '双', '左翼 → 右翼']
+recipe equal True
+print pages 2
+book pages 4
+predicate: fresh project + same origin must show embedded title or ask to open older draft
+$ python tools/press_oracle.py --pdf /tmp/lab41-craft-v1-wwhq5y2y/review-13/print.pdf --recipe /tmp/lab41-craft-v1-wwhq5y2y/review-13/saved.json --reader /tmp/lab41-craft-v1-wwhq5y2y/review-13/book.pdf exit 0 {
+  "file": "print.pdf",
+  "sha256": "54d7d2eff61b7425d6ad5e66b4b7a2f87f28f14d577be09c78b3219d2a9984c1",
+  "page_mm": [
+    297.011,
+    209.889
+  ],
+  "ruler_mm": 49.999,
+  "windows": 2,
+  "max_front_back_window_offset_mm": 0.0117,
+  "min_visible_ink_aperture_clearance_mm": 3.89,
+  "mismatched_cell_counts": {
+    "as_printed": 0,
+    "reverse_fold_order": 0,
+    "unmirrored_back": 4,
+    "flat_base_only": 4
+  },
+  "press_pages": 2,
+  "reader_pages": 4,
+  "forward_reconstructions": [
+    {
+     

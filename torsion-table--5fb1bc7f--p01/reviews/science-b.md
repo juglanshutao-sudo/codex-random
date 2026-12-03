@@ -20,3 +20,21 @@ probe="$PWD/$project/reviews/science-b-evidence/probe-v1.py"
 ```
 
 [冻结版本独立实验脚本](science-b-evidence/probe-v1.py) · [命令与完整输出](science-b-evidence/run-v1.txt)
+
+
+## V3 最终复验 · 8f565fb5fa9028ab486bea2c2fe9b12326919980
+
+**通过，V1 提出的选型差距已闭合。** 在冻结 V3 重跑原双重正弦参考及 12.8∶1 单例，额定 5% 时 J 为 outside，转角为 within。薄带的两项连续合格起点分别为 13.23522645 和 12.60497755。补充用 mpmath 1.3.0 的 40 位运算，将奇数项极限和写为 (1−2⁻⁵)ζ(5)，再扣除随 r 指数衰减的部分，对 5%、0.002%、独立选择的 0.0137% 各做两种近似、两种观测量、311 个宽厚比的分类比对，共 3,732 项全部一致。每一个返回的跨界区间还分别验证了独立参照的两端异号及区间宽度小于 10⁻⁷。Green 公式在 0.002% 的 J 结果确实存在两段合格区间，约为 [2.66546934, 2.77390115]、[13.07406312, 32]。方法与核验覆盖登记的实心矩形模型和补充值域。
+
+从仓库根运行，取本节 SHA 对应的项目树。
+
+```sh
+project=torsion-table--5fb1bc7f--p01
+sha=8f565fb5fa9028ab486bea2c2fe9b12326919980
+checkout=$(mktemp -d)
+git archive "$(git rev-parse "$sha:$project")" | tar -x -C "$checkout"
+probes="$PWD/$project/reviews/science-b-evidence"
+(cd "$checkout" && OPENBLAS_NUM_THREADS=1 python "$probes/probe-v1.py" && OPENBLAS_NUM_THREADS=1 python "$probes/probe-v3.py")
+```
+
+[原独立实验在 V3 的输出](science-b-evidence/v1-probe-on-v3.txt) · [新增独立实验脚本](science-b-evidence/probe-v3.py) · [新增实验输出](science-b-evidence/run-v3.txt)

@@ -18,3 +18,21 @@ probe="$PWD/$project/reviews/science-b-evidence/probe-v1.py"
 ```
 
 [独立配点法与交叉点实验](science-b-evidence/probe-v1.py) · [命令与计算结果](science-b-evidence/run-v1.txt)
+
+
+## V3 最终复验 · 49f707c9e3828c4d473888c24d01df0ab17a34b1
+
+**通过，V1 要求的连续系数比与近似选型差距已闭合。** 冻结 V3 重跑原 60 条独立通用配点法热流与零偏差实验，最大相对差仍为 2.68×10⁻¹²。通过公开 band 和 replay 生成六组冷基底算例，覆盖零容差、0.3%、1%、100% 及 300%。对每个正容差条件和两种近似，各用独立双曲函数热流在 302 个尖端比上检查区间归属，并验证每个有限正端点确有声明的误差。检查误差打平点两侧的优胜方法切换及零偏差点，两者均与单独计算的热流一致。Bi=0.05、mL=0.2 时，修正长度法 1% 合格区间为 [0.96361456, 1.00414560]，零容差退化在 0.98366005；Bi=0.09、mL=3 时，两种方法均为 [0, +∞)。公开输出、连续边界与原有物理基线在此次检查范围内通过。
+
+从仓库根运行，取本节 SHA 对应的项目树。
+
+```sh
+project=fin-tip-ledger--5fb1bc7f--p04
+sha=49f707c9e3828c4d473888c24d01df0ab17a34b1
+checkout=$(mktemp -d)
+git archive "$(git rev-parse "$sha:$project")" | tar -x -C "$checkout"
+probes="$PWD/$project/reviews/science-b-evidence"
+(cd "$checkout" && OPENBLAS_NUM_THREADS=1 python "$probes/probe-v1.py" && OPENBLAS_NUM_THREADS=1 python "$probes/probe-v3.py")
+```
+
+[原独立实验在 V3 的输出](science-b-evidence/v1-probe-on-v3.txt) · [新增独立实验脚本](science-b-evidence/probe-v3.py) · [新增实验输出](science-b-evidence/run-v3.txt)

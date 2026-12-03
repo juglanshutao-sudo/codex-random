@@ -1,0 +1,91 @@
+$ python rim.py synth /tmp/tmp25nq4ttx/s.csv --cells 64 --width 0.001 --separation 56 --noise 0 {"forward_method": "shell-envelope", "max_error_over_peak_bound": 0.003751240452534742}
+grid,width,gap,measured,bound 64 0.001 56 2.1065651528769038e-05 0.003751240452534742
+$ python rim.py synth /tmp/tmp25nq4ttx/s.csv --cells 64 --width 0.01 --separation 2 --noise 0 {"forward_method": "shell-envelope", "max_error_over_peak_bound": 0.003951051833116534}
+grid,width,gap,measured,bound 64 0.01 2 1.9998325435934098e-05 0.003951051833116534
+$ python rim.py synth /tmp/tmp25nq4ttx/s.csv --cells 32 --width 0.12 --separation 4 --noise 0 {"forward_method": "shell-envelope", "max_error_over_peak_bound": 0.004249561816699906}
+grid,width,gap,measured,bound 32 0.12 4 1.9086439478350958e-05 0.004249561816699906
+$ python rim.py synth /tmp/tmp25nq4ttx/s.csv --cells 32 --width 24 --separation 16 --noise 0 {"forward_method": "annular-midpoints", "max_error_over_peak_bound": 0.0029747169888459006}
+grid,width,gap,measured,bound 32 24 16 5.613570500429168e-06 0.0029747169888459006
+$ python rim.py synth /tmp/tmp25nq4ttx/s.csv --cells 17 --width 0.65 --separation 13 --noise 0 {"forward_method": "annular-midpoints", "max_error_over_peak_bound": 0.007101876754521726}
+grid,width,gap,measured,bound 17 0.65 13 0.0008812640987610733 0.007101876754521726
+$ python rim.py diagnose /tmp/tmp25nq4ttx/s.csv 2 4 {
+  "candidate_indices": [
+    2,
+    4
+  ],
+  "local_peaks": [
+    2,
+    4
+  ],
+  "left_window_peaks": [
+    2
+  ],
+  "right_window_peaks": [
+    4
+  ],
+  "window_peak_count": 2,
+  "pair": [
+    2,
+    4
+  ],
+  "valley_index": 3,
+  "valley_value": 0.8,
+  "lower_peak": 1.0,
+  "valley_drop_fraction": 0.19999999999999996,
+  "resolved": true,
+  "reason": "resolved"
+}
+$ python rim.py diagnose /tmp/tmp25nq4ttx/s.csv 2 4 {
+  "candidate_indices": [
+    2,
+    4
+  ],
+  "local_peaks": [
+    2,
+    4
+  ],
+  "left_window_peaks": [
+    2
+  ],
+  "right_window_peaks": [
+    4
+  ],
+  "window_peak_count": 2,
+  "pair": [
+    2,
+    4
+  ],
+  "valley_index": 3,
+  "valley_value": 0.8001,
+  "lower_peak": 1.0,
+  "valley_drop_fraction": 0.19989999999999997,
+  "resolved": false,
+  "reason": "shallow_valley"
+}
+$ python rim.py diagnose /tmp/tmp25nq4ttx/s.csv 2 4 {
+  "candidate_indices": [
+    2,
+    4
+  ],
+  "local_peaks": [
+    2,
+    4
+  ],
+  "left_window_peaks": [
+    2
+  ],
+  "right_window_peaks": [
+    4
+  ],
+  "window_peak_count": 2,
+  "pair": [
+    2,
+    4
+  ],
+  "valley_index": 3,
+  "valley_value": 0.7,
+  "lower_peak": 1.0,
+  "valley_drop_fraction": 0.30000000000000004,
+  "resolved": true,
+  "reason": "resolved"
+}

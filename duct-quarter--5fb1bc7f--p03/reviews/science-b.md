@@ -20,3 +20,21 @@ probe="$PWD/$project/reviews/science-b-evidence/probe-v1.py"
 ```
 
 [独立频谱与相等阈值实验](science-b-evidence/probe-v1.py) · [命令与带缘输出](science-b-evidence/run-v1.txt)
+
+
+## V3 最终复验 · 19479f602d45c85667343874fd589178c9951ff3
+
+**通过，V1 中等阈值误失整带的问题已闭合。** 重跑原频谱对照并再次取 1→9、0.1→0.9、9→1 的等阈值反例，三种方案都正确覆盖整个扫频窗。另将阈值设为 63.99999% 与 64.00001%，直连分类能区分两侧。新增最优频率和对应频带另用面积实数功率公式解析求根。长度偏差 +19% 与 −19%、阈值 1.5% 时，设计点都在带外；仍可找回 [0.79075186, 0.88992040] 与 [1.16172188, 1.30741393] 两个分别对应两种长度的离设计点频带。六组条件的区间端点最大绝对差为 1.15×10⁻¹³ f₀；这也覆盖了刚越过 64% 的驻点附近及双端删失。结论签署在其无耗一维模型、规定扫频窗和用户入口内。
+
+从仓库根运行，取本节 SHA 对应的项目树。
+
+```sh
+project=duct-quarter--5fb1bc7f--p03
+sha=19479f602d45c85667343874fd589178c9951ff3
+checkout=$(mktemp -d)
+git archive "$(git rev-parse "$sha:$project")" | tar -x -C "$checkout"
+probes="$PWD/$project/reviews/science-b-evidence"
+(cd "$checkout" && OPENBLAS_NUM_THREADS=1 python "$probes/probe-v1.py" && OPENBLAS_NUM_THREADS=1 python "$probes/probe-v3.py")
+```
+
+[原独立实验在 V3 的输出](science-b-evidence/v1-probe-on-v3.txt) · [新增独立实验脚本](science-b-evidence/probe-v3.py) · [新增实验输出](science-b-evidence/run-v3.txt)

@@ -20,3 +20,21 @@ probe="$PWD/$project/reviews/science-b-evidence/probe-v1.py"
 ```
 
 [独立积分与复现实验](science-b-evidence/probe-v1.py) · [命令及逐宽度实测](science-b-evidence/run-v1.txt)
+
+
+## V3 最终复验 · 65b2d1e79a074bc9c7a95bbf8e51911f43ba3830
+
+**通过，V1 窄壳投影失真的问题已闭合。** 原独立视线积分脚本在同一 32 格单壳上重跑，0.01 格的峰值相对误差从 −51.60% 降至 −0.002106%，0.001 格从约 −100% 降至 −0.0021065%。两项预注册假设再次通过。按新实现说明，逐层单调上下界同时覆盖峰及尾部，分母使用峰值下界。另用公开 CLI，向 17、32、64 格投影器输入五种窄、宽双壳，包含相隔 56 格的 0.001 格壳和相距 2 格的 0.01 格壳。独立连续积分的逐射线最大误差均低于程序报告的上界，五个上界介于 0.2975% 至 0.7102%，均低于承诺的 0.9%。手工构造两座单位高峰，谷值 0.8000、0.8001、0.7000 时，诊断分别为 resolved、shallow_valley、resolved，峰对和谷位置均正确。登记假设与用户自定义观测生成均通过本轮核验。
+
+从仓库根运行，取本节 SHA 对应的项目树。
+
+```sh
+project=abel-rim--5fb1bc7f--p02
+sha=65b2d1e79a074bc9c7a95bbf8e51911f43ba3830
+checkout=$(mktemp -d)
+git archive "$(git rev-parse "$sha:$project")" | tar -x -C "$checkout"
+probes="$PWD/$project/reviews/science-b-evidence"
+(cd "$checkout" && OPENBLAS_NUM_THREADS=1 python "$probes/probe-v1.py" && OPENBLAS_NUM_THREADS=1 python "$probes/probe-v3.py")
+```
+
+[原独立实验在 V3 的输出](science-b-evidence/v1-probe-on-v3.txt) · [新增独立实验脚本](science-b-evidence/probe-v3.py) · [新增实验输出](science-b-evidence/run-v3.txt)
