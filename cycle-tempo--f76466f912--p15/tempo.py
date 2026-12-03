@@ -5,7 +5,7 @@ import json
 import sys
 sys.dont_write_bytecode = True
 
-from graph_model import parse_graph, read_json
+from graph_model import allow_derived_decimal_width, parse_graph, read_json
 from proof import verify
 from solver import solve
 
@@ -40,6 +40,7 @@ def main():
     args = cli.parse_args()
     try:
         graph = parse_graph(read_json(args.graph))
+        allow_derived_decimal_width(graph)
         cert = solve(graph)
         if args.command == "solve":
             if args.json:
@@ -50,6 +51,7 @@ def main():
         else:
             changed = graph.changed(args.edge_id, args.weight)
             old = next(e.weight for e in graph.edges if e.id == args.edge_id)
+            allow_derived_decimal_width(changed)
             other = solve(changed)
             print(f"BASELINE  {args.edge_id} = {old}")
             summary(graph, cert)

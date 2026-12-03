@@ -5,9 +5,9 @@
   "category":"G",
   "core_mechanism":"Karp 精确最大循环均值与临界环/节点势上下界证书",
   "keywords":["重复事件图","最大循环均值","平行边","临界环","节点势","时序分析"],
-  "status":"V1 冻结，待独立评审",
-  "version":"V1",
+  "status":"V2 已修复独立评审边界",
+  "version":"V2",
   "run":"python3 tempo.py solve examples/inspection-cell.json",
   "demo":"evidence/demo.txt",
-  "review":"独立评审待派发"
+  "review":"studio V1 已评，大整数读回已修订，待复验"
 }

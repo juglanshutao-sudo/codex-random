@@ -1,0 +1,15 @@
+test_4299_digit_weights_export_and_verify_4301_digit_numerator (test_decimal_roundtrip.DecimalRoundTrip.test_4299_digit_weights_export_and_verify_4301_digit_numerator) ... FAIL
+
+======================================================================
+FAIL: test_4299_digit_weights_export_and_verify_4301_digit_numerator (test_decimal_roundtrip.DecimalRoundTrip.test_4299_digit_weights_export_and_verify_4301_digit_numerator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/cycle-tempo--f76466f912--p15/tests/test_decimal_roundtrip.py", line 26, in test_4299_digit_weights_export_and_verify_4301_digit_numerator
+    self.assertEqual(0, solve.returncode, solve.stderr)
+AssertionError: 0 != 2 : ERROR: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+FAILED (failures=1)

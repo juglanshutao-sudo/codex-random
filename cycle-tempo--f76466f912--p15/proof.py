@@ -5,7 +5,7 @@ from math import gcd
 import sys
 sys.dont_write_bytecode = True
 
-from graph_model import DataError, fields, parse_graph, read_json
+from graph_model import DataError, allow_derived_decimal_width, fields, parse_graph, read_json
 
 
 def verify(graph, cert):
@@ -53,7 +53,9 @@ def main():
     try:
         if args.graph == args.certificate == "-":
             raise DataError("only one input can use stdin")
-        print(verify(parse_graph(read_json(args.graph)), read_json(args.certificate)))
+        graph = parse_graph(read_json(args.graph))
+        allow_derived_decimal_width(graph)
+        print(verify(graph, read_json(args.certificate)))
     except (ValueError, OSError, RecursionError) as error:
         print(f"REJECTED: {error}", file=sys.stderr)
         return 2
