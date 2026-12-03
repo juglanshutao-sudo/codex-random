@@ -47,6 +47,23 @@ def main():
         assert len(svg.findall(".//*[@data-seam]"))==2 and 'h50' in sheet.read_text()
         for demo in ['zero-total','round-sample']:
             print(demo,json.loads(run('node','cli.js','examples/'+demo+'.json'))['outOfRange'],'outside target')
+        planned=json.loads(run('node','cli.js','evidence/paired-notch.json',str(sheet)))
+        assert planned==json.loads(Path('evidence/paired-measurements.json').read_text())
+        assert [round(row['ease'],6) for row in planned['sections']]==[6,2,-8]
+        assert sheet.read_text()==Path('evidence/paired-notch.svg').read_text()
+        for text in ['前'*40,'W'*40]:
+            draft=json.loads(Path('examples/zero-total.json').read_text())
+            draft['stations'][0]=text
+            user=Path(temp)/'long.json';user.write_text(json.dumps(draft))
+            run('node','cli.js',str(user),str(sheet))
+            svg=ET.parse(sheet).getroot()
+            ns={'s':'http://www.w3.org/2000/svg'}
+            label=next(e for e in svg.findall('.//s:text',ns) if ''.join(e.itertext()).endswith(text))
+            spans=label.findall('s:tspan',ns)
+            assert len(spans)==3 and ''.join(label.itertext())=='1 · '+text
+            ys=[float(el.get('y')) for el in spans]
+            assert ys[1]==ys[0]+5 and ys[2]==ys[1]+5
+        print('Saved notch plan and print reproducible; 40-character Chinese/Latin labels wrapped intact.')
         bad=subprocess.run(['node','cli.js',str(sheet)],capture_output=True)
         assert bad.returncode!=0
     print('8 dense-sampled cubic lengths within 0.001 mm; CLI, scale, persisted report verified.')

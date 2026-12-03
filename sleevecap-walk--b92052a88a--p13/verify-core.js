@@ -40,3 +40,31 @@ for(const mutate of [
   const bad=structuredClone(p);mutate(bad);assert.throws(()=>g.analyze(bad));
 }
 console.log('reverse parameterization, arc-length inversion, internal vertices, six invalid inputs pass');
+const planned=structuredClone(p); planned.targets[0]=[8,8];
+const inserted=g.insertNotch(planned,0,'Ease mark',25,6);
+const added=g.analyze(inserted);
+assert.deepEqual(added.rows.map(r=>Math.round(r.ease)),[6,2,-8]);
+assert.deepEqual(inserted.arm.edges[0].to,[15,20]);
+close(inserted.cap.edges[0].to[0],31);close(inserted.cap.edges[0].to[1],0);
+assert.deepEqual(inserted.targets,[[6,6],[2,2],[0,0]]);
+assert.deepEqual(p.stations,['Front','Shoulder','Back']);
+for(const sample of [q,working,{...working,cap:reversed(working.cap),arm:reversed(working.arm)}]){
+  const base=g.analyze(sample),r=base.rows[0],d=r.armLength*.37,e=r.ease*.62;
+  const next=g.analyze(g.insertNotch(sample,0,'Registration',d,e));
+  close(next.rows[0].armLength,d,.002);close(next.rows[0].ease,e,.002);
+  close(next.total,base.total,.002);
+  for(const role of ['cap','arm']){
+    const old=base[role].parts[0], [left,right]=next[role].parts;
+    for(const f of [.05,.23,.5,.9]){
+      const mm=old.len*f;
+      const got=mm<=left.len?left.at(mm/left.len):right.at((mm-left.len)/right.len);
+      assert.ok(Math.hypot(...got.map((n,i)=>n-old.at(f)[i]))<.003);
+    }
+  }
+}
+const vertexTest=g.insertNotch(sub,0,'Existing vertex',5,1);
+assert.equal(vertexTest.arm.edges.length,sub.arm.edges.length);
+for(const params of [['Front',25,6],['far',0,6],['far',25,40],['far',25,-26]]){
+  assert.throws(()=>g.insertNotch(p,0,...params));
+}
+console.log('target notch: +8 splits into +6 and +2; preserved reversed cubics and arcs, existing vertices, invalid requests');

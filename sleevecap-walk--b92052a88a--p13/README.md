@@ -58,3 +58,21 @@ python3 verify.py
 四种构图在 [界面设计记录](docs/design.md) 对照。实现采用纸样工作台，让制版时连续的曲线和审读时离散的刀口数字处在同一视图。三份项目输入均为作者自制的合成原始几何和手算试件，可随本项目自由复制使用。未重发上述来源的纸样或插图。网页零第三方运行依赖。CLI 测于 Node.js 24.22.3（MIT），验收测于 Python 3.12.14（PSF），可选自动操作使用 Playwright 1.62.0（Apache-2.0）及系统 Chromium 156（BSD 等多种上游许可）。
 
 当前证据覆盖计算、浏览器实操和 SVG 毫米单位。50 mm 校准条须在最终打印设备上实量；页面图线按视口缩放，实际使用以导出的图纸为准。
+
+## 用 +8 mm 吃势反求一对新刀口
+
+用 **Open pattern** 载入 [目标吃势试件](examples/ease-plan.json)，选择 Front → Shoulder。原段袖窿长 50 mm，袖山长 58 mm，目标吃势 +8 mm。展开 **Place a paired notch**，填站名 `Ease mark`、袖窿距离 `25`、刀口前吃势 `6`，点击 **Place paired notch**。
+
+系统从同一始站分别量取袖窿 25 mm 和袖山 31 mm。新刀口是纸样几何中的一对实体顶点。两段吃势分别为 +6 和 +2 mm，整圈仍为 0 mm，后段原有的 −8 mm 仍可见。袖窿刀口坐标为 (15, 20)，袖山为 (31, 0) mm。若前段输入的吃势令袖山距离越过段尾，工作台原样保留当前纸样，可以修改数值重试。
+
+每次拆段后，靠前小段的目标固定为输入的吃势，靠后小段的目标上下限各减去该值，两段合计仍等于原目标区间。可继续添加刀口并调整小段目标，亦可保存 JSON 以重开。导出 SVG 会把新刀口连同编号和完整站名一起画上。[下载的纸样](evidence/paired-notch.json) · [实测段长](evidence/paired-measurements.json) · [原比例走缝图](evidence/paired-notch.svg) · [桌面](evidence/v3-desktop.png) · [窄屏](evidence/v3-narrow.png)
+
+V2 已用 Chromium 重放独立审查发现的长站名裁切反例。合法上限 40 字的中英文站名按字素分行后，实际图纸上的字框位于 124 mm 宽纸内，校准线为 50 mm。V3 对直线、圆弧、三次贝塞尔按弧长定位，分别用线性插值、原弧二分和 de Casteljau 分割出原几何的两段，成对标记可沿相反储存方向插入。与 Threads 分段检查工作流相比，现在可以在数字纸样上指定一部分实际吃势的落点，然后在带编号的纸图上找到它。面料上的实际收拢和穿着效果仍需试缝。
+
+```sh
+python3 verify.py
+# 可选浏览器复验（Chromium 和 Playwright）
+python3 evidence/revision-replay.py --v3
+```
+
+[修订记录与逐项证据](docs/design.md) · [实际导出测量](evidence/v2-long-labels.json) · [操作回放结果](evidence/v3-operation.json)

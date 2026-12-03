@@ -7,12 +7,12 @@ const el=(name,attrs={},text='')=>{
 };
 const fmt=n=>Number(n.toFixed(2)).toFixed(2);
 const signed=n=>(n>=0?'+':'−')+fmt(Math.abs(n));
-let pattern,report,idx=1,fraction=0.5,drag=null,transforms,custom=false;
+let pattern,report,idx=1,fraction=0.5,drag=null,transforms;
 const announce=message=>{$('msg').textContent=message;};
 function apply(p,index=0){
   const next=Seams.analyze(p);pattern=p;report=next;idx=index;drag=null;
   if(idx>=report.rows.length)idx=0;
-  $('source').value=JSON.stringify(p,null,2);draw();table();panel();
+  $('source').value=JSON.stringify(p,null,2);draw();table();panel();suggestNotch();
 }
 function panel(){
   const r=report.rows[idx],range=r.range;
@@ -104,7 +104,27 @@ function draw(){
     add('circle',{cx:wx,cy:wy,r:3,fill:color,'pointer-events':'none'});
   }
 }
-function select(i){idx=i;draw();table();panel();announce('');}
+function suggestNotch(){
+  const row=report.rows[idx];
+  $('notchOrigin').textContent=row.from;
+  $('notchArm').value=fmt(row.armLength/2);
+  $('notchEase').value=fmt(row.ease/2);
+  let number=pattern.stations.length;
+  while(pattern.stations.includes('Pitch '+number))number++;
+  $('notchName').value='Pitch '+number;
+  $('notchResult').textContent='';
+}
+function select(i){idx=i;draw();table();panel();suggestNotch();announce('');}
+$('notchForm').onsubmit=event=>{
+  event.preventDefault();
+  try{
+    const name=$('notchName').value.trim();
+    const next=Seams.insertNotch(pattern,idx,name,$('notchArm').valueAsNumber,$('notchEase').valueAsNumber);
+    apply(next,idx);
+    const before=report.rows[idx],after=report.rows[idx+1];
+    $('notchResult').textContent=name+' placed. Ease before '+signed(before.ease)+' mm, after '+signed(after.ease)+' mm.';
+  }catch(error){$('notchResult').textContent=error.message;}
+};
 function changePoint(copy,type,index,p){
   const cap=copy.cap;
   if(type==='anchor'){

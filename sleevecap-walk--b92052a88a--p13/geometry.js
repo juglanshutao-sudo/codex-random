@@ -35,25 +35,27 @@ const Seams = (() => {
   function edge(a,e) {
     if (!e || typeof e!=='object') fail('Each edge needs an endpoint.');
     const b=point(e.to);
-    let len, at, cmd, bounds;
+    let len, at, cut, cmd, bounds;
     if (e.c !== undefined && e.via !== undefined) fail('Choose cubic controls or an arc via point.');
     if (e.c !== undefined) {
       if (!Array.isArray(e.c)||e.c.length!==2) fail('A cubic needs two control points.');
       const c=[a,point(e.c[0]),point(e.c[1]),b];
       len=cubicLength(c); bounds=c; cmd='C '+c.slice(1).join(' ');
-      at=f=>{
-        if (f<=0) return a; if(f>=1)return b;
-        let l=0,h=1;
-        for(let i=0;i<24;i++){
-          const t=(l+h)/2, part=split(c,t)[0];
-          if(cubicLength(part)<f*len)l=t;else h=t;
+      const atParameter=f=>{
+        let lo=0,hi=1;
+        for(let i=0;i<40;i++){
+          const t=(lo+hi)/2;
+          if(cubicLength(split(c,t)[0])<f*len)lo=t;else hi=t;
         }
-        return split(c,(l+h)/2)[0][3];
+        return (lo+hi)/2;
       };
+      at=f=>f<=0?a:f>=1?b:split(c,atParameter(f))[0][3];
+      cut=f=>split(c,atParameter(f)).map(half=>({c:half.slice(1,3),to:half[3]}));
     } else if(e.via !== undefined) {
       const {center,r,first,sweep}=arc(a,point(e.via),b);
       len=r*Math.abs(sweep);
       at=f=>[center[0]+r*Math.cos(first+sweep*f),center[1]+r*Math.sin(first+sweep*f)];
+      cut=f=>[{via:at(f/2),to:at(f)},{via:at((1+f)/2),to:b}];
       cmd='A '+[r,r,0,Math.abs(sweep)>Math.PI?1:0,sweep>0?1:0,b].join(' ');
       bounds=[a,b];
       for(let i=0;i<4;i++){
@@ -61,9 +63,9 @@ const Seams = (() => {
         const delta=sweep>0?(t-first+4*Math.PI)%(2*Math.PI):(first-t+4*Math.PI)%(2*Math.PI);
         if(delta<=Math.abs(sweep))bounds.push([center[0]+r*Math.cos(t),center[1]+r*Math.sin(t)]);
       }
-    } else {len=dist(a,b);at=f=>lerp(a,b,f);cmd='L '+b;bounds=[a,b];}
+    } else {len=dist(a,b);at=f=>lerp(a,b,f);cmd='L '+b;bounds=[a,b];cut=f=>[{to:at(f)},{to:b}];}
     if (!(len>0.000001)) fail('A seam edge must have positive length.');
-    return {len,at,cmd,bounds};
+    return {len,at,cut,cmd,bounds};
   }
   function prepare(s,n) {
     if(!s || !Array.isArray(s.edges)||s.edges.length<1||s.edges.length>128) fail('A seam needs 1–128 edges.');
@@ -114,6 +116,42 @@ const Seams = (() => {
     if(!Number.isInteger(i)||!report.rows[i]||!finite(f)||f<0||f>1)fail('Invalid walking position.');
     return {cap:report.cap.parts[i].at(f),arm:report.arm.parts[i].at(f)};
   }
-  return {analyze,walk};
+  function markAtDistance(raw,seam,section,distance) {
+    const first=raw.marks[section],last=raw.marks[section+1];
+    const direction=last>first?1:-1;
+    let remaining=distance;
+    for(let vertex=first;vertex!==last;vertex+=direction){
+      const next=vertex+direction,index=Math.min(vertex,next),part=seam.edges[index];
+      if(Math.abs(remaining-part.len)<=1e-7){
+        raw.marks.splice(section+1,0,next);
+        return;
+      }
+      if(remaining<part.len){
+        const f=direction===1?remaining/part.len:1-remaining/part.len;
+        raw.edges.splice(index,1,...part.cut(f));
+        raw.marks=raw.marks.map(i=>i>index?i+1:i);
+        raw.marks.splice(section+1,0,index+1);
+        return;
+      }
+      remaining-=part.len;
+    }
+    fail('The new notch must lie inside the selected section.');
+  }
+  function insertNotch(pattern,section,name,armDistance,easeBefore){
+    const report=analyze(pattern),row=report.rows[section];
+    if(!row||!Number.isInteger(section))fail('Choose an existing section.');
+    const capDistance=armDistance+easeBefore;
+    if(!finite(armDistance)||!finite(easeBefore)||armDistance<=0.001||armDistance>=row.armLength-0.001||
+      capDistance<=0.001||capDistance>=row.capLength-0.001)fail('Place both notches at least 0.001 mm inside the section.');
+    if(typeof name!=='string'||!name.trim()||name.length>40||pattern.stations.includes(name.trim()))fail('Enter a new station name of 1–40 characters.');
+    const next=structuredClone(pattern);
+    markAtDistance(next.arm,report.arm,section,armDistance);
+    markAtDistance(next.cap,report.cap,section,capDistance);
+    next.stations.splice(section+1,0,name.trim());
+    next.targets.splice(section,1,[easeBefore,easeBefore],row.range.map(bound=>bound-easeBefore));
+    analyze(next);
+    return next;
+  }
+  return {analyze,walk,insertNotch};
 })();
 if(typeof module!=='undefined')module.exports=Seams;
