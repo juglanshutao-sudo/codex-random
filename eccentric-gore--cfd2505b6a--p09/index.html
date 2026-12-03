@@ -6,7 +6,7 @@
 <main><div class="intro"><div><p class="kicker">平行圆口 &nbsp;/&nbsp; 毫米纸样</p><h1>偏心异径管<span>展开工作台</span></h1></div><div class="intro-actions"><button id="svgBtn" data-output>下载毫米 SVG</button><button id="printBtn" class="primary" data-output>打印 A4 拼图 ↗</button></div></div>
 <div class="desk"><section class="controls panel"><div class="heading"><h2>工件尺寸</h2><small>mm</small></div><label class="case">装入样例<select id="preset"><option value="custom">自定工件</option><option value="flush">齐边大小头 · 300 / 150</option><option value="skew">双向偏心 · 160 / 100</option><option value="tube">同径直管 · 80 / 80</option></select></label>
 <form id="params"><div class="fields" id="first"></div><h3>分段与接缝</h3><div class="fields" id="second"></div></form>
-<p class="hint">从小口向下俯视，起缝角从 +X 轴逆时针量取。搭边设为 0 可制作对接纸样。</p><p id="state" role="status"></p></section>
+<p class="hint">从小口向下俯视，起缝角从 +X 轴逆时针量取。搭边设为 0 可制作对接纸样。</p><div class="jobline">工单 <b id="jobId"></b></div><p id="state" role="status"></p></section>
 <section class="viewer"><div class="viewhead"><h2 id="viewTitle">放样图</h2><div class="switch"><button id="flatBtn" aria-pressed="true">展开</button><button id="formBtn" aria-pressed="false">成形</button></div></div><div id="canvas"></div><div class="legend"><span><i class="cut"></i>裁切线</span><span><i class="crease"></i>母线</span><span><i class="diag"></i>三角对角线</span><span class="seamLegend">S1 ↔ S2 合缝</span></div>
 <div class="inspector"><label for="station">检视分片 <output id="part"></output></label><input type="range" id="station" min="1" value="7"><span id="reading"></span></div></section>
 </div>

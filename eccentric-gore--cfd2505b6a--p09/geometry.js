@@ -18,6 +18,15 @@ const Gore = (() => {
     const y=Math.sqrt(Math.max(0,(r-x)*(r+x)));
     return [a[0]+u*x-v*y,a[1]+v*x+u*y];
   }
+  // Fixed field order makes saved, imported and freshly entered jobs share one mark.
+  function jobId(p){
+    validate(p);
+    const signature=['GORE1',...Object.keys(defaults).map(key=>String(p[key]))].join('|');
+    let hash=14695981039346656037n;
+    for(const c of signature)hash=BigInt.asUintN(64,(hash^BigInt(c.charCodeAt(0)))*1099511628211n);
+    const hex=hash.toString(16).toUpperCase().padStart(16,'0');
+    return 'EG-'+hex.slice(0,8)+'-'+hex.slice(8);
+  }
   function unfold(p){
     validate(p);
     const rings=[[],[]], B=[[0,0]], U=[];
@@ -50,17 +59,17 @@ const Gore = (() => {
     }
     const pts=bottom.concat(upper,flap), xs=pts.map(a=>a[0]), ys=pts.map(a=>a[1]);
     const x=Math.min(...xs)-12, y=Math.min(...ys)-12;
-    const width=Math.max(86,Math.ceil(Math.max(...xs)-x+12)),height=Math.ceil(Math.max(...ys)-y+32);
+    const width=Math.max(180,Math.ceil(Math.max(...xs)-x+12)),height=Math.ceil(Math.max(...ys)-y+45);
     const rows=[];
     for(let i=0;i<p.n;i++){
       const triangle=(suffix,edges)=>edges.forEach(([key,P,Q,A,C])=>rows.push({id:String(i+1).padStart(2,'0')+suffix,edge:key,xyz:dist(P,Q),flat:dist(A,C),a:A,b:C}));
       triangle('a', [['B'+i+'-B'+(i+1),b[i],b[i+1],bottom[i],bottom[i+1]],['B'+(i+1)+'-U'+i,b[i+1],u[i],bottom[i+1],upper[i]],['U'+i+'-B'+i,u[i],b[i],upper[i],bottom[i]]]);
       triangle('b', [['U'+i+'-U'+(i+1),u[i],u[i+1],upper[i],upper[i+1]],['U'+(i+1)+'-B'+(i+1),u[i+1],b[i+1],upper[i+1],bottom[i+1]],['B'+(i+1)+'-U'+i,b[i+1],u[i],bottom[i+1],upper[i]]]);
     }
-    return {p,bottom,upper,rings,flap,x,y,width,height,rows,
+    return {p,id:jobId(p),bottom,upper,rings,flap,x,y,width,height,rows,
       gens:b.map((v,i)=>dist(v,u[i])),error:Math.max(...rows.map(e=>Math.abs(e.xyz-e.flat))),
       gaps:[p.D,p.d].map(D=>D*(Math.PI-p.n*Math.sin(Math.PI/p.n)))};
   }
-  return {defaults,limits,labels,dist,unfold};
+  return {defaults,limits,labels,dist,unfold,jobId};
 })();
 if(typeof module!=='undefined') module.exports=Gore;

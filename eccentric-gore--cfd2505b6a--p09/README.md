@@ -49,3 +49,7 @@ python tests/browser.py
 前两项需要 Python 3 和 Node.js，验证脚本会在内存生成不同角度、尺寸和段数的 SVG，并从实际轮廓顶点重新比较全部 6N 条三角边。浏览器测试另需 Python 包 `playwright`、`pymupdf` 和本机 Chromium，默认路径为 `/usr/bin/chromium`，可用 `CHROMIUM` 指定。脚本在环回地址启动临时服务；重新生成样例下载、PDF 和截图。原始记录见 [阶段日志](STAGES.md)、[边长复核](evidence/edge-checks.json)、[浏览器实测](evidence/browser.json)；另有 [小屏实拍](evidence/mobile.png) 与 [PDF 第一张拼页](evidence/paper-tile.png)。
 
 本项目源码、原创图形、案例和样板按 MIT 许可证发布。外部资料以链接列示，未复制图版或字体文件。
+
+### 工位工单核对
+
+整张 SVG、每一张 A4 拼页、工单 JSON 和工作台均显示同一 `EG-xxxxxxxx-xxxxxxxx` 编号。拼另一张纸前，先确认编号和比例，再按行列对十字。尺寸栏 X、Y 为偏心，A 为起缝角，T 为搭边。编号由几何格式版本与固定次序的八个输入值计算；重新打开原工单会得到相同编号。旧版无编号 JSON 仍可导入，系统会生成编号。携带编号的 JSON 若编号与参数不符，页面会保留现有工件并报告错误。

@@ -38,6 +38,7 @@ function compute(){
     $('station').disabled=false;
     $('preset').value=Object.keys(presets).find(name=>Object.keys(p).every(k=>p[k]===presets[name][k]))||'custom';
     const m=model;
+    $('jobId').textContent=m.id;
     const length=(ring)=>ring.slice(1).reduce((s,a,i)=>s+Gore.dist(a,ring[i]),0);
     const metrics=[
       ['母线真长范围',Math.min(...m.gens).toFixed(1)+'–'+Math.max(...m.gens).toFixed(1),'各分点的最短与最长母线'],
@@ -51,7 +52,7 @@ function compute(){
     document.querySelectorAll('[data-output]').forEach(el=>el.disabled=false);
     try{localStorage.setItem(storageKey,JSON.stringify(p));status('✓ 尺寸已在本机保存');}catch{status('尺寸已计算，可保存工单');}
   }catch(e){
-    model=null;
+    model=null;$('jobId').textContent='';
     $('canvas').innerHTML='<p>等待有效尺寸</p>';$('station').disabled=true;$('part').textContent='';
     $('metrics').textContent='请修正尺寸后检验。';
     for(const id of ['reading','edgeTable','printArea'])$(id).textContent='';
@@ -68,15 +69,16 @@ $('preset').onchange=()=>{const p=presets[$('preset').value];if(p)populate(p);};
 $('station').oninput=drawSelection;
 $('flatBtn').onclick=()=>{view='flat';drawSelection();};
 $('formBtn').onclick=()=>{view='form';drawSelection();};
-$('svgBtn').onclick=()=>download('gore-pattern.svg','image/svg+xml',Drawing.svg(model));
-$('csvBtn').onclick=()=>download('gore-edges.csv','text/csv;charset=utf-8','triangle,edge,true_mm,flat_mm,x1_mm,y1_mm,x2_mm,y2_mm\r\n'+model.rows.map(e=>[e.id,e.edge,...[e.xyz,e.flat,...e.a,...e.b].map(v=>v.toFixed(7))].join(',')).join('\r\n')+'\r\n');
-$('saveJob').onclick=()=>download('gore-job.json','application/json',JSON.stringify({format:'eccentric-gore/1',params:model.p},null,2));
+$('svgBtn').onclick=()=>download(model.id+'-pattern.svg','image/svg+xml',Drawing.svg(model));
+$('csvBtn').onclick=()=>download(model.id+'-edges.csv','text/csv;charset=utf-8','triangle,edge,true_mm,flat_mm,x1_mm,y1_mm,x2_mm,y2_mm\r\n'+model.rows.map(e=>[e.id,e.edge,...[e.xyz,e.flat,...e.a,...e.b].map(v=>v.toFixed(7))].join(',')).join('\r\n')+'\r\n');
+$('saveJob').onclick=()=>download(model.id+'-job.json','application/json',JSON.stringify({format:'eccentric-gore/1',id:model.id,scale:'1:1',calibration_mm:50,params:model.p},null,2));
 $('openJob').onclick=()=>$('file').click();
 $('file').onchange=async()=>{
   try{
     const f=$('file').files[0];if(!f)return;
     if(f.size>50000)throw Error('工单文件过大。');
     const j=JSON.parse(await f.text());if(j?.format!=='eccentric-gore/1')throw Error('请选择放样尺保存的版本 1 工单。');
+    if(j.id!==undefined && j.id!==Gore.jobId(j.params))throw Error('工单编号与尺寸不符。');
     populate(j.params);status('已打开 '+f.name);
   }catch(e){status('打开失败：'+e.message,true);}
   finally{$('file').value='';}

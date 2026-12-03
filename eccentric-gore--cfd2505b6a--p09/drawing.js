@@ -7,6 +7,10 @@ const Drawing = (() => {
   const label=(a,s,size,ink,anchor='middle')=>'<text x="'+f(a[0])+'" y="'+f(a[1])+'" text-anchor="'+anchor+'" dominant-baseline="middle" font-family="monospace" font-size="'+size+'" fill="'+ink+'">'+s+'</text>';
   const polygon=(p,attrs)=>'<polygon points="'+pts(p)+'" '+attrs+'/>';
   const polyline=(p,attrs)=>'<polyline points="'+pts(p)+'" fill="none" '+attrs+'/>';
+  function specs(p){
+    return ['D='+p.D+' d='+p.d+' H='+p.h+' N='+p.n,
+      'X='+p.dx+' Y='+p.dy+' A='+p.angle+'° T='+p.tab+' mm'];
+  }
   function body(m,selected=null,screenScale=1){
     const screen=selected!==null,n=m.p.n, B=m.bottom,U=m.upper;
     const pen=screen?'#dfecdf':'#131c20',seam=screen?'#ffcc69':'#8a4200';
@@ -46,11 +50,12 @@ const Drawing = (() => {
           out+=label([p[0],p[1]-3],mark+i,3,pen);
         }
       }
-      const y=m.y+m.height-16, x=m.x+8;
+      const y=m.y+m.height-27, x=m.x+8;
       out+=line([x,y],[x+50,y],'stroke="black" stroke-width=".4"','id="scale-50mm"');
       for(let i=0;i<=5;i++)out+=line([x+i*10,y],[x+i*10,y-2],'stroke="black" stroke-width=".3"');
       out+=label([x,y+5],'50 mm | 1:1',3,pen,'start');
-      out+=label([x,y+10],'D'+m.p.D+' / d'+m.p.d+' / H'+m.p.h+' / N'+n,2.7,pen,'start');
+      out+=label([x,y+10],m.id,3.5,pen,'start');
+      specs(m.p).forEach((spec,i)=>{out+=label([x,y+16+i*5],spec,2.9,pen,'start');});
     }
     return out;
   }
@@ -78,7 +83,7 @@ const Drawing = (() => {
       for(const a of [5,cw-5])for(const b of [5,ch-5]){
         marks+='<path d="M'+(a-3)+' '+b+'h6 M'+a+' '+(b-3)+'v6" stroke="#525252" stroke-width=".22"/>';
       }
-      out+='<section class="sheet"><h2>偏心放样尺 · '+(r+1)+' 行 '+(c+1)+' 列 / 共 '+rows+' 行 '+cols+' 列</h2><svg width="190mm" height="250mm" viewBox="0 0 190 250"><svg width="190" height="250" viewBox="'+[x,y,cw,ch].join(' ')+'">'+art+'</svg>'+marks+'</svg><footer>实尺 100% · 相邻纸张重叠 10 mm，对准两处十字。实线裁切；虚线折叠；点线验算。<br/>B 为大口，U 为小口；S1 对 S2，同名管口端点相合。校尺 <svg width="50mm" height="3mm" viewBox="0 0 50 3"><path d="M.12 0V2H49.88V0" fill="none" stroke="black" stroke-width=".24"/></svg> 50 mm</footer></section>';
+      out+='<section class="sheet"><h2>偏心放样尺 · '+m.id+' · '+(r+1)+' 行 '+(c+1)+' 列 / 共 '+rows+' 行 '+cols+' 列</h2><svg width="190mm" height="250mm" viewBox="0 0 190 250"><svg width="190" height="250" viewBox="'+[x,y,cw,ch].join(' ')+'">'+art+'</svg>'+marks+'</svg><footer>'+specs(m.p).join(' · ')+'<br/>实尺 100% · 相邻纸张重叠 10 mm，对准两处十字。实线裁切；虚线折叠；点线验算。<br/>B 为大口，U 为小口；S1 对 S2，同名管口端点相合。校尺 <svg width="50mm" height="3mm" viewBox="0 0 50 3"><path d="M.12 0V2H49.88V0" fill="none" stroke="black" stroke-width=".24"/></svg> 50 mm</footer></section>';
     }
     return {cols,rows,html:out};
   }

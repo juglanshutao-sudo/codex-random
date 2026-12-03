@@ -1,6 +1,6 @@
 """Run from the project directory with Chromium, Playwright and PyMuPDF."""
 from pathlib import Path
-import json, math, os, threading
+import json, math, os, threading, tempfile
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 import fitz
@@ -22,6 +22,30 @@ with sync_playwright() as pw:
         with page.expect_download() as info:page.locator('#'+control).click()
         info.value.save_as(root/dest)
     page.pdf(path=root/'examples/flush-a4.pdf',prefer_css_page_size=True,print_background=True)
+    ids=[]
+    with tempfile.TemporaryDirectory() as temp:
+        for dx in [75,74,75]:
+            if len(ids)==2:
+                page.locator('#file').set_input_files(ev/'roundtrip.json')
+                page.wait_for_function("document.getElementById('dx').value==='75'")
+            else:
+                page.fill('#dx',str(dx))
+            job=page.locator('#jobId').inner_text()
+            ids.append(job)
+            filename=Path(temp)/f'job-{len(ids)}.pdf'
+            page.pdf(path=filename,prefer_css_page_size=True,print_background=True)
+            with fitz.open(filename) as rendered:
+                assert len(rendered)==8
+                for tile in rendered:
+                    text=''.join(tile.get_text().split())
+                    assert job in text and f'X={dx}Y=0A=0°T=10' in text,(job,text)
+                    assert '100%' in text and '50mm' in text
+        assert ids[0]==ids[2] and ids[0]!=ids[1]
+        saved=json.loads((ev/'roundtrip.json').read_text())
+        assert (saved['id'],saved['scale'],saved['calibration_mm'])==(ids[0],'1:1',50)
+        assert ids[0] in (root/'examples/flush.svg').read_text()
+        (ev/'job-trace.json').write_text(json.dumps(dict(dx_sequence=[75,74,75],ids=ids,
+            pdf_pages_checked=24,reopened_id_matches=True,svg_and_job_match=True),indent=2)+'\n')
     page.locator('#formBtn').click()
     assert page.locator('#viewTitle').inner_text()=='成形线框'
     page.select_option('#preset','skew')
