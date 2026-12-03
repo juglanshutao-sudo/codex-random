@@ -1,0 +1,23 @@
+{
+ "title":"第三部在水下",
+ "tuning":"A4 = 440 Hz, 12-TET; low voice written first",
+ "movements":[
+  {"id":"I","name":"测深线","bpm":87,"anchor":"x","gap":0.75,
+   "phrases":[
+    {"name":"先投左舷","mix":"left","low":"D3 A3 F3 E3","anchor_notes":"D5 A4 C5 F4","beats":"2 1 1 2","shape":"call"},
+    {"name":"右舷回信","mix":"right","low":"D3 A3 F3 E3","anchor_notes":"D5 A4 C5 F4","beats":"2 1 1 2","shape":"reply"},
+    {"name":"水线显影","mix":"reveal","low":"D3 A3 F3 E3 D3","anchor_notes":"D5 A4 C5 F4 A4","beats":"2 1 1 2 2","shape":"overlap"},
+    {"name":"余波","mix":"shallow","low":"G3 E3 D3","anchor_notes":"B4 G4 D5","beats":"1 1 3","shape":"tail"}]},
+  {"id":"II","name":"逆向渡口","bpm":105,"anchor":"y","gap":0.95,
+   "phrases":[
+    {"name":"看守人","mix":"right","low":"A3 C4 G3 A3","anchor_notes":"G5 E5 A5 F5","beats":"1.5 0.5 1 2","shape":"cut"},
+    {"name":"倒流","mix":"deep","low":"E3 F3 A3 D3","anchor_notes":"E5 G5 D5 A5","beats":"2 1 1 2","shape":"overlap"},
+    {"name":"争渡","mix":"flashes","low":"E3 F3 A3 D3 C4 A3 G3","anchor_notes":"E5 G5 D5 A5 E5 G5 F5","beats":"1 0.5 1 1.5 0.5 0.5 2","shape":"cut"},
+    {"name":"船身转向","mix":"deep","low":"E3 F3 A3 D3","anchor_notes":"A5 E5 F5 D5","beats":"1 1 2 3","shape":"tail"}]},
+  {"id":"III","name":"灯灭以后","bpm":71,"anchor":"mid","gap":0.75,
+   "phrases":[
+    {"name":"夹岸","mix":"shallow","low":"D3 A3 F3 E3","anchor_notes":"G5 D5 F5 A4","beats":"1.5 0.5 1 2","shape":"overlap"},
+    {"name":"放开缆绳","mix":"recede","low":"G3 F3 E3 A3","anchor_notes":"E5 D5 C5 E5","beats":"1 1 2 2","shape":"overlap"},
+    {"name":"底栖","mix":"alone","low":"D3 A3 F3 E3","anchor_notes":"G5 D5 F5 A4","beats":"2 1 1 2","shape":"overlap"},
+    {"name":"落底","mix":"alone","low":"G3 E3 D3","anchor_notes":"E5 C5 D5","beats":"1 1 4","shape":"final"}]}
+ ]}

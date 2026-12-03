@@ -1,0 +1,22 @@
+{
+  "player": "FFplay; SDL disk audio output",
+  "source": "concert.m4a",
+  "runs": {
+    "stereo": {
+      "channels": 2,
+      "written_frames": 2566144,
+      "leading_frames": 2048,
+      "matched_frames": 2564096,
+      "correlation": 1.0,
+      "peak": 0.515259
+    },
+    "mono": {
+      "channels": 1,
+      "written_frames": 2566144,
+      "leading_frames": 2048,
+      "matched_frames": 2564096,
+      "correlation": 1.0,
+      "peak": 0.505341
+    }
+  }
+}
