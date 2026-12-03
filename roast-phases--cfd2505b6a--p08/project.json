@@ -18,5 +18,13 @@
   "run": "python -B roast.py examples/A.csv examples/B.csv --candidates examples/markings.json",
   "demo": "sample-report/sheet.svg",
   "review": "reviews/README.md",
-  "verified_code_commit": "4cf1d7ff10aed628205fb8b37f4f74ccdbe4a174"
+  "verified_code_commit": "4cf1d7ff10aed628205fb8b37f4f74ccdbe4a174",
+  "showcase": {
+    "outcome": "改变两锅的事件时刻后，自制样例褐变时差横跨 −10 至 +30 秒，Artisan 示例在同偏移下始终为负。",
+    "evidence": "sample-report/sensitivity/readout.txt",
+    "preview": "sample-report/sheet.svg",
+    "limit": "只比较给定候选，未推断现场传感器或人工标记误差分布。",
+    "exploratory": false,
+    "demand_supported": true
+  }
 }

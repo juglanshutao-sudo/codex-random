@@ -18,5 +18,13 @@
   "demo": "evidence/v3/frontier.png",
   "license": "MIT",
   "review": "reviews/README.md",
-  "verified_code_commit": "84f6383747454cd458a292d1b4158e2b5140a06b"
+  "verified_code_commit": "84f6383747454cd458a292d1b4158e2b5140a06b",
+  "showcase": {
+    "outcome": "24×18 资源池中，一个七件非支配方案允许最低份额 7/24，任何线性权重却都选不到它。",
+    "evidence": "evidence/v3/frontier.png",
+    "preview": "evidence/v3/frontier.png",
+    "limit": "整数小池穷举，未测生产集群的性能与负载。",
+    "exploratory": true,
+    "demand_supported": false
+  }
 }

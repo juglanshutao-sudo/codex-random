@@ -1,0 +1,656 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "audit": "V3 最终用户运行入口检查",
+  "completed_utc": "2026-12-03T13:00:52+00:00",
+  "source": "各自在 ops/freezes.tsv 登记的 V3 Git 提交，以 git archive <sha>:<项目目录> 只读导出至临时目录。各 run 以该冻结副本为 cwd 逐字执行。",
+  "coverage": "检查 project.json.run、README 的首个体验和 project.json.demo 的文件存在性。对 5 个服务执行 HTTP GET 并以 Chromium 加载，额外打开 P02 实验台和 P10 独立班单。独立功能复验在各项目单独记录。",
+  "environment": "本机 Linux；HTTP 测试在允许回环连接的进程内执行；音频经 SDL disk 输出；静态 PNG/GIF、PDF 和 SVG 分别以 Pillow、PyMuPDF 与 XML 解析。",
+  "summary": {
+    "total": 16,
+    "run_ok": 16,
+    "demo_present_nonempty": 16,
+    "run_http_ok": 5,
+    "other_run_natural_exit_0": 11,
+    "unavailable": []
+  },
+  "projects": [
+    {
+      "slot": "P01",
+      "slug": "panel-tickets--cfd2505b6a--p01",
+      "commit": "01dd1b7ecfb7fc2e2d0848bbf7da47ab3feca659",
+      "title": "入席机会",
+      "started_utc": "2026-12-03T12:58:25+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/panel-tickets--cfd2505b6a--p01",
+      "project_run": "python panel.py",
+      "demo": {
+        "path": "evidence/opportunity.png",
+        "exists": true,
+        "bytes": 115755,
+        "sha256": "74e789bb4ecaeb97fcda42e27a5c74a78d3a623e8d76a4beed4b4692e5372e3f",
+        "format": "PNG",
+        "dimensions": [
+          1716,
+          758
+        ],
+        "frames": 1
+      },
+      "run": {
+        "command": "python panel.py",
+        "exit_code": 0,
+        "elapsed_seconds": 0.12,
+        "stdout_excerpt": "两区与新人  ·  2 张等概率票  ·  2 席\n3 个合格委员会，检查 6 种票册；1 种达到最优最低机会。\n成员\t委员会等概率\t均摊取整\t单票修补\t精确最优\nA\t2/3\t1\t1/2\t1/2\nB\t2/3\t1/2\t1/2\t1/2\nC\t1/3\t0\t1/2\t1/2\nD\t1/3\t1/2\t1/2\t1/2\n最低\t1/3\t0\t1/2\t1/2\n有限票册最低机会 1/2，连续机会区间 [1/2, 1/2]，整数票数损失 [0, 0]。\n上下界相合，连续最优已证。\n最优票册（均匀抽一个编号）\n  1–1  A, D\n  2–2  B, C",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "finished_utc": "2026-12-03T12:58:25+00:00",
+      "readme_entry_observation": "输出 3 个合格委员会、6 种两票方案。精确票册 AD 与 BC 各一张，逐人最低入选机会 1/2。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P02",
+      "slug": "roundness-nulls--cfd2505b6a--p02",
+      "commit": "fbc8204f5f4b3362163563a11cbeca58f5eb1b76",
+      "title": "看不见的谐波",
+      "started_utc": "2026-12-03T12:58:25+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/roundness-nulls--cfd2505b6a--p02",
+      "project_run": "python run.py experiment",
+      "demo": {
+        "path": "demo/index.html",
+        "exists": true,
+        "bytes": 5881,
+        "sha256": "3deaa3b60e7b1b29bd4854e7036a21a9e336b7cf0fd639c8972af90ea0f27fbd",
+        "document_title": "看不见的谐波 · 三探头圆度实验"
+      },
+      "run": {
+        "command": "python run.py experiment",
+        "exit_code": 0,
+        "elapsed_seconds": 3.126,
+        "stdout_excerpt": "{\n  \"grid_layout\": [\n    0,\n    60,\n    200\n  ],\n  \"grid_candidates\": 483,\n  \"trial_rows\": 720,\n  \"single_tone_transfer_residual\": 1.0235750533041806e-15,\n  \"translation_leak\": 1.7789495425143535e-17,\n  \"complex_lstsq_residual\": 6.23728986632994e-16,\n  \"near_order2_gain\": 0.03022858242188257,\n  \"noise_rms_checks\": [\n    [\n      [\n        0,\n        119,\n        240\n      ],\n      2,\n      0.03022858242188257,\n      0.2481095506010472,\n      1.00717942910133\n    ],\n    [\n      [\n        0,\n        60,\n        200\n      ],\n      2,\n      1.254928535600057,\n      0.0059764359381738,\n      0.9819432116948542\n    ],\n    [\n      [\n        0,\n        120,\n        240\n      ],\n      3,\n      1.7320508075688772,\n      0.004330127018922193,\n      0.9914574447011847\n    ]\n  ]\n}\n{\n  \"protocol_sha256\": \"490852eed0f2957ed98dd2ceaf5f89ba31b292f2a3288c6b1732e54f51663d13\",\n  \"candidates\": 483,\n  \"design_perturbations\": 25,\n  \"held_out_rows\": 768,\n  \"paired_profiles\": 48,\n  \"selected\": {\n    \"nominal\": {\n      \"B\": 60,\n      \"C\": 200,\n      \"nominal_min\": 0.6045756120108482,\n      \"robust_min\": 0.33366786449464425,\n      \"witness_delta_B\": 2,\n      \"witness_delta_C\": -2,\n      \"witness_order\": 10\n    },\n    \"robust\": {\n      \"B\": 120,\n      \"C\": 220,\n      \"nominal_min\": 0.5214493308339359,\n      \"robust_min\": 0.48564356323057284,\n      \"witness_delta_B\": -2,\n      \"witness_delta_C\": -1,\n      \"witness_order\": 9\n    }\n  }\n}",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "demo_http_run": {
+        "command": "python -m http.server 8000 --bind 127.0.0.1",
+        "http": {
+          "url": "http://127.0.0.1:8000/demo/",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 5881
+        },
+        "browser": {
+          "url": "http://127.0.0.1:8000/demo/",
+          "status": 200,
+          "title": "看不见的谐波 · 三探头圆度实验",
+          "visible_text": "◎\n圆度测量研究\nROUNDNESS METROLOGY\n留出实验图 ↗\n看不见的谐波\n\n改变探头位置，观察工件的几何误差在哪些阶次消失。\n\n三探头误差分离\n3-PROBE METHOD\n单阶实验\n安装误差对照\n探头布局\n等距三角\n近盲布局\n偏置布局\n频带选角\n探头与工件\n俯视图\n合成真值轮廓\n径向偏差放大显示\n频阶增益\n|Hₖ|\n1.8\n0.9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n阶次 k\n1 至 12 次 / 转\n当前增益\n0.000\n逆增益 1 / |Hₖ|\n∞\n估计振幅 µm\n—\n第 2 阶 · 盲阶\n\n这一阶的形状信号被消平移的权重同时抵消。\n\n零增益使有限精度的形状反演无解。\n\n调节实验\n探头 B \n120°\n探头 C \n240°\n谐波阶次 \n2\n探头噪声 σ \n0.06 µm\n读数与计算约定\n合成实验 · 位移单位",
+          "controls": 26,
+          "page_errors": [],
+          "http_errors": []
+        },
+        "exit_code": 0,
+        "termination": "HTTP 与 Chromium 探测完成后，审计向本次服务发送 SIGINT（Ctrl+C）。服务处理了中断并以 0 退出。",
+        "elapsed_seconds": 2.942,
+        "server_stdout": "Serving HTTP on 127.0.0.1 port 8000 (http://127.0.0.1:8000/) ...\n\nKeyboard interrupt received, exiting.\n",
+        "server_stderr": "127.0.0.1 - - [03/Dec/2026 12:59:07] \"GET /demo/ HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:09] \"GET /demo/ HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:09] \"GET /demo/lab.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:09] \"GET /demo/style.css HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:09] \"GET /demo/replay.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:09] \"GET /evidence/robust-replay.js HTTP/1.1\" 200 -\n"
+      },
+      "finished_utc": "2026-12-03T12:59:10+00:00",
+      "readme_entry_observation": "483 组布局中给出标称 60°/200° 与稳健 120°/220°。另按 README 以 HTTP 打开 /demo/，呈现二阶盲区与 26 个控件。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P03",
+      "slug": "fare-hold--cfd2505b6a--p03",
+      "commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49",
+      "title": "该留几张座",
+      "started_utc": "2026-12-03T12:58:25+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/fare-hold--cfd2505b6a--p03",
+      "project_run": "python fare_hold.py",
+      "demo": {
+        "path": "figures/decisions.png",
+        "exists": true,
+        "bytes": 142678,
+        "sha256": "b4dccd911c13029770699a3ae97142cf655385e50cd4382df0674f5ae4ffe9c3",
+        "format": "PNG",
+        "dimensions": [
+          1736,
+          744
+        ],
+        "frames": 1
+      },
+      "run": {
+        "command": "python fare_hold.py",
+        "exit_code": 0,
+        "elapsed_seconds": 0.16,
+        "stdout_excerpt": "淡旺标志可靠率从 90% 跌至 25%  ·  8 座  ·  票价 4 / 10\n状态顺序：淡 / 旺\n策略          保护席数    真实期望收入    距分状态上限\n先到先得         0,0          32          14\n保护预测均值         4,4          36          10\n合并预测         8,8          40           6\n分状态预测         0,8          26          20\n真实最优固定         8,8          40           6\n真实最优分状态         8,0          46           0\n信息价值 6，预测错设代价 20，分状态预测相对最佳固定政策净增 -14。",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "finished_utc": "2026-12-03T12:58:25+00:00",
+      "readme_entry_observation": "8 座例的最佳固定真实期望为 40，错用标志降至 26；输出六种策略的保护席数与真实收入。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P04",
+      "slug": "integer-dominance--cfd2505b6a--p04",
+      "commit": "84f6383747454cd458a292d1b4158e2b5140a06b",
+      "title": "两种资源的一席",
+      "started_utc": "2026-12-03T12:58:25+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/integer-dominance--cfd2505b6a--p04",
+      "project_run": "python frontier.py --case bend --floor 7/24",
+      "demo": {
+        "path": "evidence/v3/frontier.png",
+        "exists": true,
+        "bytes": 140862,
+        "sha256": "0bb0eeb551af7114db7f33e3081bdaaaf61c04199148e15994c09e185611b942",
+        "format": "PNG",
+        "dimensions": [
+          1540,
+          812
+        ],
+        "frames": 1
+      },
+      "run": {
+        "command": "python frontier.py --case bend --floor 7/24",
+        "exit_code": 0,
+        "elapsed_seconds": 0.13,
+        "stdout_excerpt": "最低主导份额 × 原任务等价件数   容量 (24, 18)   A (1, 2)   B (7, 5)\n到达 (0, 0)   细分 1   平局 AB   准入 skip\n\n全局离线前沿\n最低份额 | 等价件数 | 可实现分配 (A,B) | 公平权重区间\n0 | 9 | [(9, 0)] | 0 至 1/4\n7/24 | 7 | [(6, 1)] | 任一加权和均选不到\n4/9 | 6 | [(4, 2)] | 1/4 至 1\n最低份额门槛 7/24 → 最多 7 个等价任务\n\n主导份额  (4, 2)  最低份额 4/9  等价件数 6  A 减 B 份额 -5/36\n  全局 · 已在前沿\n  保留承诺 · 已在前沿\n\n任务数  (4, 2)  最低份额 4/9  等价件数 6  A 减 B 份额 -5/36\n  全局 · 已在前沿\n  保留承诺 · 已在前沿\n\nCPU 份额  (6, 1)  最低份额 7/24  等价件数 7  A 减 B 份额 3/8\n  全局 · 已在前沿\n  保留承诺 · 已在前沿",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "finished_utc": "2026-12-03T12:58:25+00:00",
+      "readme_entry_observation": "默认弯折案例在门槛 7/24 输出 7 个任务，分别给 A 6 件、B 1 件，且列出两侧前沿。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P05",
+      "slug": "glyph-lease--cfd2505b6a--p05",
+      "commit": "dd867f71ffc3af3e94a671e3a5136d9ae755ddec",
+      "title": "第九个字模",
+      "started_utc": "2026-12-03T12:58:25+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/glyph-lease--cfd2505b6a--p05",
+      "project_run": "python glyph.py compile examples/ferry.json -o ferry.ops.json",
+      "demo": {
+        "path": "examples/ferry.gif",
+        "exists": true,
+        "bytes": 29716,
+        "sha256": "5ee2686fdb4d36f0714f6b878a46d7554147d46d116256c9941c73f5a77a9680",
+        "format": "GIF",
+        "dimensions": [
+          500,
+          120
+        ],
+        "frames": 12
+      },
+      "run": {
+        "command": "python glyph.py compile examples/ferry.json -o ferry.ops.json",
+        "exit_code": 0,
+        "elapsed_seconds": 0.162,
+        "stdout_excerpt": "12 帧通过逐格重放。LOAD 10，逐帧重载 96，驻留命中 86，CELL 63（其中撤回旧引用 3）。",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "compiled_replay": {
+        "command": "python glyph.py replay ferry.ops.json --frame 7",
+        "exit_code": 0,
+        "elapsed_seconds": 0.076,
+        "stdout_excerpt": "第 7/12 帧   340 ms   WAIT @ 56\n│                                ⣠⣦⡀                            │\n│                                ⠈⠋                             │\n│⡗⡆   ⢀⡄                                         ⢀⣀      ⢠⣧  ⡗⡆ │\n│⠷⠷⠆ ⠴⠿⠇ ⡠⣀⠄ ⢄⡠⡀ ⡠⣀⠄ ⢄⡠⡀ ⡠⣀⠄ ⢄⡠⡀ ⡠⣀⠄ ⢄⡠⡀ ⡠⣀⠄ ⢄⡠⡀ ⠺⠾⠆ ⠶⠂  ⠚⠛⠂ ⠷⠷⠆│\n码位  · · · · · · · · 0 · · · · · · · / 1 2 5 6 5 6 5 6 5 6 5 6 3 4 7 1",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "finished_utc": "2026-12-03T12:58:25+00:00",
+      "readme_entry_observation": "成功写出 ferry.ops.json，12 帧逐格重放通过；再对本次生成物实际预览第 7 帧。随附 GIF 的全部帧可解码。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P06",
+      "slug": "sounding-layers--cfd2505b6a--p06",
+      "commit": "703b9ad28d2bc0693cc0dd06807e0b6cebb5fe9e",
+      "title": "探空逆温簿",
+      "started_utc": "2026-12-03T12:58:25+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/sounding-layers--cfd2505b6a--p06",
+      "project_run": "python3 sounding.py",
+      "demo": {
+        "path": "examples/fairbanks-merged-00.svg",
+        "exists": true,
+        "bytes": 11598,
+        "sha256": "33f07cf120deeb01e14f8c75d62ce6ed31f6ab8131dcf434682b31640430b5f5",
+        "root_element": "{http://www.w3.org/2000/svg}svg"
+      },
+      "run": {
+        "command": "python3 sounding.py",
+        "exit_code": 0,
+        "elapsed_seconds": 0.107,
+        "stdout_excerpt": "USM00070261  2000-01-01  00 UTC  ·  头行 1\n有效高度温度 72/157  ·  逆温 12 层  ·  中断记录 104 条\n原始行       层底→层顶 (m)    厚度 (m)  升温 (°C)  地表标记  结束依据\n   2–8       135→572         437       19.4  有         cooling@9\n   9–16      657→1358        701        7.2  无         cooling@17\n  21–22     2037→2102         65        0.7  无         cooling@23\n  33–35     8193→8728        535        0.9  无         height_gap@36\n  36–37     9285→9564        279        2.0  无         cooling@38\n  38–39     9672→10074       402        0.9  无         cooling@40\n  40–41    10179→10442       263        0.8  无         cooling@42\n  42–43    10568→10955       387        1.0  无         cooling@44\n  47–49    13821→14374       553        1.8  无         cooling@50\n  51–52    15606→16051       445        1.5  无         cooling@53\n  58–59    19807→20069       262        1.4  无         height_gap@60\n  71–72    28041→28263       222        2.0  无         cooling@73\n中断原因 height_gap ×19  TEMP.missing_at_source ×85\n\nUSM00070261  2000-01-01  12 UTC  ·  头行 159\n有效高度温度 67/176  ·  逆温 9 层  ·  中断记录 132 条\n原始行       层底→层顶 (m)    厚度 (m)  升温 (°C)  地表标记  结束依据\n 160–162     135→240         105        3.4  有         isothermal@163\n 163–171     416→1397        981       19.9  无         cooling@172\n 172–173    1486→1559         73        2.0  无         isothermal@174\n 194–195    8729→8878        149        0.6  无         cooling@196\n 196–197    9004→9139        135        1.3  无         height_gap@198\n 199–200   10064→10509       445        1.3  无         height_gap@201\n 201–202   11123→11411       288        0.6  无         cooling@203\n 207–208   13436→13748       312        1.3  无         isothermal@209\n 216–217   20834→20978       144        1.0  无         height_gap@218\n中断原因 height_gap ×23  TEMP.missing_at_source ×109",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "finished_utc": "2026-12-03T12:58:25+00:00",
+      "readme_entry_observation": "默认两次 Fairbanks 探空均有原始行、层界和有效性统计。00 时显示 12 个逆温层；融合例图可解析。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P07",
+      "slug": "paste-window--cfd2505b6a--p07",
+      "commit": "23245de498c6034aee07f4b95e3fb3f0984fd0e4",
+      "title": "钢网孔尺",
+      "started_utc": "2026-12-03T12:58:25+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/paste-window--cfd2505b6a--p07",
+      "project_run": "python -m http.server 8077 --bind 127.0.0.1",
+      "demo": {
+        "path": "index.html",
+        "exists": true,
+        "bytes": 3624,
+        "sha256": "3e05b82bdf6167fb12948d54f57865e0c0e90be68bd64b7342b10cd2c9ed6d30",
+        "document_title": "钢网孔尺 · 焊膏开口检查"
+      },
+      "run": {
+        "command": "python -m http.server 8077 --bind 127.0.0.1",
+        "http": {
+          "url": "http://127.0.0.1:8077/",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 3624
+        },
+        "browser": {
+          "url": "http://127.0.0.1:8077/",
+          "status": 200,
+          "title": "钢网孔尺 · 焊膏开口检查",
+          "visible_text": "钢网孔尺\n\n焊膏层开口检查\n\n载入示例\n打开 Gerber\ncoupon-F_Paste.gbr\nPaste,Top · 输入 mm\n检查参数\n开口分布\nX / Y · mm\n8\n10\n12\n14\n16\n18\n-12\n-10\n-8\n符合门槛\n待复核\n当前开口\n钢网厚度\n0.08 mm\n0.10 mm\n0.12 mm\n23/ 57\n待复核开口\nF029 · U2\n←\n→\n生产坐标 (mm)\n15.5, -8.3\n孔径\nD13 · 圆 0.26 × 0.26 mm\n面积比 / 宽厚比\n0.65 / 2.6\nGerber 源行\n66\n单孔释放上限\n≈ 0.09848485 mm\n面积比\n全层厚度反算\n\n释放厚度上限 ≈ 0.09848485 mm\n\n满足释放门槛的最厚候选为 0.08 mm。\n\n查看该候选厚度\n限制开口（15）\nF029 · 源行 66 ·",
+          "controls": 43,
+          "page_errors": [],
+          "http_errors": []
+        },
+        "exit_code": 0,
+        "termination": "HTTP 与 Chromium 探测完成后，审计向本次服务发送 SIGINT（Ctrl+C）。服务处理了中断并以 0 退出。",
+        "elapsed_seconds": 2.631,
+        "server_stdout": "Serving HTTP on 127.0.0.1 port 8077 (http://127.0.0.1:8077/) ...\n\nKeyboard interrupt received, exiting.\n",
+        "server_stderr": "127.0.0.1 - - [03/Dec/2026 12:59:10] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:12] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:12] \"GET /style.css HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:12] \"GET /geometry.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:12] \"GET /examples/demo.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:12] \"GET /ui.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:12] code 404, message File not found\n127.0.0.1 - - [03/Dec/2026 12:59:12] \"GET /favicon.ico HTTP/1.1\" 404 -\n"
+      },
+      "finished_utc": "2026-12-03T12:59:13+00:00",
+      "readme_entry_observation": "实际启动 8077 端口，首屏载入测试板，显示 57 孔及当前厚度下 23 个待复核开口，与 README 入口一致。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P08",
+      "slug": "roast-phases--cfd2505b6a--p08",
+      "commit": "4cf1d7ff10aed628205fb8b37f4f74ccdbe4a174",
+      "title": "两锅之间",
+      "started_utc": "2026-12-03T12:58:25+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/roast-phases--cfd2505b6a--p08",
+      "project_run": "python -B roast.py examples/A.csv examples/B.csv --candidates examples/markings.json",
+      "demo": {
+        "path": "sample-report/sheet.svg",
+        "exists": true,
+        "bytes": 16190,
+        "sha256": "f1ea790d1dc8f85d1163023637efb503a96f76ad92126235c9a3e3211845e6ba",
+        "root_element": "{http://www.w3.org/2000/svg}svg"
+      },
+      "run": {
+        "command": "python -B roast.py examples/A.csv examples/B.csv --candidates examples/markings.json",
+        "exit_code": 0,
+        "elapsed_seconds": 0.111,
+        "stdout_excerpt": "干燥  B−A +15 秒   共同覆盖 96.1%   平均绝对温差 0.01 °C\n褐变  B−A +10 秒   共同覆盖 87.5%   平均绝对温差 1.54 °C\n发展  B−A -10 秒   共同覆盖 100.0%   平均绝对温差 0.00 °C\n候选敏感性 · 干燥：时长出现正负反转，均差出现正负反转；无共同观测 0 组。\n候选敏感性 · 褐变：时长出现正负反转，均差出现正负反转；无共同观测 0 组。\n候选敏感性 · 发展：时长出现正负反转，均差出现正负反转；无共同观测 0 组。\n候选重算详情见 sensitivity/readout.txt\n缺口 2 段 · /tmp/roast-report-mzi3o9z8",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "finished_utc": "2026-12-03T12:58:26+00:00",
+      "generated_sheet_svg": {
+        "path": "/tmp/roast-report-mzi3o9z8/sheet.svg",
+        "bytes": 16190,
+        "root": "{http://www.w3.org/2000/svg}svg"
+      },
+      "readme_entry_observation": "练习输出褐变 +10 秒、共同覆盖 87.5%、平均绝对温差 1.54 °C，末行出现本次生成结果目录。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P09",
+      "slug": "eccentric-gore--cfd2505b6a--p09",
+      "commit": "528eea2c64cdaae599698a5fde3f898e54daf362",
+      "title": "偏心放样尺",
+      "started_utc": "2026-12-03T12:58:26+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/eccentric-gore--cfd2505b6a--p09",
+      "project_run": "python -m http.server 8000 --bind 127.0.0.1",
+      "demo": {
+        "path": "index.html",
+        "exists": true,
+        "bytes": 3752,
+        "sha256": "9f619ba403be3990bd88abbb52f95a9ef29a4b7ae3caa35ce049eb97591133e9",
+        "document_title": "偏心放样尺 · 圆管纸样工作台"
+      },
+      "run": {
+        "command": "python -m http.server 8000 --bind 127.0.0.1",
+        "http": {
+          "url": "http://127.0.0.1:8000/",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 3752
+        },
+        "browser": {
+          "url": "http://127.0.0.1:8000/",
+          "status": 200,
+          "title": "偏心放样尺 · 圆管纸样工作台",
+          "visible_text": "偏心放样尺\n打开工单\n保存工单\n\n平行圆口  /  毫米纸样\n\n偏心异径管展开工作台\n下载毫米 SVG\n打印 A4 拼图 · 8 页 ↗\n\n2 行 × 4 列 · 图向 0°\n\n工件尺寸\nmm\n装入样例\n自定工件\n齐边大小头 · 300 / 150\n双向偏心 · 160 / 100\n同径直管 · 80 / 80\n大口直径\n小口直径\n垂直高度\nX 偏心\nY 偏心\n分段与接缝\n分段数\n起缝角 / °\n搭边宽度\n\n从小口向下俯视，起缝角从 +X 轴逆时针量取。搭边设为 0 可制作对接纸样。\n\n工单 EG-81C9E335-CC534BD3\n\n✓ 尺寸已在本机保存\n\n放样图\n展开\n成形\nS1\nS2\n01\n04\n07\n10\n13\n16\n19\n22\n裁切线\n母线\n三角对角线\nS1 ↔ S2 合缝\n检视分片 07 / 24\n起边 226.38 mm · 对角 24",
+          "controls": 18,
+          "page_errors": [],
+          "http_errors": []
+        },
+        "exit_code": 0,
+        "termination": "HTTP 与 Chromium 探测完成后，审计向本次服务发送 SIGINT（Ctrl+C）。服务处理了中断并以 0 退出。",
+        "elapsed_seconds": 3.444,
+        "server_stdout": "Serving HTTP on 127.0.0.1 port 8000 (http://127.0.0.1:8000/) ...\n\nKeyboard interrupt received, exiting.\n",
+        "server_stderr": "127.0.0.1 - - [03/Dec/2026 12:59:13] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:15] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:15] \"GET /app.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:15] \"GET /drawing.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:15] \"GET /geometry.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:15] \"GET /style.css HTTP/1.1\" 200 -\n"
+      },
+      "finished_utc": "2026-12-03T12:59:16+00:00",
+      "readme_entry_observation": "8000 端口首屏显示默认 300/150 齐边案例及 8 页 A4 拼图、纸样和下载入口。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P10",
+      "slug": "waybill-shift--cfd2505b6a--p10",
+      "commit": "4f09d64715689aeb2dd9b16d65e4ed2a7f2542d2",
+      "title": "下一班货列",
+      "started_utc": "2026-12-03T12:58:26+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/waybill-shift--cfd2505b6a--p10",
+      "project_run": "python desk.py",
+      "demo": {
+        "path": "evidence/receipt-shift-1.html",
+        "exists": true,
+        "bytes": 8352,
+        "sha256": "19e807bea6011989128a91f904aa46f486ccf0ab145625362ffbb0aa2047196f",
+        "document_title": "第 1 班交接收据 · HJ-0001-F232057E18E3"
+      },
+      "run": {
+        "command": "python desk.py",
+        "http": {
+          "url": "http://127.0.0.1:8765/",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 11274
+        },
+        "browser": {
+          "url": "http://127.0.0.1:8765/",
+          "status": 200,
+          "title": "松港支线 · 下一班货列",
+          "visible_text": "≋\n下一班货列\n分站清单\n车卡\n交班簿\n\nLG-17　/　待开班\n\n松港支线\n\n松岭 → 海港　·　3 个作业站\n\n作业班次\n№ 01\n松岭\n谷仓\n海港\nSTOP 01 / 03\n松岭站\n本站取送\nSL 4102\n取车 · 松岭编组线 · 面粉袋 / 面 1\n预计取车\nCP 8027\n取车 · 松岭编组线 · 钢轨 / 面 4\n预计取车\n开启第 1 班 → 海港\n\n开班后按现场实际情况登记取车和送达。\n\nCONSIST / LG-17\n实际编组\n00\n辆在列\n0\n尺已占用\n列长上限 85 尺 · 余 85 尺\n分站取送清单\n打印班单\n01　松岭\n取车SL 4102 · 松岭编组线 · 面粉袋 · 面 1 · 待登记\n取车CP 8027 · 松岭编组线 · 钢轨 · 面 4 · 待登记\n计划离站车长 82 尺\n02　谷仓\n送达SL 4102 · 谷仓装",
+          "controls": 8,
+          "page_errors": [],
+          "http_errors": []
+        },
+        "exit_code": -2,
+        "termination": "HTTP 与 Chromium 探测完成后，审计向本次服务发送 SIGINT（Ctrl+C）。Python 的等待循环被中断，进程以信号 2 终止。",
+        "elapsed_seconds": 2.345,
+        "server_stdout": "打开 http://127.0.0.1:8765\n",
+        "server_stderr": " call last):\n  File \"/tmp/cfd-entry-audit.mFwkuOzD/waybill-shift--cfd2505b6a--p10/desk.py\", line 218, in <module>\n    main()\n  File \"/tmp/cfd-entry-audit.mFwkuOzD/waybill-shift--cfd2505b6a--p10/desk.py\", line 214, in main\n    httpd.serve_forever()\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py\", line 235, in serve_forever\n    ready = selector.select(poll_interval)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/selectors.py\", line 415, in select\n    fd_event_list = self._selector.poll(timeout)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyboardInterrupt\n"
+      },
+      "standalone_receipt_http_run": {
+        "command": "python -m http.server 18865 --bind 127.0.0.1",
+        "http": {
+          "url": "http://127.0.0.1:18865/evidence/receipt-shift-1.html",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 8352
+        },
+        "browser": {
+          "url": "http://127.0.0.1:18865/evidence/receipt-shift-1.html",
+          "status": 200,
+          "title": "第 1 班交接收据 · HJ-0001-F232057E18E3",
+          "visible_text": "下一班货列\n\nHJ-0001-F232057E18E3\n\n重印本班收据\n第 1 班交接收据\n\n松港支线 · LG-17\n\n实际交班站 · 谷仓\n\n交班时在列 1 辆 · 货车总长 42 尺\n\n交班时的车卡\nSL 4102\n\n谷仓 · 谷仓装卸台 · 第 2/4 面\n\n送往 海港码头 · 种粮\n\n40 尺 · 最早可取班 3\nCP 8027\n\n谷仓 · 列上 · 第 4/4 面\n\n送往 海港码头 · 钢轨\n\n42 尺 · 最早可取班 1\nMG 1940\n\n松岭 · 松岭编组线 · 第 1/4 面\n\n送往 谷仓料斗线 · 石料\n\n47 尺 · 最早可取班 1\nNH 706\n\n松岭 · 松岭编组线 · 第 1/4 面\n\n送往 海港码头 · 油料\n\n39 尺 · 最早可取班 1\nGT 522\n\n松岭 · 松岭编组线 · 第 1/4 面\n\n送往 海港码头 · ",
+          "controls": 1,
+          "page_errors": [],
+          "http_errors": []
+        },
+        "exit_code": 0,
+        "termination": "HTTP 与 Chromium 探测完成后，审计向本次服务发送 SIGINT（Ctrl+C）。服务处理了中断并以 0 退出。",
+        "elapsed_seconds": 2.105,
+        "server_stdout": "Serving HTTP on 127.0.0.1 port 18865 (http://127.0.0.1:18865/) ...\n\nKeyboard interrupt received, exiting.\n",
+        "server_stderr": "127.0.0.1 - - [03/Dec/2026 12:59:45] \"GET /evidence/receipt-shift-1.html HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:46] \"GET /evidence/receipt-shift-1.html HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:46] code 404, message File not found\n127.0.0.1 - - [03/Dec/2026 12:59:46] \"GET /favicon.ico HTTP/1.1\" 404 -\n"
+      },
+      "finished_utc": "2026-12-03T12:59:47+00:00",
+      "readme_entry_observation": "8765 端口首屏加载松港支线 3 个作业站，默认 85 尺、第 1 班待开。另以本地 HTTP 打开随附的独立第 1 班交接收据。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P11",
+      "slug": "copyists-crossing--cfd2505b6a--p11",
+      "commit": "df4024fe5d41c1c3fa5a1fbc5bb4c0d03dcffec1",
+      "title": "错字家谱",
+      "started_utc": "2026-12-03T12:58:26+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/copyists-crossing--cfd2505b6a--p11",
+      "project_run": "python -m http.server 8011 --bind 127.0.0.1",
+      "demo": {
+        "path": "index.html",
+        "exists": true,
+        "bytes": 5032,
+        "sha256": "89f4143f64b024c6155d0a356283ac04dfe4301a768f1495c576fa0e77da5145",
+        "document_title": "错字家谱 · 柳津抄本馆"
+      },
+      "run": {
+        "command": "python -m http.server 8011 --bind 127.0.0.1",
+        "http": {
+          "url": "http://127.0.0.1:8011/",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 5032
+        },
+        "browser": {
+          "url": "http://127.0.0.1:8011/",
+          "status": 200,
+          "title": "错字家谱 · 柳津抄本馆",
+          "visible_text": "校\n错字家谱\n柳津抄本馆\n换卷 \n壹 · 雨夜启闸\n贰 · 失印之后\n叁 · 两灯同字\n肆 · 灰里的空白\n玩法\n案卷 壹　/　柳津水关\n雨夜启闸\n\n暴雨压城的那一更，两署把启闸的锣声记成了两回事。沿着墨迹，查出藏本的三叶究竟抄自哪一册。\n\nCOLLATION\n三叶六处　·　圈记 0\n五本对读\n\n点一个字词，查看它在这一册中的原句。赭色字词与祖本有异。\n\n三叶六处异文，依次为祖甲乙丙丁\n叶 / 位点\t祖本\t甲本\t乙本\t丙本\t丁本\n01水位\t桥眼\t桥沿\t桥檐\t桥沿\t桥沿\n02灯号\t南岸\t南岸\t南案\t南岸\t南岸\n03信物\t竹符\t竹符\t竹简\t竹符\t竹简\n04锣声\t三面\t三声\t三面\t三声\t三面\n05闸门\t下闸\t小闸\t下闸\t小闸\t小闸\n06署押\t水关\t水管\t水官\t水宫\t水宫\n丙本　/　上叶 01 · 水位\n圈记此处 ＋\n\n水涨到桥沿，石狮只剩一只眼。\n\n按同一",
+          "controls": 41,
+          "page_errors": [],
+          "http_errors": []
+        },
+        "exit_code": 0,
+        "termination": "HTTP 与 Chromium 探测完成后，审计向本次服务发送 SIGINT（Ctrl+C）。服务处理了中断并以 0 退出。",
+        "elapsed_seconds": 2.166,
+        "server_stdout": "Serving HTTP on 127.0.0.1 port 8011 (http://127.0.0.1:8011/) ...\n\nKeyboard interrupt received, exiting.\n",
+        "server_stderr": "127.0.0.1 - - [03/Dec/2026 12:59:20] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:21] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:21] \"GET /art/watergate.webp HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:21] \"GET /model.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:21] \"GET /style.css HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:21] \"GET /cases.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:21] \"GET /app.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:22] code 404, message File not found\n127.0.0.1 - - [03/Dec/2026 12:59:22] \"GET /favicon.ico HTTP/1.1\" 404 -\n"
+      },
+      "finished_utc": "2026-12-03T12:59:22+00:00",
+      "readme_entry_observation": "8011 端口首屏载入柳津水关雨夜启闸，呈现五本、三叶六处异文与玩法、换卷控件。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P12",
+      "slug": "dovetail-dividers--cfd2505b6a--p12",
+      "commit": "8cf0895b04028bac7f8e3cfb02e9dff30ecd60c0",
+      "title": "分规走几步",
+      "started_utc": "2026-12-03T12:58:26+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/dovetail-dividers--cfd2505b6a--p12",
+      "project_run": "python dovetail.py examples/drawer.json",
+      "demo": {
+        "path": "demo/pair.pdf",
+        "exists": true,
+        "bytes": 13979,
+        "sha256": "81f6d2d5a9e53775187b3d8e22a53f893cbf99ac981aa454a8f34c33c0dd3162",
+        "pages": 3,
+        "page_titles": [
+          "分规走几步  /  木作合榫纸样\nPAIR AD6CF1EA    1 / 3\n尾板贴样\nTails\n外面朝上",
+          "分规走几步  /  木作合榫纸样\nPAIR AD6CF1EA    2 / 3\n针板贴样\nPins\n以同一实物"
+        ]
+      },
+      "run": {
+        "command": "python dovetail.py examples/drawer.json",
+        "exit_code": 0,
+        "elapsed_seconds": 0.08,
+        "stdout_excerpt": "尾数  步距 mm   尾根 mm   内针窄端 mm   最小净宽 mm   结论\n  1   104.000    98.000            —        7.000   可用\n  2    61.200    36.800       18.400        7.000   可用\n  3    38.250    21.500       10.750        7.000   可用\n  4    27.818    14.545        7.273        7.000   可用\n  5    21.857    10.571        5.286        5.286   拒绝 · 内针 / 尾板端面 5.286 < 凿宽 6.000 mm",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "finished_utc": "2026-12-03T12:58:26+00:00",
+      "readme_entry_observation": "样件输出 1 至 4 尾可用，第 5 尾的内针窄端 5.286 mm 小于 6 mm 凿宽；随附 PDF 可读取三页。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P13",
+      "slug": "submerged-third--cfd2505b6a--p13",
+      "commit": "4a6754b5cf6f91b66e09d870cdb73c036011f54b",
+      "title": "第三部在水下",
+      "started_utc": "2026-12-03T12:58:25+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/submerged-third--cfd2505b6a--p13",
+      "project_run": "ffplay -nodisp -autoexit release/concert.m4a",
+      "demo": {
+        "path": "release/concert.m4a",
+        "exists": true,
+        "bytes": 834788,
+        "sha256": "2c9dc1bcb211187f8dae3230ee49dafbb175a74154fcdea23fa4ad7affc9359e",
+        "probe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "aac",
+              "sample_rate": "48000",
+              "channels": 2,
+              "duration": "53.414000"
+            },
+            {
+              "codec_name": "bin_data",
+              "duration": "53.414000"
+            }
+          ]
+        }
+      },
+      "environment_overrides": {
+        "SDL_AUDIODRIVER": "disk",
+        "SDL_DISKAUDIOFILE": "/tmp/cfd-entry-audit.mFwkuOzD/playback.pcm"
+      },
+      "run": {
+        "command": "ffplay -nodisp -autoexit release/concert.m4a",
+        "exit_code": 0,
+        "elapsed_seconds": 53.752,
+        "stdout_excerpt": "",
+        "stderr_excerpt": "ffplay version 7.1.5-0+deb13u1 Copyright (c) 2003-2026 the FFmpeg developers\n  built with gcc 14 (Debian 14.2.0-19)\n  configuration: --prefix=/usr --extra-version=0+deb13u1 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --ena … =    0KB vq=    0KB sq=    0B \n  53.04 M-A:  0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B \n  53.07 M-A:  0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B \n  53.10 M-A:  0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B \n  53.13 M-A: -0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B \n  53.16 M-A:  0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B \n  53.19 M-A:  0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B \n  53.22 M-A:  0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B \n  53.25 M-A:  0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B \n  53.28 M-A:  0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B \n  53.31 M-A:  0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B \n  53.35 M-A:  0.000 fd=   0 aq=    0KB vq=    0KB sq=    0B",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "audio_output": {
+        "bytes": 10264576,
+        "peak_abs_s16": 16884
+      },
+      "finished_utc": "2026-12-03T12:59:19+00:00",
+      "readme_entry_observation": "FFplay 以 SDL 磁盘音频设备完整播放 48 kHz 双声道 AAC 后自然退出；实际 PCM 峰值及字节数已记录。未作人耳音响评价。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P14",
+      "slug": "once-ledger--cfd2505b6a--p14",
+      "commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409",
+      "title": "只交一次",
+      "started_utc": "2026-12-03T12:58:26+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/once-ledger--cfd2505b6a--p14",
+      "project_run": "python3 ledger.py check examples/counter.once",
+      "demo": {
+        "path": "demo.py",
+        "exists": true,
+        "bytes": 1700,
+        "sha256": "c43788c6e02736b9639b4d7d3cc529a44ff94b3fa0bbe00e3c11cac1c31f96c0"
+      },
+      "run": {
+        "command": "python3 ledger.py check examples/counter.once",
+        "exit_code": 0,
+        "elapsed_seconds": 0.066,
+        "stdout_excerpt": "PROVED  (pair (app stamp blue) (app stamp red))\n*-I  [blue, red] ⊢ (Receipt * Receipt)\n├─ -o-E  [blue] ⊢ Receipt\n│  ├─ keep  stamp  [∅] ⊢ (Ticket -o Receipt)\n│  └─ id  blue  [blue] ⊢ Ticket\n└─ -o-E  [red] ⊢ Receipt\n   ├─ keep  stamp  [∅] ⊢ (Ticket -o Receipt)\n   └─ id  red  [red] ⊢ Ticket",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "demo_run": {
+        "command": "python3 demo.py",
+        "exit_code": 0,
+        "elapsed_seconds": 1.0,
+        "stdout_excerpt": "交付两张票\n$ python3 ledger.py check examples/counter.once -o CERT.json\nPROVED  (pair (app stamp blue) (app stamp red))\n*-I  [blue, red] ⊢ (Receipt * Receipt)\n├─ -o-E  [blue] ⊢ Receipt\n│  ├─ keep  stamp  [∅] ⊢ (Ticket -o Receipt)\n│  └─ id  blue  [blue] ⊢ Ticket\n└─ -o-E  [red] ⊢ Receipt\n   ├─ keep  stamp  [∅] ⊢ (Ticket -o Receipt)\n   └─ id  red  [red] ⊢ Ticket\n\n另一进程重建推导树\n$ python3 verify.py examples/counter.once CERT.json\nVERIFIED proof 04c467ab4495b19250805e825ad04b09f4ad6a8d1fb5870e68b39f47510f9c77\n\n擅自复用许可证\n$ python3 ledger.py check examples/double_function.once\nREJECTED 5:7  root  重复消费 permit，首次在 5:18 root.0.0，再次在 5:33 root.1.0\n\n四单位预算试制零件\n$ python3 ledger.py solve examples/production.once --work 4\n子目标 3 · 分割候选 1 · 深度界 7 · 工作界 4\nUNKNOWN  达到工作预算，尚无结论\n\n寻找守恒矛盾\n$ python3 ledger.py solve examples/refuted.once -o CERT.json\n子目标 0 · 分割候选 0 · 深度界 7 · 工作界 18000\nREFUTED  原子 Key 的有符号权重必须守恒。库存 0，目标 1\n\n核验反证\n$ python3 verify.py examples/refuted.once CERT.json\nVERIFIED obstruction 1d212f856a09a0493c792ea572baaf305e4de0c901e483635fc1027771b5d8e3\n\n二换三的兑换台\n$ python3 ledger.py solve examples/exchange_ratio.once -o CERT.json\n子目标 0 · 分割候选 0 · 深度界 7 · 工作界 18000\nREFUTED  原子权重 Blue=3，Green=2。库存 6，目标 4\n持久声明净权重 exchange=0\n\n重算两种券的总权重\n$ python3 verify.py examples/exchange_ratio.once CERT.json\nVERIFIED weighted-obstruction 61bfbe5e18da4ef41339dfef927d3b0d12fe71c69ca4825bcc14660242009821\n\n反向兑换保持总权重\n$ python3 ledger.py solve examples/exchange_reverse.once --depth 2\n子目标 10 · 分割候选 9 · 深度界 2 · 工作界 18000\nUNKNOWN  达到深度界，尚无结论",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "finished_utc": "2026-12-03T12:58:27+00:00",
+      "readme_entry_observation": "证明入口输出 PROVED 与线性资源分支；另以 python3 demo.py 实际运行随附演示。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P15",
+      "slug": "five-vowel-house--cfd2505b6a--p15",
+      "commit": "16a306c5efd348572ec35bee935b9c9457762452",
+      "title": "五扇元音窗",
+      "started_utc": "2026-12-03T12:58:26+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/five-vowel-house--cfd2505b6a--p15",
+      "project_run": "python verify.py",
+      "demo": {
+        "path": "edition/five-windows.pdf",
+        "exists": true,
+        "bytes": 197389,
+        "sha256": "ad5c4b7ef7d10fabf598736f87d90f519c06eb0d5251b5c3af24e75254bed475",
+        "pages": 12,
+        "page_titles": [
+          "五扇元音窗\nFive Windows\non the Dock\nA poem for five voices\nA",
+          "FIVE WINDOWS ON THE DOCK\nTHE FIVE VOICES\n五扇元音窗\n02\nA\nThe"
+        ]
+      },
+      "run": {
+        "command": "python verify.py",
+        "exit_code": 0,
+        "elapsed_seconds": 1.82,
+        "stdout_excerpt": "words.tsv: all 426 tokens match their inclusive source columns.\ncoda-words.tsv: all 40 tokens match their inclusive source columns.\npoems: both spelling audits pass.\ncoda: both spelling audits pass.\nnormal: both accept\nwrong vowel: both reject at 2:8\nhidden Y: both reject at 1:3\nUnicode lookalike: both reject at 1:4\nzero vowel: both reject at 1:1\nnumeric substitution: both reject at 1:4\nhyphen: both reject at 1:4\nempty: both reject at 1:1\norphan apostrophe: both reject at 1:4\nPDF page 2: 16 printed lines match a.txt exactly.\nPDF page 3: 16 printed lines match e.txt exactly.\nPDF page 4: 16 printed lines match i.txt exactly.\nPDF page 5: 16 printed lines match o.txt exactly.\nPDF page 6: 15 printed lines match u.txt exactly.\nPDF page 7: 11 excerpt lines match; five clickable excerpts land on their exact source lines.\nPDF page 8: 10 excerpt lines match; five clickable excerpts land on their exact source lines.\nPDF page 9: 10 excerpt lines match; five clickable excerpts land on their exact source lines.\nPDF page 10: ten coda lines match the five source couplets.\nPDF: all five font resources embedded.\nPDF: all 12 pages and bookmarks present; notes above footer.",
+        "stderr_excerpt": "",
+        "termination": "命令执行完毕，自行退出。"
+      },
+      "finished_utc": "2026-12-03T12:58:28+00:00",
+      "readme_entry_observation": "校验器输出 426 个主诗词及 40 个尾声词的位置，逐页核对引句返回位置；随附成品为 12 页 PDF。",
+      "outcome": "入口可用"
+    },
+    {
+      "slot": "P16",
+      "slug": "ferry-of-sounds--cfd2505b6a--p16",
+      "commit": "c5dea1e9a57760672359bd0c8a0b40bb104470e4",
+      "title": "改口的渡船",
+      "started_utc": "2026-12-03T12:58:27+00:00",
+      "working_directory": "/tmp/cfd-entry-audit.mFwkuOzD/ferry-of-sounds--cfd2505b6a--p16",
+      "project_run": "python -m http.server 8160 --bind 127.0.0.1",
+      "demo": {
+        "path": "index.html",
+        "exists": true,
+        "bytes": 2504,
+        "sha256": "ac9dfeb0840a74b3c48aefb43d339fd4922082f5fd670520a7ab34cd689fb9cd",
+        "document_title": "改口的渡船 · 洄水方言调查所"
+      },
+      "run": {
+        "command": "python -m http.server 8160 --bind 127.0.0.1",
+        "http": {
+          "url": "http://127.0.0.1:8160/",
+          "status": 200,
+          "content_type": "text/html",
+          "bytes": 2504
+        },
+        "browser": {
+          "url": "http://127.0.0.1:8160/",
+          "status": 200,
+          "title": "改口的渡船 · 洄水方言调查所",
+          "visible_text": "跳到调查台\n≋\n洄水方言调查所\n调查手册 ↗\nFERRY OF SOUNDS\n改口的渡船\n\n循着一条河，听三个渡口怎样改口。\n\n01 芦汊\n02 石埠\n03 雁湾\n航次 一 / 芦汊方言\n芦汊的夜灯\n\n灯匠留下三行读音。再向船工问一个词，辨清芦汊的音变先后。\n\nFOLIO 01 / 03\nFIELD LEDGER\n三岸见证词\n\n每册独立取样，邻岸只供本册对读。点词义查看推演。\n\n词义\t祖录\t芦汊 ◉\t石埠\t雁湾\n芦灯\tne\tni\tni\tni\n篾针\tki\tchi\tchi\tsi\n短桨\tsoma\tsoma\tsoma\tsoma\n换序探词\n\n先选两张音变卡，再试哪一个祖词能让两种次序读出不同结果。\n\n前往排列音变卡 ↓\nASK THE FERRYMAN\n向船工询词\n\n哪个祖词能检验先后？选词后抄入三地读音。\n\n浮标\nmaka\n＋\n灯罩\nsoke\n＋\n藤环\nra",
+          "controls": 17,
+          "page_errors": [],
+          "http_errors": []
+        },
+        "exit_code": 0,
+        "termination": "HTTP 与 Chromium 探测完成后，审计向本次服务发送 SIGINT（Ctrl+C）。服务处理了中断并以 0 退出。",
+        "elapsed_seconds": 2.321,
+        "server_stdout": "Serving HTTP on 127.0.0.1 port 8160 (http://127.0.0.1:8160/) ...\n\nKeyboard interrupt received, exiting.\n",
+        "server_stderr": "127.0.0.1 - - [03/Dec/2026 12:59:22] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:24] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:24] \"GET /style.css HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:24] \"GET /river-print.webp HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:24] \"GET /engine.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:24] \"GET /game.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 12:59:24] code 404, message File not found\n127.0.0.1 - - [03/Dec/2026 12:59:24] \"GET /favicon.ico HTTP/1.1\" 404 -\n"
+      },
+      "finished_utc": "2026-12-03T12:59:25+00:00",
+      "readme_entry_observation": "8160 端口首屏呈现第一航次芦汊的词簿、三地读数、换序和询词入口。",
+      "outcome": "入口可用"
+    }
+  ],
+  "supplement": {
+    "slot": "P16",
+    "commit": "8b9a5472f849d6a20ce8708629878b57bfa9cde3",
+    "command": "python -m http.server 8160 --bind 127.0.0.1",
+    "http_status": 200,
+    "html_sha256": "ac9dfeb0840a74b3c48aefb43d339fd4922082f5fd670520a7ab34cd689fb9cd",
+    "viewport": [
+      320,
+      740
+    ],
+    "title": "改口的渡船 · 洄水方言调查所",
+    "action": "实际打开调查手册并返回；HTTP 响应与冻结版 index.html 逐字节相同。",
+    "termination": "审计程序终止测试服务器。"
+  }
+}

@@ -17,5 +17,13 @@
   "demo": "evidence/opportunity.png",
   "license": "MIT",
   "review": "reviews/README.md",
-  "verified_code_commit": "01dd1b7ecfb7fc2e2d0848bbf7da47ab3feca659"
+  "verified_code_commit": "01dd1b7ecfb7fc2e2d0848bbf7da47ab3feca659",
+  "showcase": {
+    "outcome": "252 组票数与名册对照中，166 组达到连续最优，86 组存在可核验的离散损失。",
+    "evidence": "evidence/graphs.csv",
+    "preview": "evidence/opportunity.png",
+    "limit": "大名册若上下界未重合，只能给区间。",
+    "exploratory": true,
+    "demand_supported": false
+  }
 }

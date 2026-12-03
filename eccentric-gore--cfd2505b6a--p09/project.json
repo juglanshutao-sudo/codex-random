@@ -17,5 +17,13 @@
   "license": "MIT",
   "slot": "P09",
   "review": "reviews/README.md",
-  "verified_code_commit": "528eea2c64cdaae599698a5fde3f898e54daf362"
+  "verified_code_commit": "528eea2c64cdaae599698a5fde3f898e54daf362",
+  "showcase": {
+    "outcome": "两份实际 PDF 的 264 条三角边复原，最大长度偏差 0.001839 mm；同一配件转向后从 10 张减至 8 张。",
+    "evidence": "evidence/paper-assembly.json",
+    "preview": "evidence/paper-tile.png",
+    "limit": "纸面数字几何已核对，尚未完成实体打印和试折。",
+    "exploratory": false,
+    "demand_supported": true
+  }
 }

@@ -23,5 +23,13 @@
   "verify": "python3 -m unittest discover -s tests -v",
   "license": "MIT",
   "review": "reviews/README.md",
-  "verified_code_commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409"
+  "verified_code_commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409",
+  "showcase": {
+    "outcome": "两种票券以 2 换 3 的规则产生组合守恒量，可重验库存 6 与目标 4 不相等的反证。",
+    "evidence": "evidence/exchange-ratio.json",
+    "preview": "evidence/v3-demo.txt",
+    "limit": "有界搜证遇到 UNKNOWN 时仍无结论。",
+    "exploratory": false,
+    "demand_supported": false
+  }
 }

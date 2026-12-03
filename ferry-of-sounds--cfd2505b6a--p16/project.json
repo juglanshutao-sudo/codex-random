@@ -11,8 +11,18 @@
     "独立留词",
     "推理游戏"
   ],
-  "status": "review_ready",
+  "status": "已通过独立复验",
   "version": "V4",
   "run": "python -m http.server 8160 --bind 127.0.0.1",
-  "demo": "index.html"
+  "demo": "index.html",
+  "review": "reviews/README.md",
+  "verified_code_commit": "8b9a5472f849d6a20ce8708629878b57bfa9cde3",
+  "showcase": {
+    "outcome": "三册音变调查的相容排列为 1、1、2。末册可以在同一词上比较两种历史的不同中间音。",
+    "evidence": "evidence/v3-probe-audit.json",
+    "preview": "evidence/desktop-probe-3.png",
+    "limit": "三册为独立的虚构教学语料，尚无真人教学效果数据。",
+    "exploratory": false,
+    "demand_supported": false
+  }
 }

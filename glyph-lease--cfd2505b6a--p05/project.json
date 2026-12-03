@@ -24,5 +24,13 @@
   "arduino_demo": "examples/HarborPanel/HarborPanel.ino",
   "arduino_validation": "python validate_arduino.py",
   "review": "reviews/README.md",
-  "verified_code_commit": "dd867f71ffc3af3e94a671e3a5136d9ae755ddec"
+  "verified_code_commit": "dd867f71ffc3af3e94a671e3a5136d9ae755ddec",
+  "showcase": {
+    "outcome": "20×4 的轮换字模编译成 Uno 固件。两遍重放每遍 273 个事件，逐个核对四位引脚与屏幕内容。",
+    "evidence": "evidence/v3-validation.txt",
+    "preview": "examples/ferry.gif",
+    "limit": "完成 Uno 交叉编译和驱动重放，尚未接线测量闪烁。",
+    "exploratory": false,
+    "demand_supported": true
+  }
 }

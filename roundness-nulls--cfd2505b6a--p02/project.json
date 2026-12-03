@@ -18,5 +18,13 @@
   "demo": "demo/index.html",
   "license": "MIT",
   "review": "reviews/README.md",
-  "verified_code_commit": "fbc8204f5f4b3362163563a11cbeca58f5eb1b76"
+  "verified_code_commit": "fbc8204f5f4b3362163563a11cbeca58f5eb1b76",
+  "showcase": {
+    "outcome": "483 种布局与 48 个留出轮廓中，主要工况的中位重建误差从 0.20642 降至 0.19597 µm；18 例变差。",
+    "evidence": "evidence/robust-held-out.csv",
+    "preview": "evidence/lab-desktop.png",
+    "limit": "合成测量。25 点设计网格不能保证连续角域的下界；方案与首次结果在同一 Git 提交。",
+    "exploratory": true,
+    "demand_supported": false
+  }
 }
