@@ -128,7 +128,7 @@ class Likelihood:
         for (level, y), n in Counter((r.level, r.correct) for r in trials).items():
             profile += n * self.contributions(level)[y]
         peak = profile.max()
-        ties = np.flatnonzero(np.isclose(profile, peak, atol=1e-12, rtol=0))
+        ties = np.flatnonzero(profile == peak)
         if len(ties) != 1:
             return None, "tied", profile
         i = int(ties[0])

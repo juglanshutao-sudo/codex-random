@@ -1,5 +1,6 @@
 """Single-observer, two-sided line transects. Width and distances in metres."""
 from dataclasses import dataclass
+from fractions import Fraction
 from math import erf, exp, inf, isfinite, pi, sqrt
 
 import numpy as np
@@ -57,7 +58,10 @@ def fit(distances, length, width):
     if y.ndim != 1 or not np.all(np.isfinite(y) & (y >= 0) & (y <= width)):
         raise ValueError("distance_m must be finite and in [0,width_m]")
     n = len(y)
-    base = n / (2 * length * (width/1000))
+    area = 2 * length * (width/1000)
+    if area == 0 or not isfinite(area):
+        raise ValueError("survey area is outside the numerical range")
+    base = n / area
     result = dict(n=n, status="empty", sigma_m=None, esw_m=None,
                   strip_per_km2=base, corrected_per_km2=0.0)
     if not n:
@@ -67,7 +71,12 @@ def fit(distances, length, width):
         return dict(result, status="all_center", corrected_per_km2=None)
     rms = scale * sqrt(float(np.mean(np.square(y/scale))))
     q = (rms/width)**2
-    if q >= 1/3:
+    flat = q >= 1/3
+    if abs(q - 1/3) < 8 * np.finfo(float).eps:
+        # Near a zero score, compare the exact binary inputs before taking roots.
+        squares = sum(Fraction.from_float(float(v)) ** 2 for v in y)
+        flat = 3 * squares >= n * Fraction.from_float(float(width)) ** 2
+    if flat:
         status, sigma = "flat", inf
     elif rms/width < 0.04:
         # Above 25 standard deviations truncation is below float precision.
@@ -81,9 +90,14 @@ def fit(distances, length, width):
             else:
                 hi = mid
         status, sigma = "interior", width/sqrt(lo+hi)
+    if sigma == 0:
+        raise ValueError("estimated width is below the numerical range")
     esw = half_width(width, sigma)
+    effective_area = 2 * length * (esw / 1000)
+    if effective_area == 0 or not isfinite(effective_area) or not isfinite(n / effective_area):
+        raise ValueError("corrected density is outside the numerical range")
     return dict(result, status=status, sigma_m=None if sigma == inf else sigma,
-                esw_m=esw, corrected_per_km2=n/(2*length*(esw/1000)))
+                esw_m=esw, corrected_per_km2=n/effective_area)
 
 
 def observed_loglik(y, survey):

@@ -41,6 +41,8 @@ def main():
         elif a.command == 'fit':
             with a.csv.open(newline='',encoding='utf-8-sig') as stream:
                 reader = csv.DictReader(stream)
+                if len(reader.fieldnames or []) != len(set(reader.fieldnames or [])):
+                    raise ValueError('CSV requires unique column names')
                 if 'distance_m' not in (reader.fieldnames or []):
                     raise ValueError('CSV requires the distance_m column in metres')
                 distances = []

@@ -1,9 +1,10 @@
 """Dimensionless symmetric regular solution, including the discrete feasible set."""
 from dataclasses import dataclass
 from math import isfinite, log
+from decimal import Decimal, localcontext
+from functools import lru_cache
 import numpy as np
-from scipy.optimize import brentq
-from scipy.special import logit, xlogy
+from scipy.special import xlogy
 
 EPS = np.finfo(float).eps
 TINY = np.nextafter(0.0, 1.0)
@@ -42,18 +43,42 @@ def boundaries(chi):
         return None
     delta = chi - 2
     spin = 1 / (chi * (1 + np.sqrt(delta / chi)))
-    if delta <= 0.02:
-        # atanh(m)/m − 1, with the trivial m=0 root analytically divided away.
-        def residual(m):
-            if m < 0.08:
-                z = m*m
-                return z * np.polynomial.polynomial.polyval(z, [1/(2*k+1) for k in range(1, 10)]) - delta/2
-            return np.arctanh(m)/m - 1 - delta/2
-        m = brentq(residual, 0, 0.3, xtol=TINY, rtol=4*EPS)
-        left = (1 - m) / 2
-    else:
-        left = brentq(lambda x: logit(x) + chi * (1 - 2*x), TINY, spin, xtol=TINY, rtol=4*EPS)
-    return Boundaries(float(left), float(spin))
+    # Publish correctly rounded limiting compositions for reproducible queries.
+    return Boundaries(float(decimal_binodal(chi)), float(spin))
+
+
+@lru_cache(maxsize=64)
+def decimal_binodal(chi):
+    """Left nontrivial root, with a bracket ending at the left spinodal."""
+    with localcontext() as ctx:
+        ctx.prec = 74
+        c = Decimal.from_float(float(chi))
+        one = Decimal(1)
+        lo = Decimal(0)
+        hi = (one - (one - 2 / c).sqrt()) / 2
+        for _ in range(260):
+            x = (lo + hi) / 2
+            if x in (lo, hi):
+                break
+            if (x / (one - x)).ln() + c * (one - 2*x) < 0:
+                lo = x
+            else:
+                hi = x
+        return (lo + hi) / 2
+
+
+def precise_gain(chi, x):
+    """Resolve composition and energy close to a common-tangent endpoint."""
+    with localcontext() as ctx:
+        ctx.prec = 74
+        c = Decimal.from_float(float(chi))
+        y = Decimal.from_float(float(x))
+        b = decimal_binodal(chi)
+        if y <= b or 1-y <= b:
+            return None
+        def energy(z):
+            return z*z.ln() + (1-z)*(1-z).ln() + c*z*(1-z)
+        return float(energy(y) - energy(b))
 
 
 class Hull:
@@ -76,6 +101,16 @@ class Hull:
         self.vertices = self.grid[self.indices]
         jumps = np.flatnonzero(np.diff(self.indices) > 1)
         self.gap = tuple(map(float, self.vertices[jumps[0]:jumps[0]+2])) if jumps.size else None
+        self.grid_tie = False
+        if self.gap:
+            first, last = self.indices[jumps[0]:jumps[0]+2]
+            stride = self.grid[first:last+1]
+            chord = np.interp(stride, self.gap, [self.energy[first], self.energy[last]])
+            lift = float(np.max(self.energy[first:last+1] - chord))
+            rounding = 16 * EPS * max(1, abs(chi))
+            if lift <= rounding:
+                self.grid_tie = True
+                self.gap = None
         self.ref = boundaries(chi)
 
     def bulk(self, x):
@@ -87,7 +122,12 @@ class Hull:
         grid = self._mixture(x, a, b, ea, eb, True)
         bnd = self.ref
         local = "stable"
-        if bnd and bnd.binodal < x < 1 - bnd.binodal:
+        inside = bnd is not None and bnd.binodal < x < 1 - bnd.binodal
+        precise = None
+        if bnd and x not in (bnd.binodal, 1 - bnd.binodal) and abs(min(x, 1-x) - bnd.binodal) <= 1e-6:
+            precise = precise_gain(self.chi, x)
+            inside = precise is not None
+        if inside:
             local = "metastable"
             if bnd.spinodal < x < 1 - bnd.spinodal:
                 local = "unstable"
@@ -96,6 +136,12 @@ class Hull:
             a, b = bnd.binodal, 1-bnd.binodal
             ea = float(centered_energy(a, self.chi))
             continuous = self._mixture(x, a, b, ea, ea, False)
+            if precise is not None or continuous["gain"] <= 0:
+                gain = precise if precise is not None else precise_gain(self.chi, x)
+                if gain is not None:
+                    continuous["gain"] = gain
+                    continuous["f_equilibrium"] = continuous["f_hom"] - gain
+                    continuous["gain_precision"] = "decimal74"
         else:
             continuous = self._single(x)
             if self.chi == 2 and x == 0.5:
@@ -133,6 +179,6 @@ class Hull:
         width = 2*(s-b) if self.ref else 0.
         return dict(chi=self.chi, nodes=self.nodes, binodal_left=b, binodal_right=1-b if self.ref else None,
                     spinodal_left=s, spinodal_right=1-s if self.ref else None, grid_left=a, grid_right=z,
-                    grid_status="resolved" if self.gap else ("unresolved" if self.ref else "single"),
+                    grid_status="unresolved_tie" if self.grid_tie else "resolved" if self.gap else ("unresolved" if self.ref else "single"),
                     endpoint_error=max(abs(a-b),abs(z-(1-b))) if self.gap and self.ref else None,
                     missed_width=width, missed_fraction=width/(1-2*b) if self.ref else None)

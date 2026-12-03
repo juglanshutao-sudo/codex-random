@@ -93,7 +93,7 @@ def export(m, result, solutions, directory, extra=None):
 def run_study(directory):
     from figures import study_plot
     rows=[]
-    counter=None
+    examples={}
     with (directory/"trials.jsonl").open("w",encoding="utf-8") as out:
         for width in ("short","long"):
             for fn,fp in ((0,0),(.18,0),(0,.12),(.18,.12)):
@@ -106,8 +106,11 @@ def run_study(directory):
                              input=list(m.rows.items()),type_names=m.types,delta=delta,**res)
                     out.write(json.dumps(row,separators=(",",":"))+"\n")
                     records.append(row)
-                    if delta>0 and (fn or fp) and counter is None:
-                        counter=m,res,sols,dict(seed=seed,width=width,fn=fn,fp=fp,intervals=intervals)
+                    if delta > 0:
+                        example = m,res,sols,dict(seed=seed,width=width,fn=fn,fp=fp,intervals=intervals)
+                        examples.setdefault("counterexample", example)
+                        if fn or fp:
+                            examples.setdefault("perturbed-counterexample", example)
                 rows.append(dict(width=width,fn=fn,fp=fp,n=len(records),
                     exact_mean=mean(r["exact_distance"] for r in records),
                     greedy_mean=mean(r["greedy_distance"] for r in records),delta_mean=mean(r["delta"] for r in records),
@@ -115,8 +118,8 @@ def run_study(directory):
                     greedy_wins=sum(r["delta"]>0 for r in records),median_classes=median(r["classes"] for r in records),
                     truth_optima=sum(r["truth_is_optimal"] for r in records)))
     csvrows(directory/"summary.csv",rows[0].keys(),rows)
-    if counter:
-        target=directory/"counterexample"
+    for label, counter in examples.items():
+        target=directory/label
         target.mkdir()
         m,res,sols,extra=counter
         export(m,res,sols,target,extra)
