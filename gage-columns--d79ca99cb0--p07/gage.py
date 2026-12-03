@@ -154,8 +154,15 @@ def archive_table(table, target):
 
 
 def load_csv(archive, name):
-    with archive.open(name) as binary, io.TextIOWrapper(binary, encoding="utf-8", newline="") as source:
-        return list(csv.reader(source, strict=True))
+    # The writer accepts long source cells. A decoded field cannot contain
+    # more characters than the uncompressed CSV member has UTF-8 bytes.
+    previous = csv.field_size_limit()
+    csv.field_size_limit(max(previous, archive.getinfo(name).file_size))
+    try:
+        with archive.open(name) as binary, io.TextIOWrapper(binary, encoding="utf-8", newline="") as source:
+            return list(csv.reader(source, strict=True))
+    finally:
+        csv.field_size_limit(previous)
 
 
 def rebuild(path):

@@ -90,6 +90,20 @@ class Flow(unittest.TestCase):
         self.assertEqual([(r["tz_cd"], r["statistic"], r["value_raw"]) for r in records],
                          [("EDT", "", "   "), ("EST", "", "1.00")])
 
+    def test_long_ordinary_value_and_qualifier_cells(self):
+        columns = "agency_cd\tsite_no\tdatetime\t11_00060\t11_00060_cd\tnote\n"
+        types = "5s\t15s\t20d\t200000s\t200000s\t200000s\n"
+        for length in [131071, 131072, 131073, 140000]:
+            with self.subTest(length=length):
+                self.archive = self.base / f"archive-{length}.zip"
+                long_value = "界" * length
+                row = "\t".join(["USGS", "01", "2026-01-01", long_value, long_value, long_value])
+                raw = (columns + types + row).encode()
+                self.round_trip(raw)
+                self.run_cli("verify", self.archive)
+                self.archive.unlink()
+                (self.base / "out").unlink()
+
     def test_empty_table(self):
         self.round_trip(REAL.read_bytes().split(b"USGS\t")[0])
 
