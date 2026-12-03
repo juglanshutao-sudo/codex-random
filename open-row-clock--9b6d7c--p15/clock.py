@@ -90,8 +90,23 @@ def simulate(data, policy):
     return dict(services=services, commands=events, finish=now)
 
 
-def compare(data):
-    return {policy: simulate(data, policy) for policy in ('fifo', 'hit_first')}
+def time_budget(trace):
+    gaps = []
+    last, row = 0, None
+    for req in trace['services']:
+        if req['start'] > last:
+            gaps.append(dict(start=last, end=req['start'], open_row=row))
+        last, row = req['end'], req['row']
+    busy = sum(c['end'] - c['start'] for c in trace['commands'])
+    return dict(busy=busy, idle=sum(g['end'] - g['start'] for g in gaps), gaps=gaps)
+
+
+def compare(data, with_budget=False):
+    report = {policy: simulate(data, policy) for policy in ('fifo', 'hit_first')}
+    if with_budget:
+        for trace in report.values():
+            trace['budget'] = time_budget(trace)
+    return report
 
 
 def display(report, focus=None):
@@ -101,18 +116,32 @@ def display(report, focus=None):
         services = trace['services']
         print(f'\n{label}  ·  最后完成 {trace["finish"]}  ·  命中 {sum(r["hit"] for r in services)}/{len(services)}  ·  命令 {len(trace["commands"])}')
         print('  完成次序  ' + ' → '.join(f'{r["id"]}@{r["end"]}' for r in services))
+        if 'budget' in trace:
+            budget = trace['budget']
+            print(f'  时钟拆解  忙 {budget["busy"]} + 闲 {budget["idle"]} = 最后完成 {trace["finish"]}')
         last = 0
         for r in services:
             if r['start'] > last:
-                print(f'    [{last},{r["start"]}) 空闲')
+                row_note = ''
+                if 'budget' in trace:
+                    row_note = ('  银行关闭' if r['open_before'] is None
+                                else f'  保持开行 {r["open_before"]}')
+                print(f'    [{last},{r["start"]}) 空闲{row_note}')
             events = [e for e in trace['commands'] if e['id'] == r['id']]
             commands = '  '.join(f'{e["op"]}({e["row"]})[{e["start"]},{e["end"]})' for e in events)
             print(f'    {r["id"]}  到达 {r["arrival"]}  排队 {r["wait"]}  服务 {r["service"]}  响应 {r["response"]}  |  {commands}')
             last = r['end']
+    if 'budget' in report['fifo']:
+        old_budget, new_budget = [t['budget'] for t in report.values()]
+        busy_change = new_budget['busy'] - old_budget['busy']
+        idle_change = new_budget['idle'] - old_budget['idle']
+        print(f'\n命中优先相对 FIFO  ·  忙时差 {busy_change:+d} + 空闲差 {idle_change:+d} = 最后完成差 {busy_change+idle_change:+d}')
     if focus is not None:
         old, new = [next(r for r in report[key]['services'] if r['id'] == focus)
                     for key in ('fifo', 'hit_first')]
         print(f'\n跟踪 {focus}  ·  开始 {old["start"]} → {new["start"]}  ·  排队 {old["wait"]} → {new["wait"]} ({new["wait"]-old["wait"]:+d})')
+        if 'budget' in report['fifo']:
+            print(f'  服务 {old["service"]} → {new["service"]}  ·  响应 {old["response"]} → {new["response"]}  ·  完成 {old["end"]} → {new["end"]}')
         passed = [r for r in report['hit_first']['services'] if focus in r['passed']]
         if not passed:
             print('  等待期间没有较晚请求优先命中。')
@@ -126,12 +155,14 @@ def main():
     output = parser.add_mutually_exclusive_group()
     output.add_argument('--focus', metavar='ID', help='跟踪一项请求在两种规则下的排队与越过事件')
     output.add_argument('--json', action='store_true', help='将完整的双策略轨迹写到标准输出')
+    parser.add_argument('--budget', action='store_true',
+                        help='加列忙时、空闲、保持的开行与完工差。可与 --json 或 --focus 合用')
     args = parser.parse_args()
     try:
         data = validate(load_json(args.workload))
         if args.focus is not None and not any(r['id'] == args.focus for r in data['requests']):
             raise ValueError(f'找不到请求 {args.focus!r}')
-        report = compare(data)
+        report = compare(data, args.budget)
         if args.json:
             print(json.dumps(report, indent=2, ensure_ascii=False))
         else:

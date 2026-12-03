@@ -5,11 +5,12 @@ from collections import defaultdict
 from clock import load_json, validate
 
 
-def replay(data, policy):
+def replay(data, policy, with_budget=False):
     arrivals = defaultdict(list)
     for req in data['requests']:
         arrivals[req['arrival']].append(req)
     tick, left = 0, 0
+    busy, idle, gaps = 0, 0, []
     row = None
     waiting, completed, issued = [], [], []
     active = None
@@ -52,8 +53,20 @@ def replay(data, policy):
                 op, operand = 'RD', row
             left = data['costs'][op]
             issued.append(dict(id=active['id'], row=operand, op=op, start=tick, end=tick+left))
+        if with_budget and len(completed) < len(data['requests']):
+            if active:
+                busy += 1
+            else:
+                idle += 1
+                if gaps and gaps[-1]['end'] == tick:
+                    gaps[-1]['end'] += 1
+                else:
+                    gaps.append(dict(start=tick, end=tick+1, open_row=row))
         tick += 1
-    return dict(finish=tick-1, commands=issued, services=completed)
+    result = dict(finish=tick-1, commands=issued, services=completed)
+    if with_budget:
+        result['budget'] = dict(busy=busy, idle=idle, gaps=gaps)
+    return result
 
 
 def strict_equal(left, right):
@@ -64,8 +77,9 @@ def strict_equal(left, right):
 def check(data, trace):
     if type(trace) is not dict or trace.keys() != {'fifo', 'hit_first'}:
         raise ValueError('需要 fifo、hit_first 两份轨迹')
+    with_budget = any(type(item) is dict and 'budget' in item for item in trace.values())
     for policy in ('fifo', 'hit_first'):
-        expected = replay(data, policy)
+        expected = replay(data, policy, with_budget)
         observed = trace[policy]
         if type(observed) is not dict or observed.keys() != expected.keys():
             raise ValueError(f'{policy} 轨迹字段不完整或多余')
@@ -86,9 +100,12 @@ def main():
     args = parser.parse_args()
     try:
         data = validate(load_json(args.workload))
-        check(data, load_json(args.trace))
+        trace = load_json(args.trace)
+        check(data, trace)
     except (ValueError, OSError, RecursionError) as err:
         parser.exit(2, f'复核失败：{err}\n')
+    if 'budget' in trace['fifo']:
+        print('逐拍忙闲累计通过，空闲区间及其保留的行已核对。')
     print(f'通过：{len(data["requests"])} 项请求 × 2 种策略，命令边界、打开行、越过记录与全部逐项时钟吻合。')
 
 
