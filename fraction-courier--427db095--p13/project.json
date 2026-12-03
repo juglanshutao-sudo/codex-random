@@ -4,9 +4,9 @@
   "title": "质数信使",
   "category": "G",
   "core_mechanism": "以分离的寄存器、标签与中转质数，将双计数器条件分支和自环编译为有序 FRACTRAN，独立原始整数机器逐步重放并与源解释器对照。",
-  "status": "awaiting_final_review",
+  "status": "已通过独立终审",
   "version": "V3",
   "run": "python -B courier.py compare examples/transfer.ctr examples/transfer.frac",
   "demo": "evidence/transfer.jsonl",
-  "review": "reviews/"
+  "review": "reviews/product-final.md"
 }

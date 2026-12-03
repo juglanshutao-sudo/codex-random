@@ -4,9 +4,9 @@
   "title": "分信规则试排",
   "category": "C",
   "core_mechanism": "解释带源行的 Sieve 子集，对同一批本地邮件计算两版文件夹集合与命中证据",
-  "status": "候独立终审",
+  "status": "已通过独立终审",
   "version": "V3",
   "run": "python -B rehearse.py examples/before.sieve examples/after.sieve examples/mail",
   "demo": "evidence/v3-repeat.txt",
-  "review": "reviews/"
+  "review": "reviews/workflow-final.md"
 }
