@@ -83,6 +83,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[芽在圈里、最后一筐床单等 16 项作品与实验](_lab/batches/20261202-cee797083aff/report.md)
+
 [错格积分、两盏灯的纸戏、共闩九连环等 16 项作品与独立验证](_lab/batches/20261202-05fda3b412/gallery.md)
 
 [批次 d5305138：16 项作品、四项研究、实际运行与独立终审](_lab/batches/20261202-d5305138/gallery.md)

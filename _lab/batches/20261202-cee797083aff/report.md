@@ -14,7 +14,7 @@
 | P06 [棋谱重复局面取证](../../../repetition-witness--cee797--p06/README.md) | C | Dubov–Nakamura 实战第 38 手有 18 个合法着，只有 Rb5 能第三次形成同一局面，并可列出之前的证据手数。 | [演示](../../../repetition-witness--cee797--p06/evidence/v3-lindores.txt) · [审查](reviews/P06/README.md) |
 | P07 [探空气压层水汽积分](../../../sounding-column--cee797--p07/README.md) | C | 1000–500 hPa 完整水汽柱为 43.74968 mm。另一份探空的缺报影响 16.48 hPa，程序保留分带贡献及缺口。 | [演示](../../../sounding-column--cee797--p07/evidence/v3-interrupted.txt) · [审查](reviews/P07/README.md) |
 | P08 [双相钢邻点取向差](../../../cubic-neighbors--cee797--p08/README.md) | C | 实测 11,700 个像素，角阈值从 1° 调至 5° 时有 290 点增加有效邻点，15 点首次可估计。 | [演示](../../../cubic-neighbors--cee797--p08/examples/threshold-comparison.png) · [审查](reviews/P08/README.md) |
-| P09 [异常分枝簿](../../../exception-bough--cee797--p09/README.md) | G | 按异常叶身份重建传播树，用原生 except* 检查吞掉、原样重抛与新异常的不同归属。 | [演示](../../../exception-bough--cee797--p09/examples/branch-origins.trace.json) · [审查](reviews/P09/README.md) |
+| P09 [异常分枝簿](../../../exception-bough--cee797--p09/README.md) | G | 按异常叶身份重建传播树。在三个受支持的 CPython 版本上核对显式与原样重抛，并用五个真实 TaskGroup 任务验证异常上下文。 | [演示](../../../exception-bough--cee797--p09/examples/branch-origins.trace.json) · [审查](reviews/P09/README.md) |
 | P10 [保存点外键账](../../../savepoint-debt--cee797--p10/README.md) | G | 在真实 SQLite 连接里用回滚及释放探针识别同名保存点，能区分临时外键违规、失败提交与可继续修复的事务。 | [演示](../../../savepoint-debt--cee797--p10/evidence/v3-shadow-probes.json) · [审查](reviews/P10/README.md) |
 | P11 [共用游标](../../../shared-offset--cee797--p11/README.md) | G | 用真实进程树、临时 seek 和恢复动作，识别当前偏移相同、底层打开文件描述不同的描述符。 | [演示](../../../shared-offset--cee797--p11/examples/equal-offsets.json) · [审查](reviews/P11/README.md) |
 | P12 [跨块合字](../../../normalization-splice--cee797--p12/README.md) | G | Unicode 17.0.0 全套向量验证流式 NFC。262,144 个组合符的测试中，临时文件后端将 Python 分配峰值降至 113,226 字节。 | [演示](../../../normalization-splice--cee797--p12/evidence/demo-v3.json) · [审查](reviews/P12/README.md) |
@@ -27,7 +27,7 @@
 
 - 批次主智能体 /root 串行处理 Git。每个项目有一名独立的项目负责人 /root/p01 至 /root/p16，分波研发。候选与参考由四个调研任务与两名专项助手准备；实际并发最多是主智能体加六个子智能体。
 - 共有 24 份规定角色的首审与终审记录，另有一次无题艺术盲读和一次批次发布核对。前后两次判断均保存在同一份评审报告中。各项目的 project.json 标明被审源码提交，附录链接给出真实反例、作者修正与评审复验。
-- [运行入口复查](entry-checks/) 使用隔离副本执行 CLI 或实际加载网页。PDF 的临时重建摘要和已发布文件摘要分别记录。两份 PDF 的字节摘要会随重建变化，版面、文字、印制或像素的核对由相应作品的检查器完成。
+- [运行入口复查](entry-checks/) 使用隔离副本执行 CLI 或实际加载网页。PDF 的临时重建摘要和已发布文件摘要分别记录。诗册的临时重建文件与发布物摘要有差异，版面与 48 行正文由两种 PDF 引擎核对。渡口印制包另外检查了字体位置切换后的发行文件。
 - [共享登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261202-cee797083aff) 收录 16 个槽位、线性事件、源提交及远端回读回执。公共作品索引按交付分支所有规范记录重新生成。
 - [批次发布核对](release-audit.md) 记录归属、索引、字体和数据引用。
 
