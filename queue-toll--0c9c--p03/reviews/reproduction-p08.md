@@ -27,3 +27,7 @@ cmp results/replicates.csv /tmp/queue-review-sweep/replicates.csv
 ## V2 复验
 
 实测 lab.py SHA256 为 1ba4cde9087fad9b8b27f0eff6c8d9d70abca26613eb4d22c3a91535dc58fdfc。对原输入同一路径、目标 people.csv 为指向源文件的软链接、目标与源是同一 inode 的硬链接三个独立临时目录重验。三个命令均返回 2，显示 input is also output，源字节未变，目录中未写任何其他结果。在无冲突目录连续两次用默认 walk=2 运行公开小例，四份结果与发布结果均逐字相同。V1 输入覆盖阻断项已关闭。V3 新研究结果须另核对。
+
+## V3 终审复现
+
+对冻结 ca3c2cf 执行 sha256sum -c evidence/v3.sha256，14 项全匹配。重跑 passenger.py 的 3 号票，两分钟步行，stdout 与存档逐字相同。再从独立生成的 case --input examples/long-head.csv 的 people.csv 按 policy 拆分，直接用「到达晚于 3 号、开工早于 3 号」统计，pool 下 3 号等 1 分钟、0 人越过；guarded 下等 79 分钟、78 人越过（开头票号 4、5、6、8，末尾 97–100）。两者 101 人均值同为 23.267，最大值确为 40/79。对 V3 重跑本评审独立 pool oracle，729 例通过。重跑 audit.py --out 临时目录，cohorts.csv 和 cohort-replicates.csv 与发布文件逐字相同。此项实际复现、V2 源数据保护与 V3 尾部见证通过。结论限于预设模型及样本。
