@@ -7,11 +7,19 @@
   "core_mechanism": "实现 32 位 portable Roaring 数组、位图、游程互换和跨容器集合运算",
   "owner": "/root/p14",
   "path": "portable-rows--ad33--p14",
-  "version": "V1",
-  "status": "已冻结，待复验",
+  "version": "V3",
+  "status": "独立复验通过",
   "run": "sh examples/demo.sh ./demo-output",
   "demo": "evidence/interop.json",
-  "source_revision": "1d6957bb",
+  "source_revision": "9300780aa819070ae778877668f8f61d34b44878",
   "reproducibility": "ITERATIONS.md",
-  "research_brief": "brief.json"
+  "research_brief": "brief.json",
+  "accepted": true,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P14.md",
+  "reviewers": [
+    "systems_review"
+  ],
+  "evidence": "evidence/v3-exchange.json",
+  "open_validation": [],
+  "summary": "与 CRoaring 双向交换并处理数组、位图和游程。连续游程输入上的原生交、并、差测得 7.41–9.74 倍加速，其他分布未见一致提升。"
 }

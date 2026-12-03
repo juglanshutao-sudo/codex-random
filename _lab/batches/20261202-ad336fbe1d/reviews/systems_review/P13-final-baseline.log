@@ -1,0 +1,149 @@
+python3 -B tests/test_decoder.py -v
+test_bad_units_context (__main__.DecoderTests.test_bad_units_context) ... ok
+test_invalid_program_header_bounds (__main__.DecoderTests.test_invalid_program_header_bounds) ... ok
+test_load_union_and_zero_fill (__main__.DecoderTests.test_load_union_and_zero_fill) ... ok
+test_overlap_between_units_returns_both (__main__.DecoderTests.test_overlap_between_units_returns_both) ... ok
+test_strp_and_relative_dirs (__main__.DecoderTests.test_strp_and_relative_dirs) ... ok
+test_transient_flags_and_extensions (__main__.DecoderTests.test_transient_flags_and_extensions) ... ok
+test_unknown_standard_opcode_consumes_declared_operands (__main__.DecoderTests.test_unknown_standard_opcode_consumes_declared_operands) ... ok
+test_wrong_elf (__main__.DecoderTests.test_wrong_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+python3 -B tests/verify_loads.py build/load-verification
+[
+  {
+    "binary": "gcc-keep",
+    "raw_rows": 13,
+    "probes": 65,
+    "gnu_checked": 65,
+    "exclusions": 0,
+    "clipped": 0,
+    "overlaps": 0,
+    "statuses": {
+      "unmapped": 17,
+      "mapped": 48
+    }
+  },
+  {
+    "binary": "gcc-gc",
+    "raw_rows": 13,
+    "probes": 51,
+    "gnu_checked": 51,
+    "exclusions": 3,
+    "clipped": 0,
+    "overlaps": 0,
+    "statuses": {
+      "unmapped": 17,
+      "mapped": 34
+    }
+  },
+  {
+    "binary": "clang-keep",
+    "raw_rows": 15,
+    "probes": 80,
+    "gnu_checked": 80,
+    "exclusions": 0,
+    "clipped": 0,
+    "overlaps": 0,
+    "statuses": {
+      "unmapped": 20,
+      "mapped": 60
+    }
+  },
+  {
+    "binary": "clang-gc",
+    "raw_rows": 15,
+    "probes": 64,
+    "gnu_checked": 64,
+    "exclusions": 4,
+    "clipped": 0,
+    "overlaps": 0,
+    "statuses": {
+      "unmapped": 18,
+      "mapped": 46
+    }
+  },
+  {
+    "binary": "zero",
+    "raw_rows": 6,
+    "probes": 15,
+    "gnu_checked": 0,
+    "exclusions": 0,
+    "clipped": 0,
+    "overlaps": 0,
+    "statuses": {
+      "mapped": 7,
+      "unmapped": 8
+    }
+  },
+  {
+    "binary": "overlap",
+    "raw_rows": 4,
+    "probes": 33,
+    "gnu_checked": 0,
+    "exclusions": 0,
+    "clipped": 2,
+    "overlaps": 2,
+    "statuses": {
+      "unmapped": 25,
+      "mapped": 4,
+      "ambiguous": 4
+    }
+  }
+]
+python3 -B tests/verify.py build/verification
+[
+  {
+    "file": "gcc",
+    "units": 2,
+    "rows": 13,
+    "intervals": 11,
+    "addresses": 24,
+    "unique_gnu_checks": 22,
+    "unmapped": 2
+  },
+  {
+    "file": "clang",
+    "units": 2,
+    "rows": 23,
+    "intervals": 21,
+    "addresses": 45,
+    "unique_gnu_checks": 42,
+    "unmapped": 3
+  },
+  {
+    "file": "edge",
+    "units": 1,
+    "rows": 6,
+    "intervals": 3,
+    "addresses": 14,
+    "unique_gnu_checks": 0,
+    "unmapped": 7
+  }
+]
+mkdir -p build
+gcc -O0 -gdwarf-5 -fno-pie -no-pie "-fdebug-prefix-map=/tmp/ad33-systems-final/line-interval--ad33--p13=." samples/main.c samples/score.c -o build/example
+./build/example
+python3 -B line_interval.py query build/example $(nm build/example | awk '$3 == "main" {print $1}') 0
+{"address": "0x401106", "status": "mapped", "matches": [{"start": "0x401106", "end": "0x40110e", "file": "samples/main.c", "line": 4, "column": 1, "unit": "0x0", "sequence": 0}]}
+{"address": "0x0", "status": "unmapped", "matches": []}
+mkdir -p build
+as samples/overlap.s -o build/overlap.o
+ld -T samples/overlap.ld build/overlap.o -o build/overlap
+python3 -B line_interval.py audit build/overlap
+{"record": "executable_loads", "basis": "PT_LOAD/PF_X, file-backed bytes", "loads": [{"header": 0, "flags": "0x5", "offset": "0x1000", "start": "0x4000", "file_end": "0x4004", "memory_end": "0x4004"}, {"header": 2, "flags": "0x5", "offset": "0x1008", "start": "0x4008", "file_end": "0x400c", "memory_end": "0x4010"}], "non_executable_loads": [{"header": 1, "flags": "0x4", "offset": "0x1004", "start": "0x4004", "file_end": "0x4008", "memory_end": "0x4008"}]}
+{"record": "line_span", "reason": "outside_file_backed_executable_load", "action": "clipped", "raw": {"start": "0x3ffe", "end": "0x400e"}, "source": {"file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}, "retained": [{"start": "0x4000", "end": "0x4004", "headers": [0]}, {"start": "0x4008", "end": "0x400c", "headers": [2]}], "excluded": [{"start": "0x3ffe", "end": "0x4000", "reason": "outside_loads", "headers": []}, {"start": "0x4004", "end": "0x4008", "reason": "non_executable_load", "headers": [1]}, {"start": "0x400c", "end": "0x400e", "reason": "executable_zero_fill", "headers": [2]}]}
+{"record": "line_span", "reason": "outside_file_backed_executable_load", "action": "clipped", "raw": {"start": "0x4002", "end": "0x400a"}, "source": {"file": "overlap.c", "line": 42, "column": 0, "unit": "0x0", "sequence": 1}, "retained": [{"start": "0x4002", "end": "0x4004", "headers": [0]}, {"start": "0x4008", "end": "0x400a", "headers": [2]}], "excluded": [{"start": "0x4004", "end": "0x4008", "reason": "non_executable_load", "headers": [1]}]}
+{"record": "overlap", "reason": "multiple_line_claims", "start": "0x4002", "end": "0x4004", "headers": [0], "sources": [{"file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}, {"file": "overlap.c", "line": 42, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"record": "overlap", "reason": "multiple_line_claims", "start": "0x4008", "end": "0x400a", "headers": [2], "sources": [{"file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}, {"file": "overlap.c", "line": 42, "column": 0, "unit": "0x0", "sequence": 1}]}
+python3 -B line_interval.py query build/overlap 3fff 4000 4002 4004 4008 400a 400c
+{"address": "0x3fff", "status": "unmapped", "matches": []}
+{"address": "0x4000", "status": "mapped", "matches": [{"start": "0x4000", "end": "0x4004", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}]}
+{"address": "0x4002", "status": "ambiguous", "matches": [{"start": "0x4000", "end": "0x4004", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x4002", "end": "0x4004", "file": "overlap.c", "line": 42, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x4004", "status": "unmapped", "matches": []}
+{"address": "0x4008", "status": "ambiguous", "matches": [{"start": "0x4008", "end": "0x400c", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x4008", "end": "0x400a", "file": "overlap.c", "line": 42, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x400a", "status": "mapped", "matches": [{"start": "0x4008", "end": "0x400c", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}]}
+{"address": "0x400c", "status": "unmapped", "matches": []}
