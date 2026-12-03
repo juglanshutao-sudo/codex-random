@@ -25,6 +25,24 @@ const Kiln = (() => {
     for (const action of actions) state=step(level,state,action);
     return state;
   }
-  return {initial,step,replay,labels};
+  function boardsUsed(route) {
+    return route.reduce((sum, action) => sum + Number(action !== 0), 0);
+  }
+  // Explore legal continuations, pruning a prefix once it costs as much
+  // as a known victorious route. This returns the exact minimum cost.
+  function minimumBoards(level) {
+    let minimum = Infinity;
+    function visit(state) {
+      const spent = level.budget - state.left;
+      if (spent >= minimum) return;
+      if (state.status === "won") { minimum = spent; return; }
+      if (state.status !== "playing") return;
+      for (let action = 0; action <= (state.left ? 2 : 0); action++)
+        visit(step(level,state,action));
+    }
+    visit(initial(level));
+    return minimum;
+  }
+  return {initial,step,replay,labels,boardsUsed,minimumBoards};
 })();
 if (typeof module !== "undefined") module.exports=Kiln;
