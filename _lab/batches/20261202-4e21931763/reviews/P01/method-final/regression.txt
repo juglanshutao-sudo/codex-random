@@ -1,0 +1,13 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] Linux-6.18.64-x86_64-with-glibc2.41
+uniform metres cover 11404 beyond 0
+uniform effort cover 11404 beyond 0
+thin metres cover 5160 beyond 0
+thin effort cover 11410 beyond 10656
+near_zero metres cover 624 beyond 0
+near_zero effort cover 11368 beyond 11316
+hidden_loss metres cover 3859 beyond 0
+hidden_loss effort cover 3859 beyond 0
+24 method-condition rows verified from maxima by comparing cumulative masses
+highest 0.500000000000002 decimal reference 41 CLI 0 {'status': 'finite', 'from_m': 41.0, 'to_m': 41.0}
+highest 0.500000000000007 decimal reference beyond CLI 0 {'status': 'beyond', 'from_m': 101.0, 'to_m': None}
+PASS • public tiny-tail CSV regressions • plateau/scale/export • 144000 base replicates • 192000 cluster pairs • 16 cluster cells and witnesses

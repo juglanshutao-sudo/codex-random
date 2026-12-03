@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as pw:
     assert page.evaluate("document.documentElement.scrollWidth")==390
     page.get_by_role("link",name="第5组").click()
     page.wait_for_selector('a[href="#h5"][aria-current="location"]',state="attached")
-    assert page.locator("#h5").bounding_box()["y"]<844
+    page.wait_for_function("""() => { const r = document.querySelector('#h5').getBoundingClientRect(); return r.y < innerHeight && r.bottom > 0 }""")
     print("Mobile 390px: heat 5 navigation reached actual final heat.")
     link=page.get_by_text("下载分配追踪 CSV")
     assert link.get_attribute("href")=="trace.csv" and link.get_attribute("download") is not None

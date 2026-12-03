@@ -11,13 +11,13 @@ button{font:inherit;border:1px solid var(--rule);border-radius:4px;background:tr
 a{color:var(--ink);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(22px,5vw,55px)}
 article{border-top:1px solid var(--ink);padding:16px 0 24px;min-width:0}article header{display:flex;justify-content:space-between;color:var(--mute);font-size:0.85rem;letter-spacing:.045em}
-article p{margin:8px 0}.mechanism{color:var(--mute)}nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:14px 0}
+.preview{display:block;background:#e4e7de;border:1px solid var(--rule);margin:12px 0}.preview img{display:block;width:100%;height:clamp(160px,19vw,236px);object-fit:contain}.preview.screen img{object-fit:cover;object-position:50% 0}audio{display:block;width:100%;margin:12px 0}article pre{background:#e7e8df;border-left:3px solid var(--accent);padding:12px 15px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.4 "IBM Plex Mono",monospace;max-height:236px;overflow:auto}article p{margin:8px 0}.mechanism{color:var(--mute)}nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:14px 0}
 .demo{font-weight:750;color:var(--accent)}details{border-left:2px solid var(--rule);padding-left:10px;margin-bottom:12px}
 summary{cursor:pointer;width:max-content}code{display:block;white-space:normal;overflow-wrap:anywhere;padding:6px 0;font-size:.88rem}small{color:var(--mute)}
 [hidden]{display:none!important}@media(max-width:680px){#works{grid-template-columns:1fr}.top{padding-bottom:14px}}
 @media print{.filters,details{display:none}body{background:white}article{break-inside:avoid}}
 </style>
-<main><header class="top"><h1>自主研发实验室</h1><p>20261202-4e21931763 · <span id="total" aria-live="polite">13 项</span> · <a href="report.md">批次交付与复现依据</a></p></header>
+<main><header class="top"><h1>自主研发实验室</h1><p>20261202-4e21931763 · <span id="total" aria-live="polite">16 项</span> · <a href="report.md">批次交付与复现依据</a></p></header>
 <div class="filters" role="group" aria-label="按类别浏览"><button data-cat="*" aria-pressed="true">全部</button>
 <button data-cat="A" aria-pressed="false">视觉与声音</button>
 <button data-cat="B" aria-pressed="false">游戏</button>
@@ -26,88 +26,93 @@ summary{cursor:pointer;width:max-content}code{display:block;white-space:normal;o
 <button data-cat="F" aria-pressed="false">工程与科研</button>
 <button data-cat="G" aria-pressed="false">基础系统</button></div><div id="works"><article data-cat="F" id="p01">
   <header><span>P01</span><span>工程与科研</span></header>
-  <h2>最后一层化石</h2><p>古生物采集研究者重建最后出现界限</p>
+  <h2>最后一层化石</h2><a class="preview screen" href="../../../fossil-last-bed--4e21931763--p01/evidence/desktop.png" aria-label="查看最后一层化石原图"><img src="../../../fossil-last-bed--4e21931763--p01/evidence/desktop.png" alt="最后一层化石作品图版" loading="lazy"></a><p>古生物采集研究者重建最后出现界限</p>
   <p class="mechanism">把分层采集努力积成连续坐标，用最高次序统计量反演局部消失上界，测量错设保存率、接近零努力与窗口删失的影响。</p>
   <nav aria-label="最后一层化石"><a class="demo" href="../../../fossil-last-bed--4e21931763--p01/demo.html">打开体验 ↗</a>
   <a href="../../../fossil-last-bed--4e21931763--p01/README.md">说明与源码</a><a href="../../../fossil-last-bed--4e21931763--p01/notes/review.md">评审</a></nav>
   <details><summary>运行方法</summary><code>cd fossil-last-bed--4e21931763--p01<br>python lastbed.py data/effort.csv data/fossils.csv</code></details>
-  <small>awaiting_independent_review · V1</small>
+  <small>awaiting_independent_retest · V3</small>
 </article>
 <article data-cat="G" id="p02">
   <header><span>P02</span><span>基础系统</span></header>
-  <h2>只升不降的存储页</h2><p>研究者量化同一解码表的写寿命</p>
+  <h2>只升不降的存储页</h2><pre aria-label="前三位存储页的回放">请求    写入前 → 写入后    翻位数
+  0      000 → 000        0
+  1      000 → 100        1
+  1      100 → 100        0
+  2      100 → 101        1
+  0      101 → 111        1</pre><p>研究者量化同一解码表的写寿命</p>
   <p class="mechanism">单调位集合格上的最坏保证与期望寿命动态规划</p>
   <nav aria-label="只升不降的存储页"><a class="demo" href="../../../monotone-page--4e21931763--p02/examples/replay.json">查看演示数据 ↗</a>
   <a href="../../../monotone-page--4e21931763--p02/README.md">说明与源码</a><a href="../../../monotone-page--4e21931763--p02/REVIEW.md">评审</a></nav>
   <details><summary>运行方法</summary><code>cd monotone-page--4e21931763--p02<br>python -B wom.py compare</code></details>
-  <small>待独立审查 · V1</small>
+  <small>待独立终验 · V3</small>
 </article>
 <article data-cat="F" id="p03">
   <header><span>P03</span><span>工程与科研</span></header>
-  <h2>相步失准以后</h2><p>光学计量学习者比较相步估计的稳健性</p>
+  <h2>相步失准以后</h2><a class="preview" href="../../../fringe-detune--4e21931763--p03/evidence/centers.png" aria-label="查看相步失准以后原图"><img src="../../../fringe-detune--4e21931763--p03/evidence/centers.png" alt="相步失准以后作品图版" loading="lazy"></a><p>光学计量学习者比较相步估计的稳健性</p>
   <p class="mechanism">在共享相步上剖面化四帧线性拟合，对照固定正交基线及已知步长参照，测量循环误差和退化。</p>
-  <nav aria-label="相步失准以后"><a class="demo" href="../../../fringe-detune--4e21931763--p03/evidence/plate.png">查看图版 ↗</a>
+  <nav aria-label="相步失准以后"><a class="demo" href="../../../fringe-detune--4e21931763--p03/evidence/centers.png">查看图版 ↗</a>
   <a href="../../../fringe-detune--4e21931763--p03/README.md">说明与源码</a><a href="../../../fringe-detune--4e21931763--p03/REVIEW.md">评审</a></nav>
   <details><summary>运行方法</summary><code>cd fringe-detune--4e21931763--p03<br>python experiment.py case --out /tmp/fringe-example</code></details>
-  <small>V1 待独立评审 · V1</small>
+  <small>V3 待独立复验 · V3</small>
 </article>
 <article data-cat="G" id="p04">
   <header><span>P04</span><span>基础系统</span></header>
-  <h2>磁鼓的下一扇窗</h2><p>研究者实测旋转存储的指令放置代价</p>
-  <p class="mechanism">固定入口穷举磁鼓指令布局，逐拍重放分支频数变化后的旋转等待</p>
+  <h2>磁鼓的下一扇窗</h2><a class="preview screen" href="../../../drum-window--4e21931763--p04/evidence/desktop.png" aria-label="查看磁鼓的下一扇窗原图"><img src="../../../drum-window--4e21931763--p04/evidence/desktop.png" alt="磁鼓的下一扇窗作品图版" loading="lazy"></a><p>研究者实测旋转存储的指令放置代价</p>
+  <p class="mechanism">磁鼓指令布局逐拍重放与精确枚举，比较已知频数最优和未知频数的最小最坏后悔</p>
   <nav aria-label="磁鼓的下一扇窗"><a class="demo" href="../../../drum-window--4e21931763--p04/demo.html">打开体验 ↗</a>
   <a href="../../../drum-window--4e21931763--p04/README.md">说明与源码</a><a href="../../../drum-window--4e21931763--p04/reviews/README.md">评审</a></nav>
   <details><summary>运行方法</summary><code>cd drum-window--4e21931763--p04<br>python drum.py examples/counterflow.json</code></details>
-  <small>awaiting_independent_review · V1</small>
+  <small>awaiting_independent_final_review · V3</small>
 </article>
 <article data-cat="C" id="p05">
   <header><span>P05</span><span>实用软件</span></header>
-  <h2>一条断面的流量</h2><p>水文测量人员复算涉水断面流量</p>
-  <p class="mechanism">逐垂线中断面法归算、单点与双点速度合成、两岸及反流分区审计</p>
+  <h2>一条断面的流量</h2><a class="preview" href="../../../wading-section--4e21931763--p05/evidence/hand-plate.png" aria-label="查看一条断面的流量原图"><img src="../../../wading-section--4e21931763--p05/evidence/hand-plate.png" alt="一条断面的流量作品图版" loading="lazy"></a><p>水文测量人员复算涉水断面流量</p>
+  <p class="mechanism">逐垂线中断面归算、可打印站号流量图、配对版本的相邻分区与有符号流量差归因</p>
   <nav aria-label="一条断面的流量"><a class="demo" href="../../../wading-section--4e21931763--p05/evidence/deer-creek/section.svg">查看图版 ↗</a>
   <a href="../../../wading-section--4e21931763--p05/README.md">说明与源码</a><a href="../../../wading-section--4e21931763--p05/evidence/rounds.md">评审</a></nav>
   <details><summary>运行方法</summary><code>cd wading-section--4e21931763--p05<br>python -B section.py examples/deer-creek/section.json examples/deer-creek/observations.csv --out audit</code></details>
-  <small>v1-awaiting-independent-review · V1</small>
+  <small>v3-awaiting-independent-recheck · V3</small>
 </article>
 <article data-cat="C" id="p06">
   <header><span>P06</span><span>实用软件</span></header>
-  <h2>后台换装工作单</h2><p>剧场服装主管排练交接和快换</p>
+  <h2>后台换装工作单</h2><a class="preview" href="../../../wardrobe-track--4e21931763--p06/evidence/handoff-print.png" aria-label="查看后台换装工作单原图"><img src="../../../wardrobe-track--4e21931763--p06/evidence/handoff-print.png" alt="后台换装工作单作品图版" loading="lazy"></a><p>剧场服装主管排练交接和快换</p>
   <p class="mechanism">按时钟回放演员穿脱和衣物流转，再将能走到的任务接成路径，用二分图匹配求最少服装工和同等大小的冲突凭证。</p>
-  <nav aria-label="后台换装工作单"><a class="demo" href="../../../wardrobe-track--4e21931763--p06/demo/dresser-sheets.html">打开体验 ↗</a>
+  <nav aria-label="后台换装工作单"><a class="demo" href="../../../wardrobe-track--4e21931763--p06/demo/closed-amendments.html">打开体验 ↗</a>
   <a href="../../../wardrobe-track--4e21931763--p06/README.md">说明与源码</a><a href="../../../wardrobe-track--4e21931763--p06/evidence/review.md">评审</a></nav>
-  <details><summary>运行方法</summary><code>cd wardrobe-track--4e21931763--p06<br>python -B wardrobe.py reopen demo/plan.json</code></details>
-  <small>awaiting_independent_review · V1</small>
+  <details><summary>运行方法</summary><code>cd wardrobe-track--4e21931763--p06<br>python -B wardrobe.py reopen demo/closed-handoff.json</code></details>
+  <small>awaiting_independent_recheck · V3</small>
 </article>
 <article data-cat="C" id="p07">
   <header><span>P07</span><span>实用软件</span></header>
-  <h2>气密试验归算台</h2><p>建筑测量人员从压差流量数据得到可复核测试结果</p>
+  <h2>气密试验归算台</h2><a class="preview screen" href="../../../pressure-fit--4e21931763--p07/evidence/desktop.png" aria-label="查看气密试验归算台原图"><img src="../../../pressure-fit--4e21931763--p07/evidence/desktop.png" alt="气密试验归算台作品图版" loading="lazy"></a><p>建筑测量人员从压差流量数据得到可复核测试结果</p>
   <p class="mechanism">对多点鼓风门建筑有符号压差扣基线，在对数域拟合包络风量幂律，并重算逐点残差、剔除影响和同条件改造前后差。</p>
   <nav aria-label="气密试验归算台"><a class="demo" href="../../../pressure-fit--4e21931763--p07/demo.html">打开体验 ↗</a>
   <a href="../../../pressure-fit--4e21931763--p07/README.md">说明与源码</a><a href="../../../pressure-fit--4e21931763--p07/notes/review.md">评审</a></nav>
   <details><summary>运行方法</summary><code>cd pressure-fit--4e21931763--p07<br>node cli.js import data/dtu-meta.json data/dtu-readings.csv /tmp/p07-dtu</code></details>
-  <small>awaiting_independent_review · V1</small>
+  <small>awaiting_independent_recheck · V3</small>
 </article>
 <article data-cat="C" id="p08">
   <header><span>P08</span><span>实用软件</span></header>
-  <h2>泳池排道簿</h2><p>俱乐部竞赛秘书将报名成绩分入预赛</p>
+  <h2>泳池排道簿</h2><a class="preview screen" href="../../../lane-draw--4e21931763--p08/evidence/desktop.png" aria-label="查看泳池排道簿原图"><img src="../../../lane-draw--4e21931763--p08/evidence/desktop.png" alt="泳池排道簿作品图版" loading="lazy"></a><p>俱乐部竞赛秘书将报名成绩分入预赛</p>
   <p class="mechanism">按距离循环编组、中心向外分道、冻结同分抽签及追踪退赛修订</p>
-  <nav aria-label="泳池排道簿"><a class="demo" href="../../../lane-draw--4e21931763--p08/demo/index.html">打开体验 ↗</a>
+  <nav aria-label="泳池排道簿"><a class="demo" href="../../../lane-draw--4e21931763--p08/demo/revision/index.html">打开体验 ↗</a>
   <a href="../../../lane-draw--4e21931763--p08/README.md">说明与源码</a><a href="../../../lane-draw--4e21931763--p08/evidence/rounds.md">评审</a></nav>
   <details><summary>运行方法</summary><code>cd lane-draw--4e21931763--p08<br>python lane_draw.py --help</code></details>
-  <small>V1 frozen candidate; independent review pending · V1</small>
+  <small>V3 ready for independent recheck · V3</small>
 </article>
 <article data-cat="B" id="p09">
   <header><span>P09</span><span>游戏</span></header>
-  <h2>退潮换壳局</h2><p>玩家规划一只空壳触发的整条搬迁链</p>
+  <h2>退潮换壳局</h2><a class="preview screen" href="../../../shell-after-tide--4e21931763--p09/evidence/desktop.png" aria-label="查看退潮换壳局原图"><img src="../../../shell-after-tide--4e21931763--p09/evidence/desktop.png" alt="退潮换壳局作品图版" loading="lazy"></a><p>玩家规划一只空壳触发的整条搬迁链</p>
   <p class="mechanism">有限调位下在两池传递带身份的空壳，前一只蟹释放的旧壳决定下一只蟹是否搬家。</p>
   <nav aria-label="退潮换壳局"><a class="demo" href="../../../shell-after-tide--4e21931763--p09/index.html">打开体验 ↗</a>
   <a href="../../../shell-after-tide--4e21931763--p09/README.md">说明与源码</a><a href="../../../shell-after-tide--4e21931763--p09/evidence/acceptance.md">评审</a></nav>
   <details><summary>运行方法</summary><code>cd shell-after-tide--4e21931763--p09<br>python -m http.server 8000 --bind 127.0.0.1</code></details>
-  <small>V1 待独立评审 · V1</small>
+  <small>V3 已完成作者验收，待独立复验 · V3</small>
 </article>
 <article data-cat="A" id="p10">
   <header><span>P10</span><span>视觉与声音</span></header>
-  <h2>夜班的两台打字机</h2><p>听者在同一交错脉冲中发现两条声音线路</p>
+  <h2>夜班的两台打字机</h2><audio controls preload="none" src="../../../night-shift-duet--4e21931763--p10/recording/night-shift.mp3"></audio><p>听者在同一交错脉冲中发现两条声音线路</p>
   <p class="mechanism">互补文字重音在同一单声道中交错，通过格长与音区距离展开两条音流，再以同拍同音署名。</p>
   <nav aria-label="夜班的两台打字机"><a class="demo" href="../../../night-shift-duet--4e21931763--p10/recording/night-shift.mp3">播放作品 ↗</a>
   <a href="../../../night-shift-duet--4e21931763--p10/README.md">说明与源码</a><a href="../../../night-shift-duet--4e21931763--p10/REVIEW.md">评审</a></nav>
@@ -116,16 +121,32 @@ summary{cursor:pointer;width:max-content}code{display:block;white-space:normal;o
 </article>
 <article data-cat="D" id="p11">
   <header><span>P11</span><span>创作工具</span></header>
-  <h2>省道搬家</h2><p>纸样制作者将胸省从一条缝旋转到另一条缝</p>
+  <h2>省道搬家</h2><a class="preview screen" href="../../../dart-apex-studio--4e21931763--p11/evidence/shoulder.png" aria-label="查看省道搬家原图"><img src="../../../dart-apex-studio--4e21931763--p11/evidence/shoulder.png" alt="省道搬家作品图版" loading="lazy"></a><p>纸样制作者将胸省从一条缝旋转到另一条缝</p>
   <p class="mechanism">围绕胸点闭合旧省并将目标曲线切口旋转成新省，校验轮廓、退省尖及毫米输出。</p>
   <nav aria-label="省道搬家"><a class="demo" href="../../../dart-apex-studio--4e21931763--p11/index.html">打开体验 ↗</a>
   <a href="../../../dart-apex-studio--4e21931763--p11/README.md">说明与源码</a><a href="../../../dart-apex-studio--4e21931763--p11/evidence/review.md">评审</a></nav>
   <details><summary>运行方法</summary><code>cd dart-apex-studio--4e21931763--p11<br>python -m http.server 8011</code></details>
   <small>v1_ready_for_independent_review · V1</small>
 </article>
+<article data-cat="A" id="p12">
+  <header><span>P12</span><span>视觉与声音</span></header>
+  <h2>末班车从书里开过</h2><a class="preview" href="../../../last-train-peepshow--4e21931763--p12/evidence/three-windows.jpg" aria-label="查看末班车从书里开过原图"><img src="../../../last-train-peepshow--4e21931763--p12/evidence/three-windows.jpg" alt="末班车从书里开过作品图版" loading="lazy"></a><p>读者透过孔洞翻看可裁装的纸隧道叙事</p>
+  <p class="mechanism">两条等距侧褶展开六张纸景，三个偏置视孔沿各自透视光路露出不同人物与远墙尾句。</p>
+  <nav aria-label="末班车从书里开过"><a class="demo" href="../../../last-train-peepshow--4e21931763--p12/index.html">打开体验 ↗</a>
+  <a href="../../../last-train-peepshow--4e21931763--p12/README.md">说明与源码</a><a href="../../../last-train-peepshow--4e21931763--p12/evidence/acceptance.md">评审</a></nav>
+  <details><summary>运行方法</summary><code>cd last-train-peepshow--4e21931763--p12<br>python -m http.server 8000 --bind 127.0.0.1</code></details>
+  <small>V1 待独立评审 · V1</small>
+</article>
 <article data-cat="G" id="p13">
   <header><span>P13</span><span>基础系统</span></header>
-  <h2>端口二重奏</h2><p>语言学习者观察局部重写图如何计算</p>
+  <h2>端口二重奏</h2><pre aria-label="演示输出节选">  1  a × left  [Add × S]  2 available  −4 / +4 wires  Δloops=+0
+  2  _r1_succ × join  [Add × S]  3 available  −4 / +4 wires  Δloops=+0
+  3  _r1_sum × za  [Add × Z]  2 available  −3 / +1 wires  Δloops=+0
+  4  _r2_sum × b  [Add × Z]  2 available  −3 / +1 wires  Δloops=+0
+  5  c × right  [Add × S]  1 available  −4 / +4 wires  Δloops=+0
+  6  _r5_sum × zc  [Add × Z]  1 available  −3 / +1 wires  Δloops=+0
+normal  |  6 interactions  |  1 components  |  0 closed wires
+  @sum = 3</pre><p>语言学习者观察局部重写图如何计算</p>
   <p class="mechanism">可定义规则的线性交互网，按主端口活动对重接开放边界并保留闭环，多调度归约及逐步回放</p>
   <nav aria-label="端口二重奏"><a class="demo" href="../../../port-duet--4e21931763--p13/evidence/demo.txt">打开演示 ↗</a>
   <a href="../../../port-duet--4e21931763--p13/README.md">说明与源码</a><a href="../../../port-duet--4e21931763--p13/REVIEW.md">评审</a></nav>
@@ -134,11 +155,36 @@ summary{cursor:pointer;width:max-content}code{display:block;white-space:normal;o
 </article>
 <article data-cat="B" id="p14">
   <header><span>P14</span><span>游戏</span></header>
-  <h2>三角通行税</h2><p>双人策略玩家在三角网格上经营有向得分机会</p>
+  <h2>三角通行税</h2><a class="preview screen" href="../../../triangle-toll--4e21931763--p14/evidence/desktop.png" aria-label="查看三角通行税原图"><img src="../../../triangle-toll--4e21931763--p14/evidence/desktop.png" alt="三角通行税作品图版" loading="lazy"></a><p>双人策略玩家在三角网格上经营有向得分机会</p>
   <p class="mechanism">提案方选内点提出两色，答方定色；一次性封印可独断。每个新完成的三色单位面归本手提案方。</p>
   <nav aria-label="三角通行税"><a class="demo" href="../../../triangle-toll--4e21931763--p14/index.html">打开体验 ↗</a>
   <a href="../../../triangle-toll--4e21931763--p14/README.md">说明与源码</a><a href="../../../triangle-toll--4e21931763--p14/REVIEW.md">评审</a></nav>
   <details><summary>运行方法</summary><code>cd triangle-toll--4e21931763--p14<br>python3 -m http.server 8000 --bind 127.0.0.1</code></details>
+  <small>V1 ready for independent review · V1</small>
+</article>
+<article data-cat="A" id="p15">
+  <header><span>P15</span><span>视觉与声音</span></header>
+  <h2>黑白转色谱</h2><a class="preview" href="../../../inkphase-discs--4e21931763--p15/evidence/print.png" aria-label="查看黑白转色谱原图"><img src="../../../inkphase-discs--4e21931763--p15/evidence/print.png" alt="黑白转色谱作品图版" loading="lazy"></a><p>读者比较原创黑白转盘各环的明暗时序</p>
+  <p class="mechanism">三枚纸盘用共同暗半周与六圈原创断弧组成节奏，定点取样把每环的黑白写成可正反逐格阅读的谱。</p>
+  <nav aria-label="黑白转色谱"><a class="demo" href="../../../inkphase-discs--4e21931763--p15/index.html">打开体验 ↗</a>
+  <a href="../../../inkphase-discs--4e21931763--p15/README.md">说明与源码</a><a href="../../../inkphase-discs--4e21931763--p15/evidence/acceptance.md">评审</a></nav>
+  <details><summary>运行方法</summary><code>cd inkphase-discs--4e21931763--p15<br>python -m http.server 8000 --bind 127.0.0.1</code></details>
+  <small>V1 待独立评审 · V1</small>
+</article>
+<article data-cat="G" id="p16">
+  <header><span>P16</span><span>基础系统</span></header>
+  <h2>递降印契</h2><pre aria-label="演示输出节选">$ python3 -B seal.py check examples/relay.json --save evidence/relay.cert.json
+PROVED | 2 functions
+Rows = caller parameters; columns = callee parameters; &lt; strict, = nonincrease, . unknown
+5 graphs | 2 idempotents
+CALL left.p: left -&gt; right
+     source  label  count
+  remaining      .      &lt;
+        tag      =      .</pre><p>语言研究者判定递归关系能否出具下降证明</p>
+  <p class="mechanism">从自然数程序提取大小变化图，按非空调用路径饱和，复合幂等自环并核对严格对角元，独立稀疏弧重放完整性</p>
+  <nav aria-label="递降印契"><a class="demo" href="../../../descent-seal--4e21931763--p16/evidence/demo.txt">打开演示 ↗</a>
+  <a href="../../../descent-seal--4e21931763--p16/README.md">说明与源码</a><a href="../../../descent-seal--4e21931763--p16/REVIEW.md">评审</a></nav>
+  <details><summary>运行方法</summary><code>cd descent-seal--4e21931763--p16<br>python3 -B seal.py check examples/relay.json</code></details>
   <small>V1 ready for independent review · V1</small>
 </article></div></main>
 <script>

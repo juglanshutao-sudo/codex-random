@@ -12,6 +12,16 @@ CATEGORIES = {'A': '视觉与声音', 'B': '游戏', 'C': '实用软件', 'D': '
               'E': 'AI 工作流', 'F': '工程与科研', 'G': '基础系统'}
 
 
+PREVIEWS = {
+    'P01': 'evidence/desktop.png', 'P03': 'evidence/centers.png',
+    'P04': 'evidence/desktop.png', 'P05': 'evidence/hand-plate.png',
+    'P06': 'evidence/handoff-print.png', 'P07': 'evidence/desktop.png',
+    'P08': 'evidence/desktop.png', 'P09': 'evidence/desktop.png',
+    'P11': 'evidence/shoulder.png', 'P12': 'evidence/three-windows.jpg',
+    'P14': 'evidence/desktop.png', 'P15': 'evidence/print.png',
+}
+
+
 def escape(value):
     return html.escape(str(value), quote=True)
 
@@ -46,9 +56,27 @@ def build():
         verb = {'.html':'打开体验', '.pdf':'打开印刷版', '.svg':'查看图版',
                 '.png':'查看图版', '.mp3':'播放作品', '.flac':'播放作品',
                 '.wav':'播放作品', '.json':'查看演示数据', '.csv':'查看演示数据'}.get(target,'打开演示')
+        preview = folder / PREVIEWS[slot] if slot in PREVIEWS else None
+        media = ''
+        if preview and preview.is_file():
+            framing = 'preview screen' if preview.stem in {'desktop', 'shoulder'} else 'preview'
+            media = (f'<a class="{framing}" href="{link(preview)}" aria-label="查看{escape(p["title"])}原图">'
+                     f'<img src="{link(preview)}" alt="{escape(p["title"])}作品图版" loading="lazy"></a>')
+        elif demo.suffix.lower() in {'.mp3', '.wav', '.flac'}:
+            media = f'<audio controls preload="none" src="{link(demo)}"></audio>'
+        elif slot == 'P02' and demo.suffix.lower() == '.json':
+            replay = json.loads(demo.read_text())
+            example = ['请求    写入前 → 写入后    翻位数']
+            for step in replay['steps'][:5]:
+                after = step.get('after') or '—'
+                example.append(f"  {step['request']}      {step['before']} → {after}        {step.get('flips', '—')}")
+            media = '<pre aria-label="前三位存储页的回放">' + escape('\n'.join(example)) + '</pre>'
+        elif demo.suffix.lower() in {'.txt', '.json'}:
+            excerpt = '\n'.join(demo.read_text().splitlines()[:8])
+            media = f'<pre aria-label="演示输出节选">{escape(excerpt)}</pre>'
         sections.append(f'''<article data-cat="{escape(category)}" id="{slot.lower()}">
   <header><span>{slot}</span><span>{escape(CATEGORIES[category])}</span></header>
-  <h2>{escape(p['title'])}</h2><p>{escape(text)}</p>
+  <h2>{escape(p['title'])}</h2>{media}<p>{escape(text)}</p>
   <p class="mechanism">{escape(p['core_mechanism'])}</p>
   <nav aria-label="{escape(p['title'])}"><a class="demo" href="{link(demo)}">{verb} ↗</a>
   <a href="{link(readme)}">说明与源码</a><a href="{link(review)}">评审</a></nav>
