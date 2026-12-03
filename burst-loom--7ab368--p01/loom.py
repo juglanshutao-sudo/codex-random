@@ -88,6 +88,29 @@ def only_keys(obj, allowed, description):
         raise ValueError(f"{description} requires exactly {', '.join(allowed)}")
 
 
+def group_certificates(code, observed):
+    """A sparse XOR kernel basis explains precisely what the receiver cannot identify."""
+    result = []
+    for group in range(code.groups):
+        start = group * code.depth
+        missing = [i for i in range(start, start + code.depth) if observed[code.inverse[i]] is None]
+        parity_slot = len(code.order) + group
+        has_parity = observed[parity_slot] is not None
+        # Free assignments are arbitrary bytes. If a parity equation survives,
+        # each free variable must toggle the pivot as well to preserve that equation.
+        if has_parity and missing:
+            basis = [[missing[0], i] for i in missing[1:]]
+        else:
+            basis = [[i] for i in missing]
+        result.append({
+            "group": group, "missing_source_ids": missing,
+            "parity_slot": parity_slot, "parity_received": has_parity,
+            "free_bytes": len(basis), "toggle_basis": basis,
+            "undetermined_source_ids": sorted({i for vector in basis for i in vector}),
+        })
+    return result
+
+
 def replay(config):
     if not isinstance(config, dict):
         raise ValueError("configuration must be an object")
@@ -124,6 +147,7 @@ def replay(config):
         if any(v != source[i] for i, v in enumerate(data) if v is not None):
             raise ArithmeticError("recovered data disagree with source")
         result["layouts"][layout] = {
+            "group_certificates": group_certificates(code, received),
             "wire_data_source_ids": code.order, "observed_wire_bytes": received,
             "decoded_source_bytes": data, "recovered_source_ids": restored,
             "unknown_source_ids": unknown,

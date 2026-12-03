@@ -19,6 +19,84 @@
   ],
   "layouts": {
     "contiguous": {
+      "group_certificates": [
+        {
+          "group": 0,
+          "missing_source_ids": [
+            2,
+            3
+          ],
+          "parity_slot": 24,
+          "parity_received": true,
+          "free_bytes": 1,
+          "toggle_basis": [
+            [
+              2,
+              3
+            ]
+          ],
+          "undetermined_source_ids": [
+            2,
+            3
+          ]
+        },
+        {
+          "group": 1,
+          "missing_source_ids": [],
+          "parity_slot": 25,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        },
+        {
+          "group": 2,
+          "missing_source_ids": [
+            8,
+            9
+          ],
+          "parity_slot": 26,
+          "parity_received": true,
+          "free_bytes": 1,
+          "toggle_basis": [
+            [
+              8,
+              9
+            ]
+          ],
+          "undetermined_source_ids": [
+            8,
+            9
+          ]
+        },
+        {
+          "group": 3,
+          "missing_source_ids": [],
+          "parity_slot": 27,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        },
+        {
+          "group": 4,
+          "missing_source_ids": [],
+          "parity_slot": 28,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        },
+        {
+          "group": 5,
+          "missing_source_ids": [],
+          "parity_slot": 29,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        }
+      ],
       "wire_data_source_ids": [
         0,
         1,
@@ -128,6 +206,84 @@
       ]
     },
     "round_robin": {
+      "group_certificates": [
+        {
+          "group": 0,
+          "missing_source_ids": [],
+          "parity_slot": 24,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        },
+        {
+          "group": 1,
+          "missing_source_ids": [],
+          "parity_slot": 25,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        },
+        {
+          "group": 2,
+          "missing_source_ids": [
+            8,
+            9
+          ],
+          "parity_slot": 26,
+          "parity_received": true,
+          "free_bytes": 1,
+          "toggle_basis": [
+            [
+              8,
+              9
+            ]
+          ],
+          "undetermined_source_ids": [
+            8,
+            9
+          ]
+        },
+        {
+          "group": 3,
+          "missing_source_ids": [
+            12,
+            13
+          ],
+          "parity_slot": 27,
+          "parity_received": true,
+          "free_bytes": 1,
+          "toggle_basis": [
+            [
+              12,
+              13
+            ]
+          ],
+          "undetermined_source_ids": [
+            12,
+            13
+          ]
+        },
+        {
+          "group": 4,
+          "missing_source_ids": [],
+          "parity_slot": 28,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        },
+        {
+          "group": 5,
+          "missing_source_ids": [],
+          "parity_slot": 29,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        }
+      ],
       "wire_data_source_ids": [
         0,
         4,
@@ -237,6 +393,77 @@
       ]
     },
     "shifted": {
+      "group_certificates": [
+        {
+          "group": 0,
+          "missing_source_ids": [],
+          "parity_slot": 24,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        },
+        {
+          "group": 1,
+          "missing_source_ids": [],
+          "parity_slot": 25,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        },
+        {
+          "group": 2,
+          "missing_source_ids": [
+            8
+          ],
+          "parity_slot": 26,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        },
+        {
+          "group": 3,
+          "missing_source_ids": [
+            12,
+            13
+          ],
+          "parity_slot": 27,
+          "parity_received": true,
+          "free_bytes": 1,
+          "toggle_basis": [
+            [
+              12,
+              13
+            ]
+          ],
+          "undetermined_source_ids": [
+            12,
+            13
+          ]
+        },
+        {
+          "group": 4,
+          "missing_source_ids": [
+            17
+          ],
+          "parity_slot": 28,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        },
+        {
+          "group": 5,
+          "missing_source_ids": [],
+          "parity_slot": 29,
+          "parity_received": true,
+          "free_bytes": 0,
+          "toggle_basis": [],
+          "undetermined_source_ids": []
+        }
+      ],
       "wire_data_source_ids": [
         0,
         4,

@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from loom import Code, LAYOUTS, burst_mask, erase, replay
+from loom import Code, LAYOUTS, burst_mask, erase, replay, group_certificates
 from study import modulo_prediction
 
 
@@ -46,6 +46,26 @@ class Recovery(unittest.TestCase):
                 expected = observable_ids(equations, mask, n)
                 self.assertEqual([source[i] if i in expected else None for i in range(n)], values)
                 self.assertEqual(set(restored), {i for i in expected if code.inverse[i] in mask})
+
+    def test_observable_certificates_exhaustively(self):
+        source = b"ABCDEF"
+        for layout in LAYOUTS:
+            code = Code.build(2, 3, layout)
+            sent = code.encode(source)
+            for bits in range(1 << len(sent)):
+                mask = [slot for slot in range(len(sent)) if bits & (1 << slot)]
+                observed = erase(sent, mask)
+                decoded, _ = code.decode(observed)
+                certs = group_certificates(code, observed)
+                self.assertEqual([i for cert in certs for i in cert["undetermined_source_ids"]],
+                                 [i for i, value in enumerate(decoded) if value is None])
+                for cert in certs:
+                    for vector in cert["toggle_basis"]:
+                        alternative = bytearray(source)
+                        for idx in vector:
+                            alternative[idx] ^= 1
+                        self.assertNotEqual(alternative, source)
+                        self.assertEqual(erase(code.encode(alternative), mask), observed)
 
     def test_same_codewords_by_permutation(self):
         source = bytes(range(12))

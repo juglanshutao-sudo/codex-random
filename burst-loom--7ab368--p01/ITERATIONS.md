@@ -7,3 +7,7 @@
 ## V1 · 从原始字节到失败见证
 
 实现三个同码率布局，共用编码、掩码与真实观察输入的 XOR 解码。两个 JSON 示例含已知 0 值、数据段和校验擦除。执行 `python3 loom.py replay examples/resonance.json`、`python3 loom.py study evidence` 及 `python3 verify.py`。主扫描 17,991 次解码；三种布局在同重量随机模型上各有 3,840/10,626 个全修子集。独立 GF(2) 行空间解算器验证全部小码掩码，闭式区间公式在 1,701,252 个条件实例上与物理掩码计数一致。见 [原始数据](evidence/primary-raw.csv)、[完整参数扫描](evidence/sweep.csv)、[实验图](evidence/gap-profile.svg) 和 [可重放见证](evidence/replay.json)。每包仅用一个字节，没有跨帧发送和实网延迟模型。后续独立检查可用不同几何、任意显式掩码和实验对象重算。
+
+### V2 · 任意掩码的可执行证书
+
+回应三位评审提出的校验丢失、超宽擦段与规范插图。新增每组 XOR 零空间的稀疏基、三个可重放配置。回归穷举三种布局的 768 个小帧掩码，对每个基向量构造异源同观测并核对解码坐标。原登记扫描继续由 verify.py 重建。
