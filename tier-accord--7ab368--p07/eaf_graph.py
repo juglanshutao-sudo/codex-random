@@ -45,6 +45,13 @@ class Document:
             require(typ.get("TIME_ALIGNABLE","true") == ("false" if style in ("Symbolic_Subdivision","Symbolic_Association") else "true"), f"inconsistent TIME_ALIGNABLE: {name}")
             require(not ({"CONTROLLED_VOCABULARY_REF","LEXICON_REF","EXT_REF"} & typ.attrib.keys()), f"linked vocabulary or lexicon unsupported: {name}")
             types[name] = style
+        # EAF's xs:ID is global for these metadata fields as well as slots/annotations.
+        static = [el.attrib[attr] for tag,attr in (("LOCALE","LANGUAGE_CODE"),
+                  ("LANGUAGE","LANG_ID"),("CONSTRAINT","STEREOTYPE"))
+                  for el in root.findall(tag) if attr in el.attrib]
+        require(len(static) == len(set(static)), "duplicate metadata XML ID")
+        self.reserved = set(static)
+        self.xml_ids = set(static)
         order = root.find("TIME_ORDER")
         only(order, {"TIME_SLOT"})
         for s in order:
@@ -88,7 +95,8 @@ class Document:
 
     def add(self, prefix, key, value):
         require(key and not any(c.isspace() for c in key), f"missing or invalid identity {key!r}")
-        require(prefix+key not in self.graph, f"duplicate {prefix+key}")
+        require(key not in self.xml_ids, f"duplicate global XML ID: {key}")
+        self.xml_ids.add(key)
         self.graph[prefix+key] = value
 
     def render(self, graph):
@@ -121,6 +129,12 @@ def issues(graph, tiers):
         if item not in findings: findings.append(item)
     def slotkeys(v):
         return [SLOT+v.get(f,"") for f in ("TIME_SLOT_REF1","TIME_SLOT_REF2")]
+    names = defaultdict(list)
+    for key in graph:
+        names[key.split("/",1)[1]].append(key)
+    for keys in names.values():
+        if len(keys) > 1:
+            report("global-xml-id", keys)
     for k,v in sorted(graph.items()):
         if k.startswith(SLOT): continue
         tier = v.get("tier")

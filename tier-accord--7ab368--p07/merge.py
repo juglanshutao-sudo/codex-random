@@ -8,17 +8,25 @@ from eaf_graph import ANN, SLOT, Invalid, issues, require
 SIDES = ("base","A","B")
 
 
-def separate_new_ids(graphs):
+def separate_new_ids(graphs, reserved):
     base, a, b = graphs
     renames = {}
     if a == b:
         return renames
-    taken = set(base) | set(a) | set(b)
-    for old in sorted((set(a) & set(b)) - set(base)):
-        new = old + "_B"
-        while new in taken: new += "_"
-        renames[old] = new
-        taken.add(new)
+    # Entity keys stay typed, but their XML identifiers share one namespace.
+    # An existing ancestor identity is retained. A conflicting replacement may
+    # later require a structural decision if both names survive field merging.
+    taken = set(reserved) | {k.split("/",1)[1] for graph in graphs for k in graph}
+    a_names = {k.split("/",1)[1] for k in a}
+    for old in sorted(set(b) - set(base)):
+        kind, name = old.split("/",1)
+        if name not in a_names:
+            continue
+        candidate = name + "_B"
+        while candidate in taken:
+            candidate += "_"
+        renames[old] = kind + "/" + candidate
+        taken.add(candidate)
     for old,new in renames.items():
         b[new] = b.pop(old)
     for data in b.values():
@@ -45,7 +53,7 @@ def merge(docs, choices):
     require(isinstance(choices,dict) and all(s in SIDES for s in choices.values()), "choice values must be base, A or B")
     require(all(d.signature==docs[0].signature for d in docs), "media, hierarchy or metadata differ; reconcile source headers/tier schema before merging")
     graphs = [deepcopy(d.graph) for d in docs]
-    renames = separate_new_ids(graphs)
+    renames = separate_new_ids(graphs, docs[0].reserved)
     result, history, pending, used = {}, [], [], set()
 
     def record(path, values, keys, reason):

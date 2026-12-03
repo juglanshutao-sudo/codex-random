@@ -40,6 +40,27 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(g["ann/a2"]["value"],"河流")
         self.assertEqual(g["slot/ts2"]["ms"],950)
 
+    def test_xml_id_space_spans_slots_annotations_and_metadata(self):
+        def add_slot(doc):
+            X.SubElement(doc.find("TIME_ORDER"),"TIME_SLOT", TIME_SLOT_ID="x",TIME_VALUE="1600")
+        def add_word(doc):
+            tier = doc.find("./TIER[@TIER_ID='words']")
+            for name,prev in [("x",None),("x_B","x")]:
+                word = X.SubElement(X.SubElement(tier,"ANNOTATION"),"REF_ANNOTATION",
+                                    ANNOTATION_ID=name,ANNOTATION_REF="a1")
+                if prev:
+                    word.set("PREVIOUS_ANNOTATION",prev)
+                X.SubElement(word,"ANNOTATION_VALUE").text=name
+        base = Document(raw("base"))
+        g,report = merge([base,edited(add_slot),edited(add_word)],{})
+        self.assertFalse(report["conflicts"])
+        self.assertEqual(report["B_id_map"], {"ann/x":"ann/x_B_"})
+        self.assertEqual(g["ann/x_B"]["PREVIOUS_ANNOTATION"],"x_B_")
+        self.assertEqual(Document(base.render(g)).graph, g)
+        for reserved in ("ts1","Symbolic_Association"):
+            with self.assertRaisesRegex(Invalid,"global XML ID"):
+                edited(lambda r:r.find(".//*[@ANNOTATION_ID='a1']").set("ANNOTATION_ID",reserved))
+
     def test_one_side_unchanged_and_equal_edits(self):
         base, a, b = [Document(raw(s)) for s in ("base","A","B")]
         for docs,expected in [([base,base,b],b),([base,a,base],a),([base,a,a],a)]:
