@@ -2,6 +2,8 @@
 
 模式为 create_batch。登记提交 [c4d1df9](https://github.com/juglanshutao-sudo/codex-random/commit/c4d1df9f7d8fdb8cc4e5a01d350e40477abd6438)，16 项顺序为 1784–1799。说明书为仓库 4.1 版本（blob dcbebc77acdb76aee25c3ddecd55c4c16fb619ad）。主工作区为 Linux x86_64、Python 3.12.14，浏览器 Chromium 156。初始分支 1ae619a，工作区独立新建。并发上限含主智能体为 7。
 
+[按类型查看运行方法、制品和审查记录](SHOWCASE.md) · [参照和避重记录](selection.md)
+
 |槽位|项目|类别|立项依据|
 |---|---|---|---|
 |P01|交错级数的加速分界|F|[目标、参照、验收](../../../euler-crossover--28a1--p01/BRIEF.json)|
