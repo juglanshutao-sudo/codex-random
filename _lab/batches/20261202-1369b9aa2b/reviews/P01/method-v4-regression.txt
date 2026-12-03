@@ -1,0 +1,33 @@
+test_common_mode_invisible (test_bench.BenchTests.test_common_mode_invisible) ... ok
+test_covariance_oracle (test_bench.BenchTests.test_covariance_oracle) ... ok
+test_null_and_invalid (test_bench.BenchTests.test_null_and_invalid) ... ok
+test_signed_measurement (test_bench.BenchTests.test_signed_measurement) ... ok
+test_small_signal_with_large_common_loading (test_bench.BenchTests.test_small_signal_with_large_common_loading) ... ok
+test_tiny_pivot_theory_and_exact_sample (test_bench.BenchTests.test_tiny_pivot_theory_and_exact_sample) ... ok
+test_witness (test_bench.BenchTests.test_witness) ... ok
+test_frozen_large_common_carrier (test_paired_loss.PairedLossRegression.test_frozen_large_common_carrier) ... ok
+test_reference_sweep_no_spurious_grid_zeros (test_paired_loss.PairedLossRegression.test_reference_sweep_no_spurious_grid_zeros) ... ok
+test_rounded_absolute_truth_carries_residual (test_paired_loss.PairedLossRegression.test_rounded_absolute_truth_carries_residual) ... ok
+test_small_signs_and_wide_brackets (test_paired_loss.PairedLossRegression.test_small_signs_and_wide_brackets) ... ok
+test_both_references_against_published_review (test_sensitivity.ReferenceSensitivityTests.test_both_references_against_published_review) ... ok
+test_crossings_switch_sign (test_sensitivity.ReferenceSensitivityTests.test_crossings_switch_sign) ... ok
+test_invalid_grid (test_sensitivity.ReferenceSensitivityTests.test_invalid_grid) ... ok
+test_same_records_and_period (test_sensitivity.ReferenceSensitivityTests.test_same_records_and_period) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.322s
+
+OK
+independent -8.795010959723873 0.29507137166671804
+shared_AC 67.05050544558381 1.7048216617826033
+negative_A 11.570562631974402 0.4503622693424429
+common_all 14.666018450457603 0.13834108595437986
+replication rows 5760 cells 36
+common loading [0, 0, 0] ([2.2575657218900498e-27, 5.1059930649413845e-26, 9.50234948839586e-26], [5.33174963713039e-26, 1.4608342553337244e-25, 9.728106060584865e-26])
+common loading [1000000.0, 1000000.0, 1000000.0] ([2.2575657218900498e-27, 5.1059930649413845e-26, 9.50234948839586e-26], [5.33174963713039e-26, 1.4608342553337244e-25, 9.728106060584865e-26])
+independent tiny A expectation 1.0000000000000002e-10
+stable population comparison 200.0
+same raw paired loss mean, SE and 95% interval 198.00478618753797 2.4032765128781515 [193.2943642222968, 202.71520815277916]
+run.py JSON MC delta and 95% interval 198.00478618753797 [193.2943642222968, 202.71520815277916]
+common_all      96     198.005 [    193.294,     202.715]         200       0.0%
+sensitivity.py B analytic and paired delta 200.00000000000003 198.00478618753797
