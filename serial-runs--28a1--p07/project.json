@@ -1,0 +1,28 @@
+{
+  "name": "serial-runs",
+  "slug": "serial-runs",
+  "title": "期刊卷期馆藏单 · Serial Runs",
+  "category": "C",
+  "core_mechanism": "读取 MARCXML 馆藏记录，以 $8 的关联号配对 853 卷期题名与 863 卷期值、以序号数字排序。按显示指示符和显式中断码区分持有、未出版、馆藏缺口、需采用 866 的文字描述，保留原始字段位置。",
+  "owner": "/root/p07",
+  "project_id": "20261203-28a1b902efaa-P07",
+  "slot": "P07",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "serial-runs--28a1--p07",
+  "claim_event_id": "20261203-28a1b902efaa/P07/1",
+  "keywords": [
+    "serial-runs",
+    "MARC holdings",
+    "serials holdings",
+    "863 enumeration",
+    "853 captions",
+    "MARCXML",
+    "serial holdings statement",
+    "textual holdings"
+  ],
+  "version": "1.0.0",
+  "status": "awaiting_independent_review",
+  "run": "python3 serial_runs.py examples/desk.xml",
+  "demo": "demo/report.txt",
+  "review": "REVIEW.md"
+}
