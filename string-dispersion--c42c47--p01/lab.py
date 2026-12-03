@@ -1,31 +1,12 @@
 """Measure spatial frequency error. Use --help and the two subcommand help pages."""
 import argparse
-from contextlib import contextmanager
-import csv
 import json
 import math
 from pathlib import Path
-import shutil
 
+from outputs import fresh_directory, write_csv
 import numpy as np
 from string_modes import assemble, make_mesh, solve, validate_nodes
-
-
-@contextmanager
-def fresh_directory(path):
-    path.mkdir(parents=True, exist_ok=False)
-    try:
-        yield path
-    except BaseException:
-        shutil.rmtree(path)
-        raise
-
-
-def write_csv(path, rows):
-    with path.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def measure(nodes, speed, weights, modes, epsilon):
@@ -150,6 +131,8 @@ def main():
     e = sub.add_parser("study", help="reproduce the preset convergence and full-spectrum experiment")
     e.add_argument("--out", type=Path, required=True, help="a new output directory")
     e.set_defaults(handler=lambda args: study(args.out))
+    from boundary_cli import add_commands
+    add_commands(sub)
     args = p.parse_args()
     try:
         args.handler(args)

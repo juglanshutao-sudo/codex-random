@@ -29,8 +29,28 @@ def make_mesh(elements, length=1.0, epsilon=0.0):
     return validate_nodes(x)
 
 
+def resolution_indicator(nodes):
+    """eps times a dimensionless upper bound on the unit-speed spectral condition."""
+    h = np.diff(validate_nodes(nodes)) / nodes[-1]
+    with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+        inv = 1. / h
+        return 3. * np.finfo(float).eps * np.max(inv[:-1] + inv[1:]) / np.min(h[:-1] + h[1:])
+
+
+RESOLUTION_LIMIT = 1e-7
+
+
+def check_resolution(nodes):
+    indicator = resolution_indicator(nodes)
+    if not np.isfinite(indicator) or indicator > RESOLUTION_LIMIT:
+        raise ValueError(f"mesh unresolved in float64: conditioning indicator {indicator:.3g} "
+                         f"exceeds {RESOLUTION_LIMIT:g}; coarsen tiny spans or use higher precision")
+    return indicator
+
+
 def assemble(nodes):
     x = validate_nodes(nodes)
+    check_resolution(x)
     n = len(x)
     stiffness = np.zeros((n, n))
     consistent = np.zeros_like(stiffness)
@@ -66,6 +86,8 @@ def solve(nodes, speed, weight, matrices=None):
         raise ValueError("wave speed must be finite and positive")
     if not math.isfinite(weight) or not 0 <= weight <= 1:
         raise ValueError("consistent mass weight must be in [0, 1]")
+    if matrices is not None:
+        check_resolution(x)
     K, M, D = assemble(x) if matrices is None else matrices
     B = (1 - weight) * D + weight * M
     # Solve with unit wave speed. Scaling by c afterwards avoids c² in the eigensolve.

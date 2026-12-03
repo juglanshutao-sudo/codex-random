@@ -1,6 +1,7 @@
 """Reproducible checks independent of saved reports. Python standard unittest."""
 import csv
 import json
+from boundary import grid, periodic_ratios, reference_lambda, select_grid
 from pathlib import Path
 import subprocess
 import sys
@@ -60,6 +61,58 @@ class ModelTests(unittest.TestCase):
         for speed,weight in [(0.,.5),(1.,1.1),(1.,float("nan"))]:
             with self.assertRaises(ValueError):
                 solve(make_mesh(4), speed, weight)
+
+    def test_ill_conditioned_cli_never_publishes_frequencies(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            for exponent in (48, 52):
+                x = [0.,.25,.5,.5+2.**-exponent,.75,1.]
+                (base/"nodes.json").write_text(json.dumps(x))
+                proc = subprocess.run([sys.executable, str(HERE/"lab.py"), "spectrum",
+                    "--nodes", str(base/"nodes.json"), "--weights","0", "--modes","1",
+                    "--out",str(base/"unsafe")], capture_output=True, text=True)
+                self.assertEqual(proc.returncode, 2)
+                self.assertIn("conditioning indicator",proc.stderr)
+                self.assertFalse((base/"unsafe").exists())
+
+    def test_smooth_family_and_independent_crossing(self):
+        for amp, sizes in ((.6, (48,96)), (.095*2*np.pi,(64,128))):
+            errors = []
+            for n in sizes:
+                x = grid(n,"smooth",amp)
+                s = solve(x,1.,.5)
+                np.testing.assert_allclose(x[::2],grid(n//2,"smooth",amp))
+                ref = np.sqrt(reference_lambda(x,.5,2))/(2*np.pi)
+                self.assertAlmostEqual(ref/s.fe[1],1.,delta=1e-10)
+                errors.append(s.error[1])
+            self.assertGreater(errors[-1],0)
+            self.assertAlmostEqual(np.log2(errors[0]/errors[1]),2.,delta=.05)
+
+    def test_periodic_branches_and_finite_center_mode(self):
+        for n in (2,12,96):
+            for eps in (0.,-.5,.5):
+                for a in (0.,.5,1.):
+                    s = solve(make_mesh(n,epsilon=eps),1.,a)
+                    ref = periodic_ratios(n,eps,a)
+                    assert_allclose(s.fe/s.exact,ref,rtol=1e-10)
+                    self.assertEqual(len(ref),n-1)
+
+    def test_exhaustive_grid_selection(self):
+        args = ("alternating",.5,.5,8)
+        trials, modes = select_grid(*args,96,1.)
+        self.assertEqual([r["elements"] for r in trials],list(range(10,29,2)))
+        self.assertEqual(trials[-1]["verdict"],"pass")
+        self.assertTrue(all(r["verdict"]=="fail" for r in trials[:-1]))
+        self.assertEqual(len(modes),8)
+        self.assertLess(max(abs(r["signed_error_pct"]) for r in modes),1.)
+        capped, modes = select_grid(*args,26,1.)
+        self.assertEqual(capped[-1]["verdict"],"fail")
+        self.assertFalse(modes)
+        tie,_ = select_grid(*args,96,trials[0]["max_abs_error_pct"])
+        self.assertEqual(tie[-1]["verdict"],"indeterminate")
+        self.assertEqual(select_grid("alternating",.5,.5,8,9,1.),([],[]))
+        with self.assertRaises(ValueError):
+            select_grid("alternating",np.nan,.5,8,9,1.)
 
     def test_cli_roundtrip_and_overwrite(self):
         with tempfile.TemporaryDirectory() as temp:
