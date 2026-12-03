@@ -32,6 +32,12 @@ def json_text(data):
     return json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
 
 
+def format_beat(beat):
+    """Keep compact legacy spelling wherever it preserves the full scored value."""
+    compact = format(beat, "g")
+    return compact if float(compact) == beat else repr(beat)
+
+
 def artifacts(score, perf):
     """Compare decoded channel/pitch/tick data to the continuous score."""
     if perf.track_count != len(score.voices) + 1:
@@ -64,7 +70,7 @@ def artifacts(score, perf):
             if e.note.beat in measured:
                 measured[e.note.beat][v.id] = p.start
             pitch_name = "C C# D D# E F F# G G# A A# B".split()[p.pitch % 12] + str(p.pitch // 12 - 1)
-            w.writerow([v.id, f"{e.note.beat:g}", f"{e.note.release:g}", pitch_name, p.pitch, p.velocity,
+            w.writerow([v.id, format_beat(e.note.beat), format_beat(e.note.release), pitch_name, p.pitch, p.velocity,
                         f"{e.bpm:.3f}", f"{e.on:.7f}", f"{on:.7f}", f"{off:.7f}", p.start, p.end,
                         labels.get(e.note.beat, "")])
     if len(perf.notes) != sum(len(v.events) for v in score.voices):
