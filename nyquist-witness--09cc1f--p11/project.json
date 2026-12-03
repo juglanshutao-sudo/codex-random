@@ -1,0 +1,18 @@
+{
+  "project_id": "20261202-09cc1fc359-P11",
+  "batch_id": "20261202-09cc1fc359",
+  "slot": "P11",
+  "name": "临界点环绕簿 · Nyquist Witness",
+  "category": "F",
+  "purpose": "量化近共振反馈环路中频率采样造成的环绕误判",
+  "user": "反馈控制学习者与课程设计者",
+  "mechanism": "有限右半平面顺时针轮廓上的辐角累积，固定求值预算的局部细分，闭环根数独立评分",
+  "form": "离线 Python 命令行与配对数值实验",
+  "keywords": ["Nyquist", "winding number", "feedback stability", "adaptive sampling"],
+  "directory": "nyquist-witness--09cc1f--p11",
+  "run": "python -B run.py examples/lesson.json --out replay",
+  "verify": "python -B verify.py",
+  "demo": "evidence/v1/outcomes.svg",
+  "version": "V1",
+  "status": "待独立评审"
+}

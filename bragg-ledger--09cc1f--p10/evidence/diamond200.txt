@@ -1,0 +1,26 @@
+F   hkl=[2, 0, 0]   S=8   threshold=1/1000000
+
+centering  xyz (cell units)      weight     phase     term (Re,Im)
+ 1         0,0,0                1          1         (1,0)
+ 2         0,1/2,1/2            1          1         (1,0)
+ 3         1/2,0,1/2            1          1         (1,0)
+ 4         1/2,1/2,0            1          1         (1,0)
+
+basis      xyz (cell units)      weight     phase     term (Re,Im)
+ 1         0,0,0                1          1         (1,0)
+ 2         1/4,1/4,1/4          1          -1        (-1,0)
+lattice_re              4
+lattice_im              0
+basis_re                0
+basis_im                0
+F_re                    0
+F_im                    0
+intensity               0
+relative                0
+category                basis-zero
+direct_re_over_S        0.0
+direct_im_over_S        6.123233995736765e-17
+direct_relative         3.7493994566546427e-33
+threshold               1/1000000
+exact_threshold_zero    1
+float_threshold_zero    1
