@@ -20,13 +20,13 @@
   "claim_event_id": "55ca865826-intake-P13",
   "claim_sequence": 1332,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "V2 revised after independent V1 review",
+  "status": "V3 implemented and author-verified",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "独立审查 V1 冻结版本",
-  "version": "2.0.0",
+  "blocker_or_next_action": "等待独立复验 V2/V3 冻结版本",
+  "version": "3.0.0",
   "run": "python3 duet.py --help",
   "demo": "python3 tools/replay.py /tmp/duet-session",
-  "review": "V1 product review received; V2 awaits independent retest",
-  "verification": "python3 tools/verify.py && python3 tools/verify_witness.py"
+  "review": "V1 product review received; independent V2/V3 retest pending",
+  "verification": "python3 tools/verify.py && python3 tools/verify_witness.py && python3 tools/verify_stream.py"
 }

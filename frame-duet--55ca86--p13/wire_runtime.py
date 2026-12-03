@@ -65,11 +65,10 @@ class Decoder:
             self.spans.append(dict(path=path, start=start, end=self.offset))
         return value
 
-    def feed(self, chunk):
+    def _iter_chunk(self, chunk):
         if self.closed:
             raise ValueError("decoder closed")
         data = memoryview(chunk).cast("B")
-        frames = []
         cursor = 0
         try:
             while cursor < len(data):
@@ -85,11 +84,19 @@ class Decoder:
                 try:
                     self.pending = self.reader.send(raw)
                 except StopIteration as done:
-                    frames.append(dict(start=self.start, end=self.offset,
-                                       value=done.value, spans=self.spans))
+                    frame = dict(start=self.start, end=self.offset,
+                                 value=done.value, spans=self.spans)
                     self._start()
-        except WireError as error:
+                    yield frame
+        except WireError:
             self.closed = True
+            raise
+
+    def feed(self, chunk):
+        frames = []
+        try:
+            frames.extend(self._iter_chunk(chunk))
+        except WireError as error:
             error.completed = frames
             raise
         return frames
@@ -101,6 +108,17 @@ class Decoder:
         if self.start != self.offset:
             n, path = self.pending
             raise self._error("truncated", path, self.offset, f"missing {n - len(self.part)} field byte(s)")
+
+
+def iter_stream(ir, source, chunk_size=4096):
+    """Read one available block at a time and yield each completed frame immediately."""
+    if type(chunk_size) is not int or not 1 <= chunk_size <= 1048576:
+        raise ValueError("chunk must be 1..1048576")
+    reader = getattr(source, "read1", source.read)
+    decoder = Decoder(ir)
+    while chunk := reader(chunk_size):
+        yield from decoder._iter_chunk(chunk)
+    decoder.finish()
 
 
 def _bad(path, reason):

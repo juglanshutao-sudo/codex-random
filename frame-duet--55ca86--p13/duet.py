@@ -1,12 +1,15 @@
 """Command-line entry point for Frame Duet."""
 import argparse
+from contextlib import nullcontext
+import os
+import tempfile
 import itertools
 import json
 from pathlib import Path
 import sys
 
-from schema import compile_schema, generate, load_json
-from wire_runtime import Decoder, WireError, encode_record
+from schema import compile_schema, generate, load_json, unique
+from wire_runtime import Decoder, WireError, encode_record, iter_stream
 
 
 def exactly_one(ir, raw):
@@ -45,6 +48,36 @@ def compare(old, new, alphabet, limit, budget):
     return dict(result, status="exhausted-within-bound")
 
 
+def byte_input(path):
+    return nullcontext(sys.stdin.buffer) if path == "-" else open(path, "rb")
+
+
+def encode_lines(ir, input_path, output_path):
+    """Commit the destination only once every JSON Lines record has validated."""
+    dest = Path(output_path)
+    temporary = None
+    count = size = 0
+    try:
+        with byte_input(input_path) as src, tempfile.NamedTemporaryFile(
+                dir=dest.parent, prefix=".frame-duet-", delete=False) as target:
+            temporary = target.name
+            for line_no, line in enumerate(src, 1):
+                try:
+                    record = json.loads(line.decode("utf-8"), object_pairs_hook=unique)
+                    raw = encode_record(ir, record)
+                except (ValueError, RecursionError) as error:
+                    raise ValueError(f"JSONL line {line_no}: {error}") from error
+                target.write(raw)
+                count += 1
+                size += len(raw)
+        os.replace(temporary, dest)
+        temporary = None
+    finally:
+        if temporary is not None:
+            Path(temporary).unlink(missing_ok=True)
+    return {"frames": count, "bytes": size}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="双向帧谱 · bounded binary format compiler")
     commands = parser.add_subparsers(dest="cmd", required=True)
@@ -55,11 +88,13 @@ def main(argv=None):
     inspect.add_argument("schema")
     inspect.add_argument("input")
     inspect.add_argument("--chunk", type=int, default=4096)
+    inspect.add_argument("--jsonl", action="store_true", help="flush one record per line as it completes; input - reads stdin")
     inspect.add_argument("--values", action="store_true", help="editable JSON array without trace")
     enc = commands.add_parser("encode", help="write a stream from a JSON array")
     enc.add_argument("schema")
     enc.add_argument("values")
     enc.add_argument("output")
+    enc.add_argument("--jsonl", action="store_true", help="read one object per UTF-8 line; input - reads stdin")
     cmp = commands.add_parser("compare", help="find shortest old-readable, new-unreadable single record")
     cmp.add_argument("old")
     cmp.add_argument("new")
@@ -76,15 +111,16 @@ def main(argv=None):
     else:
         ir, _ = compile_schema(load_json(args.schema))
         if args.cmd == "inspect":
-            if not 1 <= args.chunk <= 1048576:
-                raise ValueError("chunk must be 1..1048576")
-            decoder = Decoder(ir)
-            frames = []
-            with open(args.input, "rb") as f:
-                while chunk := f.read(args.chunk):
-                    frames.extend(decoder.feed(chunk))
-            decoder.finish()
-            result = [f["value"] for f in frames] if args.values else frames
+            with byte_input(args.input) as src:
+                frames = iter_stream(ir, src, args.chunk)
+                rows = (fr["value"] for fr in frames) if args.values else frames
+                if args.jsonl:
+                    for row in rows:
+                        print(json.dumps(row, ensure_ascii=False, separators=(",", ":")), flush=True)
+                    return 0
+                result = list(rows)
+        elif args.jsonl:
+            result = encode_lines(ir, args.values, args.output)
         else:
             values = load_json(args.values)
             if not isinstance(values, list):

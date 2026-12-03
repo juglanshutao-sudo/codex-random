@@ -66,7 +66,7 @@ feed 返回本次已完成的记录。空块可随时送入；一个块可完成
 
 字段名是 ASCII 标识符，同一层不可重名。字节数、计数和标签只引用同一作用域中已读取的整数。每个派生整数只允许一个长度所有者。分支内部可以使用自身先前定义的字段。编译器拒绝前向依赖、重复 JSON 键、未知参数、不可表示的标签、超出大小或展开工作预算的嵌套。静态上界采用分支最宽情形和数组最大长度。根帧至少消耗一字节，格式嵌套最多 16 层、每帧最多 1 MiB 和 65,536 次展开工作计数单位。范围不含校验和、位域、变长整数和文件内指针；实际 SoundFont 样本提供的是已取出的 phdr 层。
 
-schema.py 将声明正规化成带宽度、字节序、标签表、作用域以及界限的字段指令。生成文件嵌入这份指令和独立运行时。读取器在字段间保留生成器栈，对跨块的单个字段累积未满的字节。写入器先验证本地负载并量取派生值，再准备树的各字段字节，最后合并结果。CLI 为输出 JSON 表格会收集完整输入，长时间采集可用库接口逐块消费。
+schema.py 将声明正规化成带宽度、字节序、标签表、作用域以及界限的字段指令。生成文件嵌入这份指令和独立运行时。读取器在字段间保留生成器栈，对跨块的单个字段累积未满的字节。写入器先验证本地负载并量取派生值，再准备树的各字段字节，最后合并结果。CLI 普通 JSON 数组模式会收集完整输入。长时间采集可用 inspect --jsonl，也可用库的 iter_stream(IR, source) 依次取帧。
 
 ## 比较协议版本
 
@@ -75,7 +75,7 @@ python3 duet.py compare examples/score-v1.json examples/score-v2.json --alphabet
 python3 duet.py compare examples/score-v1.json examples/score-v2.json --alphabet 000102 --max-bytes 8 --budget 4
 ```
 
-比较使用“恰好一帧，且消费整个输入”的单向可读性。第一个命令按长度、再按字节序枚举，在尝试第 5 个候选时找到 00 00。旧版将其读为心跳和保留字节；新版在 $.body 的偏移 1 遇到停用的标签 0。第二个命令返回 incomplete、下一个待查候选和退出码 2。若在声明界内查完，状态为 exhausted-within-bound。见证或查完均退出 0，输入错误退出 1。只需比较解码成功与否的场景可直接用此命令；字段意义的变化须核对两版轨迹。验证器额外枚举全 256 字节字母表下的空串与全部单字节串，独立确认本例不存在更短见证。[见证和两条轨迹](demo/compatibility.json)
+比较使用“恰好一帧，且消费整个输入”的单向可读性。第一个命令按长度、再按字节序枚举，在尝试第 5 个候选时找到 00 00。旧版将其读为心跳和保留字节；新版在 $.body 的偏移 1 遇到停用的标签 0。第二个命令返回 incomplete、下一个待查候选和退出码 2。若在声明界内查完，状态为 exhausted-within-bound。见证或查完均退出 0，输入错误退出 1。只需比较解码成功与否的场景可直接用此命令；字段意义的变化须核对两版轨迹。验证器额外枚举全 256 字节字母表下的空串与全部单字节串，独立确认本例不存在更短见证。[见证和两侧的帧轨迹](demo/v3/compatibility.json)
 
 ## 真实样本与验收
 
@@ -106,3 +106,33 @@ python3 tools/verify_witness.py
 ```
 
 00 00 在旧版是一条 16 位采样，新版则是两条 8 位采样。三组修订前、修订后导出物保存在 [见证证据](evidence/v2)。
+
+
+## 实时采集、导出和重开
+
+inspect --jsonl 在完整字段到齐后立即输出一行紧凑 JSON 并刷新 stdout。input 写作 `-` 即从设备管道或标准输入读取。默认输出字段路径和完整区间；加 --values 可得到编码器的逐行输入。以附带的真实预置记录走完采集与重开：
+
+```sh
+python3 duet.py inspect examples/sf2-phdr.json - --jsonl --values --chunk 7 < data/presets.phdr > /tmp/duet-presets.jsonl
+python3 duet.py encode examples/sf2-phdr.json - /tmp/duet-rebuilt.phdr --jsonl < /tmp/duet-presets.jsonl
+cmp data/presets.phdr /tmp/duet-rebuilt.phdr
+python3 duet.py inspect examples/sf2-phdr.json /tmp/duet-rebuilt.phdr --jsonl --values --chunk 1 > /tmp/duet-reopened.jsonl
+cmp /tmp/duet-presets.jsonl /tmp/duet-reopened.jsonl
+```
+
+encode --jsonl 在目的文件所在目录建立临时文件，逐条验证，全部成功后替换目标。每行应为一个 UTF-8 JSON 对象，空行会报错；空输入代表零帧。行号从 1 开始。内存用量取决于单条 JSON 行、记录大小和读取块大小。编码需要临时磁盘空间保存完整输出。[实际八行对象](demo/v3/presets-values.jsonl) · [重建的 304 字节样本](demo/v3/rebuilt.phdr)
+
+流式输出中，坏帧之前已经完成的每条记录都保留在 stdout，错误详情写到 stderr，进程退出码为 1。即时追踪时应同时检查退出状态。以下例子先成功输出区间 [0,2) 的心跳，接着在 $.body.notes[0].delta 读到 EOF，错误偏移为 5。
+
+```sh
+printf '\000\347\002\001\000' | python3 duet.py inspect examples/score-v1.json - --jsonl > /tmp/duet-prefix.jsonl 2> /tmp/duet-error.json
+```
+
+Linux 下运行 `python3 tools/verify_stream.py` 可复验在管道尚未关闭时首帧已可读、同一输入块末尾故障保留全部有效行、真实记录重开、写入错误保留原文件，以及固定 4 KiB 输入块的内存测量。每个规模和格式启动独立 Python 进程，通过 /proc/self/status 的 VmHWM 记录进程驻留内存峰值，输出到普通文件后再次解析并核对条数和字节偏移。测试输入为重复的合法两字节心跳；数字会随 Python 与运行环境而异。
+
+| 本次输入规模 | JSON 数组峰值 | JSON Lines 峰值 |
+|---|---:|---:|
+| 512 帧 | 13,568 KiB | 11,300 KiB |
+| 32,768 帧 | 169,728 KiB | 11,304 KiB |
+
+两种模式使用各自常规输出格式，数组含缩进且整组序列化，JSON Lines 紧凑且逐条刷新。测量涵盖读取、解码和序列化。[实测原始数据和错误轨迹](evidence/v3/stream-results.json)
