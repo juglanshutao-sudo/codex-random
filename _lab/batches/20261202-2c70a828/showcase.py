@@ -35,7 +35,7 @@ def project_block(project, record):
         visual = f'<a href="{poster}"><img loading="lazy" src="{poster}" alt="{title}的运行画面或实验图"></a>'
     elif Path(meta['demo']).suffix in ('.wav','.ogg','.opus','.mp3'):
         visual = f'<audio controls preload="none" src="{demo}"></audio>'
-    return (f'<article id="{slot}"><div><small>{slot}</small><h3>{title}</h3>{visual}</div>'
+    return (f'<article id="{slot}"><div><small>{slot} · {escape(meta["status"])}</small><h3>{title}</h3>{visual}</div>'
             f'<div><p>{escape(record["finding"])}</p><div class="links">{action}'
             f'<a href="{base}README.md">项目说明</a><a href="{base}{quote(meta["review"])}">独立评审</a></div>'
             f'<details><summary>运行命令</summary><code>{escape(meta["run"])}</code></details></div></article>')
@@ -46,7 +46,7 @@ def build():
     projects = read(HERE/'proposals.json')['candidates']
     lines = ['<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
              '<title>作品与实验 · 20261202-2c70a828</title><style>'+STYLE+'</style><main>',
-             '<header><small>20261202-2c70a828</small><h1>作品与实验</h1><p>16 个独立项目。浏览器作品可以直接打开，实验和命令行工具附运行方法与原始结果。</p></header>',
+             '<header><small>20261202-2c70a828</small><h1>作品与实验</h1><p>从仓库或解压目录运行 <code>python -m http.server 8000 --bind 127.0.0.1</code>，通过本页进入浏览器作品。实验与命令行工具附原始结果。</p></header>',
              '<nav aria-label="按类型浏览">']
     lines.extend(f'<a href="#group-{c}">{n}</a>' for c,n in CATEGORIES.items() if any(p['category']==c for p in projects))
     lines.append('</nav>')
