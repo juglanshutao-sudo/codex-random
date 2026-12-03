@@ -9,10 +9,14 @@
   "title": "滚动的笔 · Rolling Quill",
   "core_mechanism": "跟随凸多边形滚动时不断切换的支点，绘出连贯且可编辑的精确笔迹。",
   "version": "V3",
-  "status": "套印版独立复验中",
+  "status": "V3 已通过独立复验",
   "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
   "verified_source_commit": "624af27bb32bc08cfeb719116c96f3b8cb11091d",
   "demo": "index.html",
   "run": "python -m http.server 3000",
-  "preview": "evidence/v3/v3-separation-1440.png"
+  "preview": "evidence/v3/v3-separation-1440.png",
+  "review": "REVIEW.md",
+  "research_or_design": "docs/design.md",
+  "iteration_log": "docs/rounds.md",
+  "verification_summary": "以凸多边形的逐顶点滚动生成可分笔的圆弧长卷，净稿与导出 SVG 共用画幅和笔宽。同色笔可合版，套印 ZIP 含可对位的单色 SVG、叠印总样和清单。"
 }

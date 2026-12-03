@@ -1,0 +1,21 @@
+chain closure p, correct inverse direction, rank witness verified, corrupted model failed R2/R3, bool endpoint rejected
+trap 0 unknown {'nodes': 0, 'budget': 0}
+trap 1 unknown {'nodes': 1, 'budget': 1}
+trap 19 unknown {'nodes': 19, 'budget': 19}
+trap 20 unknown {'nodes': 20, 'budget': 20}
+trap 21 unsat {'nodes': 21, 'budget': 21}
+48 independent random disjunctive networks, finite endpoint oracle distinct signatures 409 sat 42 unsat 6
+0/1/32/33 intervals boundaries, meet-compose-meet, negative budget and write protection OK
+trap search proof budget 14→unknown, 15→unsat and check-proof verified {'valid': True, 'nodes': 15, 'contradictions': 8}
+tamper truncated {'valid': False, 'error': 'certificate ends with uncovered cases'}
+tamper wrong-source {'valid': False, 'error': 'node 4: unsupported inequality 4 -> 6'}
+tamper wrong-digest {'valid': False, 'error': 'certificate is for a different network'}
+independent proof {'valid': True, 'nodes': 1, 'contradictions': 1}
+independent core with complete necessity: {'valid': True, 'minimality': 'irreducible', 'claim_ids': ['one', 'two', 'three'], 'contradictions': 1, 'verified_necessity': 3, 'unresolved': []} {'source_rows': 4, 'cited_rows': 3, 'core_rows': 3, 'initial_nodes': 0, 'nodes': 3, 'budget': 100, 'trials': [{'without': 'one', 'status': 'sat', 'nodes': 1}, {'without': 'two', 'status': 'sat', 'nodes': 1}, {'without': 'three', 'status': 'sat', 'nodes': 1}]}
+unresolved core without claiming minimality {'valid': True, 'minimality': 'unresolved', 'claim_ids': ['one', 'two', 'three'], 'contradictions': 1, 'verified_necessity': 0, 'unresolved': ['one', 'two', 'three']}
+independent comparison verified three removal witnesses
+tamper modified-row {'valid': False, 'error': 'core is not an unchanged, ordered subset of the original claims'}
+tamper altered-model {'valid': False, 'error': 'invalid necessity witness after removing one'}
+tamper false-minimal {'valid': False, 'error': 'minimality label does not match witnessed claims'}
+even uncited source-row edits invalidate binding {'valid': False, 'error': 'core is not bound to the supplied source network'}
+independently recomputed source SHA256 c8bd3ca8512f78893152dcbc1e0191445eea1420c0c4a9e4a215e64d4b14bcb0

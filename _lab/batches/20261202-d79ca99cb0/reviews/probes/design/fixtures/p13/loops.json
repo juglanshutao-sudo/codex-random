@@ -1,0 +1,35 @@
+{
+  "format": "fork-normal/1",
+  "rules_sha256": "e493a2e4907ebea6b0b0fdfd3fed8b16df1cd1692bfd824188f37a867e09f66c",
+  "bounds": {
+    "depth": 5,
+    "states": 256
+  },
+  "forks": [
+    {
+      "overlap": {
+        "outer": "left",
+        "inner": "right",
+        "position": [],
+        "mgu": {},
+        "peak": "exit",
+        "left": "a",
+        "right": "b"
+      },
+      "result": {
+        "status": "unknown",
+        "observations": [
+          {
+            "visited": 1,
+            "limits": []
+          },
+          {
+            "visited": 1,
+            "limits": []
+          }
+        ]
+      }
+    }
+  ],
+  "verdict": "unknown"
+}

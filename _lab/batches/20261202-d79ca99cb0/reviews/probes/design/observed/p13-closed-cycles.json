@@ -1,0 +1,77 @@
+{
+  "format": "fork-normal/2",
+  "rules_sha256": "e70a2c12c8336f442b1f0a4029814080531b1f6b97bd3ff9c4808cc3ebd190d5",
+  "bounds": {
+    "depth": 3,
+    "states": 4
+  },
+  "forks": [
+    {
+      "overlap": {
+        "outer": "first",
+        "inner": "second",
+        "position": [],
+        "mgu": {},
+        "peak": "origin",
+        "left": "lens(leftA)",
+        "right": "lens(rightA)"
+      },
+      "result": {
+        "status": "disjoint-closed-sets",
+        "sets": [
+          [
+            {
+              "term": "lens(leftA)"
+            },
+            {
+              "term": "lens(leftB)",
+              "parent": 0,
+              "rule": "la",
+              "position": [
+                1
+              ]
+            },
+            {
+              "term": "lens(leftC)",
+              "parent": 1,
+              "rule": "lb",
+              "position": [
+                1
+              ]
+            }
+          ],
+          [
+            {
+              "term": "lens(rightA)"
+            },
+            {
+              "term": "lens(rightB)",
+              "parent": 0,
+              "rule": "ra",
+              "position": [
+                1
+              ]
+            },
+            {
+              "term": "lens(rightC)",
+              "parent": 1,
+              "rule": "rb",
+              "position": [
+                1
+              ]
+            },
+            {
+              "term": "lens(rightD)",
+              "parent": 2,
+              "rule": "rc",
+              "position": [
+                1
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "verdict": "nonconfluent"
+}
