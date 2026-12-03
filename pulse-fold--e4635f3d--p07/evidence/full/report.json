@@ -38,87 +38,88 @@
     0.05,
     0.4
   ],
-  "calibration_stride": 97,
+  "calibration_spectra": 396680,
+  "calibration_method": "pooled moments over all input spectra",
   "rms_cut_factor": 8,
-  "rms_cut_threshold": 77.25346784806754,
+  "rms_cut_threshold": 77.12243912034364,
   "manual_bad": [],
   "good_channels": 218,
   "phase_zero": "first recorded spectrum at highest channel frequency",
-  "units": "individual channel RMS above sampled channel mean",
+  "units": "individual channel RMS above full-record channel mean",
   "trials": [
     {
       "dm": 0.0,
       "peak_bin": 91,
-      "off_rms": 0.0023541492459314456,
-      "peak_over_off_rms": 30.317135747515565,
+      "off_rms": 0.002021262682944949,
+      "peak_over_off_rms": 34.815810872788866,
       "valid": 86446650,
       "halves": [
         {
           "peak_bin": 90,
-          "off_rms": 0.004461827550258977,
-          "peak_over_off_rms": 16.50518873338333
+          "off_rms": 0.0035874234750426785,
+          "peak_over_off_rms": 20.090333628232653
         },
         {
           "peak_bin": 91,
-          "off_rms": 0.0025329622715249633,
-          "peak_over_off_rms": 28.27500490573556
+          "off_rms": 0.0024751174109891006,
+          "peak_over_off_rms": 28.500467336394507
         }
       ]
     },
     {
       "dm": 20.0,
       "peak_bin": 80,
-      "off_rms": 0.001666373939630313,
-      "peak_over_off_rms": 119.95906903273215,
+      "off_rms": 0.0015804620058896038,
+      "peak_over_off_rms": 124.41891956147704,
       "valid": 86446650,
       "halves": [
         {
           "peak_bin": 80,
-          "off_rms": 0.002286766655552063,
-          "peak_over_off_rms": 91.72268719986877
+          "off_rms": 0.0020818362198610505,
+          "peak_over_off_rms": 98.94888628205963
         },
         {
           "peak_bin": 80,
-          "off_rms": 0.002925642852834734,
-          "peak_over_off_rms": 64.95871262709312
+          "off_rms": 0.0026979581327279977,
+          "peak_over_off_rms": 69.4170764224483
         }
       ]
     },
     {
       "dm": 26.8644275665,
       "peak_bin": 77,
-      "off_rms": 0.0018095095472930877,
-      "peak_over_off_rms": 178.84137196359518,
+      "off_rms": 0.0016768668882420497,
+      "peak_over_off_rms": 189.8864673482407,
       "valid": 86446650,
       "halves": [
         {
           "peak_bin": 77,
-          "off_rms": 0.0017142711234043107,
-          "peak_over_off_rms": 199.27921099328898
+          "off_rms": 0.0016495029352789842,
+          "peak_over_off_rms": 203.47312330428002
         },
         {
           "peak_bin": 77,
-          "off_rms": 0.0028253892236273425,
-          "peak_over_off_rms": 108.18320642135731
+          "off_rms": 0.0025850450000835944,
+          "peak_over_off_rms": 116.53417595394879
         }
       ]
     },
     {
       "dm": 34.0,
       "peak_bin": 73,
-      "off_rms": 0.0018953428406801745,
-      "peak_over_off_rms": 96.67960973127937,
+      "off_rms": 0.0017538084875618049,
+      "peak_over_off_rms": 103.1802281236559,
       "valid": 86446650,
       "halves": [
         {
           "peak_bin": 73,
-          "off_rms": 0.0027796071706168188,
-          "peak_over_off_rms": 70.56690360922336
+          "off_rms": 0.0024172252279642038,
+          "peak_over_off_rms": 80.09866941939777
         },
         {
           "peak_bin": 73,
-          "off_rms": 0.0030845006206956863,
-          "peak_over_off_rms": 55.2226521496335
+          "off_rms": 0.0028572547319179707,
+          "peak_over_off_rms": 58.90295643282489
         }
       ]
     }

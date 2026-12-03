@@ -2,7 +2,7 @@
 
 供纸品测试员复核恒速拉伸记录的离线工具。逐条查看载荷、预载起点、峰前面积与峰后卸载，并根据试验员观察裁决夹口破坏或打滑。导出同一测试条件下 MD、CD 的逐组结果和重测清单。可从报告包恢复原始曲线及历次裁决。
 
-**查看成品**　[回收纸板两方向报告](evidence/demo/published/report.html) · [含夹口断裂的台架报告](evidence/demo/bench/report.html) · [重测清单](evidence/demo/bench/retests.csv)
+**查看成品**　[复位与零载荷异常报告](evidence/demo/mixed/report.html) · [回收纸板两方向报告](evidence/demo/published/report.html) · [含夹口断裂的台架报告](evidence/demo/bench/report.html) · [重测清单](evidence/demo/bench/retests.csv)
 
 ## 开始复核
 
@@ -20,12 +20,30 @@ python strip.py inspect 纸条报告/session.json MD-01 --samples
 
 打开生成的 report.html 可看分组表和逐条曲线。samples 的编号从 1 起算。--start 确认初始位移，--end-search 确认搜索最大力的末点（0 恢复全长）。记录在所选窗口之后的装置复位、二次加载可用该选项排除，原轨迹仍在档案中。--fracture 要求有现场记录，可用 0 清除。status 可取 pending、accept、reject；reject 须填重测原因。修订过的状态、原因及样点边界留在 session.json 的 history。源文件有误时程序提示行或试条编号，修正 CSV 再执行导入；输出文件名若已存在会提示改名。
 
+## 失效试条与二次加载
+
+导入会逐条保留全零力、没有完整加载段以及回程后再加载的数列，并列出暂不可计算的数量。输入表结构、单位、非法数字及未知编号仍会定位报错。先用 inspect 的 --samples 看采集顺序，再以现场记录选择窗口或记录重测。尚无有效加载段时抗张强度、吸能和峰值处伸长留空，分组均值按各自有值的记录计数。手工标记的断裂样点独立存档；只有观察记录能够确认断裂。
+
+[混合案例](examples/mixed) 为人工故障演练，三份原始记录中的 MD-01 在第 7 点断裂，第 8 点夹头回到 0 mm，第 9 点又上载至 40 N。原始最大读数发生在另一加载过程。MD-02 的五个力读数全部为零，CD-01 含 1 N 预载。可直接从初次导出包继续裁决。
+
+```sh
+python strip.py import examples/mixed --batch 故障复核 --out 故障.json
+python strip.py export 故障.json 待审包
+python strip.py inspect 待审包/session.json MD-01 --samples
+python strip.py review 待审包/session.json MD-01 accept --end-search 7 --fracture 7 --note "试验员记录位置与夹头复位一致" --out 已选窗.json
+python strip.py review 已选窗.json MD-02 reject --reason "载荷通道无响应" --note "保留全零原始记录并检查传感器" --out 已排除.json
+python strip.py review 已排除.json CD-01 accept --start 2 --note "从实测预载位置起算" --out 已复核.json
+python strip.py export 已复核.json 故障复核包
+```
+
+选窗后 MD-01 的首次峰为 #4（3 mm、30 N），人工断裂为 #7（3.7 mm、0 N），#9（3.8 mm、40 N）仍能在报告关键样点表和复开档案读出。MD-02 进入带原因的重测清单，五个点都保留；MD 抗张强度的剔除前有效 n 和纳入 n 均为 1。报告顶部给出总记录数、可计算数与裁决状态。因现场夹口破坏而拒收的曲线仍可能可计算，见独立的 bench 演练。[异常批次桌面](evidence/mixed-desktop.png) · [窄屏关键样点](evidence/mixed-narrow.png) · [零载荷重测](evidence/zero-narrow.png) · [批次总览](evidence/mixed-summary.png)
+
 ## 自带数据与格式
 
 复制 [bench](examples/bench) 的两个 UTF-8 CSV 作为模板，执行 import 时给出目录。支持带 BOM 的文件和标准引号转义。可选 source.txt 写明批次来历与授权，内容随档案进入导出报告。
 
 - specimens.csv 每根一行，id 唯一；direction 为 MD 或 CD。method 填方法或条件协议标识，同组应出自同一材料与批次。x_unit/y_unit 支持 mm、um、m 配 N、mN、kN，width_mm 与 span_mm 必填。% 配 MPa 为图线模式，thickness_mm 必填。grammage_g_m2 用于两个指数；其余环境条件可按已知信息填写。空白输出显示为“—”。
-- curves.csv 每行 id、extension、load，每根试条保留采集顺序，可交错不同编号。单位取自该试条清单。峰前允许相同位移，回退报错；峰后允许回程。打印曲线横轴保留输入单位，标准化汇总使用表头所列单位。
+- curves.csv 每行 id、extension、load，每根试条保留采集顺序，可交错不同编号。单位取自该试条清单。峰前允许相同位移。峰前回退会将该记录置为待选窗，保留各样点；峰后允许回程。打印曲线横轴保留输入单位，标准化汇总使用表头所列单位。
 - 输出 specimens.csv 含裁决和每根曲线的测量值；groups.csv 按方向、方法、曲线类型、夹距、宽厚、定量、速度、温湿度分组。all 包含待审及剔除试条，accepted 只含已纳入数据。每项均值依据独立有效 n，样本 SD 需 n ≥ 2。retests.csv 保留试条编号、方向及观察依据。功或断裂应变缺测不会进入相应统计。session.json 还含输入文件摘要。
 
 ## 物理口径与实测
@@ -49,7 +67,7 @@ python tools/read_figure.py
 python tools/check_report.py --screenshots 新建截图目录
 ```
 
-回放通过真实 CLI 重建两个报告包，再复开导出比较全部五个文件。verify.py 另检验 250 条非等距曲线、峰后尾部、更正错误输入、剔除、只读恢复及结果摘要。图像重提取需要 Pillow 13.0.0；从原 PDF 抽图时验证了 PyMuPDF 1.26.6。可选浏览器检查使用 Playwright 1.62.0 和 Chromium 156，--chromium 可指定可执行文件。桌面 1280×900、窄屏 390×844 通过 SVG 展示、横向溢出和键盘展开实测。[验证日志](evidence/verification.txt) · [桌面截图](evidence/desktop.png) · [窄屏截图](evidence/narrow.png)
+回放通过真实 CLI 重建三个报告包，再复开导出比较全部五个文件。verify.py 另检验 250 条非等距曲线、峰后尾部、更正错误输入、剔除、只读恢复及结果摘要。图像重提取需要 Pillow 13.0.0；从原 PDF 抽图时验证了 PyMuPDF 1.26.6。可选浏览器检查使用 Playwright 1.62.0 和 Chromium 156，--chromium 可指定可执行文件。桌面 1280×900、窄屏 390×844 通过 SVG 展示、横向溢出和键盘展开实测。[验证日志](evidence/verification.txt) · [桌面截图](evidence/desktop.png) · [窄屏截图](evidence/narrow.png)
 
 ## 参照、适用范围与参与
 
@@ -59,4 +77,4 @@ python tools/check_report.py --screenshots 新建截图目录
 
 ISO 1924-2:2008 公开范围涉及恒速 20 mm/min 的纸和纸板。发表图研究使用 1 mm/min 及应变计；该例属于研究曲线复核。未进行真实产线部署、批次工时测量或标准认证。[ISO 1924-2](https://www.iso.org/standard/41397.html)
 
-批次 20261202-e4635f3d，序号 1870，P06，类别 C。负责人 /root/p06 负责研发、图线核对、端到端测试。/root 负责立项及批次集成，/root/p05 参与独立选题复核。项目运行不依赖仓库索引或服务。
+批次 20261202-e4635f3d，序号 1870，P06，类别 C。负责人 /root/p06 负责研发、图线核对、端到端测试。/root 负责立项及批次集成，/root/p05 参与独立选题复核。/root/secondbench 进行了首轮独立实用复核；独立截图意见见批次 P06-visual。项目运行不依赖仓库索引或服务。

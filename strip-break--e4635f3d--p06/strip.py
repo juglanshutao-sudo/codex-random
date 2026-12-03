@@ -46,15 +46,24 @@ def inspect(doc,ident,samples):
         print(f"{m['id']} / {m['direction']} / {STATUS[r['status']]}　{num(r['peak_load'])} {r['load_unit']}　"
               f"{num(r['peak_strain_pct'])}%　{num(r['strength_kN_m'])} kN/m　{num(r['tea_J_m2'])} J/m²　{num(r['break_strain_pct'])}%")
         if ident:
-            print(f"{m['method']}　起算 {r['start_sample']}，搜索终点 {r['search_end']}，首次峰 {r['peak_sample']}，峰后 {r['tail_samples']} 点，"
+            print(f"{m['method']}　起算 {r['start_sample']}，搜索终点 {r['search_end']}，首次峰 {r['peak_sample'] or '未定'}，峰后 {num(r['tail_samples'])} 点，"
                   f"断裂点 {r['break_sample'] or '未记录'}；原载荷基线 {num(r['start_load'])} {r['load_unit']}，峰前功 {num(r['work_J'])} J")
             print(f"现场观察　{m['observation'] or '—'}\n复核记录　{r['review_note'] or '—'}　{r['reason']}")
-            if not r['tail_samples']:
-                print("曲线提示　峰值位于末点，请核对采集是否已覆盖完整加载。")
+            if r['diagnostic']:
+                print(f"曲线诊断　{r['diagnostic']}")
+            print("通道　"+("原始力–伸长" if m['x_mode']=='force-extension' else "发表应力–应变；原始峰力未提供"))
+
         if samples:
             print(f"样点　伸长 [{m['x_unit']}]　载荷 [{m['y_unit']}]　区间")
             for i,(x,y) in enumerate(m['points'],1):
-                stage = "预载前" if i<r['start_sample'] else "峰后" if i>r['peak_sample'] else "积分"
+                if r['peak_sample'] is None:
+                    stage = "原始记录"
+                elif i>r['search_end']:
+                    stage = "窗口外"
+                elif i<r['start_sample']:
+                    stage = "预载前"
+                else:
+                    stage = "峰后" if i>r['peak_sample'] else "积分"
                 labels=[stage]
                 for key,label in (('start_sample','起算'),('peak_sample','峰值'),('break_sample','断裂')):
                     if i==r[key]:
@@ -67,7 +76,8 @@ def main(argv=None):
         if args.cmd=='import':
             doc=read_input(args.folder,args.batch)
             write_session(doc,args.out)
-            print(f"已导入 {len(doc['members'])} 条　{args.out}　全部待复核")
+            unavailable=sum(result(m)['calculation']=='unavailable' for m in doc['members'].values())
+            print(f"已导入 {len(doc['members'])} 条　{args.out}　全部待复核；其中 {unavailable} 条暂无可计算加载段")
         else:
             doc=read_session(args.session)
             if args.cmd=='inspect':

@@ -70,12 +70,25 @@ def read_filterbank(path):
 
 
 def channel_calibration(x, manual, rms_cut):
-    # One deterministic, phase-independent systematic sample of up to 4096 spectra.
-    stride = max(1, (len(x) + 4095)//4096)
-    cal = np.asarray(x[::stride], dtype=float)
-    means, rms = cal.mean(0), cal.std(0)
     if any(c < 0 or c >= x.shape[1] for c in manual):
         raise ValueError("Bad channel index outside input axis (zero-based)")
+    # Merge per-block means and squared deviations. Every phase and spectrum
+    # contributes; the floating working block is at most 4 MiB for ordinary axes.
+    block_rows = max(1, min(4096, (4 << 20) // (8 * x.shape[1])))
+    means = np.zeros(x.shape[1])
+    m2 = np.zeros_like(means)
+    seen = 0
+    for start in range(0, len(x), block_rows):
+        block = np.array(x[start:start+block_rows], dtype=float, copy=True)
+        count = len(block)
+        block_mean = block.mean(0)
+        block -= block_mean
+        delta = block_mean - means
+        total = seen + count
+        m2 += np.einsum("ij,ij->j", block, block) + delta**2 * (seen * count / total)
+        means += delta * (count / total)
+        seen = total
+    rms = np.sqrt(m2 / seen)
     keep = np.ones(x.shape[1], dtype=bool)
     keep[list(manual)] = False
     eligible = keep & (rms > 0)
@@ -85,7 +98,7 @@ def channel_calibration(x, manual, rms_cut):
     good = eligible if limit is None else eligible & (rms <= limit)
     if not good.any():
         raise ValueError("No channels survive the RMS cut")
-    return means, rms, good, stride, limit
+    return means, rms, good, seen, limit
 
 
 def ratio(sums, counts):
@@ -110,8 +123,10 @@ def fold(x, freq, dt, period, dms, bins, bands, subs, chunk, means, rms, good):
     for i, cc in enumerate(np.array_split(np.argsort(freq), bands)):
         group[cc] = i
     shape = (len(dms),)
-    fs, ts, hs = (np.zeros(shape+(k,bins)) for k in (bands,subs,2))
-    fw, tw, hw = (np.zeros(a.shape, dtype=np.int64) for a in (fs,ts,hs))
+    band_half_sum = np.zeros(shape+(2,bands,bins))
+    band_half_count = np.zeros(band_half_sum.shape,dtype=np.int64)
+    ts = np.zeros(shape+(subs,bins))
+    tw = np.zeros(ts.shape,dtype=np.int64)
     halo = int(shifts.max())
     for start in range(0, n, chunk):
         stop = min(n, start+chunk)
@@ -138,12 +153,16 @@ def fold(x, freq, dt, period, dms, bins, bands, subs, chunk, means, rms, good):
                 values[g,:length] += (stream - means[c])/rms[c]
                 counts[g,:length] += 1
             for g in range(bands):
-                fs[trial,g] += np.bincount(phase,values[g],minlength=bins)
-                fw[trial,g] += np.bincount(phase,counts[g],minlength=bins).astype(np.int64)
-            for pos, summed, weighted in ((ti,ts[trial],tw[trial]),(halves,hs[trial],hw[trial])):
-                summed += np.bincount(pos, values.sum(0), minlength=summed.size).reshape(summed.shape)
-                weighted += np.bincount(pos, counts.sum(0), minlength=weighted.size).astype(np.int64).reshape(weighted.shape)
-    return dict(band_sum=fs,band_count=fw,time_sum=ts,time_count=tw,half_sum=hs,half_count=hw,
+                cell=(trial,slice(None),g)
+                band_half_sum[cell] += np.bincount(halves,values[g],minlength=2*bins).reshape(2,bins)
+                weight=np.bincount(halves,counts[g],minlength=2*bins).reshape(2,bins)
+                band_half_count[cell] += weight.astype(np.int64)
+            ts[trial] += np.bincount(ti,values.sum(0),minlength=subs*bins).reshape(subs,bins)
+            weights=np.bincount(ti,counts.sum(0),minlength=subs*bins).reshape(subs,bins)
+            tw[trial] += weights.astype(np.int64)
+    return dict(band_sum=band_half_sum.sum(1),band_count=band_half_count.sum(1),time_sum=ts,time_count=tw,
+                half_sum=band_half_sum.sum(2),half_count=band_half_count.sum(2),
+                band_half_sum=band_half_sum,band_half_count=band_half_count,
                 group=group,shifts=shifts,end=end,raw_delay_samples=delays)
 
 
@@ -165,7 +184,10 @@ def metric(y, mask):
         return dict(peak_bin=None,off_rms=None,peak_over_off_rms=None)
     peak=int(np.argmax(np.where(on,y,-np.inf)))
     rms=float(off.std(ddof=1))
-    return dict(peak_bin=peak,off_rms=rms,peak_over_off_rms=float((y[peak]-off.mean())/rms) if rms else None)
+    # An exact noiseless baseline may acquire a few ulps during bin summation.
+    numerical_floor=64*np.finfo(float).eps*np.max(np.abs(y[np.isfinite(y)]))
+    score=float((y[peak]-off.mean())/rms) if rms > numerical_floor else None
+    return dict(peak_bin=peak,off_rms=rms,peak_over_off_rms=score)
 
 
 def parts(s, cast=float):
@@ -214,6 +236,7 @@ def main(argv=None):
 def run(a):
     import tempfile
     from render import plot_report
+    from band_agreement import export_band_agreement
     h,freq,x=read_filterbank(a.file)
     dms=parts(a.dms)
     if not dms or len(dms)!=len(set(dms)):
@@ -230,7 +253,7 @@ def run(a):
     if a.out.exists() and (not a.out.is_dir() or any(a.out.iterdir())):
         raise ValueError("Output exists and is nonempty; choose a fresh --out")
     manual=bad_channels(a.bad)
-    mean,rms,good,stride,limit=channel_calibration(x,manual,a.rms_cut)
+    mean,rms,good,seen,limit=channel_calibration(x,manual,a.rms_cut)
     f=fold(x,freq,h["tsamp"],a.period,dms,a.bins,a.bands,a.subs,a.chunk,mean,rms,good)
     profile=ratio(f["band_sum"].sum(1),f["band_count"].sum(1))
     stats=[]
@@ -240,10 +263,10 @@ def run(a):
                           halves=[metric(y,mask) for y in by_half]))
     report=dict(file=a.file.name,source=h.get("source_name","unknown"),header=h,spectra=len(x),
                 duration_s=len(x)*h["tsamp"],period_s=a.period,dms=dms,focus=focus,bins=a.bins,bands=a.bands,
-                subintegrations=a.subs,off_window=off,calibration_stride=stride,rms_cut_factor=a.rms_cut,
+                subintegrations=a.subs,off_window=off,calibration_spectra=seen,calibration_method="pooled moments over all input spectra",rms_cut_factor=a.rms_cut,
                 rms_cut_threshold=limit,manual_bad=sorted(manual),good_channels=int(good.sum()),
                 phase_zero="first recorded spectrum at highest channel frequency",
-                units="individual channel RMS above sampled channel mean", trials=stats)
+                units="individual channel RMS above full-record channel mean", trials=stats)
     a.out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".pulsefold-",dir=a.out.parent) as stage:
         stage=Path(stage)
@@ -264,6 +287,7 @@ def run(a):
                 w.writerow([c,freq[c],f["group"][c],mean[c],rms[c],reason,int(f["end"][c]) if good[c] else 0]+
                            [int(k) if good[c] else "" for k in f["shifts"][:,c]])
         plot_report(stage/"diagnostic.png",report,f,freq)
+        export_band_agreement(stage,report,f,freq,good)
         # Every source-dependent or plotting operation has succeeded.
         stage.replace(a.out)
     print(f"{report['source']} | {len(x)} spectra | {good.sum()}/{len(freq)} channels")

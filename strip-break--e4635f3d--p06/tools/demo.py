@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 def run(*args):
-    subprocess.run([sys.executable,str(ROOT/'strip.py'),*map(str,args)],check=True,cwd=ROOT)
+    subprocess.run([sys.executable,'-B',str(ROOT/'strip.py'),*map(str,args)],check=True,cwd=ROOT)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -16,7 +16,7 @@ def main():
     target.mkdir(exist_ok=False,parents=True)
     with tempfile.TemporaryDirectory() as tmp:
         w=Path(tmp)
-        for case,title in [('bench','解析台架 · 异常试条复核'),('published','回收纸板 · 发表曲线复核')]:
+        for case,title in [('bench','解析台架 · 异常试条复核'),('published','回收纸板 · 发表曲线复核'),('mixed','异常批次 · 复位上载与零载通道')]:
             session=w/(case+'.json')
             run('import',ROOT/'examples'/case,'--batch',title,'--out',session)
             entries=[
@@ -26,6 +26,13 @@ def main():
             ] if case=='bench' else [
                 (ident,'accept','--note','以发表图线为对象检查面积；断裂时刻、夹距未知。')
                 for ident in ('Fig4-MD','Fig4-CD')]
+            if case=='mixed':
+                run('inspect',session,'MD-01','--samples')
+                run('inspect',session,'MD-02','--samples')
+                entries=[
+                    ('MD-01','accept','--end-search','7','--fracture','7','--note','依据模拟断裂观察选用首次加载，保留样点 8、9 的复位和再加载。'),
+                    ('MD-02','reject','--reason','载荷通道无响应','--note','现场记录显示夹头运行，检查载荷通道后重测。'),
+                    ('CD-01','accept','--start','2','--note','依据模拟预载记录从 1 N 起算。')]
             for i,args in enumerate(entries):
                 next_session=w/f'{case}-{i}.json'
                 run('review',session,*args,'--out',next_session)

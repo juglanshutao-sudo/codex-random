@@ -127,7 +127,7 @@ def reversed_real(raw,result):
              run["bands"],run["subintegrations"],7321,mean,rms,good)
     with np.load(result/"folds.npz") as full:
         errors={}
-        for k in ("band_sum","half_sum","time_sum","band_count","half_count","time_count"):
+        for k in ("band_sum","half_sum","time_sum","band_count","half_count","time_count","band_half_sum","band_half_count"):
             errors[k]=float(np.max(abs(full[k]-rev[k])))
             if k.endswith("count"): np.testing.assert_array_equal(rev[k],full[k])
             else: np.testing.assert_allclose(rev[k],full[k],atol=1e-8,rtol=1e-11)

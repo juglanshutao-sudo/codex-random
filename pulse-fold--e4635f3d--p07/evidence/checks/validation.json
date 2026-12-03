@@ -21,7 +21,7 @@
       3113
     ],
     "reverse_chunk": 43,
-    "oracle_max_abs_sum_error": 2.2737367544323206e-13,
+    "oracle_max_abs_sum_error": 1.9895196601282805e-13,
     "valid_counts": [
       27775,
       27775,
@@ -44,8 +44,8 @@
       41200,
       41223
     ],
-    "minimum": 1.0361112825311618,
-    "maximum": 4.332920514534436
+    "minimum": 1.032617062094286,
+    "maximum": 4.34411685823523
   },
   "reversed_real": {
     "spectra": 396680,
@@ -56,10 +56,12 @@
     "max_abs_errors": {
       "band_sum": 2.9103830456733704e-11,
       "half_sum": 2.9103830456733704e-11,
-      "time_sum": 7.275957614183426e-12,
+      "time_sum": 1.0913936421275139e-11,
       "band_count": 0.0,
       "half_count": 0.0,
-      "time_count": 0.0
+      "time_count": 0.0,
+      "band_half_sum": 2.1827872842550278e-11,
+      "band_half_count": 0.0
     }
   }
 }

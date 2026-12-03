@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parent
 def close(a,b):
     assert math.isclose(a,b,rel_tol=1e-10,abs_tol=1e-11),(a,b)
 def cli(code,*args):
-    r=subprocess.run([sys.executable,str(ROOT/'strip.py'),*map(str,args)],capture_output=True,text=True)
+    r=subprocess.run([sys.executable,'-B',str(ROOT/'strip.py'),*map(str,args)],capture_output=True,text=True)
     assert r.returncode==code,(r.stdout,r.stderr,args)
     return r.stdout+r.stderr
 
@@ -80,7 +80,7 @@ def test_cli():
         session=w/'session.json'
         assert '未登记' in cli(2,'import',inp,'--batch','fixture','--out',session)
         assert not session.exists()
-        for bad in [b'MD-01,4,NaN\n',b'MD-01,-4,100\n']:
+        for bad in [b'MD-01,4,NaN\n',b'MD-01,missing,100\n']:
             (inp/'curves.csv').write_bytes(original+bad)
             cli(2,'import',inp,'--batch','fixture','--out',session)
             assert not session.exists()
@@ -105,5 +105,43 @@ def test_cli():
         (w/'bad.json').write_text(json.dumps(env))
         assert '校验失败' in cli(2,'inspect',w/'bad.json')
     print('PASS CLI 非法输入→更正重导，裁决回退，文件保护，篡改检出，五件导出复开逐字节一致')
+def test_abnormal():
+    with tempfile.TemporaryDirectory() as t:
+        w=Path(t)
+        inp=ROOT/'examples/mixed'
+        s=w/'batch.json'
+        cli(0,'import',inp,'--batch','mixed challenge','--out',s)
+        original=read_session(s)
+        assert '样点 8 位移回退' in cli(0,'inspect',s,'MD-01','--samples')
+        assert '全零' in cli(0,'inspect',s,'MD-02','--samples')
+        cli(0,'export',s,w/'pending')
+        initial=list(csv.DictReader((w/'pending'/'specimens.csv').open()))
+        assert [r['calculation'] for r in initial] == ['unavailable','unavailable','available']
+        assert initial[0]['peak_load']==initial[1]['peak_load']==''
+        cli(2,'review',s,'MD-02','accept','--note','wrong action','--out',w/'bad.json')
+        assert not (w/'bad.json').exists()
+        cli(0,'review',w/'pending'/'session.json','MD-01','accept','--end-search','7','--fracture','7','--note','operator log','--out',w/'fixed.json')
+        cli(0,'review',w/'fixed.json','MD-02','reject','--reason','zero channel','--note','operator log','--out',w/'retest.json')
+        cli(0,'review',w/'retest.json','CD-01','accept','--note','preload','--start','2','--out',w/'final.json')
+        cli(0,'export',w/'final.json',w/'report')
+        final=read_session(w/'report'/'session.json')
+        assert len(final['history'])==3
+        for ident in original['members']:
+            assert original['members'][ident]['points']==final['members'][ident]['points']
+        fixed=result(final['members']['MD-01']);close(fixed['work_J'],.045);close(fixed['peak_load'],30)
+        assert (fixed['peak_sample'],fixed['break_sample'],fixed['search_end'])==(4,7,7)
+        unavailable=result(final['members']['MD-02'])
+        assert all(unavailable[k] is None for k in ('work_J','peak_load',*METRICS))
+        assert '窗口外保留 2 点' in fixed['diagnostic']
+        assert [(g['population'],g['n']) for g in groups(final) if g['direction']=='MD' and g['metric']=='strength_kN_m']==[('all',1),('accepted',1)]
+        rows=list(csv.DictReader((w/'report'/'retests.csv').open()))
+        assert len(rows)==1 and rows[0]['id']=='MD-02' and rows[0]['reason']=='zero channel'
+        cli(0,'export',w/'report'/'session.json',w/'again')
+        assert all(f.read_bytes()==(w/'again'/f.name).read_bytes() for f in (w/'report').iterdir())
+        degenerate=w/'degenerate';shutil.copytree(inp,degenerate)
+        (degenerate/'curves.csv').write_text('id,extension,load\nMD-01,0,0\nMD-02,3,8\nMD-02,3,8\n')
+        cli(0,'import',degenerate,'--batch','partial','--out',w/'partial.json')
+        cli(0,'export',w/'partial.json',w/'partial')
+        print('PASS 复位再上载与全零力同批导入，逐条提示/改窗/剔除，保留原九点与五点、有效 n 及复开一致；全空/定点记录可导出')
 if __name__=='__main__':
-    test_math();test_report();test_cli()
+    test_math();test_report();test_cli();test_abnormal()

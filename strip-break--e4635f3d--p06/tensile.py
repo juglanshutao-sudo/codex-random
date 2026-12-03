@@ -17,7 +17,7 @@ COHORT = ("method","x_mode","span_mm","width_mm","thickness_mm","grammage_g_m2",
 METRICS = ("strength_kN_m","peak_strain_pct","tea_J_m2","break_strain_pct")
 RESULTS = ("id","direction","method","status","reason","start_sample","search_end","peak_sample","break_sample",
            "peak_load","load_unit","start_load","tail_samples","work_J",*METRICS,
-           "tensile_index_Nm_g","tea_index_J_g","observation","review_note")
+           "tensile_index_Nm_g","tea_index_J_g","calculation","diagnostic","observation","review_note")
 
 class Invalid(ValueError):
     pass
@@ -81,22 +81,39 @@ def read_input(folder, title):
 
 def result(m):
     p, rev = m['points'],m['review']
-    start = rev['start']-1
-    if not 0 <= start < len(p)-1:
-        raise Invalid(f"{m['id']} 起算点后须有至少一个样点（总数 {len(p)}）")
+    start, end = rev['start']-1, rev['fracture']
     stop = rev.get('stop') or len(p)
-    if not start+1 < stop <= len(p):
+    unit = "N" if m['x_mode']=="force-extension" else "MPa"
+    length_factor = (100*LENGTH[m['x_unit']]/m['span_mm']
+                     if m['x_mode']=="force-extension" else 1.0)
+    if start < 0 or (start and start >= len(p)-1):
+        raise Invalid(f"{m['id']} 起算点后须有至少一个样点（总数 {len(p)}）")
+    if rev.get('stop') is not None and not start+1 < stop <= len(p):
         raise Invalid(f"{m['id']} 峰值搜索终点须在起算点之后、曲线范围之内")
+    if end is not None and not start+1 <= end <= len(p):
+        raise Invalid(f"{m['id']} 断裂记录须在起算点和末个原始样点之间")
+    base = dict.fromkeys(RESULTS)
+    base.update(id=m['id'],direction=m['direction'],method=m['method'],status=rev['status'],
+                reason=rev['reason'],observation=m['observation'],review_note=rev['note'],
+                calculation="unavailable",load_unit=unit,start_sample=start+1 if p else None,
+                search_end=stop,break_sample=end)
+    if p:
+        base['start_load']=p[start][1]*FORCE.get(m['y_unit'],1)
+        if end:
+            base['break_strain_pct']=(p[end-1][0]-p[start][0])*length_factor
+    if stop <= start+1:
+        return base | {"diagnostic":f"仅有 {len(p)} 个样点，缺少完整加载段"}
     peak = max(range(start,stop), key=lambda i:p[i][1])
     if peak == start or p[peak][1] <= 0 or p[peak][0] <= p[start][0]:
-        raise Invalid(f"{m['id']} 起算点后缺少有位移的正峰值")
+        return base | {"diagnostic":"所选区间载荷全零" if all(y==0 for _,y in p[start:stop])
+                       else "起算后缺少位移增加且载荷为正的峰值"}
     dx = [p[i+1][0]-p[i][0] for i in range(start, peak)]
-    if min(dx) < 0:
-        raise Invalid(f"{m['id']} 峰前位移在样点 {start+dx.index(min(dx))+2} 回退，请核对列、顺序或分离循环")
+    reversal = next((i for i,delta in enumerate(dx,start+2) if delta < 0),None)
+    if reversal is not None:
+        return base | {"diagnostic":f"样点 {reversal} 位移回退，随后出现更高读数。核对首次加载是否在样点 {reversal-1} 结束，可用 --end-search 重新选窗"}
     area = math.fsum(step*(p[i][1]+p[i+1][1])/2 for i,step in enumerate(dx,start))
     displacement = p[peak][0] - p[start][0]
-    end = rev['fracture']
-    if end is not None and not peak+1 <= end <= len(p):
+    if end is not None and end < peak+1:
         raise Invalid(f"{m['id']} 断裂记录须在峰值样点 {peak+1} 至 {len(p)} 内")
     if m['x_mode'] == "force-extension":
         xf, yf = LENGTH[m['x_unit']], FORCE[m['y_unit']]
@@ -111,7 +128,14 @@ def result(m):
         strength = peak_load*m['thickness_mm']
         tea = area * m['thickness_mm'] * 10
     grammage = m['grammage_g_m2']
-    return dict(id=m['id'],direction=m['direction'],method=m['method'],status=rev['status'],reason=rev['reason'],
+    flags=[]
+    if stop<len(p):
+        flags.append(f"窗口外保留 {len(p)-stop} 点，最高读数 {max(y for _,y in p[stop:]):.5g} {m['y_unit']}")
+    if peak+1==stop:
+        flags.append("峰值位于搜索末点，需核对采集边界")
+    if peak+1 < stop and p[peak+1][1] == p[peak][1]:
+        flags.append("曲线有峰值平台，采用首次峰点")
+    return base | dict(calculation="available",diagnostic="；".join(flags),
         start_sample=start+1,search_end=stop,peak_sample=peak+1,break_sample=end,peak_load=peak_load,load_unit=unit,
         start_load=start_load,tail_samples=len(p)-peak-1,work_J=work,strength_kN_m=strength,
         peak_strain_pct=displacement*scale,tea_J_m2=tea,break_strain_pct=(p[end-1][0]-p[start][0])*scale if end else None,
@@ -131,8 +155,11 @@ def revise(doc, ident, status, start, fracture, reason, note, stop=None):
          "stop":old.get("stop") if stop is None else stop or None,
          "fracture":old['fracture'] if fracture is None else fracture or None,
          "reason":reason.strip(),"note":note.strip()}
+    candidate = m | {"review":new}
+    evaluated = result(candidate)
+    if status == 'accept' and evaluated['calculation']!='available':
+        raise Invalid(f"{ident} 缺少可计算加载段：{evaluated['diagnostic']}。可选窗复核或登记重测")
     m['review']=new
-    result(m)
     doc['history'].append(dict(revision=len(doc['history'])+1,id=ident,before=old,after=new))
 
 def groups(doc):
