@@ -35,10 +35,10 @@ class Sheet:
     def text(self, x, y, message, size=17, color=INK, family=SANS, anchor="start", weight=400):
         self.parts.append(f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" font-weight="{weight}" fill="{color}" text-anchor="{anchor}">{escape(str(message))}</text>')
 
-    def base(self, title, subtitle, page):
+    def base(self, title, subtitle, page, total):
         self.rect(0, 0, 794, 10, GREEN)
         self.text(54, 58, "POSITION ARITHMETIC   /   1617", 14, GREEN, MONO)
-        self.text(740, 58, f"数学史活动课   ·   {page}/2", 15, GREEN, anchor="end")
+        self.text(740, 58, f"数学史活动课   ·   {page}/{total}", 15, GREEN, anchor="end")
         self.line(54, 76, 740, 76, GREEN)
         self.text(51, 142, title, 49, INK, SERIF, weight=700)
         self.text(55, 185, subtitle, 18)
@@ -50,10 +50,10 @@ class Sheet:
         return "\n".join(self.parts + ["</svg>", ""])
 
 
-def board_sheet(board):
+def board_sheet(board, total=2):
     sheet = Sheet()
     n = board.side
-    sheet.base("把乘法摆上棋盘", f"{board.a} × {board.b}　 /　 从第 {len(board.steps)} 手的局面出发。按格内枚数放入编号筹。", 1)
+    sheet.base("把乘法摆上棋盘", f"{board.a} × {board.b}　 /　 从第 {len(board.steps)} 手的局面出发。按格内枚数放入编号筹。", 1, total)
     size = 576 / n
     x0, y0 = 79, 267
     counts = Counter(board.live.values())
@@ -85,15 +85,24 @@ def board_sheet(board):
         sheet.text(endx+32, cy+5, 1<<index, 16, "white" if mark_b else MUTED, MONO, "middle")
     sheet.text(79, 912, f"底边 A = {board.a}　　右边 B = {board.b}　　两边深色标记相交处是原棋起点。", 17)
     sheet.line(54, 940, 740, 940)
-    sheet.text(54, 974, "读边", 23, GREEN, SERIF, weight=700)
-    sheet.text(135, 973, "从右下角的 1 向左读，到左下角后沿左边向上读。", 17)
-    sheet.text(135, 1008, "终局时每种格值至多留一枚。把有棋的格值相加。", 17)
+    if board.state() == "overflow":
+        top = (n-1, n-1)
+        weight = 1 << sum(top)
+        count = counts[top]
+        sheet.text(54, 974, "溢出", 23, RUST, SERIF, weight=700)
+        sheet.text(135, 973, f"最高格有 {count} 枚，每枚值 {weight}。保留全部筹码。", 17)
+        rest = board.value() - weight * count
+        sheet.text(135, 1008, f"按枚计值：{count} × {weight} + 其余格 {rest} = {board.value()}。", 17)
+    else:
+        sheet.text(54, 974, "读边", 23, GREEN, SERIF, weight=700)
+        sheet.text(135, 973, "从右下角向左读，再沿左边向上。规范收盘时每位至多一枚。", 17)
+        sheet.text(135, 1008, "任何局面都按「每格枚数 × 格值」累加；同格多枚要逐枚计入。", 17)
     return sheet.finish()
 
 
-def counter_sheet(board):
+def counter_sheet(board, total=2):
     sheet = Sheet()
-    sheet.base("剪筹，交换棋谱", "按虚线裁下筹码。左边数字是横坐标 i，右边数字是纵坐标 j。", 2)
+    sheet.base("剪筹，交换棋谱", "按虚线裁下筹码。左边数字是横坐标 i，右边数字是纵坐标 j。", 2, total)
     sheet.text(54, 226, "坐标从右下角 (0,0) 起算，向左 i 增一，向上 j 增一。", 17)
     ids = sorted(board.live, key=lambda t: (sum(board.live[t]), t))
     w, h = min(85, 576 / board.side - 3), 55
@@ -112,7 +121,7 @@ def counter_sheet(board):
         "斜移　将一枚筹沿同值斜线移动一格，保留原编号。",
         "进位　同格两枚换一枚，移到左邻或上邻。把一枚翻面，写 m 编号。",
         f"记谱　本局下一枚进位筹编号 m{len(board.parents)+1}，其后依次加一。记录两枚父筹。",
-        "封盘　最高格仍有两枚时，保留两枚，记下超出边码的原因。",
+        "封盘　其余位归并后，最高格若有多枚，保留全部，每枚均计入总值。",
     ]
     for k, line in enumerate(lines):
         sheet.text(54, y+35+31*k, line, 16)
@@ -125,14 +134,52 @@ def counter_sheet(board):
     return sheet.finish()
 
 
+def provenance_pages(board):
+    """Each live merged counter labels its original leaves, continued on long lines."""
+    rows = []
+    for ident, cell in sorted(board.live.items(), key=lambda item: (sum(item[1]), item[0])):
+        if ident not in board.parents:
+            continue
+        leaves = board.children(ident)
+        for offset in range(0, len(leaves), 6):
+            rows.append((ident, 1 << sum(cell), leaves[offset:offset+6], offset == 0))
+    return [rows[i:i+16] for i in range(0, len(rows), 16)]
+
+
+def origin_sheet(board, rows, page, total):
+    sheet = Sheet()
+    sheet.base("查一枚筹的来历", f"{board.a} × {board.b}　 /　 第 {len(board.steps)} 手。到表中找到剪筹上的 m 编号。", page, total)
+    sheet.text(54, 239, "原棋 o2.1 表示横边的 4 与纵边的 2 相交，初值 8。", 18)
+    sheet.text(54, 275, "每行列出该活筹包含的原棋。尚未归并的 o 编号只含它自己。", 18)
+    sheet.rect(54, 317, 686, 47, GREEN)
+    for x,label in ((68,"活筹"),(171,"格值"),(274,"原棋编号")):
+        sheet.text(x,347,label,17,"white")
+    for r,(ident,value,leaves,first) in enumerate(rows):
+        y = 364 + 34*r
+        if first:
+            sheet.line(54, y, 740, y)
+        sheet.text(68,y+23,ident,15,GREEN,MONO,weight=700)
+        sheet.text(171,y+23,value,15,INK,MONO)
+        sheet.text(274,y+23,"  ".join(leaves),15,INK,MONO)
+    sheet.line(54, 956, 740, 956)
+    sheet.text(54, 999, "核对", 23, GREEN, SERIF, weight=700)
+    sheet.text(135, 997, "原棋的初值之和应等于这一枚活筹的格值。", 17)
+    return sheet.finish()
+
+
 def export(board, directory, pdf):
     if board.side > 8:
         raise RuleError("A4 cut-out sheets support board sides 1..8")
     directory.mkdir(parents=True, exist_ok=True)
+    ancestors = provenance_pages(board)
+    total = 2 + len(ancestors)
+    sheets = [("board", board_sheet(board, total)), ("counters", counter_sheet(board, total))]
+    for i, rows in enumerate(ancestors, 1):
+        sheets.append((f"origins-{i}", origin_sheet(board, rows, i+2, total)))
     pages = []
-    for name, draw in (("board", board_sheet), ("counters", counter_sheet)):
+    for name, drawing in sheets:
         source = directory / (name+".svg")
-        source.write_text(draw(board), encoding="utf-8")
+        source.write_text(drawing, encoding="utf-8")
         pages.append(source)
     if pdf:
         if not all(shutil.which(p) for p in ("inkscape", "pdfunite")):

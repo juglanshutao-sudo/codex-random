@@ -64,7 +64,7 @@ python counters.py finish team-b.json --order last -o team-b.json
 python counters.py compare team-a.json team-b.json
 ```
 
-要发自己的题，执行 `python counters.py card handoff.json class-pack` 生成两页独立 SVG。加 `--pdf` 用本机 Inkscape 和 Poppler 的 pdfunite 合为 PDF，中文字体推荐 Noto CJK。预制 PDF 已转曲，可直接打印；SVG 仍保留可选文字。A4 可剪筹版支持边长 1–8，更大棋盘用 CLI 重演。
+要发自己的题，执行 `python counters.py card handoff.json class-pack` 生成棋盘与剪筹两页独立 SVG；已有归并筹时，另附按活筹编号查阅的原棋来源页。加 `--pdf` 用本机 Inkscape 和 Poppler 的 pdfunite 合为 PDF，中文字体推荐 Noto CJK。预制 PDF 已转曲，可直接打印；SVG 仍保留可选文字。A4 可剪筹版支持边长 1–8，更大棋盘用 CLI 重演。
 
 ## 历史线索与实现证据
 
@@ -88,3 +88,11 @@ cmp studies/sweep.csv rerun.csv
 ```
 
 印样在 Inkscape 1.4、Poppler、Noto CJK 环境中生成，面向实体纸盘。已打开并检查两页 A4 栅格化成品，未做实体裁切。设计时比较过单页大棋盘、左右对照双谱、逐手翻页与双页剪筹四种组织；选双页是为了让剪下筹码后棋盘仍完整，并给搭档留下手写栏。
+
+## V2 · 纸上即可复核
+
+独立评审从七乘七第八手分别用种子 1 和 3 接算，发现旧纸卡给两谱印了相同的筹码。另在三格盘中，旧读法漏掉最高格的重叠棋。[原始评审和复现命令](docs/reviews/arts-v1.md)
+
+当前版的溢出卡按每枚计值，并在盘上列出完整算式。可比较[两枚 4 的封盘](examples/print-cases/overflow-2.pdf)与[三枚 16 的封盘](examples/print-cases/overflow-3.pdf)。每一枚活进位筹均在附页列出原棋，纸面就能读出种子 1 的 32 含 o0.1，种子 3 的 32 含三枚原棋，其中没有 o0.1。[种子 1 课卡](examples/print-cases/seed-1.pdf) · [种子 3 课卡](examples/print-cases/seed-3.pdf)
+
+运行 `python studies/recheck_print.py print-check --pdf` 重建四项，实测列在[复验记录](studies/v2/paper-run.txt)。[实际 PDF 页面摘录](studies/v2/pdf-excerpts.png)取自 Poppler 栅格图。V0、V1 和 V2 可由各版清单和批次提交核对。
