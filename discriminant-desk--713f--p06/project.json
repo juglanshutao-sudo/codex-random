@@ -10,9 +10,27 @@
   "purpose": "二元正定整型真等价约化及本原类枚举",
   "interaction": "reduce 生成证书，verify 验算，classes 列出代表",
   "mechanism": "Gauss 约化及 SL(2,Z) 矩阵累积、三点多项式验证、整数有界枚举",
-  "keywords": ["binary-quadratic-forms", "Gauss-reduction", "SL2", "class-number"],
+  "keywords": [
+    "binary-quadratic-forms",
+    "Gauss-reduction",
+    "SL2",
+    "class-number"
+  ],
   "entry": "desk.py",
-  "examples": ["examples/reduction.json", "examples/classes-minus23.json"],
+  "examples": [
+    "examples/reduction.json",
+    "examples/classes-minus23.json"
+  ],
   "verification": "python3 -B -m unittest discover -v",
-  "evidence": ["evidence/v0.txt", "evidence/v1.txt", "evidence/v1.sha256"]
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/v1.sha256"
+  ],
+  "project_id": "20261202-713f199d-P06",
+  "slot": "P06",
+  "project_path": "discriminant-desk--713f--p06",
+  "category": "G",
+  "core_mechanism": "用SL2整数基变换规范约化，回放变换并枚举负判别式的本原约化类",
+  "title": "判别式约化台"
 }

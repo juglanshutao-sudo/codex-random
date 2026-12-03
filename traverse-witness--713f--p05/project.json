@@ -11,11 +11,11 @@
   "project_path": "traverse-witness--713f--p05",
   "title": "重测哪一段 · Traverse Witness",
   "version": "V3",
-  "status": "V2 审查修正与 V3 环系深化完成，待独立复验",
+  "status": "V3 研发与独立复验通过，批次整合中",
   "accepted": false,
   "exploratory": false,
   "run": "python3 witness.py examples/lantern.svx",
-  "demo": "evidence/field-order.md",
+  "demo": "evidence/junction-order.md",
   "evidence": [
     "evidence/probe_v0.py",
     "evidence/v0.txt",
@@ -32,5 +32,6 @@
   "independent_reviewers": [
     "/root/p03"
   ],
-  "review": "../_lab/batches/20261202-713f199d/reviews/P05/review.md"
+  "review": "../_lab/batches/20261202-713f199d/reviews/P05/final.md",
+  "reviewed_implementation": "abb534e6484aca32afdccd12a023d60483d7b9d8"
 }
