@@ -1,5 +1,6 @@
 import csv
 import io
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -63,6 +64,43 @@ class TestGran(unittest.TestCase):
                         ("acid_factor",False),("sample_type","missing")]:
             with self.assertRaises(ValueError):
                 build(dict(META,**{key:val}),HANSEN,3.8,None,None)
+
+    def test_point_influence(self):
+        r, _, rows = build(META, HANSEN, 3.8, None, None)
+        self.assertEqual(r["leave_one_out"]["strongest_source_line"], 20)
+        self.assertEqual(r["leave_one_out"]["valid"], 8)
+        self.assertAlmostEqual(r["leave_one_out"]["strongest_delta_ml"]*800, -0.6638, 4)
+        self.assertTrue(all(p["omit_delta_ml"] == "" for p in rows if not p["selected"]))
+        r, _, rows = build(META, HANSEN, 3.8, "23:26", "minimum window")
+        self.assertIsNone(r["leave_one_out"]["strongest_source_line"])
+        self.assertEqual(r["leave_one_out"]["valid"], 0)
+        self.assertTrue(all("four" in p["omit_issue"] for p in rows if p["selected"]))
+        r, _, _ = build(META, analytic(-0.25), 4.2, None, None)
+        self.assertLess(abs(r["leave_one_out"]["strongest_delta_ml"]), 1e-10)
+
+    def test_metadata_provenance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sample = Path(tmp) / "sample.json"
+            out = Path(tmp) / "result"
+            source = (ROOT / "examples/hansen.json").read_text()
+            cmd = [sys.executable, "-B", str(ROOT/"gran.py"), str(sample),
+                   str(ROOT/"examples/hansen.csv"), "--out", str(out)]
+            for ambiguous in (
+                    source.replace('"acid_eq_per_l": 1.60', '"acid_eq_per_l": 1.60, "acid_eq_per_l": 0.160'),
+                    source.replace('"sample_ml": 100', '"sample_ml": 100, "nested": {"x": 1, "x": 2}')):
+                sample.write_text(ambiguous)
+                failed = subprocess.run(cmd, capture_output=True, text=True)
+                self.assertEqual(failed.returncode, 2)
+                self.assertIn("duplicate sample metadata key", failed.stderr)
+                self.assertFalse(out.exists())
+            original = source.encode("utf-8-sig")
+            sample.write_bytes(original)
+            subprocess.run(cmd, check=True, capture_output=True)
+            result = json.loads((out/"result.json").read_text())
+            for name, payload in (("metadata", original), ("readings", HANSEN)):
+                ref = result["sources"][name]
+                self.assertEqual((out/ref["archive"]).read_bytes(), payload)
+                self.assertEqual(ref["sha256"], hashlib.sha256(payload).hexdigest())
 
     def test_cli(self):
         with tempfile.TemporaryDirectory() as tmp:

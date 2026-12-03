@@ -26,6 +26,15 @@ class Point:
     f1: float
 
 
+def unique_fields(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate sample metadata key: {key}")
+        obj[key] = value
+    return obj
+
+
 def number(value, label):
     if isinstance(value, bool):
         raise ValueError(f"{label} must be a finite number")
@@ -104,6 +113,28 @@ def fit(points, conv):
                 r2=number(1 - sse / yy, "R squared"), rmse_f1=math.sqrt(sse / len(x)))
 
 
+def omit_diagnostics(points, conversion, baseline):
+    """Refit the exact selected rows, dropping only the row named in each record."""
+    by_line = {}
+    for index, point in enumerate(points):
+        try:
+            model = fit(points[:index] + points[index + 1:], conversion)
+            entry = dict(omit_endpoint_ml=model["endpoint_ml"],
+                         omit_delta_ml=model["endpoint_ml"] - baseline["endpoint_ml"],
+                         omit_delta_meq_l=model["meq_l"] - baseline["meq_l"], omit_issue="")
+        except ValueError as exc:
+            entry = dict(omit_endpoint_ml="", omit_delta_ml="", omit_delta_meq_l="",
+                         omit_issue=str(exc))
+        by_line[point.line] = entry
+    valid = [line for line, entry in by_line.items() if not entry["omit_issue"]]
+    strongest = max(valid, key=lambda line: abs(by_line[line]["omit_delta_ml"]), default=None)
+    return by_line, {
+        "valid": len(valid), "attempted": len(points), "strongest_source_line": strongest,
+        "strongest_delta_ml": by_line[strongest]["omit_delta_ml"] if strongest is not None else None,
+        "strongest_delta_meq_l": by_line[strongest]["omit_delta_meq_l"] if strongest is not None else None,
+    }
+
+
 def write_csv(path, fields, rows):
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
@@ -134,6 +165,7 @@ def build(meta, source, ceiling, bounds, reason):
     if any(p.ph > ceiling for p in sub):
         raise ValueError("manual window crosses pH ceiling")
     chosen = fit(sub, conv)
+    omissions, influence = omit_diagnostics(sub, conv, chosen)
     windows = []
     for a in range(max(0, lo - 2), min(len(pts), lo + 3)):
         for b in range(max(a + 4, hi - 2), min(len(pts), hi + 2) + 1):
@@ -162,7 +194,7 @@ def build(meta, source, ceiling, bounds, reason):
     result = dict(method="post-equivalence Gran F1, unweighted OLS", sample=meta,
                   quantity="alkalinity" if meta["sample_type"] == "filtered" else "ANC",
                   input_volume=unit, units_per_ml=scale, input_sha256=hashlib.sha256(source).hexdigest(),
-                  selected=chosen, selection=dict(mode="manual" if bounds else "acidic suffix",
+                  selected=chosen, leave_one_out=influence, selection=dict(mode="manual" if bounds else "acidic suffix",
                   ph_ceiling=ceiling, reason=reason), window_meq_l_range=[min(vals),max(vals)],
                   valid_windows=len(vals), windows_examined=len(windows), warnings=warnings)
     point_rows = []
@@ -171,7 +203,9 @@ def build(meta, source, ceiling, bounds, reason):
         residual = p.f1 - chosen["slope"] * (p.volume - chosen["endpoint_ml"]) if inside else ""
         point_rows.append(dict(source_line=p.line, raw_reading=p.reading, acid_ml=p.volume, pH=p.ph,
                                f1=p.f1, selected=int(inside), residual_f1=residual,
-                               decision="used" if inside else "outside selected rows"))
+                               decision="used" if inside else "outside selected rows",
+                               **omissions.get(p.line, dict(omit_endpoint_ml="", omit_delta_ml="",
+                                                           omit_delta_meq_l="", omit_issue=""))))
     return result, windows, point_rows
 
 
@@ -183,6 +217,15 @@ def report(r):
              f'CSV lines {f["first_line"]}–{f["last_line"]}   n={f["n"]}   R²={f["r2"]:.6f}',
              f'Window sensitivity  {low:.6g} to {high:.6g} meq/L   {r["valid_windows"]}/{r["windows_examined"]} windows',
              'Spread describes alternative fits, not measurement uncertainty.']
+    influence = r["leave_one_out"]
+    strongest = influence["strongest_source_line"]
+    if strongest is None:
+        lines.append("Leave-one-out: no valid refit. Inspect omit_issue in points.csv.")
+    else:
+        lines.append(f'Omitting CSV line {strongest} gives largest absolute endpoint change: '
+                     f'{influence["strongest_delta_ml"]:+.6g} mL '
+                     f'({influence["strongest_delta_meq_l"]:+.6g} meq/L); '
+                     f'{influence["valid"]}/{influence["attempted"]} valid omissions.')
     lines += [f"Check: {w}" for w in r["warnings"]]
     return "\n".join(lines)
 
@@ -198,12 +241,23 @@ def main():
     args = parser.parse_args()
     stage = None
     try:
-        meta = json.loads(args.sample.read_text(encoding="utf-8-sig"))
-        result, wins, pts = build(meta, args.csv.read_bytes(), args.ph_max, args.rows, args.reason)
+        sample_bytes = args.sample.read_bytes()
+        csv_bytes = args.csv.read_bytes()
+        meta = json.loads(sample_bytes.decode("utf-8-sig"), object_pairs_hook=unique_fields)
+        result, wins, pts = build(meta, csv_bytes, args.ph_max, args.rows, args.reason)
+        result["sources"] = {
+            "metadata": {"filename": args.sample.name, "archive": "source/sample.json",
+                         "sha256": hashlib.sha256(sample_bytes).hexdigest()},
+            "readings": {"filename": args.csv.name, "archive": "source/readings.csv",
+                         "sha256": result["input_sha256"]},
+        }
         if args.out.exists():
             raise ValueError("--out already exists; choose a new directory")
         args.out.parent.mkdir(parents=True, exist_ok=True)
         stage = Path(tempfile.mkdtemp(prefix=".gran-", dir=args.out.parent))
+        (stage / "source").mkdir()
+        (stage / "source/sample.json").write_bytes(sample_bytes)
+        (stage / "source/readings.csv").write_bytes(csv_bytes)
         (stage/"result.json").write_text(json.dumps(result,ensure_ascii=False,allow_nan=False,indent=2)+"\n",encoding="utf-8")
         write_csv(stage/"points.csv", pts[0].keys(), pts)
         write_csv(stage/"windows.csv", [*result["selected"],"issue"], wins)
