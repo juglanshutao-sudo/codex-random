@@ -1,0 +1,246 @@
+{
+  "window": [
+    -0.5,
+    0.5
+  ],
+  "alias_period": 1.0,
+  "units": "turns, ticks, turns/tick",
+  "inference_model": "constant angular velocity",
+  "dynamics_identified_by_three_readings": false,
+  "status": "unique_peak",
+  "best_speeds": [
+    0.05
+  ],
+  "gap_log_likelihood": 23.76278785327793,
+  "peaks": [
+    {
+      "speed": 0.05,
+      "kind": "interior",
+      "phase_at_first": 0.12499999999999999,
+      "wraps": [
+        0,
+        0
+      ],
+      "predictions": [
+        0.12499999999999999,
+        0.275,
+        0.525
+      ],
+      "residuals": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rms_turns": 0.0,
+      "resultant": 3.0,
+      "relative_log_likelihood": 360.0,
+      "log_gap_from_supremum": 0.0
+    },
+    {
+      "speed": 0.42754615147685715,
+      "kind": "interior",
+      "phase_at_first": 0.07488099844063992,
+      "wraps": [
+        1,
+        2
+      ],
+      "predictions": [
+        0.07488099844063992,
+        0.35751945287121134,
+        0.495250210255497
+      ],
+      "residuals": [
+        0.05011900155936011,
+        -0.08251945287121121,
+        0.02974978974450293
+      ],
+      "rms_turns": 0.05832787900970776,
+      "resultant": 2.8019767678893506,
+      "relative_log_likelihood": 336.2372121467221,
+      "log_gap_from_supremum": 23.76278785327793
+    },
+    {
+      "speed": -0.32754615147685706,
+      "kind": "interior",
+      "phase_at_first": 0.17511900155935972,
+      "wraps": [
+        -1,
+        -2
+      ],
+      "predictions": [
+        0.17511900155935972,
+        0.19248054712878848,
+        0.5547497897445033
+      ],
+      "residuals": [
+        -0.05011900155935972,
+        0.08251945287121165,
+        -0.029749789744503374
+      ],
+      "rms_turns": 0.05832787900970793,
+      "resultant": 2.8019767678893506,
+      "relative_log_likelihood": 336.2372121467221,
+      "log_gap_from_supremum": 23.76278785327793
+    },
+    {
+      "speed": 0.29509237685247597,
+      "kind": "interior",
+      "phase_at_first": 0.21789754244226625,
+      "wraps": [
+        1,
+        1
+      ],
+      "predictions": [
+        0.21789754244226625,
+        0.10317467299969407,
+        0.5786365572620742
+      ],
+      "residuals": [
+        -0.09289754244226622,
+        0.17182532700030595,
+        -0.05363655726207428
+      ],
+      "rms_turns": 0.11694838842484107,
+      "resultant": 2.2498534497307614,
+      "relative_log_likelihood": 269.98241396769134,
+      "log_gap_from_supremum": 90.01758603230863
+    },
+    {
+      "speed": -0.19509237685247582,
+      "kind": "interior",
+      "phase_at_first": 0.032102457557733215,
+      "wraps": [
+        -1,
+        -1
+      ],
+      "predictions": [
+        0.032102457557733215,
+        0.44682532700030575,
+        0.4713634427379265
+      ],
+      "residuals": [
+        0.09289754244226678,
+        -0.17182532700030562,
+        0.05363655726207339
+      ],
+      "rms_turns": 0.1169483884248409,
+      "resultant": 2.2498534497307614,
+      "relative_log_likelihood": 269.98241396769134,
+      "log_gap_from_supremum": 90.01758603230863
+    },
+    {
+      "speed": 0.18056624981615185,
+      "kind": "interior",
+      "phase_at_first": 0.021093864214579542,
+      "wraps": [
+        0,
+        1
+      ],
+      "predictions": [
+        0.021093864214579542,
+        0.5627926136630351,
+        0.4656238627437943
+      ],
+      "residuals": [
+        0.10390613578542052,
+        -0.2877926136630351,
+        0.05937613725620572
+      ],
+      "rms_turns": 0.1799505480294767,
+      "resultant": 1.4903284126980854,
+      "relative_log_likelihood": 178.83940952377026,
+      "log_gap_from_supremum": 181.16059047622974
+    },
+    {
+      "speed": -0.08056624981615168,
+      "kind": "interior",
+      "phase_at_first": 0.22890613578541963,
+      "wraps": [
+        0,
+        -1
+      ],
+      "predictions": [
+        0.22890613578541963,
+        0.9872073863369646,
+        0.5843761372562062
+      ],
+      "residuals": [
+        -0.10390613578541963,
+        0.28779261366303543,
+        -0.059376137256206274
+      ],
+      "rms_turns": 0.17995054802947677,
+      "resultant": 1.4903284126980854,
+      "relative_log_likelihood": 178.83940952377026,
+      "log_gap_from_supremum": 181.16059047622974
+    },
+    {
+      "speed": -0.44999999999999996,
+      "kind": "interior",
+      "phase_at_first": 0.12499999999999989,
+      "wraps": [
+        -2,
+        -2
+      ],
+      "predictions": [
+        0.12499999999999989,
+        0.7749999999999999,
+        0.5250000000000004
+      ],
+      "residuals": [
+        1.1102230246251565e-16,
+        -0.5,
+        0.0
+      ],
+      "rms_turns": 0.28867513459481287,
+      "resultant": 1.0,
+      "relative_log_likelihood": 120.0,
+      "log_gap_from_supremum": 240.0
+    },
+    {
+      "speed": -0.5,
+      "kind": "included_lower",
+      "phase_at_first": 0.7059479522063037,
+      "wraps": [
+        -2,
+        -3
+      ],
+      "predictions": [
+        0.7059479522063037,
+        0.20594795220630369,
+        0.7059479522063037
+      ],
+      "residuals": [
+        0.4190520477936963,
+        0.06905204779369623,
+        -0.18094795220630377
+      ],
+      "rms_turns": 0.2665301518104147,
+      "resultant": 0.45430772243619105,
+      "relative_log_likelihood": 54.51692669234293,
+      "log_gap_from_supremum": 305.4830733076571
+    }
+  ],
+  "upper_limit": null,
+  "tie_witness": null,
+  "within_rms_limit": true,
+  "input": {
+    "times": [
+      0,
+      3,
+      8
+    ],
+    "angles": [
+      0.125,
+      0.275,
+      0.525
+    ],
+    "window": [
+      -0.5,
+      0.5
+    ],
+    "kappa": 120,
+    "rms_limit": 0.001
+  },
+  "nearest_arc_speed": 0.05
+}

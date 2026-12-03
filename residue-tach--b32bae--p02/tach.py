@@ -2,11 +2,14 @@
 import argparse
 import json
 import math
-import sys
+from fractions import Fraction
+from functools import cache
 from pathlib import Path
 
 import numpy as np
 from scipy.optimize import brentq
+
+from precision import Profile, equivalent_bands
 
 TAU = 2 * math.pi
 
@@ -35,7 +38,7 @@ def validate(case):
     return times[1] - times[0], np.array(angles), lo, hi, kappa
 
 
-def extrema(middle, angles, lo, hi):
+def extrema(middle, angles, lo, hi, precise):
     """Bracket every maximum via the alternating sign forced by the longest interval."""
     a, b = middle, 8 - middle
     y0, y1, y2 = angles.tolist()
@@ -51,21 +54,45 @@ def extrema(middle, angles, lo, hi):
         left, right = (end + n - 0.25)/8, (end + n + 0.25)/8
         fundamental.append(brentq(derivative, left, right, xtol=8e-16))
     candidates = []
-    # The roots use double precision. Snap only at floating-point resolution.
-    tol = 16 * np.finfo(float).eps * max(1, abs(lo), abs(hi))
-    for root in fundamental:
-        for copy in range(math.floor((lo-root)/period), math.ceil((hi-root)/period) + 1):
-            v = root + copy * period
-            if abs(v-lo) <= tol:
-                candidates.append((lo, "included_lower"))
-            elif lo < v < hi and hi-v > tol:
-                candidates.append((v, "interior"))
-    if derivative(lo) < -1e-11 and not any(tag == "included_lower" for _, tag in candidates):
-        candidates.append((lo, "included_lower"))
+    count = len(fundamental)
+    # A small slope or a nearby root triggers a more precise comparison, never rejection.
+    tol = 32 * np.finfo(float).eps * max(1, abs(lo), abs(hi))
 
-    upper_root = any(abs((hi-root) - round((hi-root)/period)*period) <= tol for root in fundamental)
-    upper_competes = derivative(hi) > 1e-11 or upper_root
-    return candidates, upper_competes
+    @cache
+    def direction(edge):
+        d = derivative(edge)
+        if abs(d) > 1e-10 * max(1, abs(edge)):
+            return 1 if d > 0 else -1
+        return precise().sign_at(edge)
+
+    lower_band = upper_band = None
+    for n, root in enumerate(fundamental):
+        for copy in range(math.floor((lo-root)/period)-1, math.ceil((hi-root)/period)+2):
+            v = root + copy * period
+            band = n + copy * count
+            if v < lo-tol or v > hi+tol:
+                continue
+            # At a maximum the derivative changes from positive to negative.
+            if abs(v-lo) <= tol:
+                lower_sign = direction(lo)
+                if lower_sign == 0:
+                    lower_band = band
+                if lower_sign <= 0:
+                    continue
+            if abs(v-hi) <= tol:
+                upper_sign = direction(hi)
+                if upper_sign == 0:
+                    upper_band = band
+                if upper_sign >= 0:
+                    continue
+            if not lo < v < hi:
+                v = float(precise().at(v, band)[0])
+            candidates.append((v, "interior", band))
+    if direction(lo) < 0 or lower_band is not None:
+        candidates.append((lo, "included_lower", lower_band))
+    if direction(hi) > 0 or upper_band is not None:
+        candidates.append((hi, "excluded_upper_limit", upper_band))
+    return candidates
 
 
 def peak_details(v, kind, ticks, angles, kappa):
@@ -84,23 +111,79 @@ def peak_details(v, kind, ticks, angles, kappa):
 def fit(case):
     middle, angles, lo, hi, kappa = validate(case)
     period = 1/math.gcd(middle, 8-middle)
-    common = dict(window=[lo, hi], alias_period=period, units="turns, ticks, turns/tick")
+    common = dict(window=[lo, hi], alias_period=period, units="turns, ticks, turns/tick",
+                  inference_model="constant angular velocity",
+                  dynamics_identified_by_three_readings=False)
     if kappa == 0:
         return dict(**common, status="uniform_likelihood", best_speeds=[], peaks=[],
                     continuum=[lo, hi], gap_log_likelihood=0.0, upper_limit=None)
     ticks = np.array([0, middle, 8])
-    roots, upper_competes = extrema(middle, angles, lo, hi)
-    peaks = [peak_details(v, kind, ticks, angles, kappa) for v, kind in roots]
-    peaks.sort(key=lambda row: (-row["resultant"], row["speed"]))
-    upper = peak_details(hi, "excluded_upper_limit", ticks, angles, kappa) if upper_competes else None
-    # Compare resultants independently of concentration to preserve structural aliases.
-    top = max([p["resultant"] for p in peaks] + ([upper["resultant"]] if upper else []))
-    best = [p for p in peaks if top - p["resultant"] <= 2e-12]
-    ordered = sorted([p["relative_log_likelihood"] for p in peaks], reverse=True)
-    if upper and (not best or upper["resultant"] > best[0]["resultant"] + 2e-12):
-        ordered.append(upper["relative_log_likelihood"])
-        ordered.sort(reverse=True)
-    if not best:
+    @cache
+    def precise():
+        return Profile(case)
+
+    count = 8 // math.gcd(middle, 8-middle)
+    mirrors = equivalent_bands(case, count)
+    groups = {}
+    aliases = {}
+    for v, kind, band in extrema(middle, angles, lo, hi, precise):
+        edge_scale = max(1, abs(lo), abs(hi))
+        near_edge = kind == "interior" and min(abs(v-lo), abs(v-hi)) < 1e-13*edge_scale
+        if near_edge:
+            p = precise()
+            exact_speed, _ = p.at(v, band)
+            v = min(max(float(exact_speed), lo), float(np.nextafter(float(hi), float(lo))))
+        row = peak_details(v, kind, ticks, angles, kappa)
+        if near_edge:
+            row["speed_decimal"] = p.m.nstr(exact_speed, p.m.dps-10)
+        if band is None:
+            alias = ("endpoint", Fraction(str(v)) % Fraction(1, math.gcd(middle,8-middle)))
+            group = alias
+        else:
+            alias = ("stationary", band % count)
+            group = ("stationary", mirrors[band % count])
+        groups.setdefault(group, []).append((row, band))
+        aliases[id(row)] = alias
+
+    # Rank distinct classes first; all exact periodic copies inherit the same score.
+    scores = {group: members[0][0]["resultant"] for group,members in groups.items()}
+    ordered = sorted(scores.values(), reverse=True)
+    close = any(x-y < 1e-10 for x,y in zip(ordered,ordered[1:]))
+    high_precision = close or kappa >= 1e8 or min(ordered) < 1e-8
+    if high_precision:
+        profile = precise()
+        for group,members in groups.items():
+            row, band = members[0]
+            speed, z = profile.at(row["speed"], band)
+            scores[group] = abs(z)
+            for item, _ in members:
+                item["relative_log_likelihood_decimal"] = profile.m.nstr(
+                    scores[group] * profile.m.mpf(str(kappa)), 45)
+                # At an almost vanishing resultant the float phase loses precision.
+                if scores[group] < 1e-8 and item is row:
+                    phase = float(profile.m.arg(z) / (2*profile.m.pi) % 1)
+                    unwrapped = phase + float(speed)*ticks
+                    residuals = (angles-unwrapped+.5) % 1-.5
+                    item.update(phase_at_first=phase, predictions=(unwrapped%1).tolist(),
+                                wraps=np.diff(np.rint(unwrapped-angles).astype(int)).tolist(),
+                                residuals=residuals.tolist(), rms_turns=float(np.sqrt(np.mean(residuals**2))))
+    ranked = sorted(scores, key=scores.get, reverse=True)
+    first = scores[ranked[0]]
+    uncertain = (high_precision and len(ranked) > 1
+                 and first - scores[ranked[1]] <= precise().m.eps * 2048)
+    rows = []
+    for group in ranked:
+        for row, _ in groups[group]:
+            row["resultant"] = float(scores[group])
+            row["relative_log_likelihood"] = float(scores[group] * kappa)
+            row["log_gap_from_supremum"] = float((first - scores[group]) * kappa)
+            rows.append(row)
+    upper = next((r for r in rows if r["kind"] == "excluded_upper_limit"), None)
+    peaks = [r for r in rows if r["kind"] != "excluded_upper_limit"]
+    best = [r for r,_ in groups[ranked[0]] if r is not upper] if not uncertain else []
+    if uncertain:
+        status = "unresolved_peak_order"
+    elif not best:
         status = "unattained_upper_limit"
     elif len(best) > 1:
         status = "tied_peaks"
@@ -110,10 +193,13 @@ def fit(case):
     if case.get("rms_limit") is not None and best:
         model_ok = all(p["rms_turns"] <= case["rms_limit"] for p in best)
     witness = None
-    if len(best) > 1:
-        pair = sorted(best, key=lambda row: row["speed"])[:2]
-        witness = [dict(speed=p["speed"], angles=p["predictions"]) for p in pair]
-    gap = (0.0 if len(best) > 1 else ordered[0] - ordered[1]) if len(ordered) > 1 else None
+    for i,p in enumerate(best):
+        partner = next((q for q in best[i+1:] if aliases[id(q)] == aliases[id(p)]), None)
+        if partner:
+            witness = [dict(speed=r["speed"], angles=r["predictions"]) for r in (p,partner)]
+            break
+    comparison = peaks if best else rows
+    gap = comparison[1]["log_gap_from_supremum"] if len(comparison)>1 and not uncertain else None
     return dict(**common, status=status, best_speeds=sorted(p["speed"] for p in best),
                 gap_log_likelihood=gap, peaks=peaks, upper_limit=upper, tie_witness=witness,
                 within_rms_limit=model_ok)

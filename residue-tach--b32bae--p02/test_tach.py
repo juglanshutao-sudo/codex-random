@@ -81,6 +81,43 @@ class TachTests(unittest.TestCase):
         case = json.loads(Path("examples/acceleration.json").read_text())
         self.assertFalse(fit(case)["within_rms_limit"])
 
+    def test_independent_review_oracle(self):
+        from review_oracle import verify
+        report = verify()
+        self.assertEqual(len(report),6)
+        self.assertEqual(report["valley_left"]["status"],"unique_peak")
+        self.assertEqual(report["valley_right"]["status"],"unattained_upper_limit")
+        self.assertEqual(report["valley_reflected"]["status"],"unique_peak")
+        self.assertEqual(report["peak_excluded"]["status"],"unattained_upper_limit")
+        self.assertAlmostEqual(report["independent_peaks"]["gap_log_likelihood"],1.2454902737036658)
+        self.assertEqual(report["exact_reflection"]["gap_log_likelihood"],0)
+
+    def test_structural_alias_vs_equal_reflected_peaks(self):
+        cases = json.loads(Path("examples/review-cases.json").read_text())
+        self.assertIsNone(fit(cases["exact_reflection"])["tie_witness"])
+        case = sample(4,[0,.317,.485],kappa=1e12)
+        result = fit(case)
+        self.assertEqual(len(result["best_speeds"]),4)
+        self.assertIsNotNone(result["tie_witness"])
+        self.assertEqual(result["gap_log_likelihood"],0)
+        self.assertEqual(len({r["relative_log_likelihood_decimal"] for r in result["peaks"]
+                              if r["speed"] in result["best_speeds"]}),1)
+
+    def test_zero_residual_does_not_identify_dynamics(self):
+        from quadratics import trajectories
+        case = json.loads(Path("examples/hidden-acceleration.json").read_text())
+        constant = fit(case)
+        self.assertTrue(constant["within_rms_limit"])
+        self.assertFalse(constant["dynamics_identified_by_three_readings"])
+        self.assertEqual(constant["status"],"unique_peak")
+        rows = trajectories(case,4)["branches"]
+        self.assertEqual(len(rows),8)
+        self.assertEqual(len({tuple(r["readings"]) for r in rows}),1)
+        self.assertEqual(len({r["extra_reading"] for r in rows}),8)
+        witness = next(r for r in rows if r["lifts_from_first"] == [0,1])
+        self.assertEqual((witness["initial_speed"],witness["final_speed"]),("-1/40","3/8"))
+        self.assertEqual((witness["displacement"],witness["extra_reading"]),("7/5","17/40"))
+
     def test_invalid_input_and_cli_recovery(self):
         invalid = [("angles",[0,0,1]),("angles",[0,0,float("nan")]),("kappa",-1),
                    ("window",[.5,-.5]),("times",[0,2.5,8]),("times",[0,0,8])]
