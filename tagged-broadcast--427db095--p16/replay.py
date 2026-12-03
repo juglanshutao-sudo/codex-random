@@ -32,6 +32,8 @@ def main():
             raise RuntimeError("sequential verification failed")
         run["sequential_check"] = dict(final=final, results=values, matched=True)
         if args.cycle is not None:
+            if not run["cycles"]:
+                raise ValueError("program executed zero cycles; no cycle to inspect")
             if not 1 <= args.cycle <= run["cycles"]:
                 raise ValueError(f"cycle outside completed trace (1..{run['cycles']})")
             print(json.dumps(run["trace"][args.cycle-1], indent=2))

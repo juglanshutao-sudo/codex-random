@@ -51,4 +51,18 @@ python3 -B replay.py examples/same-register.asm --json > /tmp/p16-replay.json
 cmp /tmp/p16-replay.json evidence/same-register.json
 ```
 
-V0 单独注入乱序返回，测试有无标签守卫时的寄存器值。V1 加入实际调度、站满阻塞、两种非流水单元、参数化仲裁和独立顺序基线。七项测试含 160 组固定种子随机程序及配置，覆盖 WAR、RAW、WAW、双源同标签、溢出、非法输入、周期查询边界与每拍仲裁。V1 的待核项是独立评审复跑，包括手工例子之外的相关路径。[事前假设](EXPERIMENT.md) · [V0 原始输出](evidence/v0.txt) · [V1 测试](evidence/tests.txt) · [参照与许可](SOURCES.md)
+V0 单独注入乱序返回，测试有无标签守卫时的寄存器值。V1 加入实际调度、站满阻塞、两种非流水单元、参数化仲裁和独立顺序基线。七项测试含 160 组固定种子随机程序及配置，覆盖 WAR、RAW、WAW、双源同标签、溢出、非法输入、周期查询边界与每拍仲裁。独立评审批内另构造同拍两个过时写者，验证两次广播均跳过过时目的，并定位了零拍查询的诊断问题。[事前假设](EXPERIMENT.md) · [V0 原始输出](evidence/v0.txt) · [V1 测试](evidence/tests.txt) · [参照与许可](SOURCES.md)
+
+## 重开档案与追查等待时间
+
+```sh
+python3 -B audit.py evidence/same-register.json --tag I2
+python3 -B replay.py examples/bus-duel.asm --mul 2 --json > /tmp/p16-duel.json
+python3 -B audit.py /tmp/p16-duel.json --tag I2
+```
+
+`audit.py` 只需导出的 JSON；独立读取汇编序列、初值、配置和时间戳，不调用调度器。它按程序顺序为每个源定位写者，从时间区间重建每拍可用功能单元、最早就绪者、站容量与总线候选，再逐字段核对快照、最终值和顺序参照。改错一个源标签、唤醒接收者、寄存器值或执行时间戳，命令返回 2 并定位首个差异。可以直接打开 V1 归档。它检查档案内部一致性；签名与源程序的外部真实性另需独立凭据。
+
+`--tag I2` 区分等操作数、就绪后等执行单元、完成后额外等总线的拍数。默认样例中 I2 第 2 拍发射，等 I1 至第 8 拍广播，等待操作数 6 拍，第 9 拍执行；争用样例中 I2 的操作数等待为 0，额外总线等待为 1 拍。统计扣除阶段间模型规定的边界拍。校验器每拍扫描指令表，输入规模按短教学程序设计。
+
+V2 修正空程序查询，`python3 -B replay.py examples/zero-cycle.asm --cycle 1` 报出程序执行零拍并返回 2，非空越界仍显示可用区间。V3 增加独立档案审计与来源追踪。复验命令为 `python3 -B -m unittest -v test_replay test_audit`，其中审计新增 180 组随机程序与配置、9 个单字段损坏案例和一次交换同拍候选广播先后的反例。执行 `python3 -B evidence/v3_probe.py` 可重建命令行档案复验记录。独立系统评审的后续意见记录于 `reviews/`。[V2 诊断](evidence/v2-zero-cycle.txt) · [V3 档案复验](evidence/v3-audit.txt) · [V3 测试](evidence/v3-tests.txt) · [系统评审](reviews/systems.md)

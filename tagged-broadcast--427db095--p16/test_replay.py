@@ -76,6 +76,14 @@ ADD R5, R4, R4"""
         self.assertEqual(cli.returncode, 2)
         self.assertIn("cycle outside", cli.stderr)
 
+    def test_cli_zero_cycle(self):
+        cli = subprocess.run([sys.executable, "-B", str(HERE/"replay.py"),
+                              str(HERE/"examples/zero-cycle.asm"), "--cycle", "1"],
+                             text=True, capture_output=True)
+        self.assertEqual(cli.returncode, 2)
+        self.assertIn("program executed zero cycles", cli.stderr)
+        self.assertNotIn("1..0", cli.stderr)
+
     def test_seeded_programs(self):
         rng = random.Random(42716)
         for _ in range(160):

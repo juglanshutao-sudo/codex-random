@@ -1,0 +1,21 @@
+$ python3 -B audit.py evidence/same-register.json --tag I2
+I2 ADD → R6 | issue 2 · start 9 · finish 9 · write 10
+A R1 ← I1=6 at write 8
+B R4 ← initial 4
+cycles waiting after issue: operands 6, ready for unit 0; extra bus wait after finish 0
+audit OK | 4 producers | 10 cycles
+exit 0
+$ python3 -B audit.py <temporary>/duel.json --tag I2
+I2 ADD → R4 | issue 2 · start 3 · finish 3 · write 5
+A R2 ← initial 2
+B R3 ← initial 3
+cycles waiting after issue: operands 0, ready for unit 0; extra bus wait after finish 1
+audit OK | 2 producers | 5 cycles
+exit 0
+mutated both write timestamps
+$ python3 -B audit.py <temporary>/duel.json
+audit: cycle 4.write arbitration[0]: expected 'I1', found 'I2'
+exit 2
+$ python3 -B audit.py <temporary>/empty.json
+audit OK | 0 producers | 0 cycles
+exit 0
