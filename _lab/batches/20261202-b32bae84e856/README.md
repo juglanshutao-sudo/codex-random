@@ -1,6 +1,6 @@
 # 实验室批次 20261202-b32bae84e856
 
-[浏览本批作品、运行入口与审查状态](gallery.md)
+[作品目录与逐项运行入口](gallery.md) · [可交互展厅](index.html)
 
 工作模式为 `create_batch`。本页是本批立项与接续入口。项目的研发、审查和交付进展按实际证据更新。
 
@@ -36,3 +36,10 @@ P01–P04 按探索标准核对假设、基线、复现与三名独立评审。P
 ## 运行条件
 
 本批工作环境为 Linux，已检查 Python 3.12.14、Git 2.56.1、Chromium 156、NumPy 2.3.5、SciPy 1.17.0、Matplotlib 3.10.8、Playwright、GCC 和 FFmpeg。各项目自行列出实际需要的依赖与运行命令。
+
+
+## 打开展厅
+
+在仓库根目录运行 `python -m http.server 3000 --bind 127.0.0.1`，打开 <http://localhost:3000/_lab/batches/20261202-b32bae84e856/>。目录支持按项目名称、机制和类别查找。用结尾的 `#P13` 可直达《借还街区》，用 `#P15` 可直达《蜂巢纸吊灯》。网页版 GitHub 可直接打开[表格目录](gallery.md)，逐项查看源码、图片、数据与运行命令。
+
+静态展厅由 `render_html.py` 根据项目元数据和批次审查记录生成。[桌面和手机浏览器检查](showcase/checks.json)覆盖搜索、筛选、无结果、切换项目和打开实际演示。安装 Python Playwright 并提供 Chromium 后可运行 `python check_showcase.py` 复验。
