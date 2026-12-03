@@ -25,7 +25,25 @@ python3 mixwater.py history tin900
 python3 mixwater.py plan tin900 --unit F --room 74 --flour 72 --target 76 --available 60 68
 ```
 
-最后一行得到 58°F，低于该班的 60°F 下限。用水单保留原建议和供水判断，以便决定如何调水。含预发酵种的面团用 `--mode preferment` 建工艺，记录及计划均须加 `--preferment 种温`。两种工艺的一次录入均用一个温标，下一次可以切换 `--unit C`。若改变揉面设备、程序、面量或配方，另建一个工艺编号。
+最后一行得到 58°F，低于该班的 60°F 下限。用水单保留理论水温和供水判断，同时算出该班供水下模型可达的出缸温度。含预发酵种的面团用 `--mode preferment` 建工艺，记录及计划均须加 `--preferment 种温`。两种工艺的一次录入均用一个温标，下一次可以切换 `--unit C`。若改变揉面设备、程序、面量或配方，另建一个工艺编号。
+
+## 原目标所需的水太冷时
+
+下列两张单都使用同一锅已发表的法棍记录校准。下一锅的环境与供水均为演练条件。
+
+```sh
+python3 mixwater.py --book published.sqlite import examples/published.json
+python3 mixwater.py --book published.sqlite plan summer-baguettes --unit F --room 90 --flour 90 --preferment 90 --target 77 --available 60 70
+python3 mixwater.py --book published.sqlite plan summer-baguettes --unit F --room 90 --flour 66 --preferment 67 --target 77 --available 60 70
+```
+
+第一张单的理论水温为 15°F，低于常压清水冰点。固定这组原料时，用 60–70°F 清水，按唯一一次历史因子推算的出缸温度为 88.25–90.75°F。若配方仍要求 77°F，可以重测调整后的原料。第二张单假设新的粉温为 66°F、种温为 67°F，得到可取的 62°F。两次外推都需要用下一锅的实测验证。[高温工况用水单](evidence/hot-kitchen.txt) · [调整后重算](evidence/revised-kitchen.txt) · [高温工况 JSON](evidence/hot-kitchen.json)
+
+`--available` 填入可量取水温的下限和上限。程序取其与常压清水 0–100°C 或 32–212°F **开区间**的交集。相变端点单列，需核实相态；缺少供水读数时，程序只给相态与估算值。两种约束没有共同液态区间时，先核对水源与单位。这里按 1 atm 清水估算，相变点会随气压及溶质变化。
+
+按同一个因子 K，固定原料条件后，出缸温度为 `(S + 水温 + K) / N`。三锅演练的可用供水若为 55–64°F，按中位因子可达 75–78°F。若允许分别按各锅因子重新选水温，这些区间的交集为约 76–76.67°F。当因子变化大于可取水温跨度，或区间只在无法取用的相变端点相接，交集为空。每次最终实际面温都要测量。[三锅反算示例](evidence/history-targets.txt)
+
+机器可读报告的 `target_options.status` 为 `within`、`outside`、`no_liquid_supply` 或 `supply_not_entered`。`median_targets` 与 `all_factor_targets` 各给出 `limits` 和 `endpoint_included`；无交集或供水未知时相应字段为 `null`。纸面单用圆括号表示达不到的相变端点。
 
 ## 多锅演练与备份
 
@@ -53,6 +71,7 @@ python3 mixwater.py --book restored.sqlite list
 ```sh
 python3 evidence/v0.py
 python3 -B verify.py
+python3 -B verify_limits.py
 ```
 
-[各阶段记录](evidence/stages.md) · [V0 原始输出](evidence/v0.txt) · [端到端复验输出](evidence/v1.txt) · [审查记录](reviews/status.md)
+[各阶段记录](evidence/stages.md) · [V0 原始输出](evidence/v0.txt) · [首轮端到端输出](evidence/v1.txt) · [V3 复验输出](evidence/v3.txt) · [审查记录](reviews/status.md)

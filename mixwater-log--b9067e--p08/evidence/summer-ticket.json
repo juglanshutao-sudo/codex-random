@@ -1,4 +1,47 @@
 {
+  "target_options": {
+    "status": "within",
+    "water": {
+      "limits": [
+        60.0,
+        70.0
+      ],
+      "endpoint_included": [
+        true,
+        true
+      ]
+    },
+    "median_targets": {
+      "limits": [
+        76.25,
+        78.75
+      ],
+      "endpoint_included": [
+        true,
+        true
+      ]
+    },
+    "all_factor_targets": {
+      "limits": [
+        76.25,
+        78.75
+      ],
+      "endpoint_included": [
+        true,
+        true
+      ]
+    }
+  },
+  "liquid_water": {
+    "assumption": "pure_water_at_1_atm",
+    "median_state": "liquid",
+    "range_end_states": [
+      "liquid",
+      "liquid"
+    ],
+    "freezing": 32.0,
+    "boiling": 212.0
+  },
   "profile": {
     "id": "summer-baguettes",
     "load": "该锅面量未注明",

@@ -5,10 +5,17 @@
   "category": "C",
   "title": "面团水温校准簿",
   "core_mechanism": "从同一工艺的出缸实测反演三因素或四因素摩擦因子，用历史中位数和极值开出带外推提示的下一锅用水单。",
-  "keywords": ["烘焙", "面团温度", "摩擦因子", "预发酵种", "温差", "搅拌日志"],
-  "version": "V1",
-  "status": "V1 已交付，待独立评审",
+  "keywords": [
+    "烘焙",
+    "面团温度",
+    "摩擦因子",
+    "预发酵种",
+    "温差",
+    "搅拌日志"
+  ],
+  "version": "V3",
+  "status": "V3 已完成作者复验，待独立复验",
   "run": "python3 mixwater.py demo",
   "demo": "evidence/summer-ticket.txt",
-  "review": "reviews/status.md"
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P08/README.md"
 }
