@@ -1,13 +1,20 @@
 {
   "title": "把 CCD 原片校准成可测量图像",
-  "summary": "从单色 CCD 原片构造偏置、暗电流率和归一平场，输出可复算的科学 FITS 与逐像素质量掩膜。附 Palomar 真实观测切块、合成真值与独立解码检验。",
+  "summary": "校准单色 CCD 原片，生成科学 FITS、掩膜与主帧质量报告；用 Palomar 的独立暗曝光测量缩放残差，以合成点源检验通量。",
   "category": "C",
-  "status": "V1 已冻结，待独立审查",
+  "status": "待独立终验",
   "project_id": "20261202-bd335369-P08",
   "batch_id": "20261202-bd335369",
-  "version": "V1",
+  "version": "V3",
   "run": "python calibrate.py examples/palomar/manifest.json out-palomar --pixel 33 32",
   "demo": "DEMO.md",
   "review": "reviews/README.md",
-  "keywords": ["CCD", "FITS", "天文校准", "暗电流", "平场", "像素掩膜"]
+  "keywords": [
+    "CCD",
+    "FITS",
+    "天文校准",
+    "暗电流",
+    "平场",
+    "像素掩膜"
+  ]
 }

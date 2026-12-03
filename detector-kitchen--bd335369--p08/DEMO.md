@@ -27,3 +27,18 @@ python calibrate.py examples/palomar/manifest.json out-palomar --pixel 33 32
 python tools/verify.py
 MPLCONFIGDIR=/tmp/ccd-plot python tools/plot_demo.py
 ```
+
+## 用额外的闭快门曝光检查暗场缩放
+
+同一芯片另有 7 s 和 70 s 的闭快门原片。保留三张 300 s 暗场作训练，并把两张短曝光放入 check_dark。这样可以用短曝光原片的读数，在相同的 4,096 个像素上检验主偏置 B 与暗电流率 R 作出的预测 B+tR。一次命令同时导出科学图和逐像素预测残差。
+
+```sh
+python calibrate.py examples/dark-checks/manifest.json out-holdouts --pixel 33 32
+```
+
+| 留出曝光 | 仅扣偏置，中位残差 ADU | 再扣 tR，中位残差 ADU | 再扣 tR 后绝对残差 P95 ADU |
+| --- | ---: | ---: | ---: |
+| 7 s | +43.000 | +41.507 | 51.273 |
+| 70 s | +56.000 | +40.600 | 49.667 |
+
+两种曝光都留下约 +41 ADU 的残差。独立用 CFITSIO 打开原片、从原始训练帧重算主帧，并逐像素复算两张残差 FITS，均与产物一致。训练和留出暗场均取自三月，所用偏置取自一月。这个实验能显示模型在短曝光下残留的系统偏移，尚无法区分跨夜偏置漂移、温控或其他探测器效应。含留出帧的运行仍产生原有的六张科学/校准 FITS，逐字节与基本运行一致。[完整量表](evidence/dark-validation/dark-validation.json) · [7 s 残差 FITS](evidence/dark-validation/check-dark-001-residual.fits) · [70 s 残差 FITS](evidence/dark-validation/check-dark-002-residual.fits) · [复验证据](evidence/v3-dark-check.txt)

@@ -1,0 +1,61 @@
+{
+  "saturation_adu": 50000,
+  "bias": [
+    {
+      "path": "../palomar/bias-001.fits",
+      "exposure_s": 0.0
+    },
+    {
+      "path": "../palomar/bias-002.fits",
+      "exposure_s": 0.0
+    },
+    {
+      "path": "../palomar/bias-003.fits",
+      "exposure_s": 0.0
+    }
+  ],
+  "dark": [
+    {
+      "path": "../palomar/dark-013.fits",
+      "exposure_s": 300.0
+    },
+    {
+      "path": "../palomar/dark-014.fits",
+      "exposure_s": 300.0
+    },
+    {
+      "path": "../palomar/dark-015.fits",
+      "exposure_s": 300.0
+    }
+  ],
+  "flat": [
+    {
+      "path": "../palomar/flat-014.fits",
+      "exposure_s": 70.001
+    },
+    {
+      "path": "../palomar/flat-015.fits",
+      "exposure_s": 70.011
+    },
+    {
+      "path": "../palomar/flat-016.fits",
+      "exposure_s": 70.001
+    }
+  ],
+  "science": [
+    {
+      "path": "../palomar/science-037.fits",
+      "exposure_s": 300.062
+    }
+  ],
+  "check_dark": [
+    {
+      "path": "check_dark-023.fits",
+      "exposure_s": 7.0
+    },
+    {
+      "path": "check_dark-017.fits",
+      "exposure_s": 70.0
+    }
+  ]
+}

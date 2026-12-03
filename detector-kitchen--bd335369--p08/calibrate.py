@@ -23,10 +23,18 @@ def number(value, name):
     return value
 
 
-def median_stack(images):
+def median_stack(images, group, quality):
+    stacked = np.stack(images)
+    contributors = np.isfinite(stacked).sum(axis=0)
+    values, counts = np.unique(contributors, return_counts=True)
+    quality["masters"][group] = {
+        "frames": len(images),
+        "pixels_by_contributor_count": {int(v): int(n) for v, n in zip(values, counts)},
+        "single_contributor_pixels": int((contributors == 1).sum()),
+    }
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", message="All-NaN slice encountered")
-        return np.nanmedian(np.stack(images), axis=0)
+        return np.nanmedian(stacked, axis=0)
 
 
 def sha256(path):
@@ -50,11 +58,16 @@ class Observation:
         self.shape = None
         self.settings = {}
         self.seen = set()
+        self.digests = set()
+        self.quality = {"masters": {}, "conditions": {}, "science": []}
         self.report = {"manifest_sha256": sha256(manifest), "saturation_adu": self.saturation,
                        "frames": [], "products": [], "mask_bits": BITS, "min_relative_flat": self.min_flat}
         for group in STAGES:
             if not isinstance(self.config.get(group), list) or not self.config[group]:
                 raise ValueError(f"{group} requires at least one frame")
+        if "check_dark" in self.config and (not isinstance(self.config["check_dark"], list)
+                                            or not self.config["check_dark"]):
+            raise ValueError("check_dark must be a nonempty frame list")
         if "mask" in self.config:
             path = self.root / self.config["mask"]
             data, _ = read_image(path)
@@ -63,6 +76,9 @@ class Observation:
             self.report["static_mask"] = {"path": self.config["mask"], "sha256": sha256(path)}
 
     def frames(self, group):
+        conditions = {"frames": len(self.config[group]), "dates": set(), "missing_date": 0,
+                      "ccd_temperature_c": [], "missing_ccd_temperature": 0}
+        self.quality["conditions"][group] = conditions
         for item in self.config[group]:
             if not isinstance(item, dict) or not isinstance(item.get("path"), str):
                 raise ValueError(f"{group} frame requires a path and exposure_s")
@@ -89,8 +105,22 @@ class Observation:
             for key in keys:
                 if key in header and self.settings.setdefault(key, header[key]) != header[key]:
                     raise ValueError(f"{key} mismatch in {path}")
+            date = str(header.get("DATE-OBS", "")).strip()
+            if date:
+                conditions["dates"].add(date[:10])
+            else:
+                conditions["missing_date"] += 1
+            temp = header.get("CCD-TEMP")
+            if type(temp) in (int, float) and math.isfinite(temp):
+                conditions["ccd_temperature_c"].append(temp)
+            else:
+                conditions["missing_ccd_temperature"] += 1
             invalid = ~np.isfinite(data) | (data >= self.saturation)
-            entry = {"group": group, "path": item["path"], "sha256": sha256(path),
+            digest = sha256(path)
+            if group == "check_dark" and digest in self.digests:
+                raise ValueError(f"holdout repeats an input file: {path}")
+            self.digests.add(digest)
+            entry = {"group": group, "path": item["path"], "sha256": digest,
                      "exposure_s": t, "unusable_raw": int(invalid.sum())}
             if group == "science":
                 x, y = self.probe
@@ -101,10 +131,41 @@ class Observation:
             yield data, header, t, entry, invalid
 
 
+        conditions["dates"] = sorted(conditions["dates"])
+        temps = conditions.pop("ccd_temperature_c")
+        conditions["ccd_temperature_c_range"] = [min(temps), max(temps)] if temps else None
+
+
+def residual_statistics(values):
+    center = np.median(values)
+    return {"median_adu": float(center), "median_absolute_error_adu": float(np.median(abs(values))),
+            "mad_about_median_adu": float(np.median(abs(values - center))),
+            "p95_absolute_error_adu": float(np.percentile(abs(values), 95))}
+
+
+def check_dark_model(obs, bias, rate, out):
+    results = []
+    for i, (data, _, t, entry, _) in enumerate(obs.frames("check_dark"), start=1):
+        after_bias = data - bias
+        residual = after_bias - t * rate
+        valid = np.isfinite(residual) & np.isfinite(after_bias)
+        if not valid.any():
+            raise ValueError(f"holdout has no usable pixels: {entry['path']}")
+        residual[~valid] = np.nan
+        filename = f"check-dark-{i:03d}-residual.fits"
+        write_image(out / filename, residual, metadata={"BUNIT": "adu", "EXPTIME": t})
+        results.append({"source": entry["path"], "sha256": entry["sha256"], "exposure_s": t,
+                        "residual_fits": filename, "valid": int(valid.sum()),
+                        "invalid": int((~valid).sum()), "bias_only": residual_statistics(after_bias[valid]),
+                        "bias_and_scaled_dark": residual_statistics(residual[valid])})
+    (out / "dark-validation.json").write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
+
+
 def reduce(manifest, out, probe=None):
     obs = Observation(manifest)
-    bias = median_stack([data for data, *_ in obs.frames("bias")])
-    dark = median_stack([(data - bias) / t for data, _, t, _, _ in obs.frames("dark")])
+    bias = median_stack([data for data, *_ in obs.frames("bias")], "bias", obs.quality)
+    dark = median_stack([(data - bias) / t for data, _, t, _, _ in obs.frames("dark")],
+                        "dark", obs.quality)
     dark[~np.isfinite(dark)] = np.nan
     flats = []
     for data, _, t, entry, _ in obs.frames("flat"):
@@ -118,7 +179,7 @@ def reduce(manifest, out, probe=None):
         entry["normalization_adu"] = norm
         entry["usable_for_normalization"] = int(good.sum())
         flats.append(np.where(good, corrected / norm, np.nan))
-    flat = median_stack(flats)
+    flat = median_stack(flats, "flat", obs.quality)
     valid_flat = np.isfinite(flat) & (flat > 0)
     if not valid_flat.any():
         raise ValueError("master flat has no valid pixels")
@@ -135,6 +196,9 @@ def reduce(manifest, out, probe=None):
     write_image(out / "master-bias.fits", bias, metadata={"BUNIT": "adu"})
     write_image(out / "dark-rate.fits", dark, metadata={"BUNIT": "adu/s"})
     write_image(out / "normalized-flat.fits", flat, metadata={"BUNIT": "1"})
+    dark_times = [entry["exposure_s"] for entry in obs.report["frames"] if entry["group"] == "dark"]
+    low, high = min(dark_times), max(dark_times)
+    obs.quality["dark_exposure_range_s"] = [low, high]
     for i, (data, header, t, entry, invalid) in enumerate(obs.frames("science"), start=1):
         prefix = f"science-{i:03d}"
         mask = (obs.bad.astype(np.uint8) | (~np.isfinite(bias)).astype(np.uint8)*2
@@ -149,6 +213,13 @@ def reduce(manifest, out, probe=None):
         write_image(out / f"{prefix}-calibrated.fits", calibrated, metadata=metadata)
         write_image(out / f"{prefix}-mask.fits", mask, bitpix=8)
         write_image(out / f"{prefix}-dark-adu.fits", scaled_dark, metadata={"BUNIT": "adu"})
+        obs.quality["science"].append({
+            "prefix": prefix, "source": entry["path"], "exposure_s": t,
+            "exposure_position": "below" if t < low else "above" if t > high else "within",
+            "scale_to_nearest_dark_exposure": t / min(dark_times, key=lambda d: abs(d-t)),
+            "mask_bit_pixel_counts": {bit: int(((mask & bit) != 0).sum()) for bit in BITS},
+            "valid": int((mask == 0).sum()), "invalid": int((mask != 0).sum()),
+        })
         values = dict(bias_adu=bias[y, x], dark_adu=scaled_dark[y, x],
                       flat=flat[y, x], calibrated_adu=calibrated[y, x])
         probe_values = {k: float(v) if np.isfinite(v) else None for k, v in values.items()}
@@ -156,6 +227,9 @@ def reduce(manifest, out, probe=None):
         obs.report["products"].append(dict(source=entry["path"], prefix=prefix,
                                            valid=int((mask == 0).sum()), invalid=int((mask != 0).sum()),
                                            probe=probe_values, probe_mask=int(mask[y, x])))
+    if "check_dark" in obs.config:
+        check_dark_model(obs, bias, dark, out)
+    (out / "quality.json").write_text(json.dumps(obs.quality, indent=2, allow_nan=False) + "\n")
     (out / "record.json").write_text(json.dumps(obs.report, indent=2, allow_nan=False) + "\n")
 
 

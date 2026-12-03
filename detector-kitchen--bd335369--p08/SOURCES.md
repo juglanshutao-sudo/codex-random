@@ -29,3 +29,7 @@ python tools/crop_palomar.py /path/to/example-cryo-LFC new-palomar
 ## 原创材料
 
 合成偏置、暗场、平场、科学图、真值及坏像素图都由 [正向模型](tools/synthetic.py) 生成，与实拍资料分库存放。程序和文本为本项目编写；第三方文档只作技术参照。
+
+## V3 留出观测
+
+留出样本来自同一份 CC BY 4.0 的 Zenodo 包、同一芯片和同一坐标裁剪。三月暗场中 ccd.023.0.fits 为 7 s，ccd.017.0.fits 为 70 s；它们与三个参与拟合的 300 s 暗场编号互异。各文件来源映射、SHA-256 及裁剪改动说明与原来十张样本同样可追溯。运行 `python tools/crop_palomar.py /path/to/example-cryo-LFC new-palomar --holdouts new-checks` 将重建两组目录及可运行清单。[留出帧来源摘要](examples/dark-checks/sources.json) · [Tollerud 与 Craig 的数据记录](https://doi.org/10.5281/zenodo.3254683) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

@@ -50,3 +50,17 @@ python tools/verify.py
 ## 材料与复现
 
 合成输入可用 `python tools/synthetic.py 新目录` 重建。实拍输入、裁剪方式、许可及档案校验见 [资料来源](SOURCES.md)。技术依赖为 Python（PSF）、NumPy（BSD-3-Clause）、可选 Matplotlib（PSF 衍生许可）及 CFITSIO（HEASARC/GSFC 许可）；项目不内置依赖二进制文件。
+
+## 检查主帧质量和曝光尺度
+
+每次运行会同时生成 `quality.json`。其中每种主帧的 `pixels_by_contributor_count` 记录“有 k 张帧贡献的像素数”。同一个掩膜像素可命中多种原因，所以按位计数允许重叠。`conditions` 汇总观测日期及缺失日期数，给出实际读到的 CCD-TEMP（摄氏度）的范围和缺失个数。`exposure_position` 只按秒数判断低于、位于或高于训练范围；靠近边界时也可直接读距最近暗场的实际倍率。[实拍质量报告](evidence/palomar/quality.json)
+
+若手边另有一组同设置的闭快门帧，把它们列入可选的 `check_dark` 数组，格式与 `dark` 相同。它们全程独立于主帧构建。程序对各帧的可用像素计算“仅去偏置”和“去偏置并扣 tR”的残差中位数、中位绝对误差、绕中位数的绝对偏差中位数及绝对误差的 95% 分位数。输出 `dark-validation.json` 和每次实验的 `check-dark-NNN-residual.fits`；计算用的掩膜包含观察者标记、无效/饱和暗帧及无法用主偏置或主暗场预测的像素，缺测残差写 NaN。平场只作用于受光信号，因此它的坏点不单独影响闭快门验证。
+
+```sh
+python calibrate.py examples/dark-checks/manifest.json out-dark-checks --pixel 33 32
+python tools/check_quality.py
+python tools/check_dark_validation.py
+```
+
+程序拒绝复用先前出现的路径或字节完全相同的留出帧。经转码或裁剪的同一观测须由清单编制者去重；观测条件需按训练帧标准核对。实拍复验展示不同曝光下的模型残差，不能据此校正温度漂移或估算科学图的绝对测光误差。
