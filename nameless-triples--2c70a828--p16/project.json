@@ -1,0 +1,11 @@
+{
+  "title": "无名三元组",
+  "category": "G",
+  "core_mechanism": "按三元组角色着色细化，个体化搜索，确定性规范文本与空白节点见证",
+  "project_id": "20261202-2c70a828-P16",
+  "batch_id": "20261202-2c70a828",
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "run": "python3 -B nameless.py --help",
+  "demo": "python3 -B nameless.py compare examples/w3c-diamond.nt examples/w3c-diamond-relabeled.nt"
+}

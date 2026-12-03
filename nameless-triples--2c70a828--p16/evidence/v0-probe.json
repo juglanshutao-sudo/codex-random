@@ -1,0 +1,46 @@
+{
+  "three_vertex_masks": 512,
+  "oracle_permutations_each": 6,
+  "oracle_classes": 104,
+  "distinct_texts": 104,
+  "random_seed": 8160,
+  "relabel_shuffle_checks": 200,
+  "six_vertex_oracle_permutations_each": 720,
+  "six_vertex_cases": [
+    {
+      "cycles": [
+        6
+      ],
+      "oracle_min_mask": 1108412424,
+      "expanded": 7,
+      "leaves": 6,
+      "one_less_than_complete": "undecided",
+      "canonical_lines": [
+        "_:c0 <urn:edge> _:c1 .",
+        "_:c1 <urn:edge> _:c3 .",
+        "_:c2 <urn:edge> _:c0 .",
+        "_:c3 <urn:edge> _:c5 .",
+        "_:c4 <urn:edge> _:c2 .",
+        "_:c5 <urn:edge> _:c4 ."
+      ]
+    },
+    {
+      "cycles": [
+        3,
+        3
+      ],
+      "oracle_min_mask": 1111622148,
+      "expanded": 25,
+      "leaves": 18,
+      "one_less_than_complete": "undecided",
+      "canonical_lines": [
+        "_:c0 <urn:edge> _:c1 .",
+        "_:c1 <urn:edge> _:c2 .",
+        "_:c2 <urn:edge> _:c0 .",
+        "_:c3 <urn:edge> _:c4 .",
+        "_:c4 <urn:edge> _:c5 .",
+        "_:c5 <urn:edge> _:c3 ."
+      ]
+    }
+  ]
+}
