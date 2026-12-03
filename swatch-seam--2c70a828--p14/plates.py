@@ -1,4 +1,5 @@
 """Press sheets and a coordinate witness. All unannotated art stays lossless."""
+from math import ceil, floor
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
@@ -92,7 +93,11 @@ def witness(src,img,x,y,sx,sy,record,i):
         px,py,kx,ky=panel(sheet,data,box)
         ax,ay=origin
         h,w=data.shape[:2]
-        d.rectangle((px+ax*kx,py+ay*ky,px+min(w,ax+b)*kx-1,py+min(h,ay+b)*ky-1),outline='#ff7841',width=2)
+        # Cover every display cell intersected by the source rectangle.
+        left, top = floor(ax*kx), floor(ay*ky)
+        right = max(left, ceil(min(w, ax+b)*kx)-1)
+        bottom = max(top, ceil(min(h, ay+b)*ky)-1)
+        d.rectangle((px+left, py+top, px+right, py+bottom), outline='#ff7841', width=2)
         a,c=point
         cx,cy=round(px+(a+.5)*kx),round(py+(c+.5)*ky)
         d.ellipse((cx-6,cy-6,cx+6,cy+6),outline='#ffffff',width=3)

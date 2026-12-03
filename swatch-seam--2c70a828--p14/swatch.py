@@ -3,6 +3,7 @@ import argparse
 from dataclasses import asdict
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -84,6 +85,17 @@ def read_edition(folder):
     return doc,src,cfg
 
 
+def publish_png(image, target):
+    # Link only a fully encoded sibling file; never replace an existing edition.
+    with tempfile.NamedTemporaryFile(dir=target.parent, prefix='.witness-', delete=False) as f:
+        stage = Path(f.name)
+    try:
+        image.save(stage, format='PNG')
+        os.link(stage, target)
+    finally:
+        stage.unlink(missing_ok=True)
+
+
 def trace(args):
     doc,src,cfg=read_edition(args.edition)
     x,y=args.x,args.y
@@ -104,8 +116,7 @@ def trace(args):
     report={'output_xy':[x,y],'block_id':i,'block_width':cfg.block,'placed_at':[dx,dy],
             'sampled_at':[ox,oy],'source_xy':[sx,sy],'rgb':img[y,x].tolist()}
     if args.png:
-        with args.png.open('xb') as f:
-            witness(src,img,x,y,sx,sy,[*row,cfg.block],i).save(f,format='PNG')
+        publish_png(witness(src,img,x,y,sx,sy,[*row,cfg.block],i), args.png)
     print(json.dumps(report,indent=2))
 
 
