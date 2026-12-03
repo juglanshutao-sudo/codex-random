@@ -91,25 +91,35 @@ def work_items(payload):
         raise ValueError("expected a Crossref work or work-list response")
 
 
-def update_date(updated):
+def date_evidence(updated):
+    """Read each Crossref encoding independently; keep an audit trail on disagreement."""
     if not isinstance(updated, dict):
-        return None
-    rows = updated.get("date-parts")
-    if isinstance(rows, list) and len(rows) == 1:
-        parts = rows[0]
-        if isinstance(parts, list) and 1 <= len(parts) <= 3 and all(type(n) is int for n in parts):
-            try:
-                datetime.date(*(parts + [1] * (3 - len(parts))))
-                return "-".join(f"{n:04d}" if i == 0 else f"{n:02d}" for i, n in enumerate(parts))
-            except ValueError:
-                return None
-    value = as_text(updated.get("date-time"))
-    if value:
+        return {}, []
+    valid, invalid = {}, []
+    for key in ("date-parts", "date-time", "timestamp"):
+        if key not in updated:
+            continue
+        value = updated[key]
         try:
-            return datetime.datetime.fromisoformat(value.replace("Z", "+00:00")).date().isoformat()
-        except ValueError:
-            pass
-    return None
+            if key == "date-parts":
+                if not (isinstance(value, list) and len(value) == 1 and isinstance(value[0], list)
+                        and 1 <= len(value[0]) <= 3 and all(type(n) is int for n in value[0])):
+                    raise ValueError()
+                parts = value[0]
+                datetime.date(*(parts + [1] * (3-len(parts))))
+                valid[key] = "-".join(f"{n:04d}" if i == 0 else f"{n:02d}" for i,n in enumerate(parts))
+            elif key == "date-time":
+                if not isinstance(value, str):
+                    raise ValueError()
+                valid[key] = datetime.datetime.fromisoformat(value.replace("Z", "+00:00")).date().isoformat()
+            else:
+                if type(value) is not int:
+                    raise ValueError()
+                instant = datetime.datetime(1970, 1, 1) + datetime.timedelta(milliseconds=value)
+                valid[key] = instant.date().isoformat()
+        except (ValueError, OverflowError, TypeError):
+            invalid.append(key)
+    return valid, invalid
 
 
 class Index:
@@ -157,11 +167,21 @@ class Index:
                 issue(location, f"unresolved linked DOI: {error}")
                 continue
             pair = (doi, other) if field == "update-to" else (other, doi)
+            representations, invalid = date_evidence(item.get("updated"))
+            values = list(representations.values())
+            # A year or month can agree with a more precise date.
+            disagree = any(not (a.startswith(b) or b.startswith(a)) for a in values for b in values)
             witness = {
                 "source": sid, "pointer": location, "record_doi": doi, "field": field,
                 "type": as_text(item.get("type")), "reported_by": as_text(item.get("source")),
-                "date": update_date(item.get("updated")), "record_id": item.get("record-id"),
+                "date": next(iter(values), None), "record_id": item.get("record-id"),
             }
+            if disagree or invalid:
+                witness["date_fields"] = representations
+                witness["invalid_date_fields"] = invalid
+                witness["date_conflict"] = disagree
+                for key in invalid:
+                    issue(location + "/updated/" + key, "invalid date representation")
             self.pairs[pair].append(witness)
 
     def dossier(self, entries, manifest):
@@ -172,8 +192,12 @@ class Index:
             if notice not in entries and affected not in entries:
                 continue
             types = sorted({w["type"] for w in witnesses if w["type"]})
-            dates = sorted({w["date"] for w in witnesses if w["date"]})
+            dates = sorted({d for w in witnesses for d in (w.get("date_fields") or {"primary":w["date"]}).values() if d})
             flags = []
+            if any(w.get("date_conflict") for w in witnesses):
+                flags.append("conflicting date representations within witness")
+            if any(w.get("invalid_date_fields") for w in witnesses):
+                flags.append("invalid date representation in witness")
             if len(types) > 1:
                 flags.append("multiple reported types")
             if len(dates) > 1:
@@ -247,6 +271,8 @@ def render(report):
             if w["record_id"] is not None:
                 info.append("record " + str(w["record_id"]))
             yield "  " + " | ".join(info) + f"  {w['source']}#{w['pointer']}"
+            for field, value in w.get("date_fields", {}).items():
+                yield f"    {field}: {value}"
     for issue in report["snapshot_issues"]:
         yield f"  Issue on {issue['record_doi']}: {issue['source']}#{issue['pointer']}  {issue['issue']}"
     yield ""
