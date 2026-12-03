@@ -2,8 +2,6 @@
 """Convert named velocity slabs into channel weights on a shared frequency axis."""
 import argparse
 import json
-import math
-import sys
 from decimal import Decimal, DecimalException, localcontext
 from pathlib import Path
 
@@ -143,11 +141,38 @@ def report(result):
     return "\n".join(lines)
 
 
-def json_number(x):
-    value = float(x)
-    if not math.isfinite(value):
-        raise InputError("number outside JSON export range")
-    return value
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise InputError(f"duplicate JSON field {key!r}")
+        obj[key] = value
+    return obj
+
+
+def load_json(path):
+    def reject_constant(value):
+        raise InputError(f"invalid JSON numeric token {value}")
+
+    return json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal,
+                      object_pairs_hook=unique_object, parse_constant=reject_constant)
+
+
+def render_json(value, depth=0):
+    """Keep Decimal as a real JSON number, without rounding through binary64."""
+    if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise InputError("nonfinite decimal in report")
+        return str(value)
+    if isinstance(value, dict):
+        indent = "  " * (depth+1)
+        entries = [json.dumps(k, ensure_ascii=False) + ": " + render_json(v, depth+1)
+                   for k, v in value.items()]
+        return ("{\n" + indent + (",\n"+indent).join(entries)
+                + "\n" + "  "*depth + "}") if entries else "{}"
+    if isinstance(value, list):
+        return "[" + ", ".join(render_json(item, depth) for item in value) + "]"
+    return json.dumps(value, ensure_ascii=False, allow_nan=False)
 
 
 def main(argv=None):
@@ -156,10 +181,9 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="include every channel, even outside the window")
     args = parser.parse_args(argv)
     try:
-        data = json.loads(args.input.read_text(encoding="utf-8"), parse_float=Decimal)
+        data = load_json(args.input)
         result = analyze(data)
-        print(json.dumps(result, default=json_number, indent=2, ensure_ascii=False,
-                         allow_nan=False) if args.json else report(result))
+        print(render_json(result) if args.json else report(result))
     except (OSError, ValueError, DecimalException) as exc:
         parser.exit(2, f"line-window: {exc}\n")
 
