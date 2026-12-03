@@ -4,16 +4,30 @@
   "owner": "/root/p11",
   "title": "Frame Jetty",
   "category": "G",
-  "core_mechanism": "有界 COBS 接收及字节偏移恢复",
+  "core_mechanism": "COBS 的流式有界接收、坏帧拒绝与下一分隔点恢复",
   "version": "V3",
-  "status": "V3 待独立终验",
+  "status": "研发及独立复验通过",
   "review": "reviews/acceptance.md",
-  "run": "python3 framejetty.py inspect examples/clean.cobs",
+  "run": "python -B framejetty.py inspect examples/packets.cobs --chunk 2",
   "demo": "examples/packets.cobs",
   "keywords": [
     "COBS",
     "串口",
     "二进制",
     "流式解码"
-  ]
+  ],
+  "slot": "P11",
+  "purpose": "嵌入式串行数据开发者",
+  "main_user_action": "把任意字节编码成零分隔帧并回放分块接收",
+  "project_path": "frame-jetty--0c9c--p11",
+  "entry": "README.md",
+  "review_evidence": [
+    "reviews/acceptance.md"
+  ],
+  "independent_reviewers": [
+    "/root/p13"
+  ],
+  "exploratory": false,
+  "demand_driven": false,
+  "verified_code_commit": "a1e835d9295c1c036ff373c20fa9e938a56a9c85"
 }
