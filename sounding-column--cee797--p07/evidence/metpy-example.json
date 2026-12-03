@@ -1,0 +1,108 @@
+{
+  "launch": {
+    "station": "ZZM00000001",
+    "utc": "2000-01-01T00",
+    "header_line": 1,
+    "raw_header": "#ZZM00000001 2000 01 01 00 0000    3 example  example        0        0",
+    "release_hhmm": "0000",
+    "declared_levels": 3
+  },
+  "status": "complete",
+  "bottom_hpa": 1000.0,
+  "top_hpa": 900.0,
+  "covered_hpa": 100.0,
+  "coverage_fraction": 1.0,
+  "supported_pw_mm": 11.778646400520977,
+  "column_pw_mm": 11.778646400520977,
+  "max_gap_hpa": 100,
+  "method": "Liquid Bolton e(Td), r=0.622e/(p-e), linear r(p), trapezoids / 9.80665",
+  "intervals": [
+    {
+      "bottom_hpa": 1000.0,
+      "top_hpa": 950.0,
+      "kind": "integrated",
+      "source_lines": [
+        2,
+        3
+      ],
+      "bracket_hpa": [
+        1000.0,
+        950.0
+      ],
+      "bottom_edge": {
+        "hpa": 1000.0,
+        "ratio": 0.014883633758567265,
+        "origin": "observed",
+        "line": 2
+      },
+      "top_edge": {
+        "hpa": 950.0,
+        "ratio": 0.011360822780143269,
+        "origin": "observed",
+        "line": 3
+      },
+      "pw_mm": 6.690474458329433
+    },
+    {
+      "bottom_hpa": 950.0,
+      "top_hpa": 900.0,
+      "kind": "integrated",
+      "source_lines": [
+        3,
+        4
+      ],
+      "bracket_hpa": [
+        950.0,
+        900.0
+      ],
+      "bottom_edge": {
+        "hpa": 950.0,
+        "ratio": 0.011360822780143269,
+        "origin": "observed",
+        "line": 3
+      },
+      "top_edge": {
+        "hpa": 900.0,
+        "ratio": 0.008598345770613811,
+        "origin": "observed",
+        "line": 4
+      },
+      "pw_mm": 5.0881719421915435
+    }
+  ],
+  "records": [
+    {
+      "line": 2,
+      "raw": "20 -9999 100000 -9999   200 -9999     0 -9999 -9999 ",
+      "p_hpa": 1000.0,
+      "ratio": 0.014883633758567265,
+      "issues": [],
+      "temperature_c": 20.0,
+      "depression_c": 0.0,
+      "dewpoint_c": 20.0,
+      "vapour_hpa": 23.36947123406443
+    },
+    {
+      "line": 3,
+      "raw": "20 -9999  95000 -9999   150 -9999     0 -9999 -9999 ",
+      "p_hpa": 950.0,
+      "ratio": 0.011360822780143269,
+      "issues": [],
+      "temperature_c": 15.0,
+      "depression_c": 0.0,
+      "dewpoint_c": 15.0,
+      "vapour_hpa": 17.0404945379493
+    },
+    {
+      "line": 4,
+      "raw": "20 -9999  90000 -9999   100 -9999     0 -9999 -9999 ",
+      "p_hpa": 900.0,
+      "ratio": 0.008598345770613811,
+      "issues": [],
+      "temperature_c": 10.0,
+      "depression_c": 0.0,
+      "dewpoint_c": 10.0,
+      "vapour_hpa": 12.271695993898764
+    }
+  ]
+}

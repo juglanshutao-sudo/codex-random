@@ -1,0 +1,5711 @@
+{
+  "launch": {
+    "station": "AQM00091765",
+    "utc": "2026-01-01T00",
+    "header_line": 1,
+    "raw_header": "#AQM00091765 2026 01 01 00 2300  302 ncdc-nws ncdc-gts -143383 -1707191",
+    "release_hhmm": "2300",
+    "declared_levels": 302
+  },
+  "status": "complete",
+  "bottom_hpa": 1000.0,
+  "top_hpa": 500.0,
+  "covered_hpa": 500.0,
+  "coverage_fraction": 1.0,
+  "supported_pw_mm": 43.74967884257379,
+  "column_pw_mm": 43.74967884257379,
+  "max_gap_hpa": 100,
+  "method": "Liquid Bolton e(Td), r=0.622e/(p-e), linear r(p), trapezoids / 9.80665",
+  "intervals": [
+    {
+      "bottom_hpa": 1000.0,
+      "top_hpa": 925.0,
+      "kind": "integrated",
+      "source_lines": [
+        4,
+        5
+      ],
+      "bracket_hpa": [
+        1000.0,
+        925.0
+      ],
+      "bottom_edge": {
+        "hpa": 1000.0,
+        "ratio": 0.01699078582802175,
+        "origin": "observed",
+        "line": 4
+      },
+      "top_edge": {
+        "hpa": 925.0,
+        "ratio": 0.016431845693971107,
+        "origin": "observed",
+        "line": 5
+      },
+      "pw_mm": 12.780599716261234
+    },
+    {
+      "bottom_hpa": 925.0,
+      "top_hpa": 908.79,
+      "kind": "integrated",
+      "source_lines": [
+        5,
+        6
+      ],
+      "bracket_hpa": [
+        925.0,
+        908.79
+      ],
+      "bottom_edge": {
+        "hpa": 925.0,
+        "ratio": 0.016431845693971107,
+        "origin": "observed",
+        "line": 5
+      },
+      "top_edge": {
+        "hpa": 908.79,
+        "ratio": 0.015700481235774534,
+        "origin": "observed",
+        "line": 6
+      },
+      "pw_mm": 2.6556725259450378
+    },
+    {
+      "bottom_hpa": 908.79,
+      "top_hpa": 894.48,
+      "kind": "integrated",
+      "source_lines": [
+        6,
+        7
+      ],
+      "bracket_hpa": [
+        908.79,
+        894.48
+      ],
+      "bottom_edge": {
+        "hpa": 908.79,
+        "ratio": 0.015700481235774534,
+        "origin": "observed",
+        "line": 6
+      },
+      "top_edge": {
+        "hpa": 894.48,
+        "ratio": 0.016266680854065352,
+        "origin": "observed",
+        "line": 7
+      },
+      "pw_mm": 2.3323463644853595
+    },
+    {
+      "bottom_hpa": 894.48,
+      "top_hpa": 891.52,
+      "kind": "integrated",
+      "source_lines": [
+        7,
+        8
+      ],
+      "bracket_hpa": [
+        894.48,
+        891.52
+      ],
+      "bottom_edge": {
+        "hpa": 894.48,
+        "ratio": 0.016266680854065352,
+        "origin": "observed",
+        "line": 7
+      },
+      "top_edge": {
+        "hpa": 891.52,
+        "ratio": 0.01621829024950151,
+        "origin": "observed",
+        "line": 8
+      },
+      "pw_mm": 0.49025668534392025
+    },
+    {
+      "bottom_hpa": 891.52,
+      "top_hpa": 887.11,
+      "kind": "integrated",
+      "source_lines": [
+        8,
+        9
+      ],
+      "bracket_hpa": [
+        891.52,
+        887.11
+      ],
+      "bottom_edge": {
+        "hpa": 891.52,
+        "ratio": 0.01621829024950151,
+        "origin": "observed",
+        "line": 8
+      },
+      "top_edge": {
+        "hpa": 887.11,
+        "ratio": 0.01406063041993742,
+        "origin": "observed",
+        "line": 9
+      },
+      "pw_mm": 0.6808137343140865
+    },
+    {
+      "bottom_hpa": 887.11,
+      "top_hpa": 877.43,
+      "kind": "integrated",
+      "source_lines": [
+        9,
+        10
+      ],
+      "bracket_hpa": [
+        887.11,
+        877.43
+      ],
+      "bottom_edge": {
+        "hpa": 887.11,
+        "ratio": 0.01406063041993742,
+        "origin": "observed",
+        "line": 9
+      },
+      "top_edge": {
+        "hpa": 877.43,
+        "ratio": 0.014591944181151303,
+        "origin": "observed",
+        "line": 10
+      },
+      "pw_mm": 1.4141267514316338
+    },
+    {
+      "bottom_hpa": 877.43,
+      "top_hpa": 874.93,
+      "kind": "integrated",
+      "source_lines": [
+        10,
+        11
+      ],
+      "bracket_hpa": [
+        877.43,
+        874.93
+      ],
+      "bottom_edge": {
+        "hpa": 877.43,
+        "ratio": 0.014591944181151303,
+        "origin": "observed",
+        "line": 10
+      },
+      "top_edge": {
+        "hpa": 874.93,
+        "ratio": 0.013363897013186795,
+        "origin": "observed",
+        "line": 11
+      },
+      "pw_mm": 0.35633780641628504
+    },
+    {
+      "bottom_hpa": 874.93,
+      "top_hpa": 869.54,
+      "kind": "integrated",
+      "source_lines": [
+        11,
+        12
+      ],
+      "bracket_hpa": [
+        874.93,
+        869.54
+      ],
+      "bottom_edge": {
+        "hpa": 874.93,
+        "ratio": 0.013363897013186795,
+        "origin": "observed",
+        "line": 11
+      },
+      "top_edge": {
+        "hpa": 869.54,
+        "ratio": 0.01362486380302614,
+        "origin": "observed",
+        "line": 12
+      },
+      "pw_mm": 0.7416876344082197
+    },
+    {
+      "bottom_hpa": 869.54,
+      "top_hpa": 864.53,
+      "kind": "integrated",
+      "source_lines": [
+        12,
+        13
+      ],
+      "bracket_hpa": [
+        869.54,
+        864.53
+      ],
+      "bottom_edge": {
+        "hpa": 869.54,
+        "ratio": 0.01362486380302614,
+        "origin": "observed",
+        "line": 12
+      },
+      "top_edge": {
+        "hpa": 864.53,
+        "ratio": 0.0129234504953072,
+        "origin": "observed",
+        "line": 13
+      },
+      "pw_mm": 0.6781472502569674
+    },
+    {
+      "bottom_hpa": 864.53,
+      "top_hpa": 850.0,
+      "kind": "integrated",
+      "source_lines": [
+        13,
+        14
+      ],
+      "bracket_hpa": [
+        864.53,
+        850.0
+      ],
+      "bottom_edge": {
+        "hpa": 864.53,
+        "ratio": 0.0129234504953072,
+        "origin": "observed",
+        "line": 13
+      },
+      "top_edge": {
+        "hpa": 850.0,
+        "ratio": 0.012977806038980182,
+        "origin": "observed",
+        "line": 14
+      },
+      "pw_mm": 1.9188268034608913
+    },
+    {
+      "bottom_hpa": 850.0,
+      "top_hpa": 845.91,
+      "kind": "integrated",
+      "source_lines": [
+        14,
+        15
+      ],
+      "bracket_hpa": [
+        850.0,
+        845.91
+      ],
+      "bottom_edge": {
+        "hpa": 850.0,
+        "ratio": 0.012977806038980182,
+        "origin": "observed",
+        "line": 14
+      },
+      "top_edge": {
+        "hpa": 845.91,
+        "ratio": 0.012787522683315488,
+        "origin": "observed",
+        "line": 15
+      },
+      "pw_mm": 0.5372894641604937
+    },
+    {
+      "bottom_hpa": 845.91,
+      "top_hpa": 827.6,
+      "kind": "integrated",
+      "source_lines": [
+        15,
+        16
+      ],
+      "bracket_hpa": [
+        845.91,
+        827.6
+      ],
+      "bottom_edge": {
+        "hpa": 845.91,
+        "ratio": 0.012787522683315488,
+        "origin": "observed",
+        "line": 15
+      },
+      "top_edge": {
+        "hpa": 827.6,
+        "ratio": 0.011303814475847792,
+        "origin": "observed",
+        "line": 16
+      },
+      "pw_mm": 2.2490472454114214
+    },
+    {
+      "bottom_hpa": 827.6,
+      "top_hpa": 824.53,
+      "kind": "integrated",
+      "source_lines": [
+        16,
+        17
+      ],
+      "bracket_hpa": [
+        827.6,
+        824.53
+      ],
+      "bottom_edge": {
+        "hpa": 827.6,
+        "ratio": 0.011303814475847792,
+        "origin": "observed",
+        "line": 16
+      },
+      "top_edge": {
+        "hpa": 824.53,
+        "ratio": 0.01180900027043873,
+        "origin": "observed",
+        "line": 17
+      },
+      "pw_mm": 0.3617766580386818
+    },
+    {
+      "bottom_hpa": 824.53,
+      "top_hpa": 818.75,
+      "kind": "integrated",
+      "source_lines": [
+        17,
+        18
+      ],
+      "bracket_hpa": [
+        824.53,
+        818.75
+      ],
+      "bottom_edge": {
+        "hpa": 824.53,
+        "ratio": 0.01180900027043873,
+        "origin": "observed",
+        "line": 17
+      },
+      "top_edge": {
+        "hpa": 818.75,
+        "ratio": 0.010196542891478788,
+        "origin": "observed",
+        "line": 18
+      },
+      "pw_mm": 0.6484989240764311
+    },
+    {
+      "bottom_hpa": 818.75,
+      "top_hpa": 813.78,
+      "kind": "integrated",
+      "source_lines": [
+        18,
+        19
+      ],
+      "bracket_hpa": [
+        818.75,
+        813.78
+      ],
+      "bottom_edge": {
+        "hpa": 818.75,
+        "ratio": 0.010196542891478788,
+        "origin": "observed",
+        "line": 18
+      },
+      "top_edge": {
+        "hpa": 813.78,
+        "ratio": 0.009523288617290394,
+        "origin": "observed",
+        "line": 19
+      },
+      "pw_mm": 0.4996995028811233
+    },
+    {
+      "bottom_hpa": 813.78,
+      "top_hpa": 810.54,
+      "kind": "integrated",
+      "source_lines": [
+        19,
+        20
+      ],
+      "bracket_hpa": [
+        813.78,
+        810.54
+      ],
+      "bottom_edge": {
+        "hpa": 813.78,
+        "ratio": 0.009523288617290394,
+        "origin": "observed",
+        "line": 19
+      },
+      "top_edge": {
+        "hpa": 810.54,
+        "ratio": 0.009054426402215002,
+        "origin": "observed",
+        "line": 20
+      },
+      "pw_mm": 0.30689275472866706
+    },
+    {
+      "bottom_hpa": 810.54,
+      "top_hpa": 790.64,
+      "kind": "integrated",
+      "source_lines": [
+        20,
+        21
+      ],
+      "bracket_hpa": [
+        810.54,
+        790.64
+      ],
+      "bottom_edge": {
+        "hpa": 810.54,
+        "ratio": 0.009054426402215002,
+        "origin": "observed",
+        "line": 20
+      },
+      "top_edge": {
+        "hpa": 790.64,
+        "ratio": 0.009222418280635301,
+        "origin": "observed",
+        "line": 21
+      },
+      "pw_mm": 1.8544008870955964
+    },
+    {
+      "bottom_hpa": 790.64,
+      "top_hpa": 781.66,
+      "kind": "integrated",
+      "source_lines": [
+        21,
+        22
+      ],
+      "bracket_hpa": [
+        790.64,
+        781.66
+      ],
+      "bottom_edge": {
+        "hpa": 790.64,
+        "ratio": 0.009222418280635301,
+        "origin": "observed",
+        "line": 21
+      },
+      "top_edge": {
+        "hpa": 781.66,
+        "ratio": 0.00824211032015934,
+        "origin": "observed",
+        "line": 22
+      },
+      "pw_mm": 0.7996179471844933
+    },
+    {
+      "bottom_hpa": 781.66,
+      "top_hpa": 777.34,
+      "kind": "integrated",
+      "source_lines": [
+        22,
+        23
+      ],
+      "bracket_hpa": [
+        781.66,
+        777.34
+      ],
+      "bottom_edge": {
+        "hpa": 781.66,
+        "ratio": 0.00824211032015934,
+        "origin": "observed",
+        "line": 22
+      },
+      "top_edge": {
+        "hpa": 777.34,
+        "ratio": 0.009511831131355132,
+        "origin": "observed",
+        "line": 23
+      },
+      "pw_mm": 0.3910460099551906
+    },
+    {
+      "bottom_hpa": 777.34,
+      "top_hpa": 775.16,
+      "kind": "integrated",
+      "source_lines": [
+        23,
+        24
+      ],
+      "bracket_hpa": [
+        777.34,
+        775.16
+      ],
+      "bottom_edge": {
+        "hpa": 777.34,
+        "ratio": 0.009511831131355132,
+        "origin": "observed",
+        "line": 23
+      },
+      "top_edge": {
+        "hpa": 775.16,
+        "ratio": 0.008140897966640612,
+        "origin": "observed",
+        "line": 24
+      },
+      "pw_mm": 0.19620843730342086
+    },
+    {
+      "bottom_hpa": 775.16,
+      "top_hpa": 768.75,
+      "kind": "integrated",
+      "source_lines": [
+        24,
+        25
+      ],
+      "bracket_hpa": [
+        775.16,
+        768.75
+      ],
+      "bottom_edge": {
+        "hpa": 775.16,
+        "ratio": 0.008140897966640612,
+        "origin": "observed",
+        "line": 24
+      },
+      "top_edge": {
+        "hpa": 768.75,
+        "ratio": 0.010368175110397773,
+        "origin": "observed",
+        "line": 25
+      },
+      "pw_mm": 0.6049117610183674
+    },
+    {
+      "bottom_hpa": 768.75,
+      "top_hpa": 765.25,
+      "kind": "integrated",
+      "source_lines": [
+        25,
+        26
+      ],
+      "bracket_hpa": [
+        768.75,
+        765.25
+      ],
+      "bottom_edge": {
+        "hpa": 768.75,
+        "ratio": 0.010368175110397773,
+        "origin": "observed",
+        "line": 25
+      },
+      "top_edge": {
+        "hpa": 765.25,
+        "ratio": 0.010275876327564928,
+        "origin": "observed",
+        "line": 26
+      },
+      "pw_mm": 0.36839379417471546
+    },
+    {
+      "bottom_hpa": 765.25,
+      "top_hpa": 762.34,
+      "kind": "integrated",
+      "source_lines": [
+        26,
+        27
+      ],
+      "bracket_hpa": [
+        765.25,
+        762.34
+      ],
+      "bottom_edge": {
+        "hpa": 765.25,
+        "ratio": 0.010275876327564928,
+        "origin": "observed",
+        "line": 26
+      },
+      "top_edge": {
+        "hpa": 762.34,
+        "ratio": 0.0082222748385309,
+        "origin": "observed",
+        "line": 27
+      },
+      "pw_mm": 0.27445468071838125
+    },
+    {
+      "bottom_hpa": 762.34,
+      "top_hpa": 758.26,
+      "kind": "integrated",
+      "source_lines": [
+        27,
+        28
+      ],
+      "bracket_hpa": [
+        762.34,
+        758.26
+      ],
+      "bottom_edge": {
+        "hpa": 762.34,
+        "ratio": 0.0082222748385309,
+        "origin": "observed",
+        "line": 27
+      },
+      "top_edge": {
+        "hpa": 758.26,
+        "ratio": 0.010093636870899637,
+        "origin": "observed",
+        "line": 28
+      },
+      "pw_mm": 0.3810114553618073
+    },
+    {
+      "bottom_hpa": 758.26,
+      "top_hpa": 755.23,
+      "kind": "integrated",
+      "source_lines": [
+        28,
+        29
+      ],
+      "bracket_hpa": [
+        758.26,
+        755.23
+      ],
+      "bottom_edge": {
+        "hpa": 758.26,
+        "ratio": 0.010093636870899637,
+        "origin": "observed",
+        "line": 28
+      },
+      "top_edge": {
+        "hpa": 755.23,
+        "ratio": 0.008957923843945137,
+        "origin": "observed",
+        "line": 29
+      },
+      "pw_mm": 0.29432185795342525
+    },
+    {
+      "bottom_hpa": 755.23,
+      "top_hpa": 752.09,
+      "kind": "integrated",
+      "source_lines": [
+        29,
+        30
+      ],
+      "bracket_hpa": [
+        755.23,
+        752.09
+      ],
+      "bottom_edge": {
+        "hpa": 755.23,
+        "ratio": 0.008957923843945137,
+        "origin": "observed",
+        "line": 29
+      },
+      "top_edge": {
+        "hpa": 752.09,
+        "ratio": 0.010673948035537478,
+        "origin": "observed",
+        "line": 30
+      },
+      "pw_mm": 0.31429732733183674
+    },
+    {
+      "bottom_hpa": 752.09,
+      "top_hpa": 738.82,
+      "kind": "integrated",
+      "source_lines": [
+        30,
+        31
+      ],
+      "bracket_hpa": [
+        752.09,
+        738.82
+      ],
+      "bottom_edge": {
+        "hpa": 752.09,
+        "ratio": 0.010673948035537478,
+        "origin": "observed",
+        "line": 30
+      },
+      "top_edge": {
+        "hpa": 738.82,
+        "ratio": 0.010942992935979435,
+        "origin": "observed",
+        "line": 31
+      },
+      "pw_mm": 1.4625626829346876
+    },
+    {
+      "bottom_hpa": 738.82,
+      "top_hpa": 731.07,
+      "kind": "integrated",
+      "source_lines": [
+        31,
+        32
+      ],
+      "bracket_hpa": [
+        738.82,
+        731.07
+      ],
+      "bottom_edge": {
+        "hpa": 738.82,
+        "ratio": 0.010942992935979435,
+        "origin": "observed",
+        "line": 31
+      },
+      "top_edge": {
+        "hpa": 731.07,
+        "ratio": 0.010193122070847702,
+        "origin": "observed",
+        "line": 32
+      },
+      "pw_mm": 0.8351725171333245
+    },
+    {
+      "bottom_hpa": 731.07,
+      "top_hpa": 728.74,
+      "kind": "integrated",
+      "source_lines": [
+        32,
+        33
+      ],
+      "bracket_hpa": [
+        731.07,
+        728.74
+      ],
+      "bottom_edge": {
+        "hpa": 731.07,
+        "ratio": 0.010193122070847702,
+        "origin": "observed",
+        "line": 32
+      },
+      "top_edge": {
+        "hpa": 728.74,
+        "ratio": 0.00897270953042049,
+        "origin": "observed",
+        "line": 33
+      },
+      "pw_mm": 0.22768421240156256
+    },
+    {
+      "bottom_hpa": 728.74,
+      "top_hpa": 726.1,
+      "kind": "integrated",
+      "source_lines": [
+        33,
+        34
+      ],
+      "bracket_hpa": [
+        728.74,
+        726.1
+      ],
+      "bottom_edge": {
+        "hpa": 728.74,
+        "ratio": 0.00897270953042049,
+        "origin": "observed",
+        "line": 33
+      },
+      "top_edge": {
+        "hpa": 726.1,
+        "ratio": 0.009986722623052256,
+        "origin": "observed",
+        "line": 34
+      },
+      "pw_mm": 0.2551987726959145
+    },
+    {
+      "bottom_hpa": 726.1,
+      "top_hpa": 719.62,
+      "kind": "integrated",
+      "source_lines": [
+        34,
+        35
+      ],
+      "bracket_hpa": [
+        726.1,
+        719.62
+      ],
+      "bottom_edge": {
+        "hpa": 726.1,
+        "ratio": 0.009986722623052256,
+        "origin": "observed",
+        "line": 34
+      },
+      "top_edge": {
+        "hpa": 719.62,
+        "ratio": 0.00987267269397196,
+        "origin": "observed",
+        "line": 35
+      },
+      "pw_mm": 0.656130695264526
+    },
+    {
+      "bottom_hpa": 719.62,
+      "top_hpa": 717.92,
+      "kind": "integrated",
+      "source_lines": [
+        35,
+        36
+      ],
+      "bracket_hpa": [
+        719.62,
+        717.92
+      ],
+      "bottom_edge": {
+        "hpa": 719.62,
+        "ratio": 0.00987267269397196,
+        "origin": "observed",
+        "line": 35
+      },
+      "top_edge": {
+        "hpa": 717.92,
+        "ratio": 0.009761239115843978,
+        "origin": "observed",
+        "line": 36
+      },
+      "pw_mm": 0.1701786546715137
+    },
+    {
+      "bottom_hpa": 717.92,
+      "top_hpa": 713.58,
+      "kind": "integrated",
+      "source_lines": [
+        36,
+        37
+      ],
+      "bracket_hpa": [
+        717.92,
+        713.58
+      ],
+      "bottom_edge": {
+        "hpa": 717.92,
+        "ratio": 0.009761239115843978,
+        "origin": "observed",
+        "line": 36
+      },
+      "top_edge": {
+        "hpa": 713.58,
+        "ratio": 0.0075349029529463,
+        "origin": "observed",
+        "line": 37
+      },
+      "pw_mm": 0.3827262958224695
+    },
+    {
+      "bottom_hpa": 713.58,
+      "top_hpa": 707.87,
+      "kind": "integrated",
+      "source_lines": [
+        37,
+        38
+      ],
+      "bracket_hpa": [
+        713.58,
+        707.87
+      ],
+      "bottom_edge": {
+        "hpa": 713.58,
+        "ratio": 0.0075349029529463,
+        "origin": "observed",
+        "line": 37
+      },
+      "top_edge": {
+        "hpa": 707.87,
+        "ratio": 0.00930543086474077,
+        "origin": "observed",
+        "line": 38
+      },
+      "pw_mm": 0.49027091870819184
+    },
+    {
+      "bottom_hpa": 707.87,
+      "top_hpa": 704.84,
+      "kind": "integrated",
+      "source_lines": [
+        38,
+        39
+      ],
+      "bracket_hpa": [
+        707.87,
+        704.84
+      ],
+      "bottom_edge": {
+        "hpa": 707.87,
+        "ratio": 0.00930543086474077,
+        "origin": "observed",
+        "line": 38
+      },
+      "top_edge": {
+        "hpa": 704.84,
+        "ratio": 0.008597609457593606,
+        "origin": "observed",
+        "line": 39
+      },
+      "pw_mm": 0.2765787102459692
+    },
+    {
+      "bottom_hpa": 704.84,
+      "top_hpa": 704.32,
+      "kind": "integrated",
+      "source_lines": [
+        39,
+        40
+      ],
+      "bracket_hpa": [
+        704.84,
+        704.32
+      ],
+      "bottom_edge": {
+        "hpa": 704.84,
+        "ratio": 0.008597609457593606,
+        "origin": "observed",
+        "line": 39
+      },
+      "top_edge": {
+        "hpa": 704.32,
+        "ratio": 0.008078178082158407,
+        "origin": "observed",
+        "line": 40
+      },
+      "pw_mm": 0.04421188438799561
+    },
+    {
+      "bottom_hpa": 704.32,
+      "top_hpa": 703.34,
+      "kind": "integrated",
+      "source_lines": [
+        40,
+        41
+      ],
+      "bracket_hpa": [
+        704.32,
+        703.34
+      ],
+      "bottom_edge": {
+        "hpa": 704.32,
+        "ratio": 0.008078178082158407,
+        "origin": "observed",
+        "line": 40
+      },
+      "top_edge": {
+        "hpa": 703.34,
+        "ratio": 0.006630892308773829,
+        "origin": "observed",
+        "line": 41
+      },
+      "pw_mm": 0.07349548002179061
+    },
+    {
+      "bottom_hpa": 703.34,
+      "top_hpa": 700.0,
+      "kind": "integrated",
+      "source_lines": [
+        41,
+        42
+      ],
+      "bracket_hpa": [
+        703.34,
+        700.0
+      ],
+      "bottom_edge": {
+        "hpa": 703.34,
+        "ratio": 0.006630892308773829,
+        "origin": "observed",
+        "line": 41
+      },
+      "top_edge": {
+        "hpa": 700.0,
+        "ratio": 0.005399094704544183,
+        "origin": "observed",
+        "line": 42
+      },
+      "pw_mm": 0.2048617857498868
+    },
+    {
+      "bottom_hpa": 700.0,
+      "top_hpa": 697.57,
+      "kind": "integrated",
+      "source_lines": [
+        42,
+        43
+      ],
+      "bracket_hpa": [
+        700.0,
+        697.57
+      ],
+      "bottom_edge": {
+        "hpa": 700.0,
+        "ratio": 0.005399094704544183,
+        "origin": "observed",
+        "line": 42
+      },
+      "top_edge": {
+        "hpa": 697.57,
+        "ratio": 0.0051463034875287895,
+        "origin": "observed",
+        "line": 43
+      },
+      "pw_mm": 0.13065275913149138
+    },
+    {
+      "bottom_hpa": 697.57,
+      "top_hpa": 692.57,
+      "kind": "integrated",
+      "source_lines": [
+        43,
+        44
+      ],
+      "bracket_hpa": [
+        697.57,
+        692.57
+      ],
+      "bottom_edge": {
+        "hpa": 697.57,
+        "ratio": 0.0051463034875287895,
+        "origin": "observed",
+        "line": 43
+      },
+      "top_edge": {
+        "hpa": 692.57,
+        "ratio": 0.005957116485316129,
+        "origin": "observed",
+        "line": 44
+      },
+      "pw_mm": 0.2830584341453228
+    },
+    {
+      "bottom_hpa": 692.57,
+      "top_hpa": 687.33,
+      "kind": "integrated",
+      "source_lines": [
+        44,
+        45
+      ],
+      "bracket_hpa": [
+        692.57,
+        687.33
+      ],
+      "bottom_edge": {
+        "hpa": 692.57,
+        "ratio": 0.005957116485316129,
+        "origin": "observed",
+        "line": 44
+      },
+      "top_edge": {
+        "hpa": 687.33,
+        "ratio": 0.008576308376665322,
+        "origin": "observed",
+        "line": 45
+      },
+      "pw_mm": 0.38828318680070634
+    },
+    {
+      "bottom_hpa": 687.33,
+      "top_hpa": 683.41,
+      "kind": "integrated",
+      "source_lines": [
+        45,
+        46
+      ],
+      "bracket_hpa": [
+        687.33,
+        683.41
+      ],
+      "bottom_edge": {
+        "hpa": 687.33,
+        "ratio": 0.008576308376665322,
+        "origin": "observed",
+        "line": 45
+      },
+      "top_edge": {
+        "hpa": 683.41,
+        "ratio": 0.008995817920102492,
+        "origin": "observed",
+        "line": 46
+      },
+      "pw_mm": 0.35120420879368136
+    },
+    {
+      "bottom_hpa": 683.41,
+      "top_hpa": 678.62,
+      "kind": "integrated",
+      "source_lines": [
+        46,
+        47
+      ],
+      "bracket_hpa": [
+        683.41,
+        678.62
+      ],
+      "bottom_edge": {
+        "hpa": 683.41,
+        "ratio": 0.008995817920102492,
+        "origin": "observed",
+        "line": 46
+      },
+      "top_edge": {
+        "hpa": 678.62,
+        "ratio": 0.007984278187246535,
+        "origin": "observed",
+        "line": 47
+      },
+      "pw_mm": 0.41469135920116046
+    },
+    {
+      "bottom_hpa": 678.62,
+      "top_hpa": 676.7,
+      "kind": "integrated",
+      "source_lines": [
+        47,
+        48
+      ],
+      "bracket_hpa": [
+        678.62,
+        676.7
+      ],
+      "bottom_edge": {
+        "hpa": 678.62,
+        "ratio": 0.007984278187246535,
+        "origin": "observed",
+        "line": 47
+      },
+      "top_edge": {
+        "hpa": 676.7,
+        "ratio": 0.004306936548515977,
+        "origin": "observed",
+        "line": 48
+      },
+      "pw_mm": 0.1203220890551999
+    },
+    {
+      "bottom_hpa": 676.7,
+      "top_hpa": 675.64,
+      "kind": "integrated",
+      "source_lines": [
+        48,
+        49
+      ],
+      "bracket_hpa": [
+        676.7,
+        675.64
+      ],
+      "bottom_edge": {
+        "hpa": 676.7,
+        "ratio": 0.004306936548515977,
+        "origin": "observed",
+        "line": 48
+      },
+      "top_edge": {
+        "hpa": 675.64,
+        "ratio": 0.0032508677773794943,
+        "origin": "observed",
+        "line": 49
+      },
+      "pw_mm": 0.04084612270984305
+    },
+    {
+      "bottom_hpa": 675.64,
+      "top_hpa": 674.62,
+      "kind": "integrated",
+      "source_lines": [
+        49,
+        50
+      ],
+      "bracket_hpa": [
+        675.64,
+        674.62
+      ],
+      "bottom_edge": {
+        "hpa": 675.64,
+        "ratio": 0.0032508677773794943,
+        "origin": "observed",
+        "line": 49
+      },
+      "top_edge": {
+        "hpa": 674.62,
+        "ratio": 0.0032306342129416964,
+        "origin": "observed",
+        "line": 50
+      },
+      "pw_mm": 0.03370739258629347
+    },
+    {
+      "bottom_hpa": 674.62,
+      "top_hpa": 670.7,
+      "kind": "integrated",
+      "source_lines": [
+        50,
+        51
+      ],
+      "bracket_hpa": [
+        674.62,
+        670.7
+      ],
+      "bottom_edge": {
+        "hpa": 674.62,
+        "ratio": 0.0032306342129416964,
+        "origin": "observed",
+        "line": 50
+      },
+      "top_edge": {
+        "hpa": 670.7,
+        "ratio": 0.004248493857216663,
+        "origin": "observed",
+        "line": 51
+      },
+      "pw_mm": 0.14948112778074302
+    },
+    {
+      "bottom_hpa": 670.7,
+      "top_hpa": 668.84,
+      "kind": "integrated",
+      "source_lines": [
+        51,
+        52
+      ],
+      "bracket_hpa": [
+        670.7,
+        668.84
+      ],
+      "bottom_edge": {
+        "hpa": 670.7,
+        "ratio": 0.004248493857216663,
+        "origin": "observed",
+        "line": 51
+      },
+      "top_edge": {
+        "hpa": 668.84,
+        "ratio": 0.004009837003494744,
+        "origin": "observed",
+        "line": 52
+      },
+      "pw_mm": 0.07831673099847211
+    },
+    {
+      "bottom_hpa": 668.84,
+      "top_hpa": 667.16,
+      "kind": "integrated",
+      "source_lines": [
+        52,
+        53
+      ],
+      "bracket_hpa": [
+        668.84,
+        667.16
+      ],
+      "bottom_edge": {
+        "hpa": 668.84,
+        "ratio": 0.004009837003494744,
+        "origin": "observed",
+        "line": 52
+      },
+      "top_edge": {
+        "hpa": 667.16,
+        "ratio": 0.004925054464905331,
+        "origin": "observed",
+        "line": 53
+      },
+      "pw_mm": 0.07653285100881901
+    },
+    {
+      "bottom_hpa": 667.16,
+      "top_hpa": 666.49,
+      "kind": "integrated",
+      "source_lines": [
+        53,
+        54
+      ],
+      "bracket_hpa": [
+        667.16,
+        666.49
+      ],
+      "bottom_edge": {
+        "hpa": 667.16,
+        "ratio": 0.004925054464905331,
+        "origin": "observed",
+        "line": 53
+      },
+      "top_edge": {
+        "hpa": 666.49,
+        "ratio": 0.00467913423525769,
+        "origin": "observed",
+        "line": 54
+      },
+      "pw_mm": 0.03280838221568442
+    },
+    {
+      "bottom_hpa": 666.49,
+      "top_hpa": 665.4,
+      "kind": "integrated",
+      "source_lines": [
+        54,
+        55
+      ],
+      "bracket_hpa": [
+        666.49,
+        665.4
+      ],
+      "bottom_edge": {
+        "hpa": 666.49,
+        "ratio": 0.00467913423525769,
+        "origin": "observed",
+        "line": 54
+      },
+      "top_edge": {
+        "hpa": 665.4,
+        "ratio": 0.0038212982328389815,
+        "origin": "observed",
+        "line": 55
+      },
+      "pw_mm": 0.04724075698748116
+    },
+    {
+      "bottom_hpa": 665.4,
+      "top_hpa": 663.18,
+      "kind": "integrated",
+      "source_lines": [
+        55,
+        56
+      ],
+      "bracket_hpa": [
+        665.4,
+        663.18
+      ],
+      "bottom_edge": {
+        "hpa": 665.4,
+        "ratio": 0.0038212982328389815,
+        "origin": "observed",
+        "line": 55
+      },
+      "top_edge": {
+        "hpa": 663.18,
+        "ratio": 0.006001195454284966,
+        "origin": "observed",
+        "line": 56
+      },
+      "pw_mm": 0.11117933231743475
+    },
+    {
+      "bottom_hpa": 663.18,
+      "top_hpa": 660.73,
+      "kind": "integrated",
+      "source_lines": [
+        56,
+        57
+      ],
+      "bracket_hpa": [
+        663.18,
+        660.73
+      ],
+      "bottom_edge": {
+        "hpa": 663.18,
+        "ratio": 0.006001195454284966,
+        "origin": "observed",
+        "line": 56
+      },
+      "top_edge": {
+        "hpa": 660.73,
+        "ratio": 0.005277511646825512,
+        "origin": "observed",
+        "line": 57
+      },
+      "pw_mm": 0.14088823603228373
+    },
+    {
+      "bottom_hpa": 660.73,
+      "top_hpa": 659.17,
+      "kind": "integrated",
+      "source_lines": [
+        57,
+        58
+      ],
+      "bracket_hpa": [
+        660.73,
+        659.17
+      ],
+      "bottom_edge": {
+        "hpa": 660.73,
+        "ratio": 0.005277511646825512,
+        "origin": "observed",
+        "line": 57
+      },
+      "top_edge": {
+        "hpa": 659.17,
+        "ratio": 0.0025502972167983076,
+        "origin": "observed",
+        "line": 58
+      },
+      "pw_mm": 0.06226072016057279
+    },
+    {
+      "bottom_hpa": 659.17,
+      "top_hpa": 653.71,
+      "kind": "integrated",
+      "source_lines": [
+        58,
+        59
+      ],
+      "bracket_hpa": [
+        659.17,
+        653.71
+      ],
+      "bottom_edge": {
+        "hpa": 659.17,
+        "ratio": 0.0025502972167983076,
+        "origin": "observed",
+        "line": 58
+      },
+      "top_edge": {
+        "hpa": 653.71,
+        "ratio": 0.0010614947311947196,
+        "origin": "observed",
+        "line": 59
+      },
+      "pw_mm": 0.10054597663851392
+    },
+    {
+      "bottom_hpa": 653.71,
+      "top_hpa": 652.78,
+      "kind": "integrated",
+      "source_lines": [
+        59,
+        60
+      ],
+      "bracket_hpa": [
+        653.71,
+        652.78
+      ],
+      "bottom_edge": {
+        "hpa": 653.71,
+        "ratio": 0.0010614947311947196,
+        "origin": "observed",
+        "line": 59
+      },
+      "top_edge": {
+        "hpa": 652.78,
+        "ratio": 0.0017135921763202107,
+        "origin": "observed",
+        "line": 60
+      },
+      "pw_mm": 0.013158575170874163
+    },
+    {
+      "bottom_hpa": 652.78,
+      "top_hpa": 651.97,
+      "kind": "integrated",
+      "source_lines": [
+        60,
+        61
+      ],
+      "bracket_hpa": [
+        652.78,
+        651.97
+      ],
+      "bottom_edge": {
+        "hpa": 652.78,
+        "ratio": 0.0017135921763202107,
+        "origin": "observed",
+        "line": 60
+      },
+      "top_edge": {
+        "hpa": 651.97,
+        "ratio": 0.004021409746313399,
+        "origin": "observed",
+        "line": 61
+      },
+      "pw_mm": 0.02368470148997319
+    },
+    {
+      "bottom_hpa": 651.97,
+      "top_hpa": 649.58,
+      "kind": "integrated",
+      "source_lines": [
+        61,
+        62
+      ],
+      "bracket_hpa": [
+        651.97,
+        649.58
+      ],
+      "bottom_edge": {
+        "hpa": 651.97,
+        "ratio": 0.004021409746313399,
+        "origin": "observed",
+        "line": 61
+      },
+      "top_edge": {
+        "hpa": 649.58,
+        "ratio": 0.004192729029181868,
+        "origin": "observed",
+        "line": 62
+      },
+      "pw_mm": 0.10009428129602657
+    },
+    {
+      "bottom_hpa": 649.58,
+      "top_hpa": 647.96,
+      "kind": "integrated",
+      "source_lines": [
+        62,
+        63
+      ],
+      "bracket_hpa": [
+        649.58,
+        647.96
+      ],
+      "bottom_edge": {
+        "hpa": 649.58,
+        "ratio": 0.004192729029181868,
+        "origin": "observed",
+        "line": 62
+      },
+      "top_edge": {
+        "hpa": 647.96,
+        "ratio": 0.003210727993802638,
+        "origin": "observed",
+        "line": 63
+      },
+      "pw_mm": 0.06115034378322329
+    },
+    {
+      "bottom_hpa": 647.96,
+      "top_hpa": 645.54,
+      "kind": "integrated",
+      "source_lines": [
+        63,
+        64
+      ],
+      "bracket_hpa": [
+        647.96,
+        645.54
+      ],
+      "bottom_edge": {
+        "hpa": 647.96,
+        "ratio": 0.003210727993802638,
+        "origin": "observed",
+        "line": 63
+      },
+      "top_edge": {
+        "hpa": 645.54,
+        "ratio": 0.0015805974153325407,
+        "origin": "observed",
+        "line": 64
+      },
+      "pw_mm": 0.05911808563631557
+    },
+    {
+      "bottom_hpa": 645.54,
+      "top_hpa": 641.92,
+      "kind": "integrated",
+      "source_lines": [
+        64,
+        65
+      ],
+      "bracket_hpa": [
+        645.54,
+        641.92
+      ],
+      "bottom_edge": {
+        "hpa": 645.54,
+        "ratio": 0.0015805974153325407,
+        "origin": "observed",
+        "line": 64
+      },
+      "top_edge": {
+        "hpa": 641.92,
+        "ratio": 0.0044739906050861675,
+        "origin": "observed",
+        "line": 65
+      },
+      "pw_mm": 0.11174870436854457
+    },
+    {
+      "bottom_hpa": 641.92,
+      "top_hpa": 641.37,
+      "kind": "integrated",
+      "source_lines": [
+        65,
+        66
+      ],
+      "bracket_hpa": [
+        641.92,
+        641.37
+      ],
+      "bottom_edge": {
+        "hpa": 641.92,
+        "ratio": 0.0044739906050861675,
+        "origin": "observed",
+        "line": 65
+      },
+      "top_edge": {
+        "hpa": 641.37,
+        "ratio": 0.004214640702893461,
+        "origin": "observed",
+        "line": 66
+      },
+      "pw_mm": 0.024364830086667726
+    },
+    {
+      "bottom_hpa": 641.37,
+      "top_hpa": 639.8,
+      "kind": "integrated",
+      "source_lines": [
+        66,
+        67
+      ],
+      "bracket_hpa": [
+        641.37,
+        639.8
+      ],
+      "bottom_edge": {
+        "hpa": 641.37,
+        "ratio": 0.004214640702893461,
+        "origin": "observed",
+        "line": 66
+      },
+      "top_edge": {
+        "hpa": 639.8,
+        "ratio": 0.0010200682806506714,
+        "origin": "observed",
+        "line": 67
+      },
+      "pw_mm": 0.04190265332281947
+    },
+    {
+      "bottom_hpa": 639.8,
+      "top_hpa": 639.01,
+      "kind": "integrated",
+      "source_lines": [
+        67,
+        68
+      ],
+      "bracket_hpa": [
+        639.8,
+        639.01
+      ],
+      "bottom_edge": {
+        "hpa": 639.8,
+        "ratio": 0.0010200682806506714,
+        "origin": "observed",
+        "line": 67
+      },
+      "top_edge": {
+        "hpa": 639.01,
+        "ratio": 0.0006164060023505104,
+        "origin": "observed",
+        "line": 68
+      },
+      "pw_mm": 0.006591520466065752
+    },
+    {
+      "bottom_hpa": 639.01,
+      "top_hpa": 631.41,
+      "kind": "integrated",
+      "source_lines": [
+        68,
+        69
+      ],
+      "bracket_hpa": [
+        639.01,
+        631.41
+      ],
+      "bottom_edge": {
+        "hpa": 639.01,
+        "ratio": 0.0006164060023505104,
+        "origin": "observed",
+        "line": 68
+      },
+      "top_edge": {
+        "hpa": 631.41,
+        "ratio": 0.002975744255236382,
+        "origin": "observed",
+        "line": 69
+      },
+      "pw_mm": 0.13919300657033984
+    },
+    {
+      "bottom_hpa": 631.41,
+      "top_hpa": 627.04,
+      "kind": "integrated",
+      "source_lines": [
+        69,
+        70
+      ],
+      "bracket_hpa": [
+        631.41,
+        627.04
+      ],
+      "bottom_edge": {
+        "hpa": 631.41,
+        "ratio": 0.002975744255236382,
+        "origin": "observed",
+        "line": 69
+      },
+      "top_edge": {
+        "hpa": 627.04,
+        "ratio": 0.0022098995912495146,
+        "origin": "observed",
+        "line": 70
+      },
+      "pw_mm": 0.1155402895440512
+    },
+    {
+      "bottom_hpa": 627.04,
+      "top_hpa": 624.01,
+      "kind": "integrated",
+      "source_lines": [
+        70,
+        71
+      ],
+      "bracket_hpa": [
+        627.04,
+        624.01
+      ],
+      "bottom_edge": {
+        "hpa": 627.04,
+        "ratio": 0.0022098995912495146,
+        "origin": "observed",
+        "line": 70
+      },
+      "top_edge": {
+        "hpa": 624.01,
+        "ratio": 0.003746225848864824,
+        "origin": "observed",
+        "line": 71
+      },
+      "pw_mm": 0.09201439881889475
+    },
+    {
+      "bottom_hpa": 624.01,
+      "top_hpa": 621.28,
+      "kind": "integrated",
+      "source_lines": [
+        71,
+        72
+      ],
+      "bracket_hpa": [
+        624.01,
+        621.28
+      ],
+      "bottom_edge": {
+        "hpa": 624.01,
+        "ratio": 0.003746225848864824,
+        "origin": "observed",
+        "line": 71
+      },
+      "top_edge": {
+        "hpa": 621.28,
+        "ratio": 0.0036482895713776603,
+        "origin": "observed",
+        "line": 72
+      },
+      "pw_mm": 0.10292519411451471
+    },
+    {
+      "bottom_hpa": 621.28,
+      "top_hpa": 620.4,
+      "kind": "integrated",
+      "source_lines": [
+        72,
+        73
+      ],
+      "bracket_hpa": [
+        621.28,
+        620.4
+      ],
+      "bottom_edge": {
+        "hpa": 621.28,
+        "ratio": 0.0036482895713776603,
+        "origin": "observed",
+        "line": 72
+      },
+      "top_edge": {
+        "hpa": 620.4,
+        "ratio": 0.0037104286137610984,
+        "origin": "observed",
+        "line": 73
+      },
+      "pw_mm": 0.03301673865653446
+    },
+    {
+      "bottom_hpa": 620.4,
+      "top_hpa": 618.44,
+      "kind": "integrated",
+      "source_lines": [
+        73,
+        74
+      ],
+      "bracket_hpa": [
+        620.4,
+        618.44
+      ],
+      "bottom_edge": {
+        "hpa": 620.4,
+        "ratio": 0.0037104286137610984,
+        "origin": "observed",
+        "line": 73
+      },
+      "top_edge": {
+        "hpa": 618.44,
+        "ratio": 0.0031357122084984894,
+        "origin": "observed",
+        "line": 74
+      },
+      "pw_mm": 0.06841498376932113
+    },
+    {
+      "bottom_hpa": 618.44,
+      "top_hpa": 613.18,
+      "kind": "integrated",
+      "source_lines": [
+        74,
+        75
+      ],
+      "bracket_hpa": [
+        618.44,
+        613.18
+      ],
+      "bottom_edge": {
+        "hpa": 618.44,
+        "ratio": 0.0031357122084984894,
+        "origin": "observed",
+        "line": 74
+      },
+      "top_edge": {
+        "hpa": 613.18,
+        "ratio": 0.0007508616966887882,
+        "origin": "observed",
+        "line": 75
+      },
+      "pw_mm": 0.10423222375268562
+    },
+    {
+      "bottom_hpa": 613.18,
+      "top_hpa": 610.42,
+      "kind": "integrated",
+      "source_lines": [
+        75,
+        76
+      ],
+      "bracket_hpa": [
+        613.18,
+        610.42
+      ],
+      "bottom_edge": {
+        "hpa": 613.18,
+        "ratio": 0.0007508616966887882,
+        "origin": "observed",
+        "line": 75
+      },
+      "top_edge": {
+        "hpa": 610.42,
+        "ratio": 0.0011979446366710115,
+        "origin": "observed",
+        "line": 76
+      },
+      "pw_mm": 0.027423765914318502
+    },
+    {
+      "bottom_hpa": 610.42,
+      "top_hpa": 610.03,
+      "kind": "integrated",
+      "source_lines": [
+        76,
+        77
+      ],
+      "bracket_hpa": [
+        610.42,
+        610.03
+      ],
+      "bottom_edge": {
+        "hpa": 610.42,
+        "ratio": 0.0011979446366710115,
+        "origin": "observed",
+        "line": 76
+      },
+      "top_edge": {
+        "hpa": 610.03,
+        "ratio": 0.0011576791796253194,
+        "origin": "observed",
+        "line": 77
+      },
+      "pw_mm": 0.0046840322044507405
+    },
+    {
+      "bottom_hpa": 610.03,
+      "top_hpa": 599.76,
+      "kind": "integrated",
+      "source_lines": [
+        77,
+        78
+      ],
+      "bracket_hpa": [
+        610.03,
+        599.76
+      ],
+      "bottom_edge": {
+        "hpa": 610.03,
+        "ratio": 0.0011576791796253194,
+        "origin": "observed",
+        "line": 77
+      },
+      "top_edge": {
+        "hpa": 599.76,
+        "ratio": 0.0014362673059674558,
+        "origin": "observed",
+        "line": 78
+      },
+      "pw_mm": 0.135825334885194
+    },
+    {
+      "bottom_hpa": 599.76,
+      "top_hpa": 582.64,
+      "kind": "integrated",
+      "source_lines": [
+        78,
+        79
+      ],
+      "bracket_hpa": [
+        599.76,
+        582.64
+      ],
+      "bottom_edge": {
+        "hpa": 599.76,
+        "ratio": 0.0014362673059674558,
+        "origin": "observed",
+        "line": 78
+      },
+      "top_edge": {
+        "hpa": 582.64,
+        "ratio": 0.0007278359720300237,
+        "origin": "observed",
+        "line": 79
+      },
+      "pw_mm": 0.18889961464576005
+    },
+    {
+      "bottom_hpa": 582.64,
+      "top_hpa": 579.24,
+      "kind": "integrated",
+      "source_lines": [
+        79,
+        80
+      ],
+      "bracket_hpa": [
+        582.64,
+        579.24
+      ],
+      "bottom_edge": {
+        "hpa": 582.64,
+        "ratio": 0.0007278359720300237,
+        "origin": "observed",
+        "line": 79
+      },
+      "top_edge": {
+        "hpa": 579.24,
+        "ratio": 0.0009269194903302841,
+        "origin": "observed",
+        "line": 80
+      },
+      "pw_mm": 0.028685476549203903
+    },
+    {
+      "bottom_hpa": 579.24,
+      "top_hpa": 576.77,
+      "kind": "integrated",
+      "source_lines": [
+        80,
+        81
+      ],
+      "bracket_hpa": [
+        579.24,
+        576.77
+      ],
+      "bottom_edge": {
+        "hpa": 579.24,
+        "ratio": 0.0009269194903302841,
+        "origin": "observed",
+        "line": 80
+      },
+      "top_edge": {
+        "hpa": 576.77,
+        "ratio": 0.0027574057200535694,
+        "origin": "observed",
+        "line": 81
+      },
+      "pw_mm": 0.046398531963760405
+    },
+    {
+      "bottom_hpa": 576.77,
+      "top_hpa": 573.21,
+      "kind": "integrated",
+      "source_lines": [
+        81,
+        82
+      ],
+      "bracket_hpa": [
+        576.77,
+        573.21
+      ],
+      "bottom_edge": {
+        "hpa": 576.77,
+        "ratio": 0.0027574057200535694,
+        "origin": "observed",
+        "line": 81
+      },
+      "top_edge": {
+        "hpa": 573.21,
+        "ratio": 0.004080408299293517,
+        "origin": "observed",
+        "line": 82
+      },
+      "pw_mm": 0.12411281074003486
+    },
+    {
+      "bottom_hpa": 573.21,
+      "top_hpa": 572.09,
+      "kind": "integrated",
+      "source_lines": [
+        82,
+        83
+      ],
+      "bracket_hpa": [
+        573.21,
+        572.09
+      ],
+      "bottom_edge": {
+        "hpa": 573.21,
+        "ratio": 0.004080408299293517,
+        "origin": "observed",
+        "line": 82
+      },
+      "top_edge": {
+        "hpa": 572.09,
+        "ratio": 0.0030842309787857867,
+        "origin": "observed",
+        "line": 83
+      },
+      "pw_mm": 0.040913033459177454
+    },
+    {
+      "bottom_hpa": 572.09,
+      "top_hpa": 569.8,
+      "kind": "integrated",
+      "source_lines": [
+        83,
+        84
+      ],
+      "bracket_hpa": [
+        572.09,
+        569.8
+      ],
+      "bottom_edge": {
+        "hpa": 572.09,
+        "ratio": 0.0030842309787857867,
+        "origin": "observed",
+        "line": 83
+      },
+      "top_edge": {
+        "hpa": 569.8,
+        "ratio": 0.0023354931843121056,
+        "origin": "observed",
+        "line": 84
+      },
+      "pw_mm": 0.06327934785831345
+    },
+    {
+      "bottom_hpa": 569.8,
+      "top_hpa": 568.38,
+      "kind": "integrated",
+      "source_lines": [
+        84,
+        85
+      ],
+      "bracket_hpa": [
+        569.8,
+        568.38
+      ],
+      "bottom_edge": {
+        "hpa": 569.8,
+        "ratio": 0.0023354931843121056,
+        "origin": "observed",
+        "line": 84
+      },
+      "top_edge": {
+        "hpa": 568.38,
+        "ratio": 0.002560689989937987,
+        "origin": "observed",
+        "line": 85
+      },
+      "pw_mm": 0.03544829328789613
+    },
+    {
+      "bottom_hpa": 568.38,
+      "top_hpa": 567.36,
+      "kind": "integrated",
+      "source_lines": [
+        85,
+        86
+      ],
+      "bracket_hpa": [
+        568.38,
+        567.36
+      ],
+      "bottom_edge": {
+        "hpa": 568.38,
+        "ratio": 0.002560689989937987,
+        "origin": "observed",
+        "line": 85
+      },
+      "top_edge": {
+        "hpa": 567.36,
+        "ratio": 0.002005490562596736,
+        "origin": "observed",
+        "line": 86
+      },
+      "pw_mm": 0.023746662538100854
+    },
+    {
+      "bottom_hpa": 567.36,
+      "top_hpa": 565.99,
+      "kind": "integrated",
+      "source_lines": [
+        86,
+        87
+      ],
+      "bracket_hpa": [
+        567.36,
+        565.99
+      ],
+      "bottom_edge": {
+        "hpa": 567.36,
+        "ratio": 0.002005490562596736,
+        "origin": "observed",
+        "line": 86
+      },
+      "top_edge": {
+        "hpa": 565.99,
+        "ratio": 0.0011533406851728172,
+        "origin": "observed",
+        "line": 87
+      },
+      "pw_mm": 0.022064613346271675
+    },
+    {
+      "bottom_hpa": 565.99,
+      "top_hpa": 565.22,
+      "kind": "integrated",
+      "source_lines": [
+        87,
+        88
+      ],
+      "bracket_hpa": [
+        565.99,
+        565.22
+      ],
+      "bottom_edge": {
+        "hpa": 565.99,
+        "ratio": 0.0011533406851728172,
+        "origin": "observed",
+        "line": 87
+      },
+      "top_edge": {
+        "hpa": 565.22,
+        "ratio": 0.0009585003792991723,
+        "origin": "observed",
+        "line": 88
+      },
+      "pw_mm": 0.008290892504797222
+    },
+    {
+      "bottom_hpa": 565.22,
+      "top_hpa": 559.78,
+      "kind": "integrated",
+      "source_lines": [
+        88,
+        89
+      ],
+      "bracket_hpa": [
+        565.22,
+        559.78
+      ],
+      "bottom_edge": {
+        "hpa": 565.22,
+        "ratio": 0.0009585003792991723,
+        "origin": "observed",
+        "line": 88
+      },
+      "top_edge": {
+        "hpa": 559.78,
+        "ratio": 0.00029235911617105716,
+        "origin": "observed",
+        "line": 89
+      },
+      "pw_mm": 0.034694190449124404
+    },
+    {
+      "bottom_hpa": 559.78,
+      "top_hpa": 556.71,
+      "kind": "integrated",
+      "source_lines": [
+        89,
+        90
+      ],
+      "bracket_hpa": [
+        559.78,
+        556.71
+      ],
+      "bottom_edge": {
+        "hpa": 559.78,
+        "ratio": 0.00029235911617105716,
+        "origin": "observed",
+        "line": 89
+      },
+      "top_edge": {
+        "hpa": 556.71,
+        "ratio": 0.00026566709426908617,
+        "origin": "observed",
+        "line": 90
+      },
+      "pw_mm": 0.008734585541704885
+    },
+    {
+      "bottom_hpa": 556.71,
+      "top_hpa": 528.05,
+      "kind": "integrated",
+      "source_lines": [
+        90,
+        91
+      ],
+      "bracket_hpa": [
+        556.71,
+        528.05
+      ],
+      "bottom_edge": {
+        "hpa": 556.71,
+        "ratio": 0.00026566709426908617,
+        "origin": "observed",
+        "line": 90
+      },
+      "top_edge": {
+        "hpa": 528.05,
+        "ratio": 0.00012414220338024994,
+        "origin": "observed",
+        "line": 91
+      },
+      "pw_mm": 0.05696101355014203
+    },
+    {
+      "bottom_hpa": 528.05,
+      "top_hpa": 516.12,
+      "kind": "integrated",
+      "source_lines": [
+        91,
+        92
+      ],
+      "bracket_hpa": [
+        528.05,
+        516.12
+      ],
+      "bottom_edge": {
+        "hpa": 528.05,
+        "ratio": 0.00012414220338024994,
+        "origin": "observed",
+        "line": 91
+      },
+      "top_edge": {
+        "hpa": 516.12,
+        "ratio": 0.00016127905375022634,
+        "origin": "observed",
+        "line": 92
+      },
+      "pw_mm": 0.017361053966270686
+    },
+    {
+      "bottom_hpa": 516.12,
+      "top_hpa": 513.38,
+      "kind": "integrated",
+      "source_lines": [
+        92,
+        93
+      ],
+      "bracket_hpa": [
+        516.12,
+        513.38
+      ],
+      "bottom_edge": {
+        "hpa": 516.12,
+        "ratio": 0.00016127905375022634,
+        "origin": "observed",
+        "line": 92
+      },
+      "top_edge": {
+        "hpa": 513.38,
+        "ratio": 7.972559624489654e-05,
+        "origin": "observed",
+        "line": 93
+      },
+      "pw_mm": 0.003366861981342451
+    },
+    {
+      "bottom_hpa": 513.38,
+      "top_hpa": 504.5,
+      "kind": "integrated",
+      "source_lines": [
+        93,
+        94
+      ],
+      "bracket_hpa": [
+        513.38,
+        504.5
+      ],
+      "bottom_edge": {
+        "hpa": 513.38,
+        "ratio": 7.972559624489654e-05,
+        "origin": "observed",
+        "line": 93
+      },
+      "top_edge": {
+        "hpa": 504.5,
+        "ratio": 6.822712968627761e-05,
+        "origin": "observed",
+        "line": 94
+      },
+      "pw_mm": 0.006698618826351637
+    },
+    {
+      "bottom_hpa": 504.5,
+      "top_hpa": 500.0,
+      "kind": "integrated",
+      "source_lines": [
+        94,
+        95
+      ],
+      "bracket_hpa": [
+        504.5,
+        500.0
+      ],
+      "bottom_edge": {
+        "hpa": 504.5,
+        "ratio": 6.822712968627761e-05,
+        "origin": "observed",
+        "line": 94
+      },
+      "top_edge": {
+        "hpa": 500.0,
+        "ratio": 6.964657609967983e-05,
+        "origin": "observed",
+        "line": 95
+      },
+      "pw_mm": 0.003163321195499016
+    }
+  ],
+  "records": [
+    {
+      "line": 2,
+      "raw": "21     0 100485B    5   320B  612    84   352    26 ",
+      "p_hpa": 1004.85,
+      "ratio": 0.01856482723742132,
+      "issues": [],
+      "temperature_c": 32.0,
+      "depression_c": 8.4,
+      "dewpoint_c": 23.6,
+      "vapour_hpa": 29.122527270153263
+    },
+    {
+      "line": 3,
+      "raw": "20     3 100222    28B  299B  657    71   277     7 ",
+      "p_hpa": 1002.22,
+      "ratio": 0.017710581407672878,
+      "issues": [],
+      "temperature_c": 29.9,
+      "depression_c": 7.1,
+      "dewpoint_c": 22.799999999999997,
+      "vapour_hpa": 27.746764574910646
+    },
+    {
+      "line": 4,
+      "raw": "10     5 100000    48B  299B  629    78   291    10 ",
+      "p_hpa": 1000.0,
+      "ratio": 0.01699078582802175,
+      "issues": [],
+      "temperature_c": 29.9,
+      "depression_c": 7.8,
+      "dewpoint_c": 22.099999999999998,
+      "vapour_hpa": 26.590032602746575
+    },
+    {
+      "line": 5,
+      "raw": "10   131  92500   739B  230B  847    27   329    34 ",
+      "p_hpa": 925.0,
+      "ratio": 0.016431845693971107,
+      "issues": [],
+      "temperature_c": 23.0,
+      "depression_c": 2.7,
+      "dewpoint_c": 20.3,
+      "vapour_hpa": 23.807486060476144
+    },
+    {
+      "line": 6,
+      "raw": "20   153  90879   894B  217B  861    24   343    33 ",
+      "p_hpa": 908.79,
+      "ratio": 0.015700481235774534,
+      "issues": [],
+      "temperature_c": 21.7,
+      "depression_c": 2.4,
+      "dewpoint_c": 19.3,
+      "vapour_hpa": 22.37483075849228
+    },
+    {
+      "line": 7,
+      "raw": "20   213  89448  1031B  203B  960     7   346    16 ",
+      "p_hpa": 894.48,
+      "ratio": 0.016266680854065352,
+      "issues": [],
+      "temperature_c": 20.3,
+      "depression_c": 0.7,
+      "dewpoint_c": 19.6,
+      "vapour_hpa": 22.796459735098047
+    },
+    {
+      "line": 8,
+      "raw": "20   217  89152  1060B  201B  961     6   338    11 ",
+      "p_hpa": 891.52,
+      "ratio": 0.01621829024950151,
+      "issues": [],
+      "temperature_c": 20.1,
+      "depression_c": 0.6,
+      "dewpoint_c": 19.5,
+      "vapour_hpa": 22.655148472136535
+    },
+    {
+      "line": 9,
+      "raw": "20   224  88711  1103B  201B  836    29   309    10 ",
+      "p_hpa": 887.11,
+      "ratio": 0.01406063041993742,
+      "issues": [],
+      "temperature_c": 20.1,
+      "depression_c": 2.9,
+      "dewpoint_c": 17.200000000000003,
+      "vapour_hpa": 19.610278101311813
+    },
+    {
+      "line": 10,
+      "raw": "20   240  87743  1198B  191B  909    15   289    27 ",
+      "p_hpa": 877.43,
+      "ratio": 0.014591944181151303,
+      "issues": [],
+      "temperature_c": 19.1,
+      "depression_c": 1.5,
+      "dewpoint_c": 17.6,
+      "vapour_hpa": 20.11242790597456
+    },
+    {
+      "line": 11,
+      "raw": "20   244  87493  1223B  191B  834    29   289    30 ",
+      "p_hpa": 874.93,
+      "ratio": 0.013363897013186795,
+      "issues": [],
+      "temperature_c": 19.1,
+      "depression_c": 2.9,
+      "dewpoint_c": 16.200000000000003,
+      "vapour_hpa": 18.40279951176522
+    },
+    {
+      "line": 12,
+      "raw": "20   254  86954  1276B  186B  872    22   292    36 ",
+      "p_hpa": 869.54,
+      "ratio": 0.01362486380302614,
+      "issues": [],
+      "temperature_c": 18.6,
+      "depression_c": 2.2,
+      "dewpoint_c": 16.400000000000002,
+      "vapour_hpa": 18.638924853252327
+    },
+    {
+      "line": 13,
+      "raw": "20   305  86453  1326B  186B  823    31   297    42 ",
+      "p_hpa": 864.53,
+      "ratio": 0.0129234504953072,
+      "issues": [],
+      "temperature_c": 18.6,
+      "depression_c": 3.1,
+      "dewpoint_c": 15.500000000000002,
+      "vapour_hpa": 17.596941250149197
+    },
+    {
+      "line": 14,
+      "raw": "10   332  85000  1471B  173B  879    20   299    46 ",
+      "p_hpa": 850.0,
+      "ratio": 0.012977806038980182,
+      "issues": [],
+      "temperature_c": 17.3,
+      "depression_c": 2.0,
+      "dewpoint_c": 15.3,
+      "vapour_hpa": 17.372473538793216
+    },
+    {
+      "line": 15,
+      "raw": "20   338  84591  1512B  170B  880    20   306    45 ",
+      "p_hpa": 845.91,
+      "ratio": 0.012787522683315488,
+      "issues": [],
+      "temperature_c": 17.0,
+      "depression_c": 2.0,
+      "dewpoint_c": 15.0,
+      "vapour_hpa": 17.0404945379493
+    },
+    {
+      "line": 16,
+      "raw": "20   414  82760  1700B  167B  778    39   333    35 ",
+      "p_hpa": 827.6,
+      "ratio": 0.011303814475847792,
+      "issues": [],
+      "temperature_c": 16.7,
+      "depression_c": 3.9,
+      "dewpoint_c": 12.799999999999999,
+      "vapour_hpa": 14.771799326606464
+    },
+    {
+      "line": 17,
+      "raw": "20   420  82453  1731B  165B  819    31   335    32 ",
+      "p_hpa": 824.53,
+      "ratio": 0.01180900027043873,
+      "issues": [],
+      "temperature_c": 16.5,
+      "depression_c": 3.1,
+      "dewpoint_c": 13.4,
+      "vapour_hpa": 15.362475112897163
+    },
+    {
+      "line": 18,
+      "raw": "20   431  81875  1791B  170B  680    59   337    22 ",
+      "p_hpa": 818.75,
+      "ratio": 0.010196542891478788,
+      "issues": [],
+      "temperature_c": 17.0,
+      "depression_c": 5.9,
+      "dewpoint_c": 11.1,
+      "vapour_hpa": 13.205417818666128
+    },
+    {
+      "line": 19,
+      "raw": "20   442  81378  1843B  167B  646    67   341    13 ",
+      "p_hpa": 813.78,
+      "ratio": 0.009523288617290394,
+      "issues": [],
+      "temperature_c": 16.7,
+      "depression_c": 6.7,
+      "dewpoint_c": 10.0,
+      "vapour_hpa": 12.271695993898764
+    },
+    {
+      "line": 20,
+      "raw": "20   448  81054  1877B  165B  620    73   347     9 ",
+      "p_hpa": 810.54,
+      "ratio": 0.009054426402215002,
+      "issues": [],
+      "temperature_c": 16.5,
+      "depression_c": 7.3,
+      "dewpoint_c": 9.2,
+      "vapour_hpa": 11.629701764224226
+    },
+    {
+      "line": 21,
+      "raw": "20   528  79064  2089B  147B  689    56   341    24 ",
+      "p_hpa": 790.64,
+      "ratio": 0.009222418280635301,
+      "issues": [],
+      "temperature_c": 14.7,
+      "depression_c": 5.6,
+      "dewpoint_c": 9.1,
+      "vapour_hpa": 11.55157449772279
+    },
+    {
+      "line": 22,
+      "raw": "20   547  78166  2185B  140B  640    67   353    32 ",
+      "p_hpa": 781.66,
+      "ratio": 0.00824211032015934,
+      "issues": [],
+      "temperature_c": 14.0,
+      "depression_c": 6.7,
+      "dewpoint_c": 7.3,
+      "vapour_hpa": 10.222306392035568
+    },
+    {
+      "line": 23,
+      "raw": "20   555  77734  2232B  134B  761    41   343    29 ",
+      "p_hpa": 777.34,
+      "ratio": 0.009511831131355132,
+      "issues": [],
+      "temperature_c": 13.4,
+      "depression_c": 4.1,
+      "dewpoint_c": 9.3,
+      "vapour_hpa": 11.70829499488768
+    },
+    {
+      "line": 24,
+      "raw": "20   600  77516  2256B  135B  646    65   335    27 ",
+      "p_hpa": 775.16,
+      "ratio": 0.008140897966640612,
+      "issues": [],
+      "temperature_c": 13.5,
+      "depression_c": 6.5,
+      "dewpoint_c": 7.0,
+      "vapour_hpa": 10.014424532964075
+    },
+    {
+      "line": 25,
+      "raw": "20   615  76875  2326B  130B  842    26   340    18 ",
+      "p_hpa": 768.75,
+      "ratio": 0.010368175110397773,
+      "issues": [],
+      "temperature_c": 13.0,
+      "depression_c": 2.6,
+      "dewpoint_c": 10.4,
+      "vapour_hpa": 12.604262721992304
+    },
+    {
+      "line": 26,
+      "raw": "20   622  76525  2364B  128B  844    26     2    20 ",
+      "p_hpa": 765.25,
+      "ratio": 0.010275876327564928,
+      "issues": [],
+      "temperature_c": 12.8,
+      "depression_c": 2.6,
+      "dewpoint_c": 10.200000000000001,
+      "vapour_hpa": 12.436998870403109
+    },
+    {
+      "line": 27,
+      "raw": "20   627  76234  2396B  130B  666    61     8    24 ",
+      "p_hpa": 762.34,
+      "ratio": 0.0082222748385309,
+      "issues": [],
+      "temperature_c": 13.0,
+      "depression_c": 6.1,
+      "dewpoint_c": 6.9,
+      "vapour_hpa": 9.945965496080907
+    },
+    {
+      "line": 28,
+      "raw": "20   637  75826  2442B  128B  816    30     1    32 ",
+      "p_hpa": 758.26,
+      "ratio": 0.010093636870899637,
+      "issues": [],
+      "temperature_c": 12.8,
+      "depression_c": 3.0,
+      "dewpoint_c": 9.8,
+      "vapour_hpa": 12.108334346816955
+    },
+    {
+      "line": 29,
+      "raw": "20   642  75523  2475B  128B  723    48   357    33 ",
+      "p_hpa": 755.23,
+      "ratio": 0.008957923843945137,
+      "issues": [],
+      "temperature_c": 12.8,
+      "depression_c": 4.8,
+      "dewpoint_c": 8.0,
+      "vapour_hpa": 10.72225669731972
+    },
+    {
+      "line": 30,
+      "raw": "20   648  75209  2510B  125B  875    20   357    33 ",
+      "p_hpa": 752.09,
+      "ratio": 0.010673948035537478,
+      "issues": [],
+      "temperature_c": 12.5,
+      "depression_c": 2.0,
+      "dewpoint_c": 10.5,
+      "vapour_hpa": 12.68863622877745
+    },
+    {
+      "line": 31,
+      "raw": "20   717  73882  2660B  116B  936    10   342    25 ",
+      "p_hpa": 738.82,
+      "ratio": 0.010942992935979435,
+      "issues": [],
+      "temperature_c": 11.6,
+      "depression_c": 1.0,
+      "dewpoint_c": 10.6,
+      "vapour_hpa": 12.773507458321912
+    },
+    {
+      "line": 32,
+      "raw": "20   734  73107  2748B  115B  869    21   338    23 ",
+      "p_hpa": 731.07,
+      "ratio": 0.010193122070847702,
+      "issues": [],
+      "temperature_c": 11.5,
+      "depression_c": 2.1,
+      "dewpoint_c": 9.4,
+      "vapour_hpa": 11.787356572189221
+    },
+    {
+      "line": 33,
+      "raw": "20   739  72874  2775B  115B  765    40   352    24 ",
+      "p_hpa": 728.74,
+      "ratio": 0.00897270953042049,
+      "issues": [],
+      "temperature_c": 11.5,
+      "depression_c": 4.0,
+      "dewpoint_c": 7.5,
+      "vapour_hpa": 10.36300341430754
+    },
+    {
+      "line": 34,
+      "raw": "20   744  72610  2805B  113B  858    23     4    26 ",
+      "p_hpa": 726.1,
+      "ratio": 0.009986722623052256,
+      "issues": [],
+      "temperature_c": 11.3,
+      "depression_c": 2.3,
+      "dewpoint_c": 9.0,
+      "vapour_hpa": 11.473910822843834
+    },
+    {
+      "line": 35,
+      "raw": "20   800  71962  2881B  108B  865    21     4    31 ",
+      "p_hpa": 719.62,
+      "ratio": 0.00987267269397196,
+      "issues": [],
+      "temperature_c": 10.8,
+      "depression_c": 2.1,
+      "dewpoint_c": 8.700000000000001,
+      "vapour_hpa": 11.243677770943867
+    },
+    {
+      "line": 36,
+      "raw": "20   803  71792  2900B  106B  867    21   359    32 ",
+      "p_hpa": 717.92,
+      "ratio": 0.009761239115843978,
+      "issues": [],
+      "temperature_c": 10.6,
+      "depression_c": 2.1,
+      "dewpoint_c": 8.5,
+      "vapour_hpa": 11.092463975558516
+    },
+    {
+      "line": 37,
+      "raw": "20   812  71358  2951B  107B  665    60   346    34 ",
+      "p_hpa": 713.58,
+      "ratio": 0.0075349029529463,
+      "issues": [],
+      "temperature_c": 10.7,
+      "depression_c": 6.0,
+      "dewpoint_c": 4.699999999999999,
+      "vapour_hpa": 8.540838679385024
+    },
+    {
+      "line": 38,
+      "raw": "20   824  70787  3018B  102B  836    26   337    35 ",
+      "p_hpa": 707.87,
+      "ratio": 0.00930543086474077,
+      "issues": [],
+      "temperature_c": 10.2,
+      "depression_c": 2.6,
+      "dewpoint_c": 7.6,
+      "vapour_hpa": 10.43399125713421
+    },
+    {
+      "line": 39,
+      "raw": "20   831  70484  3054B  100B  784    36   336    36 ",
+      "p_hpa": 704.84,
+      "ratio": 0.008597609457593606,
+      "issues": [],
+      "temperature_c": 10.0,
+      "depression_c": 3.6,
+      "dewpoint_c": 6.4,
+      "vapour_hpa": 9.609835113873512
+    },
+    {
+      "line": 40,
+      "raw": "20   832  70432  3060B  100B  737    45   335    36 ",
+      "p_hpa": 704.32,
+      "ratio": 0.008078178082158407,
+      "issues": [],
+      "temperature_c": 10.0,
+      "depression_c": 4.5,
+      "dewpoint_c": 5.5,
+      "vapour_hpa": 9.03002609000675
+    },
+    {
+      "line": 41,
+      "raw": "20   834  70334  3071B  102B  595    75   335    37 ",
+      "p_hpa": 703.34,
+      "ratio": 0.006630892308773829,
+      "issues": [],
+      "temperature_c": 10.2,
+      "depression_c": 7.5,
+      "dewpoint_c": 2.6999999999999993,
+      "vapour_hpa": 7.418935107252432
+    },
+    {
+      "line": 42,
+      "raw": "10   840  70000  3111B  101B  486   103   335    42 ",
+      "p_hpa": 700.0,
+      "ratio": 0.005399094704544183,
+      "issues": [],
+      "temperature_c": 10.1,
+      "depression_c": 10.3,
+      "dewpoint_c": -0.20000000000000107,
+      "vapour_hpa": 6.023863159956763
+    },
+    {
+      "line": 43,
+      "raw": "20   846  69757  3140B  100B  467   109   337    46 ",
+      "p_hpa": 697.57,
+      "ratio": 0.0051463034875287895,
+      "issues": [],
+      "temperature_c": 10.0,
+      "depression_c": 10.9,
+      "dewpoint_c": -0.9000000000000004,
+      "vapour_hpa": 5.724193707006113
+    },
+    {
+      "line": 44,
+      "raw": "20   856  69257  3200B   96B  550    86   342    49 ",
+      "p_hpa": 692.57,
+      "ratio": 0.005957116485316129,
+      "issues": [],
+      "temperature_c": 9.6,
+      "depression_c": 8.6,
+      "dewpoint_c": 1.0,
+      "vapour_hpa": 6.570066738517271
+    },
+    {
+      "line": 45,
+      "raw": "20   907  68733  3263B   89B  818    29   341    46 ",
+      "p_hpa": 687.33,
+      "ratio": 0.008576308376665322,
+      "issues": [],
+      "temperature_c": 8.9,
+      "depression_c": 2.9,
+      "dewpoint_c": 6.0,
+      "vapour_hpa": 9.348200936550622
+    },
+    {
+      "line": 46,
+      "raw": "20   917  68341  3310B   85B  880    19   333    43 ",
+      "p_hpa": 683.41,
+      "ratio": 0.008995817920102492,
+      "issues": [],
+      "temperature_c": 8.5,
+      "depression_c": 1.9,
+      "dewpoint_c": 6.6,
+      "vapour_hpa": 9.743062870118246
+    },
+    {
+      "line": 47,
+      "raw": "20   929  67862  3369B   82B  792    34   332    44 ",
+      "p_hpa": 678.62,
+      "ratio": 0.007984278187246535,
+      "issues": [],
+      "temperature_c": 8.2,
+      "depression_c": 3.4,
+      "dewpoint_c": 4.799999999999999,
+      "vapour_hpa": 8.600676320082384
+    },
+    {
+      "line": 48,
+      "raw": "20   934  67670  3392B   86B  415   123   335    43 ",
+      "p_hpa": 676.7,
+      "ratio": 0.004306936548515977,
+      "issues": [],
+      "temperature_c": 8.6,
+      "depression_c": 12.3,
+      "dewpoint_c": -3.700000000000001,
+      "vapour_hpa": 4.653475464350049
+    },
+    {
+      "line": 49,
+      "raw": "20   936  67564  3405B   89B  307   163   336    43 ",
+      "p_hpa": 675.64,
+      "ratio": 0.0032508677773794943,
+      "issues": [],
+      "temperature_c": 8.9,
+      "depression_c": 16.3,
+      "dewpoint_c": -7.4,
+      "vapour_hpa": 3.512856068343299
+    },
+    {
+      "line": 50,
+      "raw": "20   938  67462  3417B   90B  303   165   338    43 ",
+      "p_hpa": 674.62,
+      "ratio": 0.0032306342129416964,
+      "issues": [],
+      "temperature_c": 9.0,
+      "depression_c": 16.5,
+      "dewpoint_c": -7.5,
+      "vapour_hpa": 3.4858344000982644
+    },
+    {
+      "line": 51,
+      "raw": "20   948  67070  3466B   86B  407   126   340    44 ",
+      "p_hpa": 670.7,
+      "ratio": 0.004248493857216663,
+      "issues": [],
+      "temperature_c": 8.6,
+      "depression_c": 12.6,
+      "dewpoint_c": -4.0,
+      "vapour_hpa": 4.550054583739866
+    },
+    {
+      "line": 52,
+      "raw": "20   952  66884  3489B   85B  387   133   338    46 ",
+      "p_hpa": 668.84,
+      "ratio": 0.004009837003494744,
+      "issues": [],
+      "temperature_c": 8.5,
+      "depression_c": 13.3,
+      "dewpoint_c": -4.800000000000001,
+      "vapour_hpa": 4.2841808912380595
+    },
+    {
+      "line": 53,
+      "raw": "20   955  66716  3509B   83B  477   104   335    49 ",
+      "p_hpa": 667.16,
+      "ratio": 0.004925054464905331,
+      "issues": [],
+      "temperature_c": 8.3,
+      "depression_c": 10.4,
+      "dewpoint_c": -2.0999999999999996,
+      "vapour_hpa": 5.241135783942699
+    },
+    {
+      "line": 54,
+      "raw": "20   957  66649  3518B   83B  453   111   333    51 ",
+      "p_hpa": 666.49,
+      "ratio": 0.00467913423525769,
+      "issues": [],
+      "temperature_c": 8.3,
+      "depression_c": 11.1,
+      "dewpoint_c": -2.799999999999999,
+      "vapour_hpa": 4.976384254858828
+    },
+    {
+      "line": 55,
+      "raw": "20  1000  66540  3531B   83B  371   138   330    54 ",
+      "p_hpa": 665.4,
+      "ratio": 0.0038212982328389815,
+      "issues": [],
+      "temperature_c": 8.3,
+      "depression_c": 13.8,
+      "dewpoint_c": -5.5,
+      "vapour_hpa": 4.062967897243153
+    },
+    {
+      "line": 56,
+      "raw": "20  1004  66318  3559B   81B  587    76   327    59 ",
+      "p_hpa": 663.18,
+      "ratio": 0.006001195454284966,
+      "issues": [],
+      "temperature_c": 8.1,
+      "depression_c": 7.6,
+      "dewpoint_c": 0.5,
+      "vapour_hpa": 6.337365008507243
+    },
+    {
+      "line": 57,
+      "raw": "20  1009  66073  3589B   79B  523    92   324    65 ",
+      "p_hpa": 660.73,
+      "ratio": 0.005277511646825512,
+      "issues": [],
+      "temperature_c": 7.9,
+      "depression_c": 9.2,
+      "dewpoint_c": -1.299999999999999,
+      "vapour_hpa": 5.558959480712747
+    },
+    {
+      "line": 58,
+      "raw": "20  1013  65917  3609B   81B  250   189   323    70 ",
+      "p_hpa": 659.17,
+      "ratio": 0.0025502972167983076,
+      "issues": [],
+      "temperature_c": 8.1,
+      "depression_c": 18.9,
+      "dewpoint_c": -10.799999999999999,
+      "vapour_hpa": 2.691663784147383
+    },
+    {
+      "line": 59,
+      "raw": "20  1025  65371  3677B   81B  103   295   323    79 ",
+      "p_hpa": 653.71,
+      "ratio": 0.0010614947311947196,
+      "issues": [],
+      "temperature_c": 8.1,
+      "depression_c": 29.5,
+      "dewpoint_c": -21.4,
+      "vapour_hpa": 1.1137098450108385
+    },
+    {
+      "line": 60,
+      "raw": "20  1028  65278  3689B   80B  167   238   322    80 ",
+      "p_hpa": 652.78,
+      "ratio": 0.0017135921763202107,
+      "issues": [],
+      "temperature_c": 8.0,
+      "depression_c": 23.8,
+      "dewpoint_c": -15.8,
+      "vapour_hpa": 1.7934492928960986
+    },
+    {
+      "line": 61,
+      "raw": "20  1030  65197  3699B   78B  396   129   322    80 ",
+      "p_hpa": 651.97,
+      "ratio": 0.004021409746313399,
+      "issues": [],
+      "temperature_c": 7.8,
+      "depression_c": 12.9,
+      "dewpoint_c": -5.1000000000000005,
+      "vapour_hpa": 4.188097198411172
+    },
+    {
+      "line": 62,
+      "raw": "20  1036  64958  3730B   74B  421   120   321    81 ",
+      "p_hpa": 649.58,
+      "ratio": 0.004192729029181868,
+      "issues": [],
+      "temperature_c": 7.4,
+      "depression_c": 12.0,
+      "dewpoint_c": -4.6,
+      "vapour_hpa": 4.3493205789827
+    },
+    {
+      "line": 63,
+      "raw": "20  1040  64796  3750B   74B  322   155   322    81 ",
+      "p_hpa": 647.96,
+      "ratio": 0.003210727993802638,
+      "issues": [],
+      "temperature_c": 7.4,
+      "depression_c": 15.5,
+      "dewpoint_c": -8.1,
+      "vapour_hpa": 3.327555362877553
+    },
+    {
+      "line": 64,
+      "raw": "20  1046  64554  3781B   74B  158   243   326    80 ",
+      "p_hpa": 645.54,
+      "ratio": 0.0015805974153325407,
+      "issues": [],
+      "temperature_c": 7.4,
+      "depression_c": 24.3,
+      "dewpoint_c": -16.9,
+      "vapour_hpa": 1.6362581833414183
+    },
+    {
+      "line": 65,
+      "raw": "20  1055  64192  3827B   68B  465   107   337    82 ",
+      "p_hpa": 641.92,
+      "ratio": 0.0044739906050861675,
+      "issues": [],
+      "temperature_c": 6.8,
+      "depression_c": 10.7,
+      "dewpoint_c": -3.8999999999999995,
+      "vapour_hpa": 4.584298937044483
+    },
+    {
+      "line": 66,
+      "raw": "20  1056  64137  3834B   68B  436   115   338    82 ",
+      "p_hpa": 641.37,
+      "ratio": 0.004214640702893461,
+      "issues": [],
+      "temperature_c": 6.8,
+      "depression_c": 11.5,
+      "dewpoint_c": -4.7,
+      "vapour_hpa": 4.31664150263341
+    },
+    {
+      "line": 67,
+      "raw": "20  1059  63980  3854B   71B  104   292   341    83 ",
+      "p_hpa": 639.8,
+      "ratio": 0.0010200682806506714,
+      "issues": [],
+      "temperature_c": 7.1,
+      "depression_c": 29.2,
+      "dewpoint_c": -22.1,
+      "vapour_hpa": 1.0475419961372836
+    },
+    {
+      "line": 68,
+      "raw": "20  1101  63901  3865B   73B   62   350   342    83 ",
+      "p_hpa": 639.01,
+      "ratio": 0.0006164060023505104,
+      "issues": [],
+      "temperature_c": 7.3,
+      "depression_c": 35.0,
+      "dewpoint_c": -27.7,
+      "vapour_hpa": 0.6326360753823642
+    },
+    {
+      "line": 69,
+      "raw": "20  1117  63141  3963B   66B  307   160   348    71 ",
+      "p_hpa": 631.41,
+      "ratio": 0.002975744255236382,
+      "issues": [],
+      "temperature_c": 6.6,
+      "depression_c": 16.0,
+      "dewpoint_c": -9.4,
+      "vapour_hpa": 3.0063801635019396
+    },
+    {
+      "line": 70,
+      "raw": "20  1128  62704  4020B   63B  231   195   348    65 ",
+      "p_hpa": 627.04,
+      "ratio": 0.0022098995912495146,
+      "issues": [],
+      "temperature_c": 6.3,
+      "depression_c": 19.5,
+      "dewpoint_c": -13.2,
+      "vapour_hpa": 2.2199190378180296
+    },
+    {
+      "line": 71,
+      "raw": "20  1135  62401  4059B   59B  402   125   348    66 ",
+      "p_hpa": 624.01,
+      "ratio": 0.003746225848864824,
+      "issues": [],
+      "temperature_c": 5.9,
+      "depression_c": 12.5,
+      "dewpoint_c": -6.6,
+      "vapour_hpa": 3.7358313888013033
+    },
+    {
+      "line": 72,
+      "raw": "20  1141  62128  4095B   56B  399   126   350    67 ",
+      "p_hpa": 621.28,
+      "ratio": 0.0036482895713776603,
+      "issues": [],
+      "temperature_c": 5.6,
+      "depression_c": 12.6,
+      "dewpoint_c": -7.0,
+      "vapour_hpa": 3.622817136539018
+    },
+    {
+      "line": 73,
+      "raw": "20  1143  62040  4107B   56B  403   124   351    66 ",
+      "p_hpa": 620.4,
+      "ratio": 0.0037104286137610984,
+      "issues": [],
+      "temperature_c": 5.6,
+      "depression_c": 12.4,
+      "dewpoint_c": -6.800000000000001,
+      "vapour_hpa": 3.6789380625751633
+    },
+    {
+      "line": 74,
+      "raw": "20  1148  61844  4133B   55B  343   145   355    64 ",
+      "p_hpa": 618.44,
+      "ratio": 0.0031357122084984894,
+      "issues": [],
+      "temperature_c": 5.5,
+      "depression_c": 14.5,
+      "dewpoint_c": -9.0,
+      "vapour_hpa": 3.1021261789264365
+    },
+    {
+      "line": 75,
+      "raw": "20  1159  61318  4202B   57B   80   317     7    56 ",
+      "p_hpa": 613.18,
+      "ratio": 0.0007508616966887882,
+      "issues": [],
+      "temperature_c": 5.7,
+      "depression_c": 31.7,
+      "dewpoint_c": -26.0,
+      "vapour_hpa": 0.7393219399508044
+    },
+    {
+      "line": 76,
+      "raw": "20  1205  61042  4239B   55B  130   263    12    51 ",
+      "p_hpa": 610.42,
+      "ratio": 0.0011979446366710115,
+      "issues": [],
+      "temperature_c": 5.5,
+      "depression_c": 26.3,
+      "dewpoint_c": -20.8,
+      "vapour_hpa": 1.1733821836383662
+    },
+    {
+      "line": 77,
+      "raw": "20  1206  61003  4244B   55B  126   267    13    50 ",
+      "p_hpa": 610.03,
+      "ratio": 0.0011576791796253194,
+      "issues": [],
+      "temperature_c": 5.5,
+      "depression_c": 26.7,
+      "dewpoint_c": -21.2,
+      "vapour_hpa": 1.1332910650745038
+    },
+    {
+      "line": 78,
+      "raw": "20  1232  59976  4383B   45B  164   234   345    38 ",
+      "p_hpa": 599.76,
+      "ratio": 0.0014362673059674558,
+      "issues": [],
+      "temperature_c": 4.5,
+      "depression_c": 23.4,
+      "dewpoint_c": -18.9,
+      "vapour_hpa": 1.3817221175621457
+    },
+    {
+      "line": 79,
+      "raw": "20  1314  58264  4618B   31B   89   300   345    51 ",
+      "p_hpa": 582.64,
+      "ratio": 0.0007278359720300237,
+      "issues": [],
+      "temperature_c": 3.1,
+      "depression_c": 30.0,
+      "dewpoint_c": -26.9,
+      "vapour_hpa": 0.6809818451131837
+    },
+    {
+      "line": 80,
+      "raw": "20  1323  57924  4665B   30B  113   273   340    47 ",
+      "p_hpa": 579.24,
+      "ratio": 0.0009269194903302841,
+      "issues": [],
+      "temperature_c": 3.0,
+      "depression_c": 27.3,
+      "dewpoint_c": -24.3,
+      "vapour_hpa": 0.8619130571820603
+    },
+    {
+      "line": 81,
+      "raw": "20  1329  57677  4700B   26B  344   141   337    45 ",
+      "p_hpa": 576.77,
+      "ratio": 0.0027574057200535694,
+      "issues": [],
+      "temperature_c": 2.6,
+      "depression_c": 14.1,
+      "dewpoint_c": -11.5,
+      "vapour_hpa": 2.545610316251188
+    },
+    {
+      "line": 82,
+      "raw": "20  1338  57321  4750B   20B  528    86   333    43 ",
+      "p_hpa": 573.21,
+      "ratio": 0.004080408299293517,
+      "issues": [],
+      "temperature_c": 2.0,
+      "depression_c": 8.6,
+      "dewpoint_c": -6.6,
+      "vapour_hpa": 3.7358313888013033
+    },
+    {
+      "line": 83,
+      "raw": "20  1342  57209  4765B   20B  398   122   330    43 ",
+      "p_hpa": 572.09,
+      "ratio": 0.0030842309787857867,
+      "issues": [],
+      "temperature_c": 2.0,
+      "depression_c": 12.2,
+      "dewpoint_c": -10.2,
+      "vapour_hpa": 2.8227518999970473
+    },
+    {
+      "line": 84,
+      "raw": "20  1348  56980  4798B   19B  304   156   325    45 ",
+      "p_hpa": 569.8,
+      "ratio": 0.0023354931843121056,
+      "issues": [],
+      "temperature_c": 1.9,
+      "depression_c": 15.6,
+      "dewpoint_c": -13.7,
+      "vapour_hpa": 2.131488648248576
+    },
+    {
+      "line": 85,
+      "raw": "20  1352  56838  4818B   16B  339   142   321    47 ",
+      "p_hpa": 568.38,
+      "ratio": 0.002560689989937987,
+      "issues": [],
+      "temperature_c": 1.6,
+      "depression_c": 14.2,
+      "dewpoint_c": -12.6,
+      "vapour_hpa": 2.3303499560697634
+    },
+    {
+      "line": 86,
+      "raw": "20  1354  56736  4832B   16B  265   172   319    49 ",
+      "p_hpa": 567.36,
+      "ratio": 0.002005490562596736,
+      "issues": [],
+      "temperature_c": 1.6,
+      "depression_c": 17.2,
+      "dewpoint_c": -15.6,
+      "vapour_hpa": 1.8234376825258765
+    },
+    {
+      "line": 87,
+      "raw": "20  1357  56599  4852B   16B  152   237   317    51 ",
+      "p_hpa": 565.99,
+      "ratio": 0.0011533406851728172,
+      "issues": [],
+      "temperature_c": 1.6,
+      "depression_c": 23.7,
+      "dewpoint_c": -22.099999999999998,
+      "vapour_hpa": 1.0475419961372838
+    },
+    {
+      "line": 88,
+      "raw": "20  1359  56522  4863B   16B  127   258   316    53 ",
+      "p_hpa": 565.22,
+      "ratio": 0.0009585003792991723,
+      "issues": [],
+      "temperature_c": 1.6,
+      "depression_c": 25.8,
+      "dewpoint_c": -24.2,
+      "vapour_hpa": 0.8696623997547446
+    },
+    {
+      "line": 89,
+      "raw": "20  1415  55978  4940B   21B   37   389   320    58 ",
+      "p_hpa": 559.78,
+      "ratio": 0.00029235911617105716,
+      "issues": [],
+      "temperature_c": 2.1,
+      "depression_c": 38.9,
+      "dewpoint_c": -36.8,
+      "vapour_hpa": 0.2629901904671828
+    },
+    {
+      "line": 90,
+      "raw": "20  1424  55671  4985B   19B   34   397   324    51 ",
+      "p_hpa": 556.71,
+      "ratio": 0.00026566709426908617,
+      "issues": [],
+      "temperature_c": 1.9,
+      "depression_c": 39.7,
+      "dewpoint_c": -37.800000000000004,
+      "vapour_hpa": 0.23767907482534656
+    },
+    {
+      "line": 91,
+      "raw": "20  1545  52805  5409B    0B   17   455   333    46 ",
+      "p_hpa": 528.05,
+      "ratio": 0.00012414220338024994,
+      "issues": [],
+      "temperature_c": 0.0,
+      "depression_c": 45.5,
+      "dewpoint_c": -45.5,
+      "vapour_hpa": 0.10537011192455986
+    },
+    {
+      "line": 92,
+      "raw": "20  1619  51612  5591B  -11B   24   422     6    10 ",
+      "p_hpa": 516.12,
+      "ratio": 0.00016127905375022634,
+      "issues": [],
+      "temperature_c": -1.1,
+      "depression_c": 42.2,
+      "dewpoint_c": -43.300000000000004,
+      "vapour_hpa": 0.13379062314544257
+    },
+    {
+      "line": 93,
+      "raw": "20  1625  51338  5634B   -8B   11   489   317     5 ",
+      "p_hpa": 513.38,
+      "ratio": 7.972559624489654e-05,
+      "issues": [],
+      "temperature_c": -0.8,
+      "depression_c": 48.9,
+      "dewpoint_c": -49.699999999999996,
+      "vapour_hpa": 0.06579466411797177
+    },
+    {
+      "line": 94,
+      "raw": "20  1648  50450  5773B   -9B   10   503   295    20 ",
+      "p_hpa": 504.5,
+      "ratio": 6.822712968627761e-05,
+      "issues": [],
+      "temperature_c": -0.9,
+      "depression_c": 50.3,
+      "dewpoint_c": -51.199999999999996,
+      "vapour_hpa": 0.05533249477400361
+    },
+    {
+      "line": 95,
+      "raw": "10  1701  50000  5844B  -15B   10   496   298    27 ",
+      "p_hpa": 500.0,
+      "ratio": 6.964657609967983e-05,
+      "issues": [],
+      "temperature_c": -1.5,
+      "depression_c": 49.6,
+      "dewpoint_c": -51.1,
+      "vapour_hpa": 0.05597972548814898
+    },
+    {
+      "line": 96,
+      "raw": "20  1828  46801  6366B  -50B   25   404    64    26 ",
+      "p_hpa": 468.01,
+      "ratio": 0.0001416170504425277,
+      "issues": [],
+      "temperature_c": -5.0,
+      "depression_c": 40.4,
+      "dewpoint_c": -45.4,
+      "vapour_hpa": 0.10653232955517526
+    },
+    {
+      "line": 97,
+      "raw": "20  1839  46443  6426B  -48B   90   281    84    29 ",
+      "p_hpa": 464.43,
+      "ratio": 0.000518302167533115,
+      "issues": [],
+      "temperature_c": -4.8,
+      "depression_c": 28.1,
+      "dewpoint_c": -32.9,
+      "vapour_hpa": 0.3866795158138547
+    },
+    {
+      "line": 98,
+      "raw": "20  1846  46229  6463B  -49B  148   228    98    30 ",
+      "p_hpa": 462.29,
+      "ratio": 0.000852362963611436,
+      "issues": [],
+      "temperature_c": -4.9,
+      "depression_c": 22.8,
+      "dewpoint_c": -27.700000000000003,
+      "vapour_hpa": 0.6326360753823639
+    },
+    {
+      "line": 99,
+      "raw": "20  2041  42525  7111B -108B  224   174   188    37 ",
+      "p_hpa": 425.25,
+      "ratio": 0.0008847246584080005,
+      "issues": [],
+      "temperature_c": -10.8,
+      "depression_c": 17.4,
+      "dewpoint_c": -28.2,
+      "vapour_hpa": 0.6040108965496425
+    },
+    {
+      "line": 100,
+      "raw": "20  2109  41704  7261B -117B  171   202   190    50 ",
+      "p_hpa": 417.04,
+      "ratio": 0.0006358279028734531,
+      "issues": [],
+      "temperature_c": -11.7,
+      "depression_c": 20.2,
+      "dewpoint_c": -31.9,
+      "vapour_hpa": 0.42587602051019263
+    },
+    {
+      "line": 101,
+      "raw": "10  2203  40000  7579B -144B  202   180   193    49 ",
+      "p_hpa": 400.0,
+      "ratio": 0.0006317395984840674,
+      "issues": [],
+      "temperature_c": -14.4,
+      "depression_c": 18.0,
+      "dewpoint_c": -32.4,
+      "vapour_hpa": 0.4058512011555703
+    },
+    {
+      "line": 102,
+      "raw": "20  2240  38887  7792B -165B  193   182   222    41 ",
+      "p_hpa": 388.87,
+      "ratio": 0.0005190504621492565,
+      "issues": [],
+      "temperature_c": -16.5,
+      "depression_c": 18.2,
+      "dewpoint_c": -34.7,
+      "vapour_hpa": 0.32423610661575086
+    },
+    {
+      "line": 103,
+      "raw": "20  2322  37625  8039B -183B  180   186   193    54 ",
+      "p_hpa": 376.25,
+      "ratio": 0.0004307034330666532,
+      "issues": [],
+      "temperature_c": -18.3,
+      "depression_c": 18.6,
+      "dewpoint_c": -36.900000000000006,
+      "vapour_hpa": 0.26035374829280833
+    },
+    {
+      "line": 104,
+      "raw": "20  2359  36534  8258B -201B  182   182   204    55 ",
+      "p_hpa": 365.34,
+      "ratio": 0.00038478466833004674,
+      "issues": [],
+      "temperature_c": -20.1,
+      "depression_c": 18.2,
+      "dewpoint_c": -38.3,
+      "vapour_hpa": 0.2258686815465984
+    },
+    {
+      "line": 105,
+      "raw": "20  2403  36429  8279B -202B  172   187   205    53 ",
+      "p_hpa": 364.29,
+      "ratio": 0.00036286720213290385,
+      "issues": [],
+      "temperature_c": -20.2,
+      "depression_c": 18.7,
+      "dewpoint_c": -38.9,
+      "vapour_hpa": 0.2123984254704303
+    },
+    {
+      "line": 106,
+      "raw": "20  2417  35969  8373B -204B  107   232   222    60 ",
+      "p_hpa": 359.69,
+      "ratio": 0.0002240972480665905,
+      "issues": [],
+      "temperature_c": -20.4,
+      "depression_c": 23.2,
+      "dewpoint_c": -43.599999999999994,
+      "vapour_hpa": 0.12954422612941066
+    },
+    {
+      "line": 107,
+      "raw": "20  2426  35690  8431B -200B   52   298   231    76 ",
+      "p_hpa": 356.9,
+      "ratio": 0.00011337985041284352,
+      "issues": [],
+      "temperature_c": -20.0,
+      "depression_c": 29.8,
+      "dewpoint_c": -49.8,
+      "vapour_hpa": 0.06504484539791401
+    },
+    {
+      "line": 108,
+      "raw": "20  2428  35626  8444B -200B   48   305   232    80 ",
+      "p_hpa": 356.26,
+      "ratio": 0.0001047901387535625,
+      "issues": [],
+      "temperature_c": -20.0,
+      "depression_c": 30.5,
+      "dewpoint_c": -50.5,
+      "vapour_hpa": 0.06001004239819078
+    },
+    {
+      "line": 109,
+      "raw": "20  2604  32877  9034B -241B   51   292   244   104 ",
+      "p_hpa": 328.77,
+      "ratio": 8.178016880007658e-05,
+      "issues": [],
+      "temperature_c": -24.1,
+      "depression_c": 29.2,
+      "dewpoint_c": -53.3,
+      "vapour_hpa": 0.04322079018148627
+    },
+    {
+      "line": 110,
+      "raw": "10  2746  30000  9694B -299B   94   226   248    90 ",
+      "p_hpa": 300.0,
+      "ratio": 9.853267078329406e-05,
+      "issues": [],
+      "temperature_c": -29.9,
+      "depression_c": 22.6,
+      "dewpoint_c": -52.5,
+      "vapour_hpa": 0.04751626901944706
+    },
+    {
+      "line": 111,
+      "raw": "20  2751  29868  9725B -302B   95   225   249    89 ",
+      "p_hpa": 298.68,
+      "ratio": 9.665826628355221e-05,
+      "issues": [],
+      "temperature_c": -30.2,
+      "depression_c": 22.5,
+      "dewpoint_c": -52.7,
+      "vapour_hpa": 0.04640740404236964
+    },
+    {
+      "line": 112,
+      "raw": "20  2758  29686  9769B -306B   98   221   248    92 ",
+      "p_hpa": 296.86,
+      "ratio": 9.725095492391221e-05,
+      "issues": [],
+      "temperature_c": -30.6,
+      "depression_c": 22.1,
+      "dewpoint_c": -52.7,
+      "vapour_hpa": 0.04640740404236964
+    },
+    {
+      "line": 113,
+      "raw": "20  2837  28731 10000B -322B   68   248   231   114 ",
+      "p_hpa": 287.31,
+      "ratio": 5.973995849306372e-05,
+      "issues": [],
+      "temperature_c": -32.2,
+      "depression_c": 24.8,
+      "dewpoint_c": -57.0,
+      "vapour_hpa": 0.027592024321952416
+    },
+    {
+      "line": 114,
+      "raw": "20  2850  28398 10082B -328B   60   258   233   107 ",
+      "p_hpa": 283.98,
+      "ratio": 4.950166021460427e-05,
+      "issues": [],
+      "temperature_c": -32.8,
+      "depression_c": 25.8,
+      "dewpoint_c": -58.599999999999994,
+      "vapour_hpa": 0.022598654014229905
+    },
+    {
+      "line": 115,
+      "raw": "20  2858  28164 10140B -330B  135   189   236   104 ",
+      "p_hpa": 281.64,
+      "ratio": 0.0001126299083554724,
+      "issues": [],
+      "temperature_c": -33.0,
+      "depression_c": 18.9,
+      "dewpoint_c": -51.9,
+      "vapour_hpa": 0.050989299789506184
+    },
+    {
+      "line": 116,
+      "raw": "20  2914  27786 10235B -335B   86   227   243    95 ",
+      "p_hpa": 277.86,
+      "ratio": 6.816956600101063e-05,
+      "issues": [],
+      "temperature_c": -33.5,
+      "depression_c": 22.7,
+      "dewpoint_c": -56.2,
+      "vapour_hpa": 0.03044938888651998
+    },
+    {
+      "line": 117,
+      "raw": "20  2947  26996 10437B -353B   99   211   257    83 ",
+      "p_hpa": 269.96,
+      "ratio": 6.846252311423527e-05,
+      "issues": [],
+      "temperature_c": -35.3,
+      "depression_c": 21.1,
+      "dewpoint_c": -56.4,
+      "vapour_hpa": 0.029710785634358073
+    },
+    {
+      "line": 118,
+      "raw": "20  3021  26189 10647B -370B  101   207   245    84 ",
+      "p_hpa": 261.89,
+      "ratio": 6.008264408961784e-05,
+      "issues": [],
+      "temperature_c": -37.0,
+      "depression_c": 20.7,
+      "dewpoint_c": -57.7,
+      "vapour_hpa": 0.02529505444835429
+    },
+    {
+      "line": 119,
+      "raw": "20  3022  26166 10654B -371B  102   206   245    83 ",
+      "p_hpa": 261.66,
+      "ratio": 6.013546203723487e-05,
+      "issues": [],
+      "temperature_c": -37.1,
+      "depression_c": 20.6,
+      "dewpoint_c": -57.7,
+      "vapour_hpa": 0.02529505444835429
+    },
+    {
+      "line": 120,
+      "raw": "20  3032  25936 10714B -375B  168   164   247    79 ",
+      "p_hpa": 259.36,
+      "ratio": 9.65066765053484e-05,
+      "issues": [],
+      "temperature_c": -37.5,
+      "depression_c": 16.4,
+      "dewpoint_c": -53.9,
+      "vapour_hpa": 0.0402348692683512
+    },
+    {
+      "line": 121,
+      "raw": "20  3037  25808 10749B -378B   91   214   249    78 ",
+      "p_hpa": 258.08,
+      "ratio": 5.049552405446075e-05,
+      "issues": [],
+      "temperature_c": -37.8,
+      "depression_c": 21.4,
+      "dewpoint_c": -59.199999999999996,
+      "vapour_hpa": 0.020949882592724806
+    },
+    {
+      "line": 122,
+      "raw": "20  3057  25339 10875B -388B  150   171   255    85 ",
+      "p_hpa": 253.39,
+      "ratio": 7.755104797105596e-05,
+      "issues": [],
+      "temperature_c": -38.8,
+      "depression_c": 17.1,
+      "dewpoint_c": -55.9,
+      "vapour_hpa": 0.03158876254621592
+    },
+    {
+      "line": 123,
+      "raw": "20  3104  25188 10916B -391B  297   113   256    87 ",
+      "p_hpa": 251.88,
+      "ratio": 0.00014994751423924094,
+      "issues": [],
+      "temperature_c": -39.1,
+      "depression_c": 11.3,
+      "dewpoint_c": -50.400000000000006,
+      "vapour_hpa": 0.06070687627232436
+    },
+    {
+      "line": 124,
+      "raw": "20  3110  25048 10954B -395B  330   103   256    85 ",
+      "p_hpa": 250.48,
+      "ratio": 0.00016156340907245127,
+      "issues": [],
+      "temperature_c": -39.5,
+      "depression_c": 10.3,
+      "dewpoint_c": -49.8,
+      "vapour_hpa": 0.06504484539791401
+    },
+    {
+      "line": 125,
+      "raw": "10  3112  25000 10967B -395B  317   106   256    83 ",
+      "p_hpa": 250.0,
+      "ratio": 0.0001563897162534953,
+      "issues": [],
+      "temperature_c": -39.5,
+      "depression_c": 10.6,
+      "dewpoint_c": -50.1,
+      "vapour_hpa": 0.06284180265544644
+    },
+    {
+      "line": 126,
+      "raw": "20  3113  24978 10973B -396B  306   110   256    83 ",
+      "p_hpa": 249.78,
+      "ratio": 0.0001477544803949367,
+      "issues": [],
+      "temperature_c": -39.6,
+      "depression_c": 11.0,
+      "dewpoint_c": -50.6,
+      "vapour_hpa": 0.05932049717654373
+    },
+    {
+      "line": 127,
+      "raw": "20  3120  24813 11018B -400B  280   117   254    77 ",
+      "p_hpa": 248.13,
+      "ratio": 0.00013087333498539765,
+      "issues": [],
+      "temperature_c": -40.0,
+      "depression_c": 11.7,
+      "dewpoint_c": -51.7,
+      "vapour_hpa": 0.05219737840022185
+    },
+    {
+      "line": 128,
+      "raw": "20  3204  23797 11302B -425B  344    97   233    77 ",
+      "p_hpa": 237.97,
+      "ratio": 0.00012868938678101396,
+      "issues": [],
+      "temperature_c": -42.5,
+      "depression_c": 9.7,
+      "dewpoint_c": -52.2,
+      "vapour_hpa": 0.04922488529256466
+    },
+    {
+      "line": 129,
+      "raw": "20  3211  23644 11346B -429B  380    88   231    79 ",
+      "p_hpa": 236.44,
+      "ratio": 0.0001373453664058526,
+      "issues": [],
+      "temperature_c": -42.9,
+      "depression_c": 8.8,
+      "dewpoint_c": -51.7,
+      "vapour_hpa": 0.05219737840022185
+    },
+    {
+      "line": 130,
+      "raw": "20  3225  23325 11437B -438B  424    78   231    84 ",
+      "p_hpa": 233.25,
+      "ratio": 0.00014086160662930472,
+      "issues": [],
+      "temperature_c": -43.8,
+      "depression_c": 7.8,
+      "dewpoint_c": -51.599999999999994,
+      "vapour_hpa": 0.05281114257860736
+    },
+    {
+      "line": 131,
+      "raw": "20  3235  23090 11505B -444B  585    49   229    88 ",
+      "p_hpa": 230.9,
+      "ratio": 0.00018558658336399037,
+      "issues": [],
+      "temperature_c": -44.4,
+      "depression_c": 4.9,
+      "dewpoint_c": -49.3,
+      "vapour_hpa": 0.0688732478263603
+    },
+    {
+      "line": 132,
+      "raw": "20  3250  22720 11613B -453B  621    43   229    97 ",
+      "p_hpa": 227.2,
+      "ratio": 0.00018225213299368775,
+      "issues": [],
+      "temperature_c": -45.3,
+      "depression_c": 4.3,
+      "dewpoint_c": -49.599999999999994,
+      "vapour_hpa": 0.06655233972716215
+    },
+    {
+      "line": 133,
+      "raw": "20  3315  22201 11767B -467B  669    36   234   110 ",
+      "p_hpa": 222.01,
+      "ratio": 0.00017210149590709444,
+      "issues": [],
+      "temperature_c": -46.7,
+      "depression_c": 3.6,
+      "dewpoint_c": -50.300000000000004,
+      "vapour_hpa": 0.061411067796946835
+    },
+    {
+      "line": 134,
+      "raw": "20  3321  22074 11805B -470B  637    40   236   114 ",
+      "p_hpa": 220.74,
+      "ratio": 0.00015962349473928737,
+      "issues": [],
+      "temperature_c": -47.0,
+      "depression_c": 4.0,
+      "dewpoint_c": -51.0,
+      "vapour_hpa": 0.056633842663768155
+    },
+    {
+      "line": 135,
+      "raw": "20  3329  21900 11857B -472B  410    78   237   120 ",
+      "p_hpa": 219.0,
+      "ratio": 0.00010011662157565423,
+      "issues": [],
+      "temperature_c": -47.2,
+      "depression_c": 7.8,
+      "dewpoint_c": -55.0,
+      "vapour_hpa": 0.03524439160072624
+    },
+    {
+      "line": 136,
+      "raw": "20  3343  21592 11950B -480B  573    49   236   123 ",
+      "p_hpa": 215.92,
+      "ratio": 0.00013058682980129015,
+      "issues": [],
+      "temperature_c": -48.0,
+      "depression_c": 4.9,
+      "dewpoint_c": -52.9,
+      "vapour_hpa": 0.04532217011604405
+    },
+    {
+      "line": 137,
+      "raw": "20  3347  21510 11976B -482B  550    52   235   123 ",
+      "p_hpa": 215.1,
+      "ratio": 0.00012352670630855962,
+      "issues": [],
+      "temperature_c": -48.2,
+      "depression_c": 5.2,
+      "dewpoint_c": -53.400000000000006,
+      "vapour_hpa": 0.042709515693198655
+    },
+    {
+      "line": 138,
+      "raw": "20  3355  21354 12024B -484B  347    91   233   123 ",
+      "p_hpa": 213.54,
+      "ratio": 7.554637489091364e-05,
+      "issues": [],
+      "temperature_c": -48.4,
+      "depression_c": 9.1,
+      "dewpoint_c": -57.5,
+      "vapour_hpa": 0.025932819555783852
+    },
+    {
+      "line": 139,
+      "raw": "20  3400  21243 12058B -487B  383    83   231   124 ",
+      "p_hpa": 212.43,
+      "ratio": 8.08005864520125e-05,
+      "issues": [],
+      "temperature_c": -48.7,
+      "depression_c": 8.3,
+      "dewpoint_c": -57.0,
+      "vapour_hpa": 0.027592024321952416
+    },
+    {
+      "line": 140,
+      "raw": "20  3410  21036 12122B -493B  254   115   230   126 ",
+      "p_hpa": 210.36,
+      "ratio": 5.049537998381545e-05,
+      "issues": [],
+      "temperature_c": -49.3,
+      "depression_c": 11.5,
+      "dewpoint_c": -60.8,
+      "vapour_hpa": 0.01707611875930871
+    },
+    {
+      "line": 141,
+      "raw": "10  3458  20000 12451B -523B  329    92   223   111 ",
+      "p_hpa": 200.0,
+      "ratio": 4.851162469008328e-05,
+      "issues": [],
+      "temperature_c": -52.3,
+      "depression_c": 9.2,
+      "dewpoint_c": -61.5,
+      "vapour_hpa": 0.015597376662273097
+    },
+    {
+      "line": 142,
+      "raw": "20  3558  18834 12836B -561B  515    54   228   123 ",
+      "p_hpa": 188.34,
+      "ratio": 5.1515194785126685e-05,
+      "issues": [],
+      "temperature_c": -56.1,
+      "depression_c": 5.4,
+      "dewpoint_c": -61.5,
+      "vapour_hpa": 0.015597376662273097
+    },
+    {
+      "line": 143,
+      "raw": "20  3629  18267 13029B -577B  600    41   231   140 ",
+      "p_hpa": 182.67,
+      "ratio": 5.1080909526316965e-05,
+      "issues": [],
+      "temperature_c": -57.7,
+      "depression_c": 4.1,
+      "dewpoint_c": -61.800000000000004,
+      "vapour_hpa": 0.015000295039322424
+    },
+    {
+      "line": 144,
+      "raw": "20  3641  18101 13087B -582B  544    48   231   142 ",
+      "p_hpa": 181.01,
+      "ratio": 4.4040053453932224e-05,
+      "issues": [],
+      "temperature_c": -58.2,
+      "depression_c": 4.8,
+      "dewpoint_c": -63.0,
+      "vapour_hpa": 0.012815314611825945
+    },
+    {
+      "line": 145,
+      "raw": "20  3707  17692 13230B -591B  363    79   223   141 ",
+      "p_hpa": 176.92,
+      "ratio": 2.625094283179487e-05,
+      "issues": [],
+      "temperature_c": -59.1,
+      "depression_c": 7.9,
+      "dewpoint_c": -67.0,
+      "vapour_hpa": 0.007466432162246461
+    },
+    {
+      "line": 146,
+      "raw": "20  3753  17078 13450B -612B  689    29   214   140 ",
+      "p_hpa": 170.78,
+      "ratio": 4.0330566485779253e-05,
+      "issues": [],
+      "temperature_c": -61.2,
+      "depression_c": 2.9,
+      "dewpoint_c": -64.10000000000001,
+      "vapour_hpa": 0.011072680991872126
+    },
+    {
+      "line": 147,
+      "raw": "20  3821  16723 13580B -624B  671    31   210   139 ",
+      "p_hpa": 167.23,
+      "ratio": 3.410592841610189e-05,
+      "issues": [],
+      "temperature_c": -62.4,
+      "depression_c": 3.1,
+      "dewpoint_c": -65.5,
+      "vapour_hpa": 0.009169166697880522
+    },
+    {
+      "line": 148,
+      "raw": "20  3831  16587 13631B -627B  608    38   209   133 ",
+      "p_hpa": 165.87,
+      "ratio": 2.999601336346684e-05,
+      "issues": [],
+      "temperature_c": -62.7,
+      "depression_c": 3.8,
+      "dewpoint_c": -66.5,
+      "vapour_hpa": 0.007998711908567437
+    },
+    {
+      "line": 149,
+      "raw": "20  3836  16523 13655B -629B  518    50   209   130 ",
+      "p_hpa": 165.23,
+      "ratio": 2.4806772332939986e-05,
+      "issues": [],
+      "temperature_c": -62.9,
+      "depression_c": 5.0,
+      "dewpoint_c": -67.9,
+      "vapour_hpa": 0.0065894847728667555
+    },
+    {
+      "line": 150,
+      "raw": "20  3843  16430 13689B -631B  393    70   209   125 ",
+      "p_hpa": 164.3,
+      "ratio": 1.828125987686944e-05,
+      "issues": [],
+      "temperature_c": -63.1,
+      "depression_c": 7.0,
+      "dewpoint_c": -70.1,
+      "vapour_hpa": 0.004828814663912992
+    },
+    {
+      "line": 151,
+      "raw": "20  3900  16219 13769B -638B  373    73   209   117 ",
+      "p_hpa": 162.19,
+      "ratio": 1.6036528173055876e-05,
+      "issues": [],
+      "temperature_c": -63.8,
+      "depression_c": 7.3,
+      "dewpoint_c": -71.1,
+      "vapour_hpa": 0.0041815071503709155
+    },
+    {
+      "line": 152,
+      "raw": "20  4010  15365 14098B -664B  594    38   203    87 ",
+      "p_hpa": 153.65,
+      "ratio": 1.9270523144988304e-05,
+      "issues": [],
+      "temperature_c": -66.4,
+      "depression_c": 3.8,
+      "dewpoint_c": -70.2,
+      "vapour_hpa": 0.004760167444229173
+    },
+    {
+      "line": 153,
+      "raw": "20  4012  15343 14106B -666B  591    39   203    87 ",
+      "p_hpa": 153.43,
+      "ratio": 1.8484903239991805e-05,
+      "issues": [],
+      "temperature_c": -66.6,
+      "depression_c": 3.9,
+      "dewpoint_c": -70.5,
+      "vapour_hpa": 0.004559573023867815
+    },
+    {
+      "line": 154,
+      "raw": "10  4041  15000 14243B -677B  529    46   208    79 ",
+      "p_hpa": 150.0,
+      "ratio": 1.4556903323685055e-05,
+      "issues": [],
+      "temperature_c": -67.7,
+      "depression_c": 4.6,
+      "dewpoint_c": -72.3,
+      "vapour_hpa": 0.0035104250765824654
+    },
+    {
+      "line": 155,
+      "raw": "20  4107  14676 14374B -688B  607    36   213    70 ",
+      "p_hpa": 146.76,
+      "ratio": 1.4661332024459532e-05,
+      "issues": [],
+      "temperature_c": -68.8,
+      "depression_c": 3.6,
+      "dewpoint_c": -72.39999999999999,
+      "vapour_hpa": 0.003459238538368035
+    },
+    {
+      "line": 156,
+      "raw": "20  4121  14499 14446B -695B  563    41   211    61 ",
+      "p_hpa": 144.99,
+      "ratio": 1.2425258129302938e-05,
+      "issues": [],
+      "temperature_c": -69.5,
+      "depression_c": 4.1,
+      "dewpoint_c": -73.6,
+      "vapour_hpa": 0.002896305769808395
+    },
+    {
+      "line": 157,
+      "raw": "20  4142  14242 14553B -702B  503    48   209    47 ",
+      "p_hpa": 142.42,
+      "ratio": 1.024920661849715e-05,
+      "issues": [],
+      "temperature_c": -70.2,
+      "depression_c": 4.8,
+      "dewpoint_c": -75.0,
+      "vapour_hpa": 0.0023467330457467837
+    },
+    {
+      "line": 158,
+      "raw": "20  4242  13536 14853B -726B  584    37   221    45 ",
+      "p_hpa": 135.36,
+      "ratio": 8.84191087521659e-06,
+      "issues": [],
+      "temperature_c": -72.6,
+      "depression_c": 3.7,
+      "dewpoint_c": -76.3,
+      "vapour_hpa": 0.0019241544097548498
+    },
+    {
+      "line": 159,
+      "raw": "20  4306  13262 14973B -736B  556    40   227    41 ",
+      "p_hpa": 132.62,
+      "ratio": 7.37651715271535e-06,
+      "issues": [],
+      "temperature_c": -73.6,
+      "depression_c": 4.0,
+      "dewpoint_c": -77.6,
+      "vapour_hpa": 0.0015727686547237156
+    },
+    {
+      "line": 160,
+      "raw": "20  4410  12558 15289B -762B  577    37   231    64 ",
+      "p_hpa": 125.58,
+      "ratio": 5.409891579322748e-06,
+      "issues": [],
+      "temperature_c": -76.2,
+      "depression_c": 3.7,
+      "dewpoint_c": -79.9,
+      "vapour_hpa": 0.0010922319544612502
+    },
+    {
+      "line": 161,
+      "raw": "20  4505  11991 15554B -779B  489    46   247    61 ",
+      "p_hpa": 119.91,
+      "ratio": 3.705102091177722e-06,
+      "issues": [],
+      "temperature_c": -77.9,
+      "depression_c": 4.6,
+      "dewpoint_c": -82.5,
+      "vapour_hpa": 0.0007142703300781784
+    },
+    {
+      "line": 162,
+      "raw": "20  4511  11919 15589B -782B  480    47   251    58 ",
+      "p_hpa": 119.19,
+      "ratio": 3.487452108595183e-06,
+      "issues": [],
+      "temperature_c": -78.2,
+      "depression_c": 4.7,
+      "dewpoint_c": -82.9,
+      "vapour_hpa": 0.0006682750582736314
+    },
+    {
+      "line": 163,
+      "raw": "20  4549  11529 15778B -799B  525    41   273    56 ",
+      "p_hpa": 115.29,
+      "ratio": 2.9971829413049163e-06,
+      "issues": [],
+      "temperature_c": -79.9,
+      "depression_c": 4.1,
+      "dewpoint_c": -84.0,
+      "vapour_hpa": 0.0005555362640823631
+    },
+    {
+      "line": 164,
+      "raw": "20  4613  11305 15889B -808B  524    41   267    68 ",
+      "p_hpa": 113.05,
+      "ratio": 2.6227260026710347e-06,
+      "issues": [],
+      "temperature_c": -80.8,
+      "depression_c": 4.1,
+      "dewpoint_c": -84.89999999999999,
+      "vapour_hpa": 0.0004766847658977972
+    },
+    {
+      "line": 165,
+      "raw": "22  4616  11277 15902B -808B  525    40   265    71 ",
+      "p_hpa": 112.77,
+      "ratio": 2.674570034018594e-06,
+      "issues": [],
+      "temperature_c": -80.8,
+      "depression_c": 4.0,
+      "dewpoint_c": -84.8,
+      "vapour_hpa": 0.000484903482038512
+    },
+    {
+      "line": 166,
+      "raw": "20  4748  10247 16445B -786B  329    70   202   122 ",
+      "p_hpa": 102.47,
+      "ratio": 2.5656369758903947e-06,
+      "issues": [],
+      "temperature_c": -78.6,
+      "depression_c": 7.0,
+      "dewpoint_c": -85.6,
+      "vapour_hpa": 0.00042266838666534955
+    },
+    {
+      "line": 167,
+      "raw": "20  4805  10014 16576B -789B  314    73   181    84 ",
+      "p_hpa": 100.14,
+      "ratio": 2.366161339460415e-06,
+      "issues": [],
+      "temperature_c": -78.9,
+      "depression_c": 7.3,
+      "dewpoint_c": -86.2,
+      "vapour_hpa": 0.00038094291826553083
+    },
+    {
+      "line": 168,
+      "raw": "10  4806  10000 16584B -789B  311    73   181    84 ",
+      "p_hpa": 100.0,
+      "ratio": 2.369473977954921e-06,
+      "issues": [],
+      "temperature_c": -78.9,
+      "depression_c": 7.3,
+      "dewpoint_c": -86.2,
+      "vapour_hpa": 0.00038094291826553083
+    },
+    {
+      "line": 169,
+      "raw": "20  4814   9876 16655B -791B  286    78   162    60 ",
+      "p_hpa": 98.76,
+      "ratio": 2.123099460553807e-06,
+      "issues": [],
+      "temperature_c": -79.1,
+      "depression_c": 7.8,
+      "dewpoint_c": -86.89999999999999,
+      "vapour_hpa": 0.0003371006222285286
+    },
+    {
+      "line": 170,
+      "raw": "20  4838   9597 16817B -796B  280    79    91    39 ",
+      "p_hpa": 95.97,
+      "ratio": 1.965721294514587e-06,
+      "issues": [],
+      "temperature_c": -79.6,
+      "depression_c": 7.9,
+      "dewpoint_c": -87.5,
+      "vapour_hpa": 0.0003032952997436265
+    },
+    {
+      "line": 171,
+      "raw": "20  4845   9510 16869B -798B  289    77    70    36 ",
+      "p_hpa": 95.1,
+      "ratio": 1.9837042911537676e-06,
+      "issues": [],
+      "temperature_c": -79.8,
+      "depression_c": 7.7,
+      "dewpoint_c": -87.5,
+      "vapour_hpa": 0.0003032952997436265
+    },
+    {
+      "line": 172,
+      "raw": "20  4900   9349 16965B -802B  292    76    35    51 ",
+      "p_hpa": 93.49,
+      "ratio": 1.9134303687955154e-06,
+      "issues": [],
+      "temperature_c": -80.2,
+      "depression_c": 7.6,
+      "dewpoint_c": -87.8,
+      "vapour_hpa": 0.0002875981589704845
+    },
+    {
+      "line": 173,
+      "raw": "20  4930   9015 17170B -813B  338    67    25    69 ",
+      "p_hpa": 90.15,
+      "ratio": 1.9150328709823675e-06,
+      "issues": [],
+      "temperature_c": -81.3,
+      "depression_c": 6.7,
+      "dewpoint_c": -88.0,
+      "vapour_hpa": 0.00027755575850588323
+    },
+    {
+      "line": 174,
+      "raw": "20  4941   8889 17250B -820B  337    66    34    58 ",
+      "p_hpa": 88.89,
+      "ratio": 1.7447861264760896e-06,
+      "issues": [],
+      "temperature_c": -82.0,
+      "depression_c": 6.6,
+      "dewpoint_c": -88.6,
+      "vapour_hpa": 0.00024934662978443614
+    },
+    {
+      "line": 175,
+      "raw": "22  4944   8858 17269B -822B  336    66    41    54 ",
+      "p_hpa": 88.58,
+      "ratio": 1.6891319440007226e-06,
+      "issues": [],
+      "temperature_c": -82.2,
+      "depression_c": 6.6,
+      "dewpoint_c": -88.8,
+      "vapour_hpa": 0.00024055128822623618
+    },
+    {
+      "line": 176,
+      "raw": "20  5000   8689 17377B -816B  334    67    91    59 ",
+      "p_hpa": 86.89,
+      "ratio": 1.8834051865802034e-06,
+      "issues": [],
+      "temperature_c": -81.6,
+      "depression_c": 6.7,
+      "dewpoint_c": -88.3,
+      "vapour_hpa": 0.0002631006127602817
+    },
+    {
+      "line": 177,
+      "raw": "20  5015   8547 17470B -816B  355    64   106    88 ",
+      "p_hpa": 85.47,
+      "ratio": 2.0198928562484283e-06,
+      "issues": [],
+      "temperature_c": -81.6,
+      "depression_c": 6.4,
+      "dewpoint_c": -88.0,
+      "vapour_hpa": 0.00027755575850588323
+    },
+    {
+      "line": 178,
+      "raw": "20  5045   8270 17654B -823B  390    58    94   128 ",
+      "p_hpa": 82.7,
+      "ratio": 2.0507075008181002e-06,
+      "issues": [],
+      "temperature_c": -82.3,
+      "depression_c": 5.8,
+      "dewpoint_c": -88.1,
+      "vapour_hpa": 0.00027265747777640203
+    },
+    {
+      "line": 179,
+      "raw": "20  5108   8087 17778B -827B  383    58    80   106 ",
+      "p_hpa": 80.87,
+      "ratio": 1.952498111553968e-06,
+      "issues": [],
+      "temperature_c": -82.7,
+      "depression_c": 5.8,
+      "dewpoint_c": -88.5,
+      "vapour_hpa": 0.00025385534827858727
+    },
+    {
+      "line": 180,
+      "raw": "20  5126   7958 17868B -818B  345    65    69    77 ",
+      "p_hpa": 79.58,
+      "ratio": 2.0564101806945696e-06,
+      "issues": [],
+      "temperature_c": -81.8,
+      "depression_c": 6.5,
+      "dewpoint_c": -88.3,
+      "vapour_hpa": 0.0002631006127602817
+    },
+    {
+      "line": 181,
+      "raw": "20  5146   7817 17969B -814B  327    69    79    58 ",
+      "p_hpa": 78.17,
+      "ratio": 2.0935030310710695e-06,
+      "issues": [],
+      "temperature_c": -81.4,
+      "depression_c": 6.9,
+      "dewpoint_c": -88.30000000000001,
+      "vapour_hpa": 0.0002631006127602817
+    },
+    {
+      "line": 182,
+      "raw": "20  5207   7668 18077B -808B  291    76    91    86 ",
+      "p_hpa": 76.68,
+      "ratio": 2.096374368158514e-06,
+      "issues": [],
+      "temperature_c": -80.8,
+      "depression_c": 7.6,
+      "dewpoint_c": -88.39999999999999,
+      "vapour_hpa": 0.00025843962180738906
+    },
+    {
+      "line": 183,
+      "raw": "20  5241   7436 18251B -788B  228    92    84   149 ",
+      "p_hpa": 74.36,
+      "ratio": 2.3216827082714424e-06,
+      "issues": [],
+      "temperature_c": -78.8,
+      "depression_c": 9.2,
+      "dewpoint_c": -88.0,
+      "vapour_hpa": 0.00027755575850588323
+    },
+    {
+      "line": 184,
+      "raw": "20  5301   7300 18355B -795B  226    92    81   166 ",
+      "p_hpa": 73.0,
+      "ratio": 2.086794165638156e-06,
+      "issues": [],
+      "temperature_c": -79.5,
+      "depression_c": 9.2,
+      "dewpoint_c": -88.7,
+      "vapour_hpa": 0.00024491231995174437
+    },
+    {
+      "line": 185,
+      "raw": "20  5322   7160 18465B -797B  191   101    77   152 ",
+      "p_hpa": 71.6,
+      "ratio": 1.7438068285318523e-06,
+      "issues": [],
+      "temperature_c": -79.7,
+      "depression_c": 10.1,
+      "dewpoint_c": -89.8,
+      "vapour_hpa": 0.0002007334708721598
+    },
+    {
+      "line": 186,
+      "raw": "20  5343   7019 18579B -775B  143   120    69   123 ",
+      "p_hpa": 70.19,
+      "ratio": 1.8785371199205785e-06,
+      "issues": [],
+      "temperature_c": -77.5,
+      "depression_c": 12.0,
+      "dewpoint_c": -89.5,
+      "vapour_hpa": 0.00021198411933631575
+    },
+    {
+      "line": 187,
+      "raw": "10  5346   7000 18594B -772B  138   123    69   122 ",
+      "p_hpa": 70.0,
+      "ratio": 1.8836360218301662e-06,
+      "issues": [],
+      "temperature_c": -77.2,
+      "depression_c": 12.3,
+      "dewpoint_c": -89.5,
+      "vapour_hpa": 0.00021198411933631575
+    },
+    {
+      "line": 188,
+      "raw": "20  5403   6890 18685B -762B  123   131    78   110 ",
+      "p_hpa": 68.9,
+      "ratio": 1.9843290989591552e-06,
+      "issues": [],
+      "temperature_c": -76.2,
+      "depression_c": 13.1,
+      "dewpoint_c": -89.3,
+      "vapour_hpa": 0.00021980681470936853
+    },
+    {
+      "line": 189,
+      "raw": "20  5434   6698 18848B -770B  111   136    92    99 ",
+      "p_hpa": 66.98,
+      "ratio": 1.6101106062101082e-06,
+      "issues": [],
+      "temperature_c": -77.0,
+      "depression_c": 13.6,
+      "dewpoint_c": -90.6,
+      "vapour_hpa": 0.0001733841306050248
+    },
+    {
+      "line": 190,
+      "raw": "20  5505   6513 19008B -776B  125   128    76   111 ",
+      "p_hpa": 65.13,
+      "ratio": 1.7178482062913436e-06,
+      "issues": [],
+      "temperature_c": -77.6,
+      "depression_c": 12.8,
+      "dewpoint_c": -90.39999999999999,
+      "vapour_hpa": 0.00017987643838478806
+    },
+    {
+      "line": 191,
+      "raw": "20  5511   6477 19040B -778B  127   127    77   112 ",
+      "p_hpa": 64.77,
+      "ratio": 1.6959564719339547e-06,
+      "issues": [],
+      "temperature_c": -77.8,
+      "depression_c": 12.7,
+      "dewpoint_c": -90.5,
+      "vapour_hpa": 0.00017660257423936254
+    },
+    {
+      "line": 192,
+      "raw": "20  5533   6350 19154B -769B  124   130    90   114 ",
+      "p_hpa": 63.5,
+      "ratio": 1.9307352772008637e-06,
+      "issues": [],
+      "temperature_c": -76.9,
+      "depression_c": 13.0,
+      "dewpoint_c": -89.9,
+      "vapour_hpa": 0.00019710821469207606
+    },
+    {
+      "line": 193,
+      "raw": "20  5626   6067 19416B -760B  108   139    86   106 ",
+      "p_hpa": 60.67,
+      "ratio": 2.0207962395584363e-06,
+      "issues": [],
+      "temperature_c": -76.0,
+      "depression_c": 13.9,
+      "dewpoint_c": -89.9,
+      "vapour_hpa": 0.00019710821469207606
+    },
+    {
+      "line": 194,
+      "raw": "20  5707   5844 19633B -741B   82   157   110   145 ",
+      "p_hpa": 58.44,
+      "ratio": 2.136492945724296e-06,
+      "issues": [],
+      "temperature_c": -74.1,
+      "depression_c": 15.7,
+      "dewpoint_c": -89.8,
+      "vapour_hpa": 0.0002007334708721598
+    },
+    {
+      "line": 195,
+      "raw": "20  5731   5714 19764B -742B   72   165   112   161 ",
+      "p_hpa": 57.14,
+      "ratio": 1.852945508738444e-06,
+      "issues": [],
+      "temperature_c": -74.2,
+      "depression_c": 16.5,
+      "dewpoint_c": -90.7,
+      "vapour_hpa": 0.0001702202427017371
+    },
+    {
+      "line": 196,
+      "raw": "20  5818   5462 20029B -716B   46   194    93   164 ",
+      "p_hpa": 54.62,
+      "ratio": 1.8339767238385797e-06,
+      "issues": [],
+      "temperature_c": -71.6,
+      "depression_c": 19.4,
+      "dewpoint_c": -91.0,
+      "vapour_hpa": 0.00016104744903342485
+    },
+    {
+      "line": 197,
+      "raw": "20  5841   5351 20151B -688B   33   219    88   184 ",
+      "p_hpa": 53.51,
+      "ratio": 1.978645631957024e-06,
+      "issues": [],
+      "temperature_c": -68.8,
+      "depression_c": 21.9,
+      "dewpoint_c": -90.69999999999999,
+      "vapour_hpa": 0.0001702202427017374
+    },
+    {
+      "line": 198,
+      "raw": "20  5847   5321 20184B -686B   31   222    88   186 ",
+      "p_hpa": 53.21,
+      "ratio": 1.9534445131100057e-06,
+      "issues": [],
+      "temperature_c": -68.6,
+      "depression_c": 22.2,
+      "dewpoint_c": -90.8,
+      "vapour_hpa": 0.00016711005804237529
+    },
+    {
+      "line": 199,
+      "raw": "20  5937   5104 20434B -670B   28   233    83   149 ",
+      "p_hpa": 51.04,
+      "ratio": 2.232658981337189e-06,
+      "issues": [],
+      "temperature_c": -67.0,
+      "depression_c": 23.3,
+      "dewpoint_c": -90.3,
+      "vapour_hpa": 0.00018320660027265045
+    },
+    {
+      "line": 200,
+      "raw": "10  6002   5000 20559B -675B   31   225    81   159 ",
+      "p_hpa": 50.0,
+      "ratio": 2.4076946254290223e-06,
+      "issues": [],
+      "temperature_c": -67.5,
+      "depression_c": 22.5,
+      "dewpoint_c": -90.0,
+      "vapour_hpa": 0.00019354383485048257
+    },
+    {
+      "line": 201,
+      "raw": "20  6031   4876 20710B -676B   32   224    72   158 ",
+      "p_hpa": 48.76,
+      "ratio": 2.4689241821586205e-06,
+      "issues": [],
+      "temperature_c": -67.6,
+      "depression_c": 22.4,
+      "dewpoint_c": -90.0,
+      "vapour_hpa": 0.00019354383485048257
+    },
+    {
+      "line": 202,
+      "raw": "20  6123   4647 21000B -672B   29   229    93   153 ",
+      "p_hpa": 46.47,
+      "ratio": 2.543683744774825e-06,
+      "issues": [],
+      "temperature_c": -67.2,
+      "depression_c": 22.9,
+      "dewpoint_c": -90.1,
+      "vapour_hpa": 0.00019003938942054722
+    },
+    {
+      "line": 203,
+      "raw": "20  6221   4392 21340B -681B   33   221    87   161 ",
+      "p_hpa": 43.92,
+      "ratio": 2.642575815813872e-06,
+      "issues": [],
+      "temperature_c": -68.1,
+      "depression_c": 22.1,
+      "dewpoint_c": -90.19999999999999,
+      "vapour_hpa": 0.00018659394974579788
+    },
+    {
+      "line": 204,
+      "raw": "20  6322   4151 21678B -669B   26   237    89   113 ",
+      "p_hpa": 41.51,
+      "ratio": 2.5980578101257456e-06,
+      "issues": [],
+      "temperature_c": -66.9,
+      "depression_c": 23.7,
+      "dewpoint_c": -90.60000000000001,
+      "vapour_hpa": 0.00017338413060502417
+    },
+    {
+      "line": 205,
+      "raw": "20  6453   3845 22140B -672B   27   234    92   159 ",
+      "p_hpa": 38.45,
+      "ratio": 2.804822250923092e-06,
+      "issues": [],
+      "temperature_c": -67.2,
+      "depression_c": 23.4,
+      "dewpoint_c": -90.6,
+      "vapour_hpa": 0.0001733841306050248
+    },
+    {
+      "line": 206,
+      "raw": "20  6633   3479 22749B -632B   19   263    82   197 ",
+      "p_hpa": 34.79,
+      "ratio": 3.7900237324527622e-06,
+      "issues": [],
+      "temperature_c": -63.2,
+      "depression_c": 26.3,
+      "dewpoint_c": -89.5,
+      "vapour_hpa": 0.00021198411933631575
+    },
+    {
+      "line": 207,
+      "raw": "20  6718   3319 23038B -645B   21   254    85   204 ",
+      "p_hpa": 33.19,
+      "ratio": 3.693945093262845e-06,
+      "issues": [],
+      "temperature_c": -64.5,
+      "depression_c": 25.4,
+      "dewpoint_c": -89.9,
+      "vapour_hpa": 0.00019710821469207606
+    },
+    {
+      "line": 208,
+      "raw": "20  6803   3181 23300B -608B   15   282    88   232 ",
+      "p_hpa": 31.81,
+      "ratio": 4.5373405619044e-06,
+      "issues": [],
+      "temperature_c": -60.8,
+      "depression_c": 28.2,
+      "dewpoint_c": -89.0,
+      "vapour_hpa": 0.00023204461480504185
+    },
+    {
+      "line": 209,
+      "raw": "10  6911   3000 23664B -586B   15   290    86   249 ",
+      "p_hpa": 30.0,
+      "ratio": 6.178112328367899e-06,
+      "issues": [],
+      "temperature_c": -58.6,
+      "depression_c": 29.0,
+      "dewpoint_c": -87.6,
+      "vapour_hpa": 0.0002979767345937289
+    },
+    {
+      "line": 210,
+      "raw": "20  6950   2880 23922B -575B   15   294    85   257 ",
+      "p_hpa": 28.8,
+      "ratio": 7.280522267178139e-06,
+      "issues": [],
+      "temperature_c": -57.5,
+      "depression_c": 29.4,
+      "dewpoint_c": -86.9,
+      "vapour_hpa": 0.00033710062222852734
+    },
+    {
+      "line": 211,
+      "raw": "20  7006   2826 24040B -570B   15   295    84   254 ",
+      "p_hpa": 28.26,
+      "ratio": 7.957641597843317e-06,
+      "issues": [],
+      "temperature_c": -57.0,
+      "depression_c": 29.5,
+      "dewpoint_c": -86.5,
+      "vapour_hpa": 0.00036154352816918485
+    },
+    {
+      "line": 212,
+      "raw": "20  7142   2541 24714B -569B   15   293    82   231 ",
+      "p_hpa": 25.41,
+      "ratio": 9.325070739111396e-06,
+      "issues": [],
+      "temperature_c": -56.9,
+      "depression_c": 29.3,
+      "dewpoint_c": -86.2,
+      "vapour_hpa": 0.00038094291826553083
+    },
+    {
+      "line": 213,
+      "raw": "20  7219   2457 24928B -538B   12   316    77   191 ",
+      "p_hpa": 24.57,
+      "ratio": 1.107549666812169e-05,
+      "issues": [],
+      "temperature_c": -53.8,
+      "depression_c": 31.6,
+      "dewpoint_c": -85.4,
+      "vapour_hpa": 0.00043749213455477703
+    },
+    {
+      "line": 214,
+      "raw": "20  7237   2419 25028B -526B   12   317    80   176 ",
+      "p_hpa": 24.19,
+      "ratio": 1.3576866525204359e-05,
+      "issues": [],
+      "temperature_c": -52.6,
+      "depression_c": 31.7,
+      "dewpoint_c": -84.3,
+      "vapour_hpa": 0.0005280019817238947
+    },
+    {
+      "line": 215,
+      "raw": "20  7250   2394 25096B -529B   13   311    83   171 ",
+      "p_hpa": 23.94,
+      "ratio": 1.44340674564386e-05,
+      "issues": [],
+      "temperature_c": -52.9,
+      "depression_c": 31.1,
+      "dewpoint_c": -84.0,
+      "vapour_hpa": 0.0005555362640823631
+    },
+    {
+      "line": 216,
+      "raw": "20  7334   2301 25351B -532B   14   309    85   170 ",
+      "p_hpa": 23.01,
+      "ratio": 1.4765452774765777e-05,
+      "issues": [],
+      "temperature_c": -53.2,
+      "depression_c": 30.9,
+      "dewpoint_c": -84.1,
+      "vapour_hpa": 0.0005462138315961819
+    },
+    {
+      "line": 217,
+      "raw": "10  7553   2000 26258B -508B   12   323   116   169 ",
+      "p_hpa": 20.0,
+      "ratio": 2.0101197526722663e-05,
+      "issues": [],
+      "temperature_c": -50.8,
+      "depression_c": 32.3,
+      "dewpoint_c": -83.1,
+      "vapour_hpa": 0.0006463198693425951
+    },
+    {
+      "line": 218,
+      "raw": "20  7703   1866 26709B -494B   12   328   128   205 ",
+      "p_hpa": 18.66,
+      "ratio": 2.5023338908518773e-05,
+      "issues": [],
+      "temperature_c": -49.4,
+      "depression_c": 32.8,
+      "dewpoint_c": -82.19999999999999,
+      "vapour_hpa": 0.0007506699674661671
+    },
+    {
+      "line": 219,
+      "raw": "20  7759   1764 27077B -492B   12   331   113   194 ",
+      "p_hpa": 17.64,
+      "ratio": 2.603589275593312e-05,
+      "issues": [],
+      "temperature_c": -49.2,
+      "depression_c": 33.1,
+      "dewpoint_c": -82.30000000000001,
+      "vapour_hpa": 0.000738350361099425
+    },
+    {
+      "line": 220,
+      "raw": "20  7916   1635 27579B -470B   11   343   102   163 ",
+      "p_hpa": 16.35,
+      "ratio": 3.3115016435359974e-05,
+      "issues": [],
+      "temperature_c": -47.0,
+      "depression_c": 34.3,
+      "dewpoint_c": -81.3,
+      "vapour_hpa": 0.0008704207310632168
+    },
+    {
+      "line": 221,
+      "raw": "20  7948   1588 27772B -471B   11   342    96   185 ",
+      "p_hpa": 15.88,
+      "ratio": 3.40951745508866e-05,
+      "issues": [],
+      "temperature_c": -47.1,
+      "depression_c": 34.2,
+      "dewpoint_c": -81.30000000000001,
+      "vapour_hpa": 0.0008704207310632168
+    },
+    {
+      "line": 222,
+      "raw": "20  8011   1554 27915B -457B   10   350    86   166 ",
+      "p_hpa": 15.54,
+      "ratio": 3.841970593024541e-05,
+      "issues": [],
+      "temperature_c": -45.7,
+      "depression_c": 35.0,
+      "dewpoint_c": -80.7,
+      "vapour_hpa": 0.0009598156821861042
+    },
+    {
+      "line": 223,
+      "raw": "20  8043   1507 28118B -466B   11   340    79   131 ",
+      "p_hpa": 15.07,
+      "ratio": 4.026605804443262e-05,
+      "issues": [],
+      "temperature_c": -46.6,
+      "depression_c": 34.0,
+      "dewpoint_c": -80.6,
+      "vapour_hpa": 0.0009755148144589348
+    },
+    {
+      "line": 224,
+      "raw": "20  8126   1440 28420B -481B   12   334    92   133 ",
+      "p_hpa": 14.4,
+      "ratio": 3.6388132092887916e-05,
+      "issues": [],
+      "temperature_c": -48.1,
+      "depression_c": 33.4,
+      "dewpoint_c": -81.5,
+      "vapour_hpa": 0.0008423769286408917
+    },
+    {
+      "line": 225,
+      "raw": "20  8207   1377 28718B -482B   12   333    81   100 ",
+      "p_hpa": 13.77,
+      "ratio": 3.805305044490878e-05,
+      "issues": [],
+      "temperature_c": -48.2,
+      "depression_c": 33.3,
+      "dewpoint_c": -81.5,
+      "vapour_hpa": 0.0008423769286408917
+    },
+    {
+      "line": 226,
+      "raw": "20  8233   1340 28895B -490B   12   328    96    85 ",
+      "p_hpa": 13.4,
+      "ratio": 3.722356184985397e-05,
+      "issues": [],
+      "temperature_c": -49.0,
+      "depression_c": 32.8,
+      "dewpoint_c": -81.8,
+      "vapour_hpa": 0.0008018744054124075
+    },
+    {
+      "line": 227,
+      "raw": "20  8311   1283 29180B -504B   13   320   116   112 ",
+      "p_hpa": 12.83,
+      "ratio": 3.520913305569683e-05,
+      "issues": [],
+      "temperature_c": -50.4,
+      "depression_c": 32.0,
+      "dewpoint_c": -82.4,
+      "vapour_hpa": 0.0007262180186458914
+    },
+    {
+      "line": 228,
+      "raw": "20  8343   1238 29409B -510B   13   320   113   164 ",
+      "p_hpa": 12.38,
+      "ratio": 3.302164432277177e-05,
+      "issues": [],
+      "temperature_c": -51.0,
+      "depression_c": 32.0,
+      "dewpoint_c": -83.0,
+      "vapour_hpa": 0.0006572126277721476
+    },
+    {
+      "line": 229,
+      "raw": "20  8452   1157 29854B -504B   12   324    95   200 ",
+      "p_hpa": 11.57,
+      "ratio": 3.653239258131145e-05,
+      "issues": [],
+      "temperature_c": -50.4,
+      "depression_c": 32.4,
+      "dewpoint_c": -82.8,
+      "vapour_hpa": 0.000679509578866681
+    },
+    {
+      "line": 230,
+      "raw": "20  8545   1099 30191B -490B   11   333   101   142 ",
+      "p_hpa": 10.99,
+      "ratio": 4.1791153877834364e-05,
+      "issues": [],
+      "temperature_c": -49.0,
+      "depression_c": 33.3,
+      "dewpoint_c": -82.3,
+      "vapour_hpa": 0.0007383503610994263
+    },
+    {
+      "line": 231,
+      "raw": "20  8606   1074 30341B -494B   12   328   109   122 ",
+      "p_hpa": 10.74,
+      "ratio": 4.3477593769819056e-05,
+      "issues": [],
+      "temperature_c": -49.4,
+      "depression_c": 32.8,
+      "dewpoint_c": -82.19999999999999,
+      "vapour_hpa": 0.0007506699674661671
+    },
+    {
+      "line": 232,
+      "raw": "20  8646   1025 30647B -497B   12   330   107   158 ",
+      "p_hpa": 10.25,
+      "ratio": 4.192979154440798e-05,
+      "issues": [],
+      "temperature_c": -49.7,
+      "depression_c": 33.0,
+      "dewpoint_c": -82.7,
+      "vapour_hpa": 0.0006909186386747396
+    },
+    {
+      "line": 233,
+      "raw": "10  8705   1000 30807B -485B   10   340   103   183 ",
+      "p_hpa": 10.0,
+      "ratio": 4.443078809023018e-05,
+      "issues": [],
+      "temperature_c": -48.5,
+      "depression_c": 34.0,
+      "dewpoint_c": -82.5,
+      "vapour_hpa": 0.0007142703300781784
+    },
+    {
+      "line": 234,
+      "raw": "20  8731    968 31019B -478B   10   342    93   215 ",
+      "p_hpa": 9.68,
+      "ratio": 4.9859196990593066e-05,
+      "issues": [],
+      "temperature_c": -47.8,
+      "depression_c": 34.2,
+      "dewpoint_c": -82.0,
+      "vapour_hpa": 0.0007758815788367528
+    },
+    {
+      "line": 235,
+      "raw": "20  8802    935 31254B -467B   10   350    90   188 ",
+      "p_hpa": 9.35,
+      "ratio": 5.423319355552935e-05,
+      "issues": [],
+      "temperature_c": -46.7,
+      "depression_c": 35.0,
+      "dewpoint_c": -81.7,
+      "vapour_hpa": 0.0008151706598649875
+    },
+    {
+      "line": 236,
+      "raw": "20  8835    906 31463B -437B    8   368    95   194 ",
+      "p_hpa": 9.06,
+      "ratio": 6.807395237541187e-05,
+      "issues": [],
+      "temperature_c": -43.7,
+      "depression_c": 36.8,
+      "dewpoint_c": -80.5,
+      "vapour_hpa": 0.0009914509912116935
+    },
+    {
+      "line": 237,
+      "raw": "20  8917    874 31702B -406B    8   383    66   172 ",
+      "p_hpa": 8.74,
+      "ratio": 9.121139094017524e-05,
+      "issues": [],
+      "temperature_c": -40.6,
+      "depression_c": 38.3,
+      "dewpoint_c": -78.9,
+      "vapour_hpa": 0.0012814641040092686
+    },
+    {
+      "line": 238,
+      "raw": "20  8925    868 31749B -405B    8   384    62   173 ",
+      "p_hpa": 8.68,
+      "ratio": 9.184197752202774e-05,
+      "issues": [],
+      "temperature_c": -40.5,
+      "depression_c": 38.4,
+      "dewpoint_c": -78.9,
+      "vapour_hpa": 0.0012814641040092686
+    },
+    {
+      "line": 239,
+      "raw": "20  9015    828 32076B -384B    7   393    75   158 ",
+      "p_hpa": 8.28,
+      "ratio": 0.00011633561405878157,
+      "issues": [],
+      "temperature_c": -38.4,
+      "depression_c": 39.3,
+      "dewpoint_c": -77.69999999999999,
+      "vapour_hpa": 0.001548358127352384
+    },
+    {
+      "line": 240,
+      "raw": "20  9049    797 32334B -390B    8   389    79   153 ",
+      "p_hpa": 7.97,
+      "ratio": 0.00011713152284240721,
+      "issues": [],
+      "temperature_c": -39.0,
+      "depression_c": 38.9,
+      "dewpoint_c": -77.9,
+      "vapour_hpa": 0.0015005827516256214
+    },
+    {
+      "line": 241,
+      "raw": "20  9129    758 32681B -373B    7   398    85   129 ",
+      "p_hpa": 7.58,
+      "ratio": 0.00013954944295435683,
+      "issues": [],
+      "temperature_c": -37.3,
+      "depression_c": 39.8,
+      "dewpoint_c": -77.1,
+      "vapour_hpa": 0.001700237155058113
+    },
+    {
+      "line": 242,
+      "raw": "20  9146    742 32825B -381B    8   391    86   109 ",
+      "p_hpa": 7.42,
+      "ratio": 0.00014035934171814865,
+      "issues": [],
+      "temperature_c": -38.1,
+      "depression_c": 39.1,
+      "dewpoint_c": -77.2,
+      "vapour_hpa": 0.0016740053910835014
+    },
+    {
+      "line": 243,
+      "raw": "20  9213    717 33059B -393B    8   383   101    81 ",
+      "p_hpa": 7.17,
+      "ratio": 0.0001364681640291358,
+      "issues": [],
+      "temperature_c": -39.3,
+      "depression_c": 38.3,
+      "dewpoint_c": -77.6,
+      "vapour_hpa": 0.0015727686547237156
+    },
+    {
+      "line": 244,
+      "raw": "20  9227    704 33184B -397B    8   381   108    90 ",
+      "p_hpa": 7.04,
+      "ratio": 0.00013470433131626818,
+      "issues": [],
+      "temperature_c": -39.7,
+      "depression_c": 38.1,
+      "dewpoint_c": -77.80000000000001,
+      "vapour_hpa": 0.0015242976896551706
+    },
+    {
+      "line": 245,
+      "raw": "10  9232    700 33227B -400B    8   379   108    95 ",
+      "p_hpa": 7.0,
+      "ratio": 0.00013336608547980848,
+      "issues": [],
+      "temperature_c": -40.0,
+      "depression_c": 37.9,
+      "dewpoint_c": -77.9,
+      "vapour_hpa": 0.0015005827516256214
+    },
+    {
+      "line": 246,
+      "raw": "20  9327    657 33657B -417B    8   376   102   122 ",
+      "p_hpa": 6.57,
+      "ratio": 0.00011385595438848395,
+      "issues": [],
+      "temperature_c": -41.7,
+      "depression_c": 37.6,
+      "dewpoint_c": -79.30000000000001,
+      "vapour_hpa": 0.001202406300989353
+    },
+    {
+      "line": 247,
+      "raw": "30 -9999  -9999   900 -9999 -9999 -9999   345    31 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 248,
+      "raw": "30 -9999  -9999  2100 -9999 -9999 -9999   345    26 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 249,
+      "raw": "30 -9999  -9999  3600 -9999 -9999 -9999   320    82 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 250,
+      "raw": "30 -9999  -9999  3900 -9999 -9999 -9999   340    82 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 251,
+      "raw": "30 -9999  -9999  4200 -9999 -9999 -9999     5    57 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 252,
+      "raw": "30 -9999  -9999  4800 -9999 -9999 -9999   315    51 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 253,
+      "raw": "30 -9999  -9999  5100 -9999 -9999 -9999   325    51 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 254,
+      "raw": "30 -9999  -9999  5700 -9999 -9999 -9999   315     5 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 255,
+      "raw": "30 -9999  -9999  7200 -9999 -9999 -9999   190    51 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 256,
+      "raw": "30 -9999  -9999  8100 -9999 -9999 -9999   195    57 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 257,
+      "raw": "30 -9999  -9999  8400 -9999 -9999 -9999   230    82 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 258,
+      "raw": "30 -9999  -9999  9600 -9999 -9999 -9999   250    87 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 259,
+      "raw": "30 -9999  -9999  9900 -9999 -9999 -9999   230   113 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 260,
+      "raw": "30 -9999  -9999 10500 -9999 -9999 -9999   255    82 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 261,
+      "raw": "30 -9999  -9999 10800 -9999 -9999 -9999   245    82 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 262,
+      "raw": "30 -9999  -9999 11100 -9999 -9999 -9999   255    82 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 263,
+      "raw": "30 -9999  -9999 11400 -9999 -9999 -9999   230    77 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 264,
+      "raw": "30 -9999  -9999 13200 -9999 -9999 -9999   230   144 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 265,
+      "raw": "30 -9999  -9999 13800 -9999 -9999 -9999   210   129 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 266,
+      "raw": "30 -9999  -9999 14100 -9999 -9999 -9999   205    87 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 267,
+      "raw": "30 -9999  -9999 15000 -9999 -9999 -9999   225    41 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 268,
+      "raw": "30 -9999  -9999 15600 -9999 -9999 -9999   245    62 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 269,
+      "raw": "30 -9999  -9999 15900 -9999 -9999 -9999   275    57 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 270,
+      "raw": "30 -9999  -9999 16500 -9999 -9999 -9999   180    82 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 271,
+      "raw": "30 -9999  -9999 16800 -9999 -9999 -9999   160    62 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 272,
+      "raw": "30 -9999  -9999 17100 -9999 -9999 -9999    25    67 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 273,
+      "raw": "30 -9999  -9999 17400 -9999 -9999 -9999   105    87 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 274,
+      "raw": "30 -9999  -9999 17700 -9999 -9999 -9999    95   129 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 275,
+      "raw": "30 -9999  -9999 18000 -9999 -9999 -9999    90    87 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 276,
+      "raw": "30 -9999  -9999 18300 -9999 -9999 -9999    80   165 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 277,
+      "raw": "30 -9999  -9999 18600 -9999 -9999 -9999    70   123 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 278,
+      "raw": "30 -9999  -9999 18900 -9999 -9999 -9999    75   108 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 279,
+      "raw": "30 -9999  -9999 19200 -9999 -9999 -9999    90   113 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 280,
+      "raw": "30 -9999  -9999 19500 -9999 -9999 -9999   110   144 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 281,
+      "raw": "30 -9999  -9999 20100 -9999 -9999 -9999    90   185 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 282,
+      "raw": "30 -9999  -9999 20700 -9999 -9999 -9999    70   159 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 283,
+      "raw": "30 -9999  -9999 21000 -9999 -9999 -9999    95   154 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 284,
+      "raw": "30 -9999  -9999 21600 -9999 -9999 -9999    90   113 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 285,
+      "raw": "30 -9999  -9999 24000 -9999 -9999 -9999    85   257 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 286,
+      "raw": "30 -9999  -9999 24900 -9999 -9999 -9999    75   190 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 287,
+      "raw": "30 -9999  -9999 25200 -9999 -9999 -9999    85   170 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 288,
+      "raw": "30 -9999  -9999 26700 -9999 -9999 -9999   130   206 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 289,
+      "raw": "30 -9999  -9999 27600 -9999 -9999 -9999   100   165 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 290,
+      "raw": "30 -9999  -9999 27900 -9999 -9999 -9999    95   185 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 291,
+      "raw": "30 -9999  -9999 28200 -9999 -9999 -9999    80   134 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 292,
+      "raw": "30 -9999  -9999 28500 -9999 -9999 -9999    90   134 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 293,
+      "raw": "30 -9999  -9999 28800 -9999 -9999 -9999    80    98 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 294,
+      "raw": "30 -9999  -9999 29100 -9999 -9999 -9999   115   113 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 295,
+      "raw": "30 -9999  -9999 30000 -9999 -9999 -9999    95   201 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 296,
+      "raw": "30 -9999  -9999 30300 -9999 -9999 -9999   110   123 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 297,
+      "raw": "30 -9999  -9999 30900 -9999 -9999 -9999    95   216 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 298,
+      "raw": "30 -9999  -9999 31500 -9999 -9999 -9999    95   195 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 299,
+      "raw": "30 -9999  -9999 31800 -9999 -9999 -9999    60   175 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 300,
+      "raw": "30 -9999  -9999 32700 -9999 -9999 -9999    85   108 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 301,
+      "raw": "30 -9999  -9999 33000 -9999 -9999 -9999   100    82 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 302,
+      "raw": "30 -9999  -9999 33300 -9999 -9999 -9999   110    87 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    },
+    {
+      "line": 303,
+      "raw": "30 -9999  -9999 33600 -9999 -9999 -9999   100   123 ",
+      "p_hpa": null,
+      "ratio": null,
+      "issues": [
+        "pressure_missing",
+        "temperature_missing",
+        "depression_missing"
+      ]
+    }
+  ]
+}

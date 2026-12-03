@@ -1,0 +1,151 @@
+{
+  "launch": {
+    "station": "ZZM00000001",
+    "utc": "2000-01-01T00",
+    "header_line": 1,
+    "raw_header": "#ZZM00000001 2000 01 01 00 0000    5 example  example        0        0",
+    "release_hhmm": "0000",
+    "declared_levels": 5
+  },
+  "status": "partial",
+  "bottom_hpa": 990.0,
+  "top_hpa": 910.0,
+  "covered_hpa": 30.0,
+  "coverage_fraction": 0.375,
+  "supported_pw_mm": 3.530633133105221,
+  "column_pw_mm": null,
+  "max_gap_hpa": 100,
+  "method": "Liquid Bolton e(Td), r=0.622e/(p-e), linear r(p), trapezoids / 9.80665",
+  "intervals": [
+    {
+      "bottom_hpa": 990.0,
+      "top_hpa": 975.0,
+      "kind": "integrated",
+      "source_lines": [
+        2,
+        3
+      ],
+      "bracket_hpa": [
+        1000.0,
+        975.0
+      ],
+      "bottom_edge": {
+        "hpa": 990.0,
+        "ratio": 0.014136886010201903,
+        "origin": "linear_in_pressure",
+        "weight_at_upper": 0.4
+      },
+      "top_edge": {
+        "hpa": 975.0,
+        "ratio": 0.01301676438765386,
+        "origin": "observed",
+        "line": 3
+      },
+      "pw_mm": 2.076676316417107
+    },
+    {
+      "bottom_hpa": 975.0,
+      "top_hpa": 950.0,
+      "kind": "gap",
+      "reason": "unusable_endpoint",
+      "source_lines": [
+        3,
+        4
+      ],
+      "pw_mm": null
+    },
+    {
+      "bottom_hpa": 950.0,
+      "top_hpa": 925.0,
+      "kind": "gap",
+      "reason": "unusable_endpoint",
+      "source_lines": [
+        4,
+        5
+      ],
+      "pw_mm": null
+    },
+    {
+      "bottom_hpa": 925.0,
+      "top_hpa": 910.0,
+      "kind": "integrated",
+      "source_lines": [
+        5,
+        6
+      ],
+      "bracket_hpa": [
+        925.0,
+        900.0
+      ],
+      "bottom_edge": {
+        "hpa": 925.0,
+        "ratio": 0.009894466685331695,
+        "origin": "observed",
+        "line": 5
+      },
+      "top_edge": {
+        "hpa": 910.0,
+        "ratio": 0.009116794136500964,
+        "origin": "linear_in_pressure",
+        "weight_at_upper": 0.6
+      },
+      "pw_mm": 1.453956816688114
+    }
+  ],
+  "records": [
+    {
+      "line": 2,
+      "raw": "20 -9999 100000 -9999   200 -9999     0 -9999 -9999 ",
+      "p_hpa": 1000.0,
+      "ratio": 0.014883633758567265,
+      "issues": [],
+      "temperature_c": 20.0,
+      "depression_c": 0.0,
+      "dewpoint_c": 20.0,
+      "vapour_hpa": 23.36947123406443
+    },
+    {
+      "line": 3,
+      "raw": "20 -9999  97500 -9999   175 -9999     0 -9999 -9999 ",
+      "p_hpa": 975.0,
+      "ratio": 0.01301676438765386,
+      "issues": [],
+      "temperature_c": 17.5,
+      "depression_c": 0.0,
+      "dewpoint_c": 17.5,
+      "vapour_hpa": 19.985842878023494
+    },
+    {
+      "line": 4,
+      "raw": "20 -9999  95000 -9999   150 -9999 -8888 -9999 -9999 ",
+      "p_hpa": 950.0,
+      "ratio": null,
+      "issues": [
+        "depression_removed_by_IGRA_QA"
+      ],
+      "temperature_c": 15.0
+    },
+    {
+      "line": 5,
+      "raw": "20 -9999  92500 -9999   125 -9999     0 -9999 -9999 ",
+      "p_hpa": 925.0,
+      "ratio": 0.009894466685331695,
+      "issues": [],
+      "temperature_c": 12.5,
+      "depression_c": 0.0,
+      "dewpoint_c": 12.5,
+      "vapour_hpa": 14.484035177490302
+    },
+    {
+      "line": 6,
+      "raw": "20 -9999  90000 -9999   100 -9999     0 -9999 -9999 ",
+      "p_hpa": 900.0,
+      "ratio": 0.008598345770613811,
+      "issues": [],
+      "temperature_c": 10.0,
+      "depression_c": 0.0,
+      "dewpoint_c": 10.0,
+      "vapour_hpa": 12.271695993898764
+    }
+  ]
+}
