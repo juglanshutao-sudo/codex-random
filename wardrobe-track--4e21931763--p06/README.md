@@ -61,3 +61,25 @@ python -B verify.py
 - **版面** 比较过侧台地图（空间明确，时间阅读需来回查找）、按衣件流转的账本（适合服装主管）、全体时间横轴（密度高，纸本难分发）、个人纵向提示单；选择个人提示单。固定左栏读时钟，右栏依次读侧台、演员、信号、职责与衣件，零余量用加粗与文字提示。实际经 Chromium 156 输出三页 A4，并打开检查第一页及 390 × 844 的窄屏渲染。[实印首页](evidence/printed-track.png) · [窄屏](evidence/phone.png)
 - **复印证据** 可选安装 Python Playwright 与系统 Chromium 后运行 `python -B evidence/render.py`；PDF 转图使用 `pdftoppm -f 1 -l 1 -scale-to 850 -png -singlefile demo/dresser-sheets.pdf evidence/printed-track`。运行排程工具本身只需 Python。
 - 原创程序、样例和导出物使用 [MIT 许可](LICENSE)。手册由各自权利人发布，本项目仅链接资料。字体采用系统回退，未随包分发。独立评审另见[记录](evidence/review.md)。
+
+## 已发单后更改通道 · V3
+
+服装主管在开演前得知通道关闭，已收到 Dress 02 的服装工需要知道哪一项要交给谁，以及下一次提示该从哪里出发。[打开四份交班修订单](demo/closed-amendments.html) · [下载 A4 打印件](demo/closed-amendments.pdf) · [可单独重开的修订单](demo/closed-handoff.json)
+
+先按上面的 `plan` 命令生成 `dress03.json`。将已实际发放的旧版作为第一个参数，新场地通过可行性检查的排班作为第二个参数。
+
+```bash
+python -B wardrobe.py revise demo/plan.json dress03.json handoff.json --priority retain
+python -B wardrobe.py reopen handoff.json --html changes.html
+python -B wardrobe.py reopen handoff.json --full --html complete.html
+python -B wardrobe.py diff demo/plan.json handoff.json
+```
+
+- `retain` 先减少共同职责中换服装工的项数，再缩短所有人在岗位间的合计步行。可用 `--priority walk` 交换两项目标的先后次序。两种均先满足新场地的最低人手。起始就位免费，携衣转运的任务时间已列入固定工作窗口，另在任务条目上显示。
+- 本剧两种目标产生不同调度。保留分工优先时，Q03 的快扣和挎包工作分别从 01、02 交给 03、04，仅此 2 项换人，岗位间合计步行 51 秒。走时优先时，T06 转运另从 02 交给 01，共 3 项换人，岗位间合计步行 0 秒。两种都需 4 人，都要在 T06 用 35 秒经中转通道携衣。对 2,654,208 个可行的带编号全剧分配逐一计分，两个目标次序的最优结果分别为 (2, 51) 和 (3, 0)。[复算输出](evidence/v3.txt)
+- 修订单按服装工列出撤交、接手和原岗调整。原岗仍有可能要读修订单，例如 01 把 Q03 交出后，Q05 的上一提示从 Q03 变成 Q01，余量从 109 秒变成 160 秒。T06 的转运路径也会独立触发通知。每份保留替换前后版本、指纹、角色、时钟、侧台、具体职责和上一提示。新调整到来时，可将上次已发的 `handoff.json` 作为下一次 `revise` 的首个参数。
+- 相同提示 ID 和完整职责文字标识跨版的同一任务。重排 CSV 内职责的位置不会换人；职责改名按撤销一项并新增一项展示，不计入共同职责的改派数。已有编号允许保留空档。多个同成本方案按服装工编号序列稳定打破平局。
+- 求解按时钟顺序给职责分配带编号的服装工，状态保存每名服装工最近完成的任务。相同状态的未来可行选择相同，只保留优先级成本最好的前缀；每步最多保留 30,000 个状态。超限会说明出错提示并保留旧输出。该方法用于开演前按新条件重发整场工作单。已经完成的提示、演出中途封路的生效时刻和人员实时位置均未纳入本版。
+- V1 的 JSON 和 HTML 继续按原流程核验。V3 保存旧发单历史、新版源表、优先级、成本、岗位指派和指纹，重开时逐层复算。原计划和目标相同且上一版已达到当前目标时只给出无变更通知。源表被移走、改名、岗位减少到一人且保留原 03 号、二次重发、篡改与失败保全均已实测。
+
+复验用 `python -B check_handoff.py`。制作该版视觉证据用 `python -B evidence/render.py --handoff`，再将 PDF 第 1 页用 Poppler 渲染为 900 像素高的 PNG。此次实际生成 4 页 A4、8 条修订，并检查 390 × 844 的手机页面可纵向阅读。原版 12 次提示和 14 项职责仍可在修订版全本中执行。[打印首页](evidence/handoff-print.png) · [手机版](evidence/handoff-phone.png)

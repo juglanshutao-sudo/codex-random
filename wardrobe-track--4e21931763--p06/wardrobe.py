@@ -186,8 +186,18 @@ def compile_plan(spec, rows):
                 minimum=len(chains), lower_bound=[slots[i]['key'] for i in antichain], conflicts=conflicts, final=final)
 
 
-def checked(path):
-    data = read_json(path)
+def validate_record(data):
+    if isinstance(data, dict) and data.get('format') == 'wardrobe-handoff/1':
+        from handoff import issue
+        previous = data.get('previous')
+        old, _ = validate_record(previous)
+        target = data.get('target')
+        need(isinstance(target, dict) and set(target) == {'venue','calls'}, 'Revision lacks target inputs')
+        candidate = compile_plan(target['venue'],target['calls'])
+        rebuilt, current = issue(previous,old,candidate,data.get('priority'))
+        need(json.dumps(rebuilt,sort_keys=True) == json.dumps(data,sort_keys=True),
+             'Saved revision differs from its recomputed source')
+        return current, old
     need(isinstance(data, dict) and data.get('format') == 'wardrobe-track/1', 'Unknown saved plan format')
     source = data.get('inputs')
     need(isinstance(source,dict) and set(source) == {'venue','calls'}, 'Saved plan lacks source records')
@@ -195,7 +205,11 @@ def checked(path):
     # JSON equality distinguishes numeric and boolean types.
     need(json.dumps(rebuilt,sort_keys=True) == json.dumps(data,sort_keys=True),
          'Saved plan differs from its recomputed source; rebuild from CSV and venue')
-    return rebuilt
+    return rebuilt, None
+
+
+def checked(path):
+    return validate_record(read_json(path))[0]
 
 
 def write(path, data, inputs):
@@ -260,13 +274,41 @@ def main():
     reopen = sub.add_parser('reopen',help='verify a saved plan and optionally print one sheet per track')
     reopen.add_argument('file',type=Path)
     reopen.add_argument('--html',type=Path)
+    reopen.add_argument('--full',action='store_true',help='export the full roster instead of a revision notice')
+    revise = sub.add_parser('revise',help='reassign a new plan relative to already-issued dresser numbers')
+    for key in ('old','new','out'):
+        revise.add_argument(key,type=Path)
+    revise.add_argument('--priority',choices=['retain','walk'],default='retain')
     diff = sub.add_parser('diff',help='compare two verified revisions')
     diff.add_argument('old',type=Path)
     diff.add_argument('new',type=Path)
     args = parser.parse_args()
     try:
+        if args.command == 'revise':
+            from handoff import issue
+            previous = read_json(args.old)
+            old, _ = validate_record(previous)
+            target = read_json(args.new)
+            need(isinstance(target,dict) and target.get('format')=='wardrobe-track/1',
+                 'Target must be a new minimum-staff plan')
+            candidate, _ = validate_record(target)
+            receipt, p = issue(previous,old,candidate,args.priority)
+            write(args.out,json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',[args.old,args.new])
+            print(summary(p))
+            print(f'Priority {args.priority} · {receipt["moved"]} existing duties reassigned · {receipt["walk"]}s between calls')
+            return 0
         if args.command == 'diff':
-            print(changes(checked(args.old),checked(args.new)))
+            old, old_baseline = validate_record(read_json(args.old))
+            new, new_baseline = validate_record(read_json(args.new))
+            if old_baseline is None and new_baseline is None:
+                print(changes(old,new))
+            else:
+                from handoff import deltas
+                print(summary(old), '→ '+summary(new), sep='\n')
+                for crew, action, before, after in deltas(old,new):
+                    rec = before if action == 'Release' else after
+                    owners = ' → '.join(f'D{r["crew"]:02}' if r else 'none' for r in (before,after))
+                    print(f'D{crew:02} {action} · {rec["call"]["id"]} · {rec["duty"]} · {owners}')
             return 0
         if args.command == 'plan':
             p = compile_plan(read_json(args.venue),csv_rows(args.calls))
@@ -277,9 +319,12 @@ def main():
                     return 3
             write(args.out,json.dumps(p,ensure_ascii=False,indent=2)+'\n',[args.venue,args.calls])
         else:
-            p = checked(args.file)
+            saved = read_json(args.file)
+            p, previous = validate_record(saved)
             if args.html:
-                write(args.html,render(p),[args.file])
+                from handoff import render_changes
+                content = render_changes(previous,p,saved) if previous is not None and not args.full else render(p)
+                write(args.html,content,[args.file])
         print(summary(p))
         print(evidence(p))
         return 0

@@ -50,6 +50,8 @@ def render(plan):
         parts.append(f'<section><header><div class="meta"><strong>{title}</strong><span>WARDROBE / RUN CREW</span></div>'
                      f'<h1>Dresser {i:02}</h1><p class="revision">{esc(spec["revision"])} · {plan["serial"][:12]} · '
                      f'{len(stops)} duties</p></header>')
+        if not stops:
+            parts.append('<p>No duties assigned to this dresser in this revision.</p>')
         for stop in stops:
             j = by_id[stop['call']]
             place = j['from'] if j['from']==j['to'] else j['from']+' → '+j['to']
