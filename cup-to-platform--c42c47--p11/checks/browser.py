@@ -4,7 +4,7 @@ from pathlib import Path
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from functools import partial
 from threading import Thread
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 root=Path(__file__).resolve().parents[1]
 args=argparse.ArgumentParser()
 args.add_argument('--record',action='store_true')
@@ -84,9 +84,10 @@ with sync_playwright() as pw:
         path=Path(td)/'score.json';dl.value.save_as(path)
         exported=json.loads(path.read_text());assert exported['level']==3
         page.locator('#import').set_input_files({'name':'broken.json','mimeType':'application/json','buffer':b'{}'})
-        assert '无法读取' in page.locator('#fileMsg').inner_text()
+        expect(page.locator('#fileMsg')).to_contain_text('无法读取')
         page.locator('#closeHelp').click();page.locator('#clear').click()
         page.locator('#help').click();page.locator('#import').set_input_files(path)
+        expect(page.locator('#guide')).not_to_be_visible()
         assert '送达 ★★★' in complete(page)
     mob=b.new_page(viewport={'width':375,'height':812},has_touch=True,is_mobile=True,device_scale_factor=1,reduced_motion='reduce')
     mob.on('pageerror',lambda e:errors.append(str(e)));mob.goto(url)
