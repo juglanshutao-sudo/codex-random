@@ -25,3 +25,23 @@ cmp dc-untrimmed.csv examples/dc_result/table.csv
 ```
 
 当前边界：工具实现单一 ACS 年度的人员频数和组内百分比；零 SDR 或零估计需要核对控制项或应用其他方差方法。未对所有可能的数据发行变体进行验证。[测试原始输出](evidence/v1-tests.txt) · [DC 输出](examples/dc_result/table.csv) · [WY 输出](examples/wy_result/table.csv)
+
+## V2 · 修复独立评审 P05-1
+
+评审用手工编辑的权重 `1_0` 得到了有效的 10 人估计。重现后为完整权重、副本权重及参与谓词的问卷编码加入逐字段十进制校验。单元格可有外侧空白和一个可选正负号，其余字符必须为 ASCII 数字；空白问卷编码沿用缺失值规则。非法值在产生输出之前终止，给出 CSV 行号和列名。负副本权重仍参与计算。
+
+运行 `python3 -B -m unittest discover -s tests -v`。修复前新增错误输入测试的 7 个子例失败；修复后 12 个测试通过，覆盖下划线、全角数字、小数、指数、空权重、前导零、正负号及空问卷编码，两套 V1 示例逐字节重放。[独立评审](reviews/product.md) · [V2 运行记录](evidence/v2-tests.txt)
+
+## V3 · 重叠人群间的占比差
+
+地方分析中，一个年龄组与总体共享样本。新增可重叠的 `domains` 与可重开的、带方向的 `contrasts` 定义，逐副本重算两侧百分比后求差，输出各侧百分比、差值、SE、MOE、异常原因及完整副本审计表。原有互斥分组和两个 V1 结果包均通过逐字节重放。
+
+DC 25–44 岁组相对成年总体的女性占比差为 −0.9599969504 个百分点，配对 SE 为 0.1732530313，90% MOE 为 0.2850012365。按两侧独立计算会得到 SE 0.1894753073。另在部分重叠的 25–44 岁域和 35–64 岁域上得到差 1.6338604134、配对 SE 0.2026964233、独立近似 SE 0.2361229321。独立脚本在真实人员记录上逐列求和，以有理数计算两侧方差与协方差，使用 `var(A−B)=var(A)+var(B)−2cov(A,B)`，并核对导出 CSV 的差、SE 与 MOE，绝对容差 1e-12。
+
+```bash
+python3 replicate_table.py examples/data/dc_person.csv.gz --definition examples/dc_contrasts.json --report contrasts
+python3 tools/contrast_probe.py
+python3 -B -m unittest discover -s tests -v
+```
+
+17 项自动测试通过。新定义解析、反转方向、同域比较、不同域点差为零但方差为正、空总体、零副本分母、目标人数为零、配对明细和原 CLI 重放均已覆盖。方法限于同一年度、同一调查文件的占比差，跨调查或跨年度的数据不能直接按副本号配对。[结果包](examples/dc_contrast_result/contrasts.csv) · [有理数核验记录](evidence/v3-covariance.json) · [测试原始记录](evidence/v3-tests.txt)

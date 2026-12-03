@@ -25,3 +25,7 @@ python3 tools/risk_probe.py
 ```
 
 首次取数需要网络。若已有以上三份原始下载文件，可加 `--cache PATH`。取数脚本校验每个上游输入的固定 SHA-256，然后导出裁剪样本和独立核验行。[样本重建记录](evidence/rebuild.json) · [取数脚本及源文件校验值](tools/rebuild_data.py)
+
+## V3 比较估计的依据
+
+2026-12-03 UTC 查阅 Census 2023 ACS Accuracy Document Worked Examples 第 2–4 页。该文说明对各估计直接相加平方所得的差异方差近似省去了协方差，有交互时可高估或低估。此处以已公开的同一组 80 个 PUMS 副本直接重算每个占比差。上述文档提供方法依据，自定义 DC 百分点差及误差来自本项目计算；独立的有理数协方差脚本从逐人数据另行求值。[2023 ACS Worked Examples](https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/2023_ACS_Accuracy_Document_Worked_Examples.pdf) · [PUMS 直接复算法](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/accuracy/2023AccuracyPUMS.pdf) · [独立复核结果](evidence/v3-covariance.json)

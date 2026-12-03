@@ -126,6 +126,28 @@ class ReplicateTableTests(unittest.TestCase):
         self.write_data(["AGEP", "SEX", *WEIGHTS], self.rows)
         self.assertIn("PWGTP must be", self.invoke().stderr)
 
+    def test_invalid_decimal_cells_identify_row_and_column_without_export(self):
+        headers = ["AGEP", "SEX", *WEIGHTS]
+        for column, value in [("PWGTP","1_0"), ("PWGTP80","-1_0"), ("PWGTP1",""),
+                              ("AGEP","2_0"), ("SEX","１"), ("PWGTP","10.0"), ("AGEP","1e1")]:
+            with self.subTest(column=column, value=value):
+                bad = self.rows[1].copy()
+                bad[headers.index(column)] = value
+                self.write_data(headers, [self.rows[0], bad])
+                output = self.dir / "result"
+                p = self.invoke(None, None, "--out", str(output))
+                self.assertEqual(p.returncode, 2)
+                self.assertIn(f"line 3: {column} ", p.stderr)
+                self.assertFalse(output.exists())
+                self.assertEqual(p.stdout, "")
+
+    def test_signed_decimal_with_padding_and_blank_code(self):
+        self.rows[0][:4] = [" 020 ", "", " +020 ", " -010 "]
+        self.write_data(["AGEP", "SEX", *WEIGHTS], self.rows)
+        row = self.table(spec={"title":"Padded", "universe":"missing(SEX)", "target":"True"})[0]
+        self.assertEqual(row["base"], "20")
+        self.assertEqual(row["negative_replicate_bases"], "1")
+
     def test_multi_csv_archive_requires_explicit_member(self):
         zipped = self.dir / "two.zip"
         with zipfile.ZipFile(zipped, "w") as z:
@@ -136,10 +158,85 @@ class ReplicateTableTests(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertEqual(p.stdout, self.invoke().stdout)
 
+    def contrasts(self, spec=None, data=None):
+        p = self.invoke(data, spec, "--report", "contrasts")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        return list(csv.DictReader(io.StringIO(p.stdout)))
+
+    def test_dc_paired_percentage_difference_and_reverse(self):
+        self.spec = {"title": "Difference", "universe":"AGEP >= 18", "target":"SEX == 2",
+                     "domains":{"Young": "25 <= AGEP <= 44"},
+                     "contrasts":{"Young minus All":["Young","All"], "Reversed":["All","Young"]}}
+        forward, reverse = self.contrasts(data=ROOT/"examples/data/dc_person.csv.gz")
+        self.assertAlmostEqual(float(forward["difference_pp"]), -0.9599969504, places=9)
+        self.assertAlmostEqual(float(forward["se_pp"]), 0.1732530313, places=9)
+        self.assertAlmostEqual(float(forward["moe90_pp"]), 1.645 * 0.1732530313, places=9)
+        self.assertEqual(float(forward["difference_pp"]), -float(reverse["difference_pp"]))
+        self.assertEqual(forward["se_pp"], reverse["se_pp"])
+
+    def test_partial_overlap_with_equal_estimates_retains_sampling_error(self):
+        # A contains ages 20 and 40, B contains 40 and 63. Neither contains the other.
+        self.rows[2][2:] = [20, *([10]*40 + [30]*40)]
+        self.write_data(["AGEP","SEX",*WEIGHTS], self.rows)
+        self.spec["domains"] = {"A":"AGEP <= 40","B":"AGEP >= 40"}
+        self.spec["contrasts"] = {"A minus B":["A","B"], "A minus A":["A","A"]}
+        result, same = self.contrasts()
+        self.assertEqual(float(result["difference_pp"]), 0)
+        se = math.sqrt(2*((60-100/3)**2 + (100/6-37.5)**2))
+        self.assertAlmostEqual(float(result["se_pp"]), se)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(same["status"], "identical_domain")
+        self.assertEqual([float(same[k]) for k in ("difference_pp","se_pp","moe90_pp")], [0,0,0])
+
+    def test_contrast_unavailable_replicate_and_full_base(self):
+        self.rows[0][3] = -20
+        self.write_data(["AGEP","SEX",*WEIGHTS], self.rows)
+        self.spec["domains"] = {"Empty":"AGEP > 95"}
+        self.spec["contrasts"] = {"Young vs all":["18–59","All"], "Empty vs all":["Empty","All"],
+                                  "Undefined identity":["Empty","Empty"]}
+        sparse, empty, identity = self.contrasts()
+        self.assertEqual(sparse["status"], "zero_replicate_base")
+        self.assertEqual(sparse["zero_replicate_bases"], "1")
+        self.assertNotEqual(sparse["difference_pp"], "")
+        self.assertEqual(sparse["se_pp"], "")
+        for row in (empty, identity):
+            self.assertEqual(row["status"], "zero_full_base")
+            self.assertEqual(row["difference_pp"], "")
+
+    def test_zero_component_and_zero_spread_are_distinguished(self):
+        self.spec["domains"] = {"Men":"SEX == 1", "Adults again":"True"}
+        self.spec["contrasts"] = {"No female male records":["Men","All"], "Matched":["Adults again","All"]}
+        zero, matched = self.contrasts()
+        self.assertEqual(zero["status"], "zero_component_review_variance")
+        self.assertEqual(zero["se_pp"], "")
+        self.assertNotEqual(zero["difference_pp"], "")
+        self.assertIn("zero_sdr", matched["status"])
+        self.assertEqual(float(matched["difference_pp"]), 0)
+        self.assertEqual(matched["se_pp"], "")
+
+    def test_contrast_definition_errors_and_export(self):
+        self.spec["domains"] = {"60+":"True"}
+        self.assertIn("unique", self.invoke().stderr)
+        self.spec["domains"] = {"Under 45":"AGEP < 45"}
+        self.spec["contrasts"] = {"Unknown":["Under 45","No such group"]}
+        self.assertIn("No such group", self.invoke().stderr)
+        self.spec["contrasts"] = {"Difference":["Under 45","All"]}
+        out = self.dir / "audit"
+        p = self.invoke(None, None, "--out", str(out))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        with (out / "contrast_replicates.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual([r["weight"] for r in rows], WEIGHTS)
+        for r in rows:
+            self.assertAlmostEqual(float(r["difference_pp"]), float(r["left_percent"])-float(r["right_percent"]))
+        p = self.invoke(None, json.loads((out/"definition.json").read_text()), "--report", "contrasts")
+        self.assertEqual((out/"contrasts.csv").read_text(), p.stdout)
+
     def test_published_examples_replay(self):
         for data, analysis, bundle in [
             ("dc_person.csv.gz", "dc_women_by_age.json", "dc_result"),
             ("wy_age85plus_public_person.csv", "wy_85plus_by_sex.json", "wy_result"),
+            ("dc_person.csv.gz", "dc_contrasts.json", "dc_contrast_result"),
         ]:
             with self.subTest(input=data):
                 examples = ROOT / "examples"
@@ -147,7 +244,10 @@ class ReplicateTableTests(unittest.TestCase):
                                     "--definition", str(examples/analysis), "--out", str(self.dir/bundle)],
                                    capture_output=True, text=True)
                 self.assertEqual(p.returncode, 0, p.stderr)
-                for name in ["definition.json", "summary.json", "table.csv", "replicates.csv"]:
+                names = ["definition.json", "summary.json", "table.csv", "replicates.csv"]
+                if bundle == "dc_contrast_result":
+                    names.extend(["contrasts.csv", "contrast_replicates.csv"])
+                for name in names:
                     self.assertEqual((self.dir/bundle/name).read_bytes(), (examples/bundle/name).read_bytes())
 
     def test_official_dc_and_wy_benchmarks(self):

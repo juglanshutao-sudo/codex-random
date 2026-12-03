@@ -89,13 +89,26 @@ class Predicate:
 def read_definition(path):
     doc = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
     required = {"title", "universe", "target"}
-    if not isinstance(doc, dict) or not required <= doc.keys() or doc.keys() - (required | {"groups"}):
-        raise InputError("Definition needs title, universe, target and optional groups")
+    allowed = required | {"groups", "domains", "contrasts"}
+    if not isinstance(doc, dict) or not required <= doc.keys() or doc.keys() - allowed:
+        raise InputError("Definition needs title, universe, target and optional groups, domains, contrasts")
     if not isinstance(doc["title"], str) or not doc["title"].strip():
         raise InputError("Title must be a nonempty string")
-    groups = doc.get("groups", {})
-    if not isinstance(groups, dict) or any(not k.strip() or k == "All" for k in groups):
-        raise InputError("Groups must map nonempty unique labels to predicates; All is reserved")
+    labels = {"All"}
+    for key in ("groups", "domains"):
+        entries = doc.get(key, {})
+        if not isinstance(entries, dict) or any(not k.strip() or k in labels for k in entries):
+            raise InputError(f"{key} must have unique nonempty labels across groups and domains; All is reserved")
+        labels.update(entries)
+    contrasts = doc.get("contrasts", {})
+    if not isinstance(contrasts, dict):
+        raise InputError("contrasts must map labels to [left domain, right domain]")
+    for label, pair in contrasts.items():
+        if not label.strip() or not isinstance(pair, list) or len(pair) != 2:
+            raise InputError(f"Contrast {label!r} needs a label and [left domain, right domain]")
+        for name in pair:
+            if not isinstance(name, str) or name not in labels:
+                raise InputError(f"Contrast {label!r} refers to unknown domain {name!r}")
     return doc
 
 
@@ -139,11 +152,45 @@ def uncertainty(estimates):
     """Return reportable standard error, MOE and the interpretation status."""
     if estimates[0] == 0:
         return None, None, "zero_estimate_use_gvf"
+    return paired_uncertainty(estimates)
+
+
+def paired_uncertainty(estimates):
     squared = math.fsum((rep - estimates[0]) ** 2 for rep in estimates[1:])
     if squared == 0:
         return None, None, "zero_sdr_verify_control_or_use_gvf"
     se = math.sqrt(squared / 20)
     return se, 1.645 * se, "ok"
+
+
+def percentages(domain):
+    return [100 * n / d if d else None for n, d in zip(domain.count, domain.base)]
+
+
+def compare_domains(doc, domains):
+    results, audit = [], []
+    for label, (left, right) in doc.get("contrasts", {}).items():
+        lhs, rhs = percentages(domains[left]), percentages(domains[right])
+        differences = [a - b if a is not None and b is not None else None for a, b in zip(lhs, rhs)]
+        zero = [i for i in range(1, 81) if differences[i] is None]
+        se = moe = None
+        if differences[0] is None:
+            status = "zero_full_base"
+        elif zero:
+            status = "zero_replicate_base"
+        elif left == right:
+            se = moe = 0.0
+            status = "identical_domain"
+        elif lhs[0] == 0 or rhs[0] == 0:
+            status = "zero_component_review_variance"
+        else:
+            se, moe, status = paired_uncertainty(differences)
+        results.append({"contrast": label, "left": left, "right": right, "left_percent": lhs[0],
+                        "right_percent": rhs[0], "difference_pp": differences[0], "se_pp": se,
+                        "moe90_pp": moe, "status": status, "zero_replicate_bases": ",".join(map(str, zero))})
+        audit.extend({"contrast": label, "weight": weight, "left_percent": a, "right_percent": b,
+                      "difference_pp": delta} for weight, a, b, delta in zip(WEIGHTS, lhs, rhs, differences))
+    return results, audit
 
 
 def summarize(label, domain):
@@ -157,7 +204,7 @@ def summarize(label, domain):
     elif zero:
         percent_status = "zero_replicate_base"
     else:
-        ratios = [100 * n / d for n, d in zip(count, base)]
+        ratios = percentages(domain)
         percent_se, percent_moe, percent_status = uncertainty(ratios)
     return {"group": label, "sample_universe": domain.sample_universe, "sample_target": domain.sample_target,
             "base": base[0], "count": count[0], "count_se": count_se, "count_moe90": count_moe,
@@ -167,11 +214,26 @@ def summarize(label, domain):
             "negative_replicate_bases": sum(d < 0 for d in base[1:])}
 
 
+def decimal_cell(text, column, line, *, nullable=False):
+    value = text.strip()
+    if nullable and not value:
+        return None
+    digits = value[1:] if value.startswith(("+", "-")) else value
+    if not digits.isascii() or not digits.isdecimal():
+        raise InputError(f"CSV line {line}: {column} expected a decimal integer, got {text!r}")
+    try:
+        return int(value)
+    except ValueError as exc:
+        raise InputError(f"CSV line {line}: {column} decimal integer exceeds supported length") from exc
+
+
 def calculate(stream, doc):
     universe = Predicate(doc["universe"])
     target = Predicate(doc["target"])
     groups = {k: Predicate(v) for k, v in doc.get("groups", {}).items()}
-    fields = set.union(universe.columns, target.columns, *(p.columns for p in groups.values()))
+    comparisons = {k: Predicate(v) for k, v in doc.get("domains", {}).items()}
+    predicates = [universe, target, *groups.values(), *comparisons.values()]
+    fields = set.union(*(p.columns for p in predicates))
     reader = csv.reader(stream, strict=True)
     header = next(reader, [])
     if len(set(header)) != len(header) or "" in header:
@@ -183,7 +245,7 @@ def calculate(stream, doc):
     weight_columns = [positions[k] for k in WEIGHTS]
     field_columns = {key: positions[key] for key in fields}
     rt = positions.get("RT")
-    domains = {k: Domain() for k in ["All", *groups]}
+    domains = {k: Domain() for k in ["All", *groups, *comparisons]}
     records = 0
     for cells in reader:
         records += 1
@@ -192,11 +254,8 @@ def calculate(stream, doc):
             raise InputError(f"CSV line {line}: expected {len(header)} fields, got {len(cells)}")
         if rt is not None and cells[rt].strip() != "P":
             raise InputError(f"CSV line {line}: expected person record RT=P")
-        try:
-            values = {k: int(cells[i]) if cells[i].strip() else None for k, i in field_columns.items()}
-            weights = [int(cells[i]) for i in weight_columns]
-        except ValueError as exc:
-            raise InputError(f"CSV line {line}: expected integer codes and 81 integer weights ({exc})") from exc
+        values = {k: decimal_cell(cells[i], k, line, nullable=True) for k, i in field_columns.items()}
+        weights = [decimal_cell(cells[i], name, line) for name, i in zip(WEIGHTS, weight_columns)]
         if weights[0] < 1:
             raise InputError(f"CSV line {line}: PWGTP must be at least 1")
         if not universe.test(values):
@@ -207,6 +266,7 @@ def calculate(stream, doc):
             raise InputError(f"CSV line {line}: group {reason}")
         selected = target.test(values)
         domains["All"].add(weights, selected)
+        labels.extend(name for name, predicate in comparisons.items() if predicate.test(values))
         for label in labels:
             domains[label].add(weights, selected)
     return domains, records
@@ -218,7 +278,7 @@ def emit_table(stream, rows):
     writer.writerows(rows)
 
 
-def save_results(out, doc, summary, rows, domains):
+def save_results(out, doc, summary, rows, domains, contrasts, contrast_audit):
     if out.exists():
         raise InputError(f"Output already exists: {out}. Choose a new directory.")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -235,6 +295,10 @@ def save_results(out, doc, summary, rows, domains):
             for label, domain in domains.items():
                 for key, base, count in zip(WEIGHTS, domain.base, domain.count):
                     writer.writerow([label, key, base, count, 100 * count / base if base else None])
+        if contrasts:
+            for name, records in [("contrasts.csv", contrasts), ("contrast_replicates.csv", contrast_audit)]:
+                with (staged / name).open("w", newline="", encoding="utf-8") as f:
+                    emit_table(f, records)
         staged.rename(out)
 
 
@@ -243,23 +307,31 @@ def main():
     p.add_argument("input", type=Path, help="ACS 2023 one-year person CSV, .csv.gz or .zip")
     p.add_argument("--definition", type=Path, required=True, help="analysis JSON")
     p.add_argument("--member", help="person CSV name within a multi-CSV ZIP")
-    p.add_argument("--out", type=Path, help="new directory for table, definition, summary and replicate estimates; defaults to CSV on stdout")
+    output = p.add_mutually_exclusive_group()
+    output.add_argument("--report", choices=("table", "contrasts"), default="table", help="CSV to print on stdout")
+    output.add_argument("--out", type=Path, help="new directory for table, definition, summary and replicate estimates; defaults to CSV on stdout")
     args = p.parse_args()
     try:
         doc = read_definition(args.definition)
+        if args.report == "contrasts" and not doc.get("contrasts"):
+            raise InputError("--report contrasts needs at least one contrast in the definition")
         with open_people(args.input, args.member) as (stream, member):
             domains, records = calculate(stream, doc)
         rows = [summarize(key, domain) for key, domain in domains.items()]
+        contrasts, contrast_audit = compare_domains(doc, domains)
         if args.out:
             summary = {"title": doc["title"], "input_file": args.input.name, "zip_member": member,
                        "input_rows": records, "universe_rows": domains["All"].sample_universe,
                        "target_rows": domains["All"].sample_target, "replicate_count":80,
                        "percent_unit":"percentage points for SE and MOE", "confidence_level":0.90,
                        "method":"ACS person successive difference replication; full-estimate centering; 4/80; z=1.645"}
-            save_results(args.out, doc, summary, rows, domains)
+            if contrasts:
+                summary["contrast_unit"] = "percentage points (left minus right) with paired 80-replicate SDR"
+                summary["contrast_count"] = len(contrasts)
+            save_results(args.out, doc, summary, rows, domains, contrasts, contrast_audit)
             print(f"{doc['title']} | {records:,} input people | {args.out / 'table.csv'}", file=sys.stderr)
         else:
-            emit_table(sys.stdout, rows)
+            emit_table(sys.stdout, contrasts if args.report == "contrasts" else rows)
     except (ValueError, OSError, EOFError, BadZipFile, csv.Error) as exc:
         p.exit(2, f"replicate-table: {exc}\n")
 

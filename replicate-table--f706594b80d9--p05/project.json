@@ -3,10 +3,10 @@
   "project_id": "20261202-f706594b80d9-P05",
   "title": "Replicate Table",
   "category": "C",
-  "core_mechanism": "Accumulate 81 numerator/denominator pairs per ACS person subgroup in one pass and recompute each replicate percentage for successive difference replication.",
-  "version": "V1",
-  "status": "ready_for_independent_review",
-  "run": "python3 replicate_table.py examples/data/dc_person.csv.gz --definition examples/dc_women_by_age.json",
-  "demo": "examples/dc_result/table.csv",
-  "review": null
+  "core_mechanism": "Stream full and 80 successive difference replicate numerator/denominator pairs per person domain; recompute percentages and paired percentage-point contrasts on matching replicate weights.",
+  "version": "V3",
+  "status": "awaiting_final_independent_review",
+  "run": "python3 replicate_table.py examples/data/dc_person.csv.gz --definition examples/dc_contrasts.json --report contrasts",
+  "demo": "examples/dc_contrast_result/contrasts.csv",
+  "review": "reviews/product.md"
 }
