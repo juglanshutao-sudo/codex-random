@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
 
-from heaptrace import compare, layers, require, verify
+from heaptrace import compare, layers, replay_steps, require, swap_view, verify
 
 
 def unique_keys(pairs):
@@ -75,12 +75,9 @@ def display_walk(left, proof, limit):
         for j in range(start, end, -1):
             if shown >= limit:
                 break
-            before = state[j - 1:j + 1]
             state[j - 1], state[j] = state[j], state[j - 1]
             shown += 1
-            lo, hi = (0, len(state)) if len(state) <= 24 else (max(0, j-4), min(len(state), j+4))
-            print(json.dumps({"step": shown, "at": j - 1, "pair_before": before,
-                              "window_start": lo, "after": state[lo:hi]}, ensure_ascii=False))
+            print(json.dumps(swap_view(state, j - 1, shown), ensure_ascii=False))
         if shown >= limit:
             break
     print(json.dumps({"shown": shown, "total": proof["adjacent_swaps"],
@@ -93,33 +90,46 @@ def main():
     for name, info in (("compare", "produce a comparison and certificate"),
                        ("normal", "print the Cartier–Foata layers of one word"),
                        ("verify", "check a saved report against its source case"),
-                       ("walk", "expand verified moves into literal adjacent swaps")):
+                       ("walk", "expand verified moves into literal adjacent swaps"),
+                       ("replay", "check your own sequence of adjacent swaps against the target")):
         cmd = commands.add_parser(name, help=info)
         cmd.add_argument("case", help="UTF-8 JSON input file, or - for stdin")
         if name in ("walk", "verify"):
             cmd.add_argument("report", help="saved comparison JSON, or - for stdin")
+        if name == "replay":
+            cmd.add_argument("steps", help='JSON file {"swaps":[i,...]} or - for stdin; i swaps i and i+1')
         if name in ("normal", "compare"):
             cmd.add_argument("-o", "--output", help="replace output file atomically (default: stdout)")
         if name == "normal":
             cmd.add_argument("--side", choices=["left", "right"], default="left")
-        if name == "walk":
-            cmd.add_argument("--limit", type=int, default=20, help="maximum literal swaps (default 20)")
+        if name in ("walk", "replay"):
+            cmd.add_argument("--limit", type=int, default=20, help="maximum displayed swaps (default 20)")
     args = parser.parse_args()
     try:
         output = getattr(args, "output", None)
         if output and args.case != "-":
             require(Path(output).resolve() != Path(args.case).resolve(), "output would replace input case")
+        if args.cmd in ("walk", "replay"):
+            require(args.limit >= 0, "limit must be nonnegative")
+        second_input = getattr(args, "report", None) or getattr(args, "steps", None)
+        require(args.case != "-" or second_input != "-", "stdin can supply only one input")
         left, right, relation = decode(load(args.case))
         if args.cmd == "normal":
             dump(layers(left if args.side == "left" else right, relation), output)
         elif args.cmd == "compare":
             dump(compare(left, right, relation), output)
+        elif args.cmd == "replay":
+            submitted = load(args.steps)
+            require(isinstance(submitted, dict) and set(submitted) == {"swaps"}
+                    and isinstance(submitted["swaps"], list), "steps file requires a swaps array")
+            for record in replay_steps(left, right, relation, submitted["swaps"], args.limit):
+                print(json.dumps(record, ensure_ascii=False))
+                if "verified" in record:
+                    return 0 if record["verified"] else 1
         else:
-            require(args.case != "-" or args.report != "-", "stdin can supply only one input")
             report = load(args.report)
             verify(left, right, relation, report)
             if args.cmd == "walk":
-                require(args.limit >= 0, "limit must be nonnegative")
                 display_walk(left, report["proof"], args.limit)
             else:
                 print(json.dumps({"verified": True, "equivalent": report["equivalent"]}))

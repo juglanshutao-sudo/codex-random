@@ -73,8 +73,25 @@ def projection(left, right, letters):
     p = [token for token in left if token in letters]
     q = [token for token in right if token in letters]
     first = next((j for j, (a, b) in enumerate(zip(p, q)) if a != b), min(len(p), len(q)))
+    # Equal projected prefixes have matched the same occurrence counts on both sides.
+    next_letters = dict.fromkeys(seq[first] for seq in (p, q) if first < len(seq))
+    prefix_counts = Counter(p[:first])
+    source_events = []
+    for letter in next_letters:
+        occurrence = prefix_counts[letter] + 1
+        event = {"letter": letter, "occurrence": occurrence}
+        for side, word in (("left_index", left), ("right_index", right)):
+            remaining = occurrence
+            event[side] = None
+            for i, token in enumerate(word):
+                if token == letter:
+                    remaining -= 1
+                    if remaining == 0:
+                        event[side] = i
+                        break
+        source_events.append(event)
     return {"kind": "projection", "letters": letters, "left": p, "right": q,
-            "first_difference": first}
+            "first_difference": first, "source_events": source_events}
 
 
 def independent_before(index, neighbors, positions, consumed):
@@ -117,7 +134,7 @@ def certificate(left, right, relation):
 
 def compare(left, right, relation):
     proof = certificate(left, right, relation)
-    return {"format": "heaptrace/1", "equivalent": proof["kind"] == "swaps",
+    return {"format": "heaptrace/2", "equivalent": proof["kind"] == "swaps",
             "left_layers": layers(left, relation), "right_layers": layers(right, relation),
             "proof": proof}
 
@@ -165,7 +182,7 @@ def replay_certificate(left, right, relation, proof):
 def verify(left, right, relation, report):
     require(isinstance(report, dict) and set(report) == {
         "format", "equivalent", "left_layers", "right_layers", "proof"}, "invalid report fields")
-    require(report["format"] == "heaptrace/1", "unknown certificate format")
+    require(report["format"] in ("heaptrace/1", "heaptrace/2"), "unknown certificate format")
     equivalent = report["equivalent"]
     require(type(equivalent) is bool, "equivalent must be boolean")
     proof = report["proof"]
@@ -175,8 +192,10 @@ def verify(left, right, relation, report):
                 "expected a swap certificate")
         replay_certificate(left, right, relation, proof)
     else:
-        require(set(proof) == {"kind", "letters", "left", "right", "first_difference"}
-                and proof["kind"] == "projection", "expected a projection certificate")
+        fields = {"kind", "letters", "left", "right", "first_difference"}
+        if report["format"] == "heaptrace/2":
+            fields.add("source_events")
+        require(set(proof) == fields and proof["kind"] == "projection", "expected a projection certificate")
         letters = proof["letters"]
         require(isinstance(letters, list) and len(letters) in (1, 2)
                 and all(isinstance(a, str) and a in relation for a in letters)
@@ -184,8 +203,59 @@ def verify(left, right, relation, report):
         require(len(letters) == 1 or letters[1] not in relation[letters[0]],
                 "projection must use dependent letters")
         wanted = projection(left, right, letters)
+        if "source_events" in fields:
+            events = proof["source_events"]
+            require(isinstance(events, list) and all(
+                isinstance(event, dict) and type(event.get("occurrence")) is int
+                and all(event.get(key) is None or type(event[key]) is int
+                        for key in ("left_index", "right_index")) for event in events),
+                "invalid occurrence or original index")
+        else:
+            del wanted["source_events"]
         require(wanted["left"] != wanted["right"], "projected words agree")
         require(type(proof["first_difference"]) is int and proof == wanted, "incorrect projection")
     require(report["left_layers"] == layers(left, relation)
             and report["right_layers"] == layers(right, relation), "incorrect Cartier–Foata layers")
     require((report["left_layers"] == report["right_layers"]) == equivalent, "inconsistent verdict")
+
+
+def swap_view(state, at, step):
+    """Describe one completed swap. Truncate large states to a local window."""
+    lo, hi = ((0, len(state)) if len(state) <= 24
+              else (max(0, at - 3), min(len(state), at + 5)))
+    return {"step": step, "at": at, "pair_before": [state[at + 1], state[at]],
+            "window_start": lo, "after": state[lo:hi]}
+
+
+def replay_steps(left, right, relation, steps, limit):
+    """Validate a submitted path. Every legal step can be used, including reversals."""
+    state = list(left)
+    origins = list(range(len(left)))
+    for number, at in enumerate(steps, 1):
+        applied = number - 1
+        failed = {"verified": False, "step": number, "applied": applied, "shown": min(limit, applied)}
+        if type(at) is not int:
+            yield {**failed, "reason": "not_an_integer"}
+            return
+        if not 0 <= at < len(state) - 1:
+            yield {**failed, "at": at, "reason": "out_of_bounds"}
+            return
+        if state[at + 1] not in relation[state[at]]:
+            yield {**failed, "at": at, "reason": "dependent", "pair_before": state[at:at+2],
+                   "source_indices": origins[at:at+2]}
+            return
+        state[at], state[at + 1] = state[at + 1], state[at]
+        origins[at], origins[at + 1] = origins[at + 1], origins[at]
+        if number <= limit:
+            yield {**swap_view(state, at, number), "source_indices": [origins[at + 1], origins[at]]}
+    applied = len(steps)
+    summary = {"applied": applied, "shown": min(limit, applied)}
+    for i in range(max(len(state), len(right))):
+        actual = state[i] if i < len(state) else None
+        wanted = right[i] if i < len(right) else None
+        if actual != wanted:
+            yield {**summary, "verified": False, "reason": "wrong_endpoint", "at": i,
+                   "actual": actual, "expected": wanted,
+                   "source_index": origins[i] if i < len(origins) else None}
+            return
+    yield {**summary, "verified": True}
