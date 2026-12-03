@@ -39,6 +39,15 @@ class LinearInverse(unittest.TestCase):
             self.assertEqual(result["axis_status"], "low_signal")
             np.testing.assert_allclose(result["stokes"], [100,0,0], atol=1e-12)
 
+    def test_half_open_axis_bin(self):
+        design = Design.make([0, 60, 90, 150], 0)
+        result = design.fit([70, 40, 30, 60])
+        self.assertGreaterEqual(result["axis_deg"], 0)
+        self.assertLess(result["axis_deg"], 180)
+        self.assertAlmostEqual(axial_error(result["axis_deg"], 0), 0)
+        near = design.fit(design.matrix @ true_state(100, 0.4, 179.99999))
+        self.assertAlmostEqual(near["axis_deg"], 179.99999, places=8)
+
     def test_rank_and_covariance(self):
         self.assertEqual(Design.make([0,180,-180,360], 1).fit([1]*4)["rank"], 1)
         self.assertIsNone(Design.make([0,0,90,90], 1).fit([1]*4)["stokes"])

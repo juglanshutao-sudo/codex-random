@@ -11,6 +11,12 @@ def four_numbers(values, label):
     return numbers
 
 
+def canonical_axis(degrees):
+    """Enforce the half-open interval even if rounding of a tiny negative gives 180."""
+    angle = np.remainder(degrees, 180.0)
+    return np.where(angle == 180.0, 0.0, angle)
+
+
 def axial_error(measured, truth):
     """Shortest signed separation of two axes, in [-90, 90) degrees."""
     return (measured - truth + 90.0) % 180.0 - 90.0
@@ -67,7 +73,7 @@ class Design:
         # In exact-intensity mode roundoff can mimic a tiny nonzero polarization.
         roundoff = 32 * np.finfo(float).eps * np.hypot(s0, amplitude) * self.singular[0]/self.singular[-1]
         reliable = amplitude > np.maximum(disk, roundoff)
-        direction = (np.rad2deg(np.arctan2(s2, s1)) / 2) % 180.0
+        direction = canonical_axis(np.rad2deg(np.arctan2(s2, s1)) / 2)
         degree = np.divide(amplitude, s0, out=np.full_like(amplitude, np.nan), where=s0 > 0)
         return degree, direction, reliable
 
