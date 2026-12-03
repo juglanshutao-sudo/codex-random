@@ -18,8 +18,33 @@
     "compensated summation"
   ],
   "version": "V3",
-  "status": "awaiting_final_review",
+  "status": "已通过独立终审",
   "run": "python3 -B crossover.py --family geom --q 4/5 --n 16 --tol 1e-6",
   "demo": "evidence/v3-log-budgets.csv",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "research": true,
+  "path": "euler-crossover--28a1--p01",
+  "validated_commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/literature-final.md",
+        "reviewer": "/root/lit",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/method-final.md",
+        "reviewer": "/root/method",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/reproduction-final.md",
+        "reviewer": "/root/reproduce",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      }
+    ]
+  }
 }

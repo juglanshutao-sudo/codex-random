@@ -22,7 +22,7 @@
     "random bit"
   ],
   "version": "V3",
-  "status": "V3 已实测，待独立复验",
+  "status": "已通过独立终审",
   "exploration": true,
   "demand_driven": false,
   "technical_form": "Python 标准库精确概率 CLI",
@@ -36,5 +36,30 @@
     "evidence/v2-test.txt",
     "evidence/v3-census.csv",
     "evidence/v3-check.txt"
-  ]
+  ],
+  "research": true,
+  "path": "recycled-die--28a1--p02",
+  "validated_commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/literature-final.md",
+        "reviewer": "/root/lit",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/method-final.md",
+        "reviewer": "/root/method",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/reproduction-final.md",
+        "reviewer": "/root/reproduce",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      }
+    ]
+  }
 }

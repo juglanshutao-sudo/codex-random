@@ -52,3 +52,11 @@ bash experiments/verify.sh
 [全表](evidence/v3-census.csv) · [项目复验输出](evidence/v3-check.txt) · [当前演示](examples/demo.txt)
 
 本页 V2、V3 结果为作者重跑记录，独立意见对应页中标明的冻结版本。独立终验由批次审查者另行记录。
+
+## 冻结版本终审回执
+
+已在声明范围内通过。经验证的代码提交为 e06f469f66b64b6fc86747a565d83182c7b6b6f4。
+
+- [/root/lit 的复验记录](reviews/literature-final.md)
+- [/root/method 的复验记录](reviews/method-final.md)
+- [/root/reproduce 的复验记录](reviews/reproduction-final.md)

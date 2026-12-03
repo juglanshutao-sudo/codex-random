@@ -23,3 +23,9 @@
 实际执行 node tests/rules.mjs、node tests/rehearsal.mjs、CAPTURE_SET=v3 python tests/browser.py。三类掉杯逐个回到前一帧，改落后总数仍为 12，同毫秒前后与原记录完整性均通过。六种赛道方向、350 个混合有效和无效输入前缀（固定种子 0x28a109）的可完成性通过。浏览器重新验证截取错误、改练、回退、完整重播并比对原毫秒用时。另用鼠标按下杯位、拖出再松手，回收后原手三只还原。390 像素宽逐个命中六个编号的中心，均映射到对应按钮。证据见 evidence/rules-v3.log、rehearsal-v3.log、browser-v3.log 和 evidence/v3/。
 
 实体触屏手感、实体杯滑动轨迹和正式裁判判罚仍在作品边界外。录下的手部虚线连接实际输入触点，不含连续摄像轨迹。V3 作者复验已完成，等待非作者终审。
+
+## 冻结版本终审回执
+
+已在声明范围内通过。经验证的代码提交为 3b95cb3b7589c1d5c9e09c0a2e9f9b6d171d0a8f。
+
+- [/root 的复验记录](reviews/practical-final.md)

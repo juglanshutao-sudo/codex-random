@@ -25,3 +25,11 @@ python3 -B -m unittest -v > evidence/tests-v3.txt 2>&1
 ```
 
 12 项测试通过；预算与积分余项证书分别有 5、28 行数据。完整 V1、V2 输入与原始输出保留。当前作者结论为已修订待独立终审。未测第三方法的浮点稳定性或运行耗时。[V3 测试日志](evidence/tests-v3.txt)
+
+## 冻结版本终审回执
+
+已在声明范围内通过。经验证的代码提交为 e06f469f66b64b6fc86747a565d83182c7b6b6f4。
+
+- [/root/lit 的复验记录](reviews/literature-final.md)
+- [/root/method 的复验记录](reviews/method-final.md)
+- [/root/reproduce 的复验记录](reviews/reproduction-final.md)

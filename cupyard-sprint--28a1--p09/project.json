@@ -25,7 +25,7 @@
     "双手分杯"
   ],
   "version": "V3",
-  "status": "awaiting_independent_final_review",
+  "status": "已通过独立终审",
   "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
   "review": "REVIEW.md",
@@ -36,5 +36,18 @@
     "evidence/v3/corrected-step.png",
     "evidence/v3/keyboard-run.json",
     "evidence/browser-v3.log"
-  ]
+  ],
+  "research": false,
+  "path": "cupyard-sprint--28a1--p09",
+  "validated_commit": "3b95cb3b7589c1d5c9e09c0a2e9f9b6d171d0a8f",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root",
+        "verdict": "passed",
+        "commit": "3b95cb3b7589c1d5c9e09c0a2e9f9b6d171d0a8f"
+      }
+    ]
+  }
 }
