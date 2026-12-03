@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P04",
+  "slot": "P04",
+  "title": "随访镜面 · Follow-up Mirror",
+  "slug": "followup-mirror",
+  "category": "F",
+  "owner": "/root/p04",
+  "core_mechanism": "离散事件优先的精确逆 Kaplan–Meier 风险集与保持边际的依赖删失模拟",
+  "keywords": ["逆 Kaplan–Meier", "随访中位数", "风险集", "并列", "依赖删失"],
+  "status": "V1 已冻结待独立评审",
+  "version": "V1",
+  "entry": "mirror.py",
+  "run": "python -B mirror.py analyze examples/mixed.csv",
+  "demo": "evidence/mixed.txt",
+  "review": "待独立评审",
+  "research": "docs/protocol.md"
+}

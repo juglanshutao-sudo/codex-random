@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P06",
+  "title": "Gran 滴定簿",
+  "category": "C",
+  "core_mechanism": "稀释修正 Gran F1 酸端回归与选窗敏感度",
+  "keywords": ["水化学","滴定","Gran","碱度","ANC","实验室","CLI"],
+  "status": "V1 ready for independent review",
+  "version": "1.0",
+  "run": "python3 -B gran.py examples/hansen.json examples/hansen.csv --out result-hansen",
+  "demo": "evidence/hansen-v1/report.txt",
+  "review": "pending"
+}

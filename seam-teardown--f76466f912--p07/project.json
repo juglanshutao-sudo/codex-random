@@ -1,0 +1,6 @@
+{
+ "batch_id":"20261202-f76466f912","project_id":"20261202-f76466f912-P07","slot":"P07","owner":"/root/p07","project_path":"seam-teardown--f76466f912--p07",
+ "title":"卷边拆检簿 · Seam Teardown","category":"C","core_mechanism":"拆检测点归组、单位换算、量测来源与欠项追溯","keywords":["seam teardown","封罐","千分尺","光学截面"],
+ "status":"V1 ready for independent review","version":"V1","exploratory":false,"demand_driven":true,
+ "run":"python -B seam.py inspect examples/plan.json examples/complete.csv","demo":"evidence/complete.txt","review":"pending independent review"
+}
