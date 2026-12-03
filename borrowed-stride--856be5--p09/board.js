@@ -28,7 +28,7 @@ const StreetBoard=(()=>{
     if(r.blocked){
       const [ox,oy]=r.obstacle, [sx,sy]=at(r.from),dx=(ox-r.from%5)*76,dy=(oy-Math.floor(r.from/5))*76;
       const length=Math.hypot(dx,dy)||1, ex=sx+dx/length*32,ey=sy+dy/length*32;
-      return '<path d="M'+sx+' '+sy+'L'+ex+' '+ey+'" fill="none" stroke="'+colors[side]+'" stroke-width="4" stroke-dasharray="4 3"/>'+middle(ex,ey,'<circle r="8" fill="#f6ecd2" stroke="'+colors[side]+'" stroke-width="2"/><path d="M-3 -3l6 6m-6 0l6-6" stroke="'+colors[side]+'" stroke-width="2"/>');
+      return '<path d="M'+sx+' '+sy+'L'+ex+' '+ey+'" fill="none" stroke="'+colors[side]+'" stroke-width="4" stroke-dasharray="4 3"/>'+middle(ex,ey,'<circle r="10" fill="#fff4db" stroke="'+colors[side]+'" stroke-width="2"/><path d="M-4 -4l8 8m-8 0l8-8" stroke="'+colors[side]+'" stroke-width="2"/>');
     }
     const trail=r.path.map(xy).join(" L");
     return '<path d="M'+trail+'" fill="none" stroke="#f5efd7" stroke-width="9"/><path d="M'+trail+'" fill="none" stroke="'+colors[side]+'" stroke-width="4.5" '+(borrow?'stroke-dasharray="7 5"':'')+'/>'+

@@ -63,6 +63,39 @@ with sync_playwright() as pw:
     page.screenshot(path=out / "replay.png")
     page.keyboard.press("Escape")
     page.locator("#setup").click()
+    page.locator('input[value="duo"]').check()
+    page.locator("#config button").click()
+    for k in range(8):
+        page.keyboard.press("2")
+        page.keyboard.press("Space")
+    page.keyboard.press("1")
+    assert "自走进站" not in page.locator(".hint").inner_text()
+    page.keyboard.press("2")
+    assert "自走进站" in page.locator(".hint").inner_text() and "不借出" in page.locator(".hint").inner_text()
+    page.screenshot(path=out / "winning-preview.png")
+    page.keyboard.press("Space")
+    page.locator("#viewEnd").click()
+    saved_record = page.evaluate("localStorage.getItem('borrowed-stride.v1')")
+    assert "自走进站" in page.locator("#branch-actual").inner_text()
+    assert "受阻" in page.locator("#branch-other").inner_text()
+    page.locator("#branch-other").click()
+    assert page.locator("#branch-other").get_attribute("aria-pressed") == "true"
+    assert "如果" in page.locator(".mini-map svg").get_attribute("aria-label")
+    assert page.evaluate("localStorage.getItem('borrowed-stride.v1')") == saved_record
+    page.screenshot(path=out / "replay.png")
+    page.keyboard.press("Escape")
+    page.reload()
+    assert page.locator("#deskTitle").inner_text() == "朱方胜出"
+    for choices,reason in [("000000000000","末班钟响"),("00000011010","借步进站")]:
+        page.locator("#setup").click()
+        page.locator("#config button").click()
+        for i,choice in enumerate(choices):
+            page.keyboard.press(str(int(choice)+1))
+            if i==len(choices)-1:
+                assert reason in page.locator(".hint").inner_text()
+            page.keyboard.press("Space")
+        assert page.locator(".endcard h3").inner_text()==reason
+    page.locator("#setup").click()
     page.get_by_text("钟楼街",exact=False).last.click()
     page.get_by_text("双人同屏对弈",exact=True).click()
     page.get_by_text("开始新局",exact=False).click()
@@ -90,7 +123,14 @@ with sync_playwright() as pw:
     mobile.locator("#close").tap()
     mobile.locator("#commit").tap()
     mobile.wait_for_function("document.querySelector('#turn b').textContent==='03'")
-    result = {"chromium":browser.version,"offline":"local loopback HTTP only","desktop":"1366x868","mobile":"390x844 touch emulation","reduced_motion":True,"keyboard":"Tab, Enter, Escape, 2 and Space","full_solo":"red wins on move 11","replay":"step 10/11","undo":"entire solo pair","restored":True,"invalid_storage":"recovered","local_duo":"blue turn after first move","page_errors":errors,"external_requests":outside}
+    mobile.locator("#review").tap()
+    mobile.locator("#prev").tap()
+    assert "蓝方胜" in mobile.locator("#branch-other").inner_text()
+    assert "平局" in mobile.locator("#branch-actual").inner_text()
+    mobile.locator("#branch-other").tap()
+    assert mobile.locator("dialog").evaluate("el=>el.scrollWidth<=el.clientWidth")
+    mobile.screenshot(path=out / "replay-mobile.png")
+    result = {"chromium":browser.version,"offline":"local loopback HTTP only","desktop":"1366x868","mobile":"390x844 touch emulation","reduced_motion":True,"keyboard":"Tab, Enter, Escape, 2 and Space","full_solo":"red wins on move 11","replay":"turn 9 immediate win and the unchosen blocked move, turn 1 divergent optimal outcomes in touch replay; archive unchanged","preview_endings":["自走进站","借步进站","末班钟响"],"undo":"entire solo pair","restored":True,"invalid_storage":"recovered","local_duo":"blue turn after first move","page_errors":errors,"external_requests":outside}
     assert not errors and not outside
     report = json.dumps(result, ensure_ascii=False, indent=2)
     (out / "browser.json").write_text(report + "\n", encoding="utf-8")
