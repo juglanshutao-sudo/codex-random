@@ -32,7 +32,9 @@ def article(o):
     else:
         trail='<div class="eyebrow">三路合卷　／　末行<span>4 / 4</span></div>'
         onward='<a class="onward" href="../index.html#routes"><span>合卷之后</span><b>换一份口供重读</b><i aria-hidden="true">→</i></a>'
-    return f"""<main id="main" class="reader">{trail}<div class="reading-grid"><aside class="filetab"><small>遗物编号</small><strong>{n}</strong><div></div><small>纸本页码</small><b>P. {page_for(n):02d}</b></aside><article><p class="spec">{o['detail']}</p><h1>{o['name']}</h1><div class="byline"><time>{o['time']}</time>　／　{o['voice']}</div><div class="prose">{body_text(o)}</div>{onward}</article><aside class="related"><h2>互见条目</h2>{links}<a class="all" href="../index.html#catalogue">翻物件总目 →</a></aside></div></main>"""
+    jump=f'<a class="jumprefs" href="#references">互见 {len(o["refs"])} 条 ↓</a>'
+    trail=trail.replace("</div>",jump+"</div>")
+    return f"""<main id="main" class="reader">{trail}<div class="reading-grid"><aside class="filetab"><small>遗物编号</small><strong>{n}</strong><div></div><small>纸本页码</small><b>P. {page_for(n):02d}</b></aside><article><p class="spec">{o['detail']}</p><h1>{o['name']}</h1><div class="byline"><time>{o['time']}</time>　／　{o['voice']}</div><div class="prose">{body_text(o)}</div>{onward}</article><aside class="related" id="references" tabindex="-1"><h2>互见条目</h2>{links}<a class="all" href="../index.html#catalogue">翻物件总目 →</a></aside></div></main>"""
 (ROOT/"objects").mkdir(exist_ok=True)
 for n,o in objects.items():
     (ROOT/"objects"/f"{n}.html").write_text(doc(f"{n} {o['name']} · 失物索引",header("../")+article(o)+footer("../"),"../style.css"))
@@ -54,6 +56,6 @@ for i in range(0,len(objects),2):
         rr=next((r for r in routes if n in r["steps"]),None)
         if n=="10": more='<a href="#contents">合卷 · 换路重读 → 总目 p1</a>'
         else: more='沿'+rr['sign']+'路续读　'+paper_link(rr["steps"][rr["steps"].index(n)+1])
-        content+=f'<article id="o{n}"><h2><span>{n}</span>　{o["name"]}</h2><p class="meta">{o["time"]}　／　{o["voice"]}　·　{o["detail"]}</p>{body_text(o)}<p class="seealso"><b>互见</b>　{row}</p><p class="pnext">{more}</p></article>'
+        content+=f'<article id="o{n}"><h2><span>{n}</span>　{o["name"]}</h2><p class="meta">{o["time"]}　／　{o["voice"]}　·　{o["detail"]}</p>{body_text(o)}<p class="pnext">{more}</p><p class="seealso"><b>互见</b>　{row}</p></article>'
     pages+=leaf(content,2+i//2)
 (ROOT/"paper.html").write_text(doc("失物索引 · 纸本清点簿",pages,"paper.css"))

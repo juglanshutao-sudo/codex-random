@@ -12,7 +12,7 @@ import fitz
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/"evidence/v1"
+OUT = ROOT/"evidence"/os.environ.get("EVIDENCE_STAGE","v2")
 OUT.mkdir(exist_ok=True)
 DATA=json.loads((ROOT/"story.json").read_text())
 ITEMS={o["id"]:o for o in DATA["objects"]}
@@ -85,6 +85,7 @@ with sync_playwright() as api:
     desktop.goto(url+"paper.html")
     desktop.emulate_media(media="print")
     desktop.evaluate("document.fonts.ready")
+    assert desktop.locator(".leaf article").evaluate_all("items=>items.every(item=>item.querySelector('.pnext').nextElementSibling.matches('.seealso'))")
     # Last line of each page must end before its printed footer.
     bounds=desktop.locator(".leaf").evaluate_all("""pages=>pages.map(p=>({content:Math.max(...[...p.children].filter(n=>n.tagName!=='FOOTER').map(n=>n.getBoundingClientRect().bottom)),footer:p.querySelector('footer').getBoundingClientRect().top}))""")
     for i,b in enumerate(bounds):
