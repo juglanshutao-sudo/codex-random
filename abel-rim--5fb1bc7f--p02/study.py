@@ -7,7 +7,7 @@ from contextlib import ExitStack
 from pathlib import Path
 from statistics import mean
 
-from abel import Inversion, make_shell, noise_vector, resolved, rmse
+from abel import Inversion, make_shell, noise_vector, peak_diagnosis, rmse
 import numpy as np
 
 PROTOCOL = Path(__file__).with_name('protocol.json')
@@ -34,6 +34,9 @@ def write_study(out):
         keys = ['cells','width','separation','noise']
         obs = table(stack, out/'observations.csv.gz', keys + ['seed','ray','clean','measured'])
         trial = table(stack, out/'trials.csv.gz', keys + ['seed','lambda','rmse','residual_rms','resolved','truth_resolved'])
+        diagnostic_fields = ['reason', 'window_peak_count', 'left_window_peaks', 'right_window_peaks',
+                             'pair', 'valley_index', 'valley_value', 'lower_peak', 'valley_drop_fraction']
+        diagnostic = table(stack, out/'diagnostics.csv.gz', keys+['seed','lambda']+diagnostic_fields)
         grouped = table(stack, out/'conditions.csv', keys + ['lambda','mean_rmse','mean_residual_rms','resolved_fraction','rms_noise_gain'])
         for n in cfg['cells']:
             model = Inversion(n, cfg['outer_radius'], cfg['lambdas'])
@@ -41,9 +44,9 @@ def write_study(out):
                 for sep in [0] + cfg['double_separation_cells']:
                     shell = make_shell(n, width, sep, cfg['fine_cells_per_coarse'])
                     def detect(x):
-                        return int(resolved(x, shell.locations, cfg['peak_tolerance_cells'],
-                                   cfg['min_peak_gap_cells'], cfg['min_valley_drop_fraction'])) if sep else ''
-                    truth_res = detect(shell.truth)
+                        return peak_diagnosis(x, shell.locations, cfg['peak_tolerance_cells'],
+                                   cfg['min_peak_gap_cells'], cfg['min_valley_drop_fraction'])
+                    truth_res = int(detect(shell.truth)['resolved']) if sep else ''
                     for noise in cfg['noise_peak_fractions']:
                         param = [n, width, sep, noise]
                         metrics = {lam: [] for lam in cfg['lambdas']}
@@ -53,7 +56,12 @@ def write_study(out):
                                           for i,(c,v) in enumerate(zip(shell.clean, y)))
                             for lam, records in metrics.items():
                                 x = model.solve(y, lam)
-                                row = [rmse(x, shell.truth), rmse(model.a@x, y), detect(x)]
+                                detected = ''
+                                if sep:
+                                    detail = detect(x)
+                                    detected = int(detail['resolved'])
+                                    diagnostic.writerow(param+[seed,lam]+[detail[k] for k in diagnostic_fields])
+                                row = [rmse(x, shell.truth), rmse(model.a@x, y), detected]
                                 records.append(row)
                                 trial.writerow(param+[seed,lam]+row+[truth_res])
                         for lam, rows in metrics.items():

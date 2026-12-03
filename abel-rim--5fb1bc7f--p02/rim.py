@@ -6,21 +6,21 @@ from pathlib import Path
 
 import numpy as np
 
-from abel import Inversion, grid, make_shell, noise_vector, rmse
+from abel import Inversion, grid, make_shell, noise_vector, peak_diagnosis, rmse
 from study import write_study
 
 
-def read_projection(path, radius):
+def read_profile(path, radius, column):
     with Path(path).open(encoding='utf-8') as f:
         reader = csv.DictReader(f)
-        if not reader.fieldnames or not {'radius','projection'} <= set(reader.fieldnames):
-            raise ValueError("CSV needs radius,projection columns")
+        if not reader.fieldnames or not {'radius',column} <= set(reader.fieldnames):
+            raise ValueError(f"CSV needs radius,{column} columns")
         rows = list(reader)
     _, centers = grid(len(rows), radius)
     actual = [float(row['radius']) for row in rows]
     if not np.allclose(actual, centers, rtol=1e-7, atol=1e-9*radius):
         raise ValueError("radii must be ascending midpoints of uniform annuli inside --radius")
-    y = np.array([float(row['projection']) for row in rows])
+    y = np.array([float(row[column]) for row in rows])
     return y
 
 
@@ -46,6 +46,11 @@ def main():
     synth.add_argument('--separation', type=int, default=4, help='0 for one shell')
     synth.add_argument('--noise', type=float, default=0.01, help='SD as fraction of peak projection')
     synth.add_argument('--seed', type=int, default=0)
+    diagnose = sub.add_parser('diagnose', help='diagnose two known candidate cells in a reconstructed profile')
+    diagnose.add_argument('input', help='invert output CSV with radius,density columns')
+    diagnose.add_argument('left', type=int, help='zero-based inner candidate cell')
+    diagnose.add_argument('right', type=int, help='zero-based outer candidate cell')
+    diagnose.add_argument('--radius', type=float, default=1.0, help='outer support radius')
     study = sub.add_parser('study', help='run every condition in protocol.json')
     study.add_argument('directory')
     args = cli.parse_args()
@@ -59,8 +64,13 @@ def main():
             _, r = grid(args.cells)
             y = shell.clean + args.noise * max(shell.clean) * noise_vector(args.cells, args.seed)
             write_columns(args.output, dict(radius=r, projection=y, clean=shell.clean, truth=shell.truth))
+            print(json.dumps(dict(forward_method=shell.forward_method,
+                      max_error_over_peak_bound=shell.max_error_over_peak_bound)))
+        elif args.command == 'diagnose':
+            density = read_profile(args.input, args.radius, 'density')
+            print(json.dumps(peak_diagnosis(density, [args.left,args.right]), indent=2))
         else:
-            y = read_projection(args.input, args.radius)
+            y = read_profile(args.input, args.radius, 'projection')
             model = Inversion(len(y), args.radius, [args.lam])
             x = model.solve(y, args.lam)
             fitted = model.a @ x
