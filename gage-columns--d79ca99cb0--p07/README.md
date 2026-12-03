@@ -16,6 +16,22 @@ cmp examples/chattooga.rdb recovered.rdb
 
 真实样本包含 31 天的平均流量。第 4 列保存观测文本，第 5 列有 30 个 A 和 1 个 P。完整列名用于配对，例如 `03_00060_00003` 仅取自身后缀为 `_cd` 的列；同一参数和统计的另一记录器仍有独立 DD。数据值保留原始字符，包括前导零、尾随小数零、Ice、空字符串及空格。电子表格导入时请将所有原始值与标识符列指定为文本。
 
+## 复核两次导出的修订
+
+同一站点秋季回拨时会出现两个相同的本地时刻。下例中，同一传感器的 EDT 记录只从 P 改为 A；EST 记录从 1.40 改为 1.45，同时从 P 改为 A。先把两次采样归档，再输出逐观测对照表。
+
+```sh
+python gage.py export examples/revision-before.rdb before.zip
+python gage.py export examples/revision-after.rdb after.zip
+python gage.py compare before.zip after.zip > revisions.csv
+```
+
+`compare` 先验证两份 ZIP 的源文件 SHA-256 与记录一致性。标准输出为 CSV，标准错误给出两份源摘要及按观测键计算的计数。表头移动、记录重排和备注变化不会被计入观测修订。完全相同的观测只计入 `unchanged` 汇总。
+
+匹配字段为报告机构、站号、本地时间原文、时区原文及列存在状态，以及 DD、参数代码和可选统计代码。时区列缺失和明确填空作为不同状态。时间与数值均按原文比对，`9` 改为 `9.0` 会报告为精度表示变化所在的 `value` 项。传感器标识改变会分别出现删除与新增。区分 `added`、`removed`、`value`、`qualifier` 和 `value+qualifier`，前后各保留物理行号和值/限定符列号。某一侧没有该观测时，该侧的来源行号为空。
+
+任一侧出现重复键，一组候选均标为 `ambiguous`，逐侧逐条列出，不推定对应关系。机构、站号或时间为空白时，候选标为 `incomplete-key`，可根据行号回查。摘要按键计数，候选行数可能大于键数。[示例 CSV](evidence/v3-comparison.csv) · [示例汇总](evidence/v3-summary.txt)
+
 ## 打开存档
 
 | 文件 | 用途 |

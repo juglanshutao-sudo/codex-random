@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import contextmanager
 from dataclasses import dataclass
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile
@@ -259,6 +259,86 @@ def inspect(table):
             print(f"  {table.names[q]}  [column {q + 1}]  {json.dumps(counts, ensure_ascii=False)}")
 
 
+
+MATCH_FIELDS = ("agency_cd", "site_no", "datetime", "tz_cd", "tz_status",
+                "descriptor", "parameter", "statistic")
+SIDE_FIELDS = ("source_line", "value_position", "qualifier_position", "value_raw",
+               "qualifier_raw", "qualifier_status")
+CHANGE_FIELDS = ("change", *MATCH_FIELDS,
+                 *(f"{side}_{field}" for side in ("before", "after") for field in SIDE_FIELDS))
+
+
+@dataclass(frozen=True)
+class Occurrence:
+    source_line: str
+    value_position: str
+    qualifier_position: str
+    value_raw: str
+    qualifier_raw: str
+    qualifier_status: str
+
+    def report_cells(self):
+        return [getattr(self, name) for name in SIDE_FIELDS]
+
+
+def comparison_index(path):
+    table = read_table(rebuild(path))
+    by_identity = defaultdict(list)
+    has_zone = "tz_cd" in table.names
+    for fields in observations(table):
+        row = dict(zip(FIELDS, fields))
+        row["tz_status"] = ("present" if row["tz_cd"] else "blank") if has_zone else "no-column"
+        key = tuple(row[name] for name in MATCH_FIELDS)
+        by_identity[key].append(Occurrence(**{name: row[name] for name in SIDE_FIELDS}))
+    return table.digest, by_identity
+
+
+def identify_change(before, after):
+    if before is None:
+        return "added"
+    if after is None:
+        return "removed"
+    value = before.value_raw != after.value_raw
+    qualifier = (before.qualifier_status, before.qualifier_raw) != (after.qualifier_status, after.qualifier_raw)
+    if value and qualifier:
+        return "value+qualifier"
+    if value:
+        return "value"
+    return "qualifier" if qualifier else "unchanged"
+
+
+def compare(before_path, after_path):
+    before_digest, before = comparison_index(before_path)
+    after_digest, after = comparison_index(after_path)
+    counts = Counter()
+    blank_side = [""] * len(SIDE_FIELDS)
+    writer = csv.writer(sys.stdout, lineterminator="\n")
+    writer.writerow(CHANGE_FIELDS)
+    for key in sorted(before.keys() | after.keys()):
+        old, new = before.get(key, []), after.get(key, [])
+        # Names, local timestamp, and zone survive row/column moves. A
+        # repeated identifier gives no evidence of which occurrence replaced which.
+        if any(not cell.strip() for cell in key[:len(KEYS)]):
+            change = "incomplete-key"
+        elif len(old) > 1 or len(new) > 1:
+            change = "ambiguous"
+        else:
+            first = old[0] if old else None
+            second = new[0] if new else None
+            change = identify_change(first, second)
+            if change != "unchanged":
+                writer.writerow([change, *key, *(first.report_cells() if first else blank_side),
+                                 *(second.report_cells() if second else blank_side)])
+            counts[change] += 1
+            continue
+        counts[change] += 1
+        for item in old:
+            writer.writerow([change, *key, *item.report_cells(), *blank_side])
+        for item in new:
+            writer.writerow([change, *key, *blank_side, *item.report_cells()])
+    print(f"before SHA-256 {before_digest}\nafter  SHA-256 {after_digest}", file=sys.stderr)
+    print(f"{sum(counts.values())} observation keys | {json.dumps(counts, sort_keys=True)}", file=sys.stderr)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -269,9 +349,14 @@ def main():
         cmd.add_argument("input", type=Path)
         if name in ("restore", "export"):
             cmd.add_argument("output", type=Path)
+    diff = sub.add_parser("compare", help="比较两份存档的观测值与限定符，输出 CSV")
+    diff.add_argument("before", type=Path, help="较早的 Gage Columns ZIP")
+    diff.add_argument("after", type=Path, help="较晚的 Gage Columns ZIP")
     args = parser.parse_args()
     try:
-        if args.command in ("restore", "verify"):
+        if args.command == "compare":
+            compare(args.before, args.after)
+        elif args.command in ("restore", "verify"):
             raw = rebuild(args.input)
             if args.command == "restore":
                 with new_file(args.output) as p:
