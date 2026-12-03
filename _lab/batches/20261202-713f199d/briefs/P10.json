@@ -1,0 +1,24 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "name": "隔石跳棋",
+  "category": "B",
+  "claim_event_id": "20261202-713f199d-claim-P10",
+  "transaction_id": "20261202-713f199d-claim",
+  "based_on_coordination_commit": "7b1f7482411f9314e35edc10d0f2539105eff683",
+  "claim_sequence": 1669,
+  "purpose": "玩家与对手完成从开局抽子到无步可走的一局Kōnane",
+  "main_user_action": "玩家与对手完成从开局抽子到无步可走的一局Kōnane",
+  "core_mechanism": "合法开局后同向连跳可中止，带残局推演、可复盘走谱及可重复的对手",
+  "inputs_outputs": "尺寸与走法→完整对局、残局策略与可还原走谱",
+  "distinct_from_related_projects": [
+    "Fanorona靠趋近或撤离吃成排，本项靠正交隔子跳与连续落点选择"
+  ],
+  "project_path": "gap-jump--713f--p10",
+  "work_branch": "lab/create-20261202-713f199d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:02.599490+00:00"
+}

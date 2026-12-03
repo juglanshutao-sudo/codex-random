@@ -1,0 +1,24 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "整数格换基账本",
+  "category": "G",
+  "claim_event_id": "20261202-713f199d-claim-P14",
+  "transaction_id": "20261202-713f199d-claim",
+  "based_on_coordination_commit": "7b1f7482411f9314e35edc10d0f2539105eff683",
+  "claim_sequence": 1673,
+  "purpose": "代数学习者求整数方程是否可解，并检查每个等价变换",
+  "main_user_action": "代数学习者求整数方程是否可解，并检查每个等价变换",
+  "core_mechanism": "整数行列幺模变换产生Smith标准形与左右变换证书，由证书提取整数解或整除障碍",
+  "inputs_outputs": "整数矩阵与右端项→对角形、证书与解格",
+  "distinct_from_related_projects": [
+    "库内消元与奇异值分析不保留整数格及不可解除的同余约束"
+  ],
+  "project_path": "unimodular-ledger--713f--p14",
+  "work_branch": "lab/create-20261202-713f199d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:02.600587+00:00"
+}
