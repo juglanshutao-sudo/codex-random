@@ -142,9 +142,14 @@
     "owner": "/root/p08",
     "run": "python press.py convert examples/field-notes.gift -o bank.zip",
     "demo": "examples/field-notes.zip",
-    "review": "reviews/product.md",
-    "source_commit": "96d09497de6ca57c8d45e53846b9243e220e9555",
-    "state": "第三方小数评分复验找到尾差误判，正在修订"
+    "review": "reviews/README.md",
+    "source_commit": "117774177229a6a0ec50b65691fae3d017b66200",
+    "state": "已通过独立复验",
+    "review_commit": "117774177229a6a0ec50b65691fae3d017b66200",
+    "reviewers": [
+      "/root/data_review"
+    ],
+    "highlights": "把 Moodle GIFT 题库迁到 QTI 3。真实第三方播放器核对原创 27 种、Moodle 26 种和小数 16 种作答，六个最小分值错误全部检出。"
   },
   {
     "slot": "P09",
@@ -155,9 +160,14 @@
     "owner": "/root/p09",
     "run": "python -m http.server 8009 --bind 127.0.0.1",
     "demo": "examples/variation.json",
-    "review": "reviews/product.md",
-    "state": "V3 已冻结，待独立复验",
-    "source_commit": "356f240dfa797dd91933b077dddeef884ccff018"
+    "review": "reviews/README.md",
+    "state": "已通过独立复验",
+    "source_commit": "356f240dfa797dd91933b077dddeef884ccff018",
+    "review_commit": "356f240dfa797dd91933b077dddeef884ccff018",
+    "reviewers": [
+      "/root/visual_review"
+    ],
+    "highlights": "从同一骰面分岔走棋并保留原局。评审在两个干净页面分别改选与有意收子，导出重开仍能还原两种走法。"
   },
   {
     "slot": "P10",
@@ -186,9 +196,14 @@
     "owner": "/root/p11",
     "run": "python3 -m http.server 8111 --bind 127.0.0.1",
     "demo": "evidence/desktop-back.png",
-    "review": "reviews/product.md",
-    "state": "V3 已冻结，待独立复验",
-    "source_commit": "8ea4ef781431c288b00724507e008cd4b7cd3043"
+    "review": "reviews/README.md",
+    "state": "已通过独立复验",
+    "source_commit": "8ea4ef781431c288b00724507e008cd4b7cd3043",
+    "review_commit": "356f240dfa797dd91933b077dddeef884ccff018",
+    "reviewers": [
+      "/root/visual_review"
+    ],
+    "highlights": "可演练 14 针、导出带中文字形的 A4 纸样并校准横纵两轴。双轴各 48 mm 时建议试印 104.2%，48/51 mm 时检测到非均匀缩放。"
   },
   {
     "slot": "P12",
@@ -198,10 +213,15 @@
     "category": "A",
     "owner": "/root/p12",
     "run": "python3 -m http.server 8012 --bind 127.0.0.1",
-    "demo": "evidence/performance.webp",
-    "review": "reviews/",
-    "state": "V1 已冻结，独立审查及修订中",
-    "source_commit": "1ad86be5dddaeefd019ba0034b9dc97bd346848c"
+    "demo": "examples/crossing.ferry.json",
+    "review": "reviews/README.md",
+    "state": "已通过独立复验",
+    "source_commit": "10018eb1ba6db5d864f5919d493299cf4d175283",
+    "review_commit": "10018eb1ba6db5d864f5919d493299cf4d175283",
+    "reviewers": [
+      "/root/visual_review"
+    ],
+    "highlights": "手摇五幕纸剧可录下停顿和倒摇，再按原时间重演。五个停点回放逐像素吻合，六个纸带箭尖与预定轴线相差最多 0.090 mm。"
   },
   {
     "slot": "P13",
@@ -212,9 +232,14 @@
     "owner": "/root/p13",
     "run": "python3 -B atoms.py replay examples/cores/borrowed-name.nom examples/cores/borrowed-name.core.json",
     "demo": "examples/cores/borrowed-name.core.json",
-    "review": "reviews/product.md",
+    "review": "reviews/README.md",
     "source_commit": "bfe329f1b23a6149953fe0a2483846ec45359012",
-    "state": "V3 已冻结，待独立复验"
+    "state": "已通过独立复验",
+    "review_commit": "bfe329f1b23a6149953fe0a2483846ec45359012",
+    "reviewers": [
+      "/root/arts_topics"
+    ],
+    "highlights": "在带绑定的方程中生成不可再删的冲突核，并给每种删行情况生成见证。145 个子集用于交叉检查；存在更短冲突时也能区分两种性质。"
   },
   {
     "slot": "P14",
@@ -225,9 +250,14 @@
     "owner": "/root/p14",
     "run": "python3 -B play.py",
     "demo": "editions/letters.pdf",
-    "review": "reviews/product.md",
-    "state": "V3 已冻结，待独立复验",
-    "source_commit": "1663796c47561662c274a764ee48b56d27a6dd1c"
+    "review": "reviews/README.md",
+    "state": "已通过独立复验",
+    "source_commit": "1663796c47561662c274a764ee48b56d27a6dd1c",
+    "review_commit": "1c25e690dcd3bb9af844376977a81c1394f97f36",
+    "reviewers": [
+      "/root/design"
+    ],
+    "highlights": "限量回信破译亲属称谓。终局的 90 对收件人仅一对满足三处落款；逐条移除线索后分别有 5、18、10 对。附九页可打印游戏。"
   },
   {
     "slot": "P15",
@@ -236,11 +266,11 @@
     "title": "Parent Filing Map",
     "category": "C",
     "owner": "/root/p15",
-    "run": "python3 filing_map.py --rr examples/official/GoldenCopy_rr.xml --exceptions examples/official/GoldenCopy_repex.xml --watchlist examples/watchlist.txt --as-of 2021-11-10",
-    "demo": "demo/official-map.csv",
-    "review": null,
-    "state": "V1 已冻结，独立评审中",
-    "source_commit": "c8c2def5d6c531c3eca2acced99afff921e5da3e"
+    "run": "python3 -B compare_filings.py --before-rr examples/releases/2021-11-18/rr.xml --before-exceptions examples/releases/2021-11-18/repex.xml --after-rr examples/releases/2022-02-09/rr.xml --after-exceptions examples/releases/2022-02-09/repex.xml --watchlist examples/releases/fixed-watchlist.txt",
+    "demo": "demo/changes-fixed.csv",
+    "review": "reviews/product.md",
+    "state": "跨期复验发现冲突申报在主要观察码中漏标，V4 修订中",
+    "source_commit": "e16f72a85e2d61bf1c548df47f555c4523379f47"
   },
   {
     "slot": "P16",
@@ -251,8 +281,13 @@
     "owner": "/root/p16",
     "run": "python3 -B play.py",
     "demo": "evidence/classroom-win.png",
-    "review": "reviews/product.md",
-    "state": "V3 已冻结，待独立复验",
-    "source_commit": "1c25e690dcd3bb9af844376977a81c1394f97f36"
+    "review": "reviews/README.md",
+    "state": "已通过独立复验",
+    "source_commit": "1c25e690dcd3bb9af844376977a81c1394f97f36",
+    "review_commit": "1c25e690dcd3bb9af844376977a81c1394f97f36",
+    "reviewers": [
+      "/root/design"
+    ],
+    "highlights": "同起同终的两条路线会翻动不同站牌。战术课堂对 2,702 个 3×3 新开局求得 1,204 胜、256 负、1,242 和，演示一对同落点的五手胜、六手负。"
   }
 ]
