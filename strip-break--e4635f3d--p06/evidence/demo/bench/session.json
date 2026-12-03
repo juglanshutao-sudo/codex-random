@@ -1,0 +1,226 @@
+{
+ "sha256": "e0e93d3e95625166d1b0b14260dce1ff719ddb9d7883910ccc8a426395a0077b",
+ "document": {
+  "format": "strip-break/1",
+  "batch": "解析台架 · 异常试条复核",
+  "members": {
+   "MD-01": {
+    "id": "MD-01",
+    "direction": "MD",
+    "method": "Analytic bench",
+    "x_unit": "mm",
+    "y_unit": "N",
+    "width_mm": 15.0,
+    "span_mm": 180.0,
+    "thickness_mm": null,
+    "grammage_g_m2": 80.0,
+    "speed_mm_min": 20.0,
+    "temp_c": 23.0,
+    "rh_pct": 50.0,
+    "observation": "数值夹具。人工事件记录为样点 7。",
+    "x_mode": "force-extension",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3,
+      3.0
+     ],
+     [
+      1.1,
+      11.0
+     ],
+     [
+      3.0,
+      30.0
+     ],
+     [
+      3.1,
+      30.0
+     ],
+     [
+      3.4,
+      15.0
+     ],
+     [
+      3.7,
+      0.0
+     ]
+    ],
+    "review": {
+     "status": "accept",
+     "start": 1,
+     "stop": null,
+     "fracture": 7,
+     "reason": "",
+     "note": "依据模拟观察记录，第 7 点断裂。"
+    }
+   },
+   "MD-02": {
+    "id": "MD-02",
+    "direction": "MD",
+    "method": "Analytic bench",
+    "x_unit": "um",
+    "y_unit": "mN",
+    "width_mm": 15.0,
+    "span_mm": 180.0,
+    "thickness_mm": null,
+    "grammage_g_m2": 80.0,
+    "speed_mm_min": 20.0,
+    "temp_c": 23.0,
+    "rh_pct": 50.0,
+    "observation": "模拟现场观察：试条在夹口断裂，需重测。",
+    "x_mode": "force-extension",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      400.0,
+      2800.0
+     ],
+     [
+      1400.0,
+      9800.0
+     ],
+     [
+      3000.0,
+      21000.0
+     ],
+     [
+      4000.0,
+      0.0
+     ]
+    ],
+    "review": {
+     "status": "reject",
+     "start": 1,
+     "stop": null,
+     "fracture": null,
+     "reason": "模拟观察到夹口断裂",
+     "note": "纳入重测清单，保留原记录。"
+    }
+   },
+   "CD-01": {
+    "id": "CD-01",
+    "direction": "CD",
+    "method": "Analytic bench",
+    "x_unit": "mm",
+    "y_unit": "N",
+    "width_mm": 15.0,
+    "span_mm": 180.0,
+    "thickness_mm": null,
+    "grammage_g_m2": 80.0,
+    "speed_mm_min": 20.0,
+    "temp_c": 23.0,
+    "rh_pct": 50.0,
+    "observation": "模拟记录含预载段，起算样点 2。",
+    "x_mode": "force-extension",
+    "points": [
+     [
+      -0.1,
+      0.5
+     ],
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.5,
+      10.0
+     ],
+     [
+      3.7,
+      16.0
+     ],
+     [
+      5.1,
+      19.0
+     ],
+     [
+      5.8,
+      1.0
+     ]
+    ],
+    "review": {
+     "status": "accept",
+     "start": 2,
+     "stop": null,
+     "fracture": null,
+     "reason": "",
+     "note": "第 2 点进入计量区间；保留 1 N 预载。"
+    }
+   }
+  },
+  "history": [
+   {
+    "revision": 1,
+    "id": "MD-01",
+    "before": {
+     "status": "pending",
+     "start": 1,
+     "stop": null,
+     "fracture": null,
+     "reason": "",
+     "note": ""
+    },
+    "after": {
+     "status": "accept",
+     "start": 1,
+     "stop": null,
+     "fracture": 7,
+     "reason": "",
+     "note": "依据模拟观察记录，第 7 点断裂。"
+    }
+   },
+   {
+    "revision": 2,
+    "id": "MD-02",
+    "before": {
+     "status": "pending",
+     "start": 1,
+     "stop": null,
+     "fracture": null,
+     "reason": "",
+     "note": ""
+    },
+    "after": {
+     "status": "reject",
+     "start": 1,
+     "stop": null,
+     "fracture": null,
+     "reason": "模拟观察到夹口断裂",
+     "note": "纳入重测清单，保留原记录。"
+    }
+   },
+   {
+    "revision": 3,
+    "id": "CD-01",
+    "before": {
+     "status": "pending",
+     "start": 1,
+     "stop": null,
+     "fracture": null,
+     "reason": "",
+     "note": ""
+    },
+    "after": {
+     "status": "accept",
+     "start": 2,
+     "stop": null,
+     "fracture": null,
+     "reason": "",
+     "note": "第 2 点进入计量区间；保留 1 N 预载。"
+    }
+   }
+  ],
+  "source": "人工构造的数值验证批次。MD-01 为非等距线性曲线与峰后平台。夹口异常及断裂样点均为工作流演练所设。CD-01 含非零预载。该批次用于校验计算与裁决记录。",
+  "input_sha256": {
+   "specimens.csv": "7caa8d5ee0474b2990c119423141cc751c090d2bd5de26587e75e1b8df3c5400",
+   "curves.csv": "28dd698baa94982f94d955196fcb14aba1618a74ccdba0f8182bc77842b674d2"
+  }
+ }
+}
