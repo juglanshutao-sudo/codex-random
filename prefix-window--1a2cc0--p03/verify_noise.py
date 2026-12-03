@@ -49,6 +49,22 @@ class NoiseChecks(unittest.TestCase):
             self.assertAlmostEqual(reg["bias_mse"],(alpha/(1+alpha))**2)
             self.assertAlmostEqual(reg["expected_noise_mse"],alpha/(1+alpha)**2)
 
+    def test_extreme_tap_variance(self):
+        # On a flat channel the ZF error is pure noise; Var(MSE) = (N0/|h|²)²/N.
+        from decimal import Decimal
+        from noise import scalar_row
+        for gain in (1e-77, 1e-78, 1e-80, 1e-100):
+            tx = Transmission(qpsk(32,7), 8, ((0, gain),))
+            stats = score(tx, 0, 25, unit_noise(32,8,7,0)[None,:])
+            row = scalar_row(stats["zf"], 0)
+            variance = float((Decimal(10)**Decimal("-2.5") / Decimal(str(gain))**2)**2 / 32)
+            if np.isfinite(variance):
+                self.assertAlmostEqual(row["conditional_variance"] / variance, 1)
+            else:
+                self.assertIsNone(row["conditional_variance"])
+            self.assertTrue(np.isfinite(row["active_mse"]))
+            self.assertTrue(np.isfinite(stats["regularized"]["conditional_variance"]))
+
     def test_noise_input_validation_and_replay(self):
         tx = Transmission(qpsk(32,77),8,CHANNELS["deep"])
         a = unit_noise(32,8,77,3)

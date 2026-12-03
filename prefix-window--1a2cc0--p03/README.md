@@ -97,3 +97,5 @@ python verify_noise.py
 参考的教材提供循环卷积真值，论文提供时偏与频偏模型，GNU Radio 实现提供 CP 复制次序。本项目输出可复核的窗口边界和误差归因。信道、时间偏移与频偏在诊断中精确已知，主矩阵设噪声为零，单独的带噪试验使用复白高斯样本；两者均假设整数时延、固定采样时钟、零滚降与已知同步参数，不推断误码率及实机同步性能。[教材 §3.4](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter3.pdf) · [van de Beek 等，1997](https://ltu.diva-portal.org/smash/get/diva2%3A989074/FULLTEXT01) · [GNU Radio 实现](https://raw.githubusercontent.com/gnuradio/gnuradio/maint-3.10/gr-digital/lib/ofdm_cyclic_prefixer_impl.cc)
 
 原始代码、图表与合成数据由本项目生成。引用材料仅作方法参照。依赖为 NumPy 和 Matplotlib；项目目录内未分发第三方包。各阶段的实际改动和验证见 [阶段记录](STAGES.md)。
+
+自定义极小增益可能使零迫误差方差超出双精度表示范围。例如 `python -B noise.py compare --tap 0:1e-80 --offset 0 --snr-db 25` 会保留有限的 MSE，并将超范围的 `conditional_variance` 置为 `null`，附 `conditional_variance_status=exceeds_float64_range`。中间乘方超范围但归一化结果可表示时，工具会重新计算并给出有限值。

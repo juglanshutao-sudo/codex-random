@@ -8,13 +8,36 @@
     ["Open pendulum", [8,76,8,76,8,76,8,76,8], "1111111111111111"],
     ["Copper stencil", [8,76,8,76,8,76,8,76,8], "1100110011001100"]
   ].map(([name, positions, gates]) => ({version:1, name, source:"wax-syllable-1", bpm:96, positions, gates}));
+  presets.push({...presets[1],version:2,name:"Afterbeat hinge",timing:[0,3,4,6,8,10,12,14,16]});
+  const even = Object.freeze([0,2,4,6,8,10,12,14,16]);
+  function times(score) { return score.version===1 ? even : score.timing; }
   function check(score) {
-    if (!score || score.version !== 1 || score.source !== "wax-syllable-1") throw Error("Use a version 1 Wax syllable score.");
+    if (!score || ![1,2].includes(score.version) || score.source !== "wax-syllable-1") throw Error("Use a version 1 or 2 Wax syllable score.");
+    if(score.version===2){
+      const t=score.timing;
+      if(!Array.isArray(t)||t.length!==9||t[0]!==0||t[8]!==16||
+        !t.every((v,k)=>Number.isInteger(v)&&(k===0||v>t[k-1]))) {
+        throw Error("Use nine strictly increasing sixteenth-note times from 0 to 16.");
+      }
+    }
     if (typeof score.name !== "string" || !score.name.trim() || score.name.length > 64) throw Error("Give the phrase a name of 1–64 characters.");
     if (!Number.isInteger(score.bpm) || score.bpm < 45 || score.bpm > 180) throw Error("Tempo must be a whole number from 45 to 180 BPM.");
     if (!Array.isArray(score.positions) || score.positions.length !== 9 || !score.positions.every(n => Number.isFinite(n) && n >= 0 && n <= 100)) throw Error("Use nine source positions between 0 and 100 percent.");
     if (typeof score.gates !== "string" || !/^[01]{16}$/.test(score.gates)) throw Error("The fader needs sixteen open or closed steps.");
     return score;
+  }
+  function segmentAt(timing, tick) {
+    let segment=0;
+    while(segment<7 && tick>=timing[segment+1]) segment++;
+    return segment;
+  }
+  function interpolate(positions,timing,segment,tick) {
+    const fraction=(tick-timing[segment])/(timing[segment+1]-timing[segment]);
+    return positions[segment]+(positions[segment+1]-positions[segment])*fraction;
+  }
+  function positionAt(score,tick){
+    const t=times(score);
+    return interpolate(score.positions,t,segmentAt(t,tick),tick);
   }
   function source() {
     const samples = new Float32Array(rate);
@@ -51,7 +74,9 @@
     const frames = Math.round(sampleRate*240/score.bpm), audio = new Float32Array(frames);
     const edges = Array.from({length:17}, (_,k)=>Math.ceil(k*frames/16));
     const positions = score.positions.map(n=>n/100*(input.length-1));
-    const active = [...score.gates].map((g,k)=>g==="1" && positions[k>>1] !== positions[(k>>1)+1]);
+    const timing=times(score);
+    const segments=Array.from({length:16},(_,k)=>segmentAt(timing,k));
+    const active = [...score.gates].map((g,k)=>g==="1" && positions[segments[k]] !== positions[segments[k]+1]);
     const fadeFrames = Math.round(edgeMs*sampleRate/1000);
     for (let cell=0;cell<16;) {
       if (!active[cell]) { cell++; continue; }
@@ -59,8 +84,8 @@
       while(cell<16 && active[cell]) cell++;
       const start=edges[first], end=edges[cell];
       for(let i=start;i<end;i++) {
-        const step = i*8/frames, seg=Math.min(7,Math.floor(step));
-        const p = positions[seg]+(positions[seg+1]-positions[seg])*(step-seg);
+        const tick=i*16/frames;
+        const p=interpolate(positions,timing,segments[Math.floor(tick)],tick);
         const envelope = fadeFrames ? Math.min(1,(i-start)/fadeFrames,(end-1-i)/fadeFrames) : 1;
         audio[i]=sampleAt(input,p)*envelope;
       }
@@ -77,6 +102,6 @@
     samples.forEach((v,i)=>dv.setInt16(44+2*i,Math.round(Math.max(-1,Math.min(1,v))*32767),true));
     return new Uint8Array(buf);
   }
-  const api={rate,clone,presets,source,check,sampleAt,render,wav};
+  const api={rate,clone,presets,times,positionAt,source,check,sampleAt,render,wav};
   if(typeof module!=="undefined" && module.exports) module.exports=api; else root.Needle=api;
 })(globalThis);

@@ -1,5 +1,6 @@
 (function(root) {
   "use strict";
+  const dsp=typeof module!=="undefined" && module.exports ? require("./dsp.js") : root.Needle;
   const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
   function geometry(width) {
     const left=44,right=width-18,top=27,bottom=183;
@@ -21,12 +22,13 @@
       str+=line(x(k),top,x(k),bottom,grid,k%2?1:1.5,k%2?'stroke-dasharray="2,5"':'');
       if(k%2===0) str+=txt(x(k),15,k===8?'END':'0'+(k/2+1),pale,10,k===8?'end':'middle');
     }
-    const points=score.positions.map((p,k)=>x(k)+','+y(p)).join(' ');
+    const timing=dsp.times(score), pointX=k=>x(timing[k]/2);
+    const points=score.positions.map((p,k)=>pointX(k)+','+y(p)).join(' ');
     str+='<polygon points="'+left+','+bottom+' '+points+' '+right+','+bottom+'" fill="'+accent+'" opacity=".075"/>';
     str+='<polyline points="'+points+'" fill="none" stroke="'+accent+'" stroke-width="3" stroke-linejoin="round"/>';
     score.positions.forEach((p,k)=>{
-      if(k===selected) str+='<circle cx="'+x(k)+'" cy="'+y(p)+'" r="10" fill="none" stroke="'+pale+'" stroke-width="1.5"/>';
-      str+='<circle cx="'+x(k)+'" cy="'+y(p)+'" r="4.3" fill="'+(k===selected?pale:accent)+'" stroke="'+black+'" stroke-width="1.4"/>';
+      if(k===selected) str+='<circle cx="'+pointX(k)+'" cy="'+y(p)+'" r="10" fill="none" stroke="'+pale+'" stroke-width="1.5"/>';
+      str+='<circle cx="'+pointX(k)+'" cy="'+y(p)+'" r="4.3" fill="'+(k===selected?pale:accent)+'" stroke="'+black+'" stroke-width="1.4"/>';
     });
     str+=txt(left,207,'FADER',pale,10);
     [...score.gates].forEach((g,k)=>{
@@ -71,7 +73,7 @@
         }
         blocks++;
       }
-      const result=[beat+1,score.positions[beat*2],score.positions[beat*2+2],[...score.gates.slice(beat*4,beat*4+4)].filter(g=>g==="1").length];
+      const result=[beat+1,dsp.positionAt(score,beat*4),dsp.positionAt(score,(beat+1)*4),[...score.gates.slice(beat*4,beat*4+4)].filter(g=>g==="1").length];
       rows.push(result.concat([Math.sqrt(energy/(end-start)),peak,...bands.map(v=>Math.sqrt(v/blocks))].map(v=>v.toFixed(6))).join(','));
     }
     return rows.join('\n')+'\n';

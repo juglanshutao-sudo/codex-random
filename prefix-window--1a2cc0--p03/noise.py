@@ -1,5 +1,6 @@
 """Paired noisy linear equalizers. Both consume the same finite time-domain window."""
 import argparse
+from decimal import Decimal
 import json
 from pathlib import Path
 
@@ -73,7 +74,18 @@ def score(tx, offset, snr_db, noise):
         total_terms = bias_mse+boundary_mse+cross_boundary+noise_mse+cross_noise
         noise_var = n0*abs(g)**2
         expected = float((power(deterministic)+noise_var.sum())/energy)
-        variance = float(np.sum(noise_var**2+2*noise_var*abs(deterministic)**2)/energy**2)
+        with np.errstate(over="ignore"):
+            variance = float(np.sum(noise_var**2+2*noise_var*abs(deterministic)**2)/energy**2)
+        if not np.isfinite(variance):
+            # Squaring a per-bin power may overflow even when normalization makes
+            # the final result representable. Re-evaluate only that exceptional case.
+            denom = Decimal.from_float(float(energy)) ** 2
+            terms = ((Decimal.from_float(float(v)), Decimal.from_float(float(b)))
+                     for v, b in zip(noise_var, abs(deterministic)**2))
+            extended = sum(v * (v + 2*b) for v, b in terms) / denom
+            variance = float(extended)
+            if not np.isfinite(variance):
+                variance = None
         outputs[name] = {
             "bias_mse": float(bias_mse), "boundary_mse": float(boundary_mse),
             "bias_boundary_cross": float(cross_boundary), "expected_mse": expected,
@@ -86,7 +98,8 @@ def score(tx, offset, snr_db, noise):
 
 
 def scalar_row(stats, index):
-    return {key:float(value[index] if np.ndim(value) else value) for key,value in stats.items()}
+    return {key: None if value is None else float(value[index] if np.ndim(value) else value)
+            for key,value in stats.items()}
 
 
 def summarize(rows):
@@ -202,6 +215,9 @@ def main():
             result=config | dict(offset=args.offset,snr_db=args.snr_db,noise_draw=args.draw,
                                  usable_bins=int(tx.active.sum()),safe=tx.safe[0]<=args.offset<=tx.safe[1],
                                  equalizers={k:scalar_row(v,0) for k,v in stats.items()})
+            for equalizer in result["equalizers"].values():
+                if equalizer["conditional_variance"] is None:
+                    equalizer["conditional_variance_status"] = "exceeds_float64_range"
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,ValueError) as err:
         parser.exit(2,f"error: {err}\n")

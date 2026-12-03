@@ -8,8 +8,24 @@ function message(s,error=false){$("status").textContent=s;$("status").classList.
 function option(value,label){return new Option(label,String(value));}
 D.presets.forEach((p,i)=>$("preset").add(option(i,p.name)));
 const custom=option("edited","Edited score");$("preset").add(custom);
-const beats=["1","1 &","2","2 &","3","3 &","4","4 &","End"];
-beats.forEach((b,k)=>$("point").add(option(k,b==="End"?"End of bar":"Beat "+b)));
+function tickName(t){return t===16 ? "End of bar" : "Beat "+(1+Math.floor(t/4))+[""," e"," &"," a"][t%4];}
+function timeSlots(){
+  const timing=D.times(score), control=$("time");
+  const low=selected===0?0:selected===8?16:timing[selected-1]+1;
+  const high=selected===0?0:selected===8?16:timing[selected+1]-1;
+  control.replaceChildren();
+  for(let t=low;t<=high;t++) control.add(option(t,tickName(t)));
+  control.value=timing[selected];control.disabled=low===high;
+}
+function retime(tick){
+  const timing=Array.from(D.times(score));
+  if(selected===0||selected===8||tick<=timing[selected-1]||tick>=timing[selected+1]) return;
+  timing[selected]=tick;
+  score.version=2;score.timing=timing;commit();
+  message("Point "+(selected+1)+" moved to "+tickName(tick)+".");
+}
+$("time").onchange=()=>{if(validFields())retime(+$("time").value);};
+
 for(let i=0;i<16;i++){
   const pad=document.createElement("button");pad.type="button";pad.textContent=["1","e","+","a"][i%4];
   if(i%4===0)pad.textContent=String(1+(i>>2));
@@ -19,16 +35,18 @@ for(let i=0;i<16;i++){
 }
 let restored=false;
 try{const s=localStorage.getItem(storageKey);if(s){score=D.check(JSON.parse(s));restored=true;}}catch{}
-function presetMatch(){return D.presets.findIndex(p=>p.name===score.name&&p.bpm===score.bpm&&p.gates===score.gates&&p.positions.every((v,i)=>v===score.positions[i]));}
+function presetMatch(){return D.presets.findIndex(p=>p.name===score.name&&p.bpm===score.bpm&&p.gates===score.gates&&D.times(p).every((v,i)=>v===D.times(score)[i])&&p.positions.every((v,i)=>v===score.positions[i]));}
 function refreshGraph(){
   width=Math.max(210,Math.round($("plot").getBoundingClientRect().width));
   $("plot").innerHTML=N.drawing(score,width,selected);
-  $("point").value=selected;
+  $("point").replaceChildren(...D.times(score).map((t,k)=>option(k,"P"+(k+1)+" · "+tickName(t))));
+  $("point").value=selected;timeSlots();
   $("position").value=score.positions[selected];
   const diff=selected===8 ? null : score.positions[selected+1]-score.positions[selected];
   $("direction").textContent=diff===null?"End of bar":diff===0?"— Hold":(diff>0?"↗ Push ":"↘ Pull ")+Math.abs(diff).toFixed(1)+"%";
 }
 function refresh(){
+  for(const id of ["bpm","position","name"]) showFieldError(id,"");
   const idx=presetMatch();custom.disabled=idx>=0;custom.hidden=idx>=0;custom.text=score.name+" · edited";
   $("preset").value=idx>=0?String(idx):"edited";
   $("bpm").value=score.bpm;$("name").value=score.name;
@@ -43,12 +61,31 @@ function stop(){
   const cursor=$("cursor");if(cursor)cursor.setAttribute("opacity",0);
 }
 function commit(){stop();refresh();try{localStorage.setItem(storageKey,JSON.stringify(score))}catch{}}
-function validFields(){
-  try{D.check({...score,name:$("name").value,bpm:$("bpm").valueAsNumber});
-    const v=$("position").valueAsNumber;if(!Number.isFinite(v)||v<0||v>100)throw Error("Source position must be between 0 and 100 percent.");
-    return true;
-  }catch(e){message(e.message,true);return false;}
+function fieldProblem(id){
+  const input=$(id);
+  if(id==="bpm" && !input.validity.valid) return "Tempo must be a whole number from 45 to 180 BPM.";
+  if(id==="position" && !input.validity.valid) return "Source position must be between 0 and 100 percent.";
+  if(id==="name" && !input.value.trim()) return "Give the phrase a name of 1–64 characters.";
+  return "";
 }
+function showFieldError(id,problem){
+  const el=$(id+"-error");
+  el.hidden=!problem;
+  el.textContent=problem;
+  if(problem) $(id).setAttribute("aria-invalid","true");
+  else $(id).removeAttribute("aria-invalid");
+}
+function validFields(){
+  let first="";
+  for(const id of ["bpm","position","name"]){
+    const problem=fieldProblem(id);
+    showFieldError(id,problem);
+    if(problem && !first) first=problem;
+  }
+  if(first) message(first,true);
+  return !first;
+}
+for(const id of ["bpm","position","name"]) $(id).oninput=()=>showFieldError(id,fieldProblem(id));
 $("bpm").onchange=()=>{if(validFields()){score.bpm=$("bpm").valueAsNumber;commit();message("Tempo set to "+score.bpm+" BPM.");}};
 $("name").onchange=()=>{if(validFields()){score.name=$("name").value.trim();commit();message("Phrase renamed.");}};
 $("position").onchange=()=>{if(validFields()){score.positions[selected]=$("position").valueAsNumber;commit();message("Keyframe moved.");}};
@@ -80,7 +117,8 @@ $("listen").onclick=()=>play("phrase");$("audition").onclick=()=>play("source");
 function hit(e,start){
   const rect=$("plot").getBoundingClientRect(),g=N.geometry(width);
   const x=(e.clientX-rect.left)*width/rect.width,y=(e.clientY-rect.top)*260/rect.height;
-  if(start){if(y<g.top-12||y>g.bottom+12)return false;selected=Math.min(8,Math.max(0,Math.round((x-g.left)*8/(g.right-g.left))));}
+  if(start){if(y<g.top-12||y>g.bottom+12)return false;const tick=(x-g.left)*16/(g.right-g.left);
+    const times=D.times(score);selected=times.reduce((best,t,i)=>Math.abs(t-tick)<Math.abs(times[best]-tick)?i:best,0);}
   const pos=Math.round(Math.max(0,Math.min(100,100*(g.bottom-y)/(g.bottom-g.top))));
   score.positions[selected]=pos;commit();return true;
 }
@@ -89,9 +127,13 @@ $("plot").onpointermove=e=>{if(dragging)hit(e,false);};
 $("plot").onlostpointercapture=()=>{if(dragging){dragging=false;message("Keyframe set to "+score.positions[selected]+"%.");}};
 $("plot").onkeydown=e=>{
   if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)||!validFields())return;
-  e.preventDefault();if(e.key==="ArrowLeft"||e.key==="ArrowRight"){selected=Math.max(0,Math.min(8,selected+(e.key==="ArrowLeft"?-1:1)));refreshGraph();}
+  e.preventDefault();
+  if(e.altKey && (e.key==="ArrowLeft"||e.key==="ArrowRight")){
+    retime(D.times(score)[selected]+(e.key==="ArrowRight"?1:-1));return;
+  }
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){selected=Math.max(0,Math.min(8,selected+(e.key==="ArrowLeft"?-1:1)));refreshGraph();}
   else{score.positions[selected]=Math.max(0,Math.min(100,score.positions[selected]+(e.key==="ArrowUp"?1:-1)*(e.shiftKey?10:1)));commit();}
-  message((selected===8?"End":"Beat "+beats[selected])+" · "+score.positions[selected]+"%.");
+  message(tickName(D.times(score)[selected])+" · "+score.positions[selected]+"%.");
 };
 function download(filename,data,mime){
   const blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -117,6 +159,7 @@ $("file").onchange=async()=>{
     if(file.size>100000)throw Error("Score exceeds 100 kB.");
     const incoming=D.check(JSON.parse(await file.text()));
     score={version:incoming.version,name:incoming.name,source:incoming.source,bpm:incoming.bpm,positions:incoming.positions.slice(),gates:incoming.gates};
+    if(incoming.version===2) score.timing=incoming.timing.slice();
     selected=2;commit();message("Opened "+score.name+".");
   }catch(e){message("Could not open score. "+e.message,true);}
   $("file").value="";
