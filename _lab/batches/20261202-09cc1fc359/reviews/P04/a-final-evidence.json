@@ -1,0 +1,127 @@
+{
+  "reviewer": "/root/review_a",
+  "reviewed_commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+  "python": "3.12.14",
+  "orientation_run": "768 cells / 4608 method-order rows; all paired assertions passed\n",
+  "stable_fields": [
+    "n",
+    "family",
+    "regime",
+    "seed",
+    "location",
+    "direction",
+    "size",
+    "locality",
+    "method",
+    "order",
+    "interior_only",
+    "uniform_expectation",
+    "queries",
+    "hits",
+    "warm_flows",
+    "initial_flows",
+    "cold_flows"
+  ],
+  "all_stable_field_values_match": true,
+  "interior_only": 15,
+  "adaptive_archived_checks": 1080,
+  "adaptive_fallback_counts": {
+    "none": 93,
+    "flow": 204,
+    "tree": 63
+  },
+  "tie_actual": {
+    "method": "uniform",
+    "stats": {
+      "queries": 4,
+      "hits": 3,
+      "warm_flows": 1,
+      "initial_flows": 3,
+      "cold_flows": 4,
+      "warm_ns": 600635,
+      "initial_ns": 5431476,
+      "cold_ns": 6032111
+    },
+    "answers": [
+      {
+        "query": [
+          0,
+          3
+        ],
+        "value": 2,
+        "source": "old-witness",
+        "side": [
+          3
+        ],
+        "tree_edge": [
+          2,
+          3
+        ],
+        "old_value": 2
+      },
+      {
+        "query": [
+          0,
+          1
+        ],
+        "value": 3,
+        "source": "flow",
+        "side": [
+          0
+        ]
+      },
+      {
+        "query": [
+          2,
+          3
+        ],
+        "value": 2,
+        "source": "old-witness",
+        "side": [
+          3
+        ],
+        "tree_edge": [
+          2,
+          3
+        ],
+        "old_value": 2
+      },
+      {
+        "query": [
+          3,
+          0
+        ],
+        "value": 2,
+        "source": "old-witness",
+        "side": [
+          3
+        ],
+        "tree_edge": [
+          2,
+          3
+        ],
+        "old_value": 2
+      }
+    ],
+    "verified_by": "exhaustive"
+  },
+  "adaptive_example": {
+    "queries": 18,
+    "hits": 2,
+    "warm_flows": 8,
+    "initial_flows": 8,
+    "cold_flows": 16,
+    "warm_ns": 1204065,
+    "initial_ns": 2392146,
+    "cold_ns": 3596211,
+    "distinct_misses": 16,
+    "fallback_mode": "tree"
+  },
+  "exhaustive": {
+    "graphs": 40,
+    "updates": 237,
+    "pair_answers": 29911,
+    "old_witnesses": 15432,
+    "invalid_rejected": 10
+  }
+}

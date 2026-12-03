@@ -1,0 +1,67 @@
+$ python --version
+Python 3.12.14
+$ python -B check_v0.py
+[
+  {
+    "mix": 0.05,
+    "contrast": 0,
+    "balance": 0.5,
+    "initial": "stationary",
+    "max_error": 2.7755575615628914e-17,
+    "cmi": 1.1102230246251565e-16
+  },
+  {
+    "mix": 0.05,
+    "contrast": 0,
+    "balance": 0.5,
+    "initial": "point",
+    "max_error": 1.1102230246251565e-16,
+    "cmi": 0.0
+  },
+  {
+    "mix": 0.05,
+    "contrast": 0.9,
+    "balance": 0.5,
+    "initial": "stationary",
+    "max_error": 6.938893903907228e-18,
+    "cmi": 0.021739474255928037
+  },
+  {
+    "mix": 0.05,
+    "contrast": 0.9,
+    "balance": 0.5,
+    "initial": "point",
+    "max_error": 6.938893903907228e-18,
+    "cmi": 0.0
+  },
+  {
+    "mix": 0.4,
+    "contrast": 0.45,
+    "balance": 0.2,
+    "initial": "stationary",
+    "max_error": 1.1102230246251565e-16,
+    "cmi": 5.906862590360218e-05
+  },
+  {
+    "mix": 0.4,
+    "contrast": 0.45,
+    "balance": 0.2,
+    "initial": "point",
+    "max_error": 3.469446951953614e-18,
+    "cmi": 0.0
+  }
+]
+$ python -B verify.py
+test_all_recorded_first_and_second_order_scores (__main__.Archive.test_all_recorded_first_and_second_order_scores) ... ok
+test_cli_custom_and_error (__main__.Mechanisms.test_cli_custom_and_error) ... ok
+test_filter_vs_complete_path_enumeration (__main__.Mechanisms.test_filter_vs_complete_path_enumeration) ... ok
+test_invalid_inputs (__main__.Mechanisms.test_invalid_inputs) ... ok
+test_training_prefix_and_independent_test (__main__.Mechanisms.test_training_prefix_and_independent_test) ... ok
+test_transient_groups_and_sparse_chain (__main__.Mechanisms.test_transient_groups_and_sparse_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.615s
+
+OK
+$ python -B study.py suite --out independent-rerun
+1728 paired rows, 108 cells, H1 witnesses=1, H2 witnesses=6, control error=2.22e-16

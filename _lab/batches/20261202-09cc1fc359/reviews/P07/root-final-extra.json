@@ -1,0 +1,59 @@
+{
+  "reviewer": "/root",
+  "commit": "daee5f4b9368bcd9c00681c6fdbb0b0e58f8219f",
+  "tree": "38c9b5394c27e8f934b4e6993b3dda1806c79094",
+  "passed": true,
+  "result": "对原生场景交换图源次序并保留相同旧路径。旧索引绑定拒绝写出；改用 UUID 后两个片头片尾均命中人工期望颜色；未知顶层对象逐值保留。另从备选表冻结、重排、重复应用，新增更改数为零。",
+  "observations": [
+    {
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "expected": 0,
+      "status": 0,
+      "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.738s\n\nOK\n"
+    },
+    {
+      "args": [
+        "rehome.py",
+        "$TMP/media.json",
+        "--root",
+        "samples/media",
+        "--config",
+        "$TMP/config.json",
+        "--output",
+        "$TMP/copy.json"
+      ],
+      "expected": 2,
+      "status": 2,
+      "output": "OBS 素材迁移失败: 旧指针规则的旧路径被多个源共用，需使用 UUID 重新确认: /tmp/obs07-test/old-media/prelude/title.png\n"
+    },
+    {
+      "args": [
+        "rehome.py",
+        "$TMP/media.json",
+        "--root",
+        "samples/media",
+        "--config",
+        "$TMP/config.json",
+        "--output",
+        "$TMP/copy.json"
+      ],
+      "expected": 0,
+      "status": 0,
+      "output": "     \"name\": \"Scene\",\n      \"uuid\": \"71ef5bee-a5c6-4608-929e-670e1e3cc32b\",\n      \"kind\": \"scene\",\n      \"status\": \"unsupported_source\"\n    },\n    {\n      \"source_index\": 4,\n      \"name\": \"Amber card\",\n      \"uuid\": \"61e489dc-0458-475f-b5e8-91fc7fad4edc\",\n      \"kind\": \"image_source\",\n      \"pointer\": \"/sources/4/settings/file\",\n      \"old\": \"/tmp/obs07-test/old-media/prelude/title.png\",\n      \"binding_anchor\": \"uuid\",\n      \"status\": \"bound\",\n      \"new\": \"$TMP/obs-media-rehome--09cc1f--p07/samples/media/amber/title.png\"\n    }\n  ]\n}\n"
+    },
+    {
+      "args": [
+        "tests/uuid_replay.py"
+      ],
+      "expected": 0,
+      "status": 0,
+      "output": "{\n  \"legacy_refusal\": \"OBS 素材迁移失败: 旧指针规则的旧路径被多个源共用，需使用 UUID 重新确认: /offline/shared/title.png\",\n  \"stably_relocated\": {\n    \"f4df624b-9ff2-4ee0-aa3e-62b490380d4d\": [\n      \"Teal card\",\n      \"teal\"\n    ],\n    \"61e489dc-0458-475f-b5e8-91fc7fad4edc\": [\n      \"Amber card\",\n      \"amber\"\n    ]\n  },\n  \"identical_old\": \"/offline/shared/title.png\",\n  \"fixed_count\": 3,\n  \"repeat_changes\": 0\n}\n"
+    }
+  ]
+}

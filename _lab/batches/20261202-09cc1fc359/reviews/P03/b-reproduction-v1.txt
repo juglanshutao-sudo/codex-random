@@ -1,0 +1,41 @@
+$ python --version
+Python 3.12.14
+$ python -B run.py verify
+{
+  "instances": 120,
+  "enumerated_paths": 24552,
+  "max_absolute_error": 1.6653345369377348e-15
+}
+$ python -B -m unittest -v test_study
+test_asls_low_counts (test_study.StudyTests.test_asls_low_counts) ... ok
+test_asls_strictly_after_second_last (test_study.StudyTests.test_asls_strictly_after_second_last) ... ok
+test_demo_invalid_input (test_study.StudyTests.test_demo_invalid_input) ... ok
+test_empirical_votes_and_radius_zero (test_study.StudyTests.test_empirical_votes_and_radius_zero) ... ok
+test_empty_training_wins_tie (test_study.StudyTests.test_empty_training_wins_tie) ... ok
+test_exact_odds_crossing (test_study.StudyTests.test_exact_odds_crossing) ... ok
+test_misaligned_mixture (test_study.StudyTests.test_misaligned_mixture) ... ok
+test_no_success_loses (test_study.StudyTests.test_no_success_loses) ... ok
+test_zero_and_one (test_study.StudyTests.test_zero_and_one) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+$ python -B run.py study --out independent-rerun
+{
+  "cells": 32,
+  "raw_rows": 32768,
+  "verdict": "supported",
+  "confirming_budgets": [
+    16,
+    64
+  ]
+}
+$ python -B audit_results.py independent-rerun
+{
+  "raw_rows": 32768,
+  "policy_evaluations": 131072,
+  "performance_rows": 128,
+  "pair_rows": 192,
+  "histogram_nonzero_bins": 3292
+}

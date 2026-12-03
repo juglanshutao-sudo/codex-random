@@ -1,0 +1,119 @@
+{
+  "certificate": {
+    "n": [
+      0,
+      12
+    ],
+    "q": [
+      "1/3",
+      "2/3",
+      "5/6"
+    ],
+    "all_k": true,
+    "certified_cases": 273,
+    "shape_masses": 8754,
+    "independently_enumerated_counts": [
+      1,
+      1,
+      2,
+      3,
+      5,
+      7,
+      11,
+      15,
+      22,
+      30,
+      42,
+      56,
+      77
+    ]
+  },
+  "diagnostic_n": 6,
+  "diagnostic_df": 10,
+  "diagnostic_fixed_seed": 45,
+  "rng_diagnostics": [
+    {
+      "method": "whole",
+      "k": 0,
+      "mode": "exact",
+      "chi_square": 14.1864,
+      "attempts": 31298,
+      "accepted": 2500
+    },
+    {
+      "method": "whole",
+      "k": 0,
+      "mode": "float",
+      "chi_square": 3.5472,
+      "attempts": 31755,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 0,
+      "mode": "exact",
+      "chi_square": 14.1864,
+      "attempts": 31298,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 0,
+      "mode": "float",
+      "chi_square": 3.5472,
+      "attempts": 31755,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 2,
+      "mode": "exact",
+      "chi_square": 20.4608,
+      "attempts": 5651,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 2,
+      "mode": "float",
+      "chi_square": 8.88,
+      "attempts": 5743,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 6,
+      "mode": "exact",
+      "chi_square": 9.6808,
+      "attempts": 2592,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 6,
+      "mode": "float",
+      "chi_square": 5.2808,
+      "attempts": 2582,
+      "accepted": 2500
+    },
+    {
+      "method": "dp",
+      "k": 6,
+      "mode": "exact",
+      "chi_square": 12.2944,
+      "attempts": 2500,
+      "accepted": 2500
+    },
+    {
+      "method": "dp",
+      "k": 6,
+      "mode": "float",
+      "chi_square": 12.2944,
+      "attempts": 2500,
+      "accepted": 2500
+    }
+  ],
+  "empty_cases": 3,
+  "cli_errors": 8,
+  "replayed_files": 2
+}

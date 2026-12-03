@@ -1,0 +1,45 @@
+{
+  "commit": "aeb6fe2c8ce1e7aa002700dc55ae4e4c285282ea",
+  "reviewer": "/root",
+  "result": "自拟三约束链 A>B>C，取每组两候选；检验分层与全排列核对。",
+  "commands": [
+    [
+      [
+        "python",
+        "-B",
+        "strata.py",
+        "solve",
+        "/tmp/tmpsyv9o7km/ranks.tsv",
+        "--save",
+        "/tmp/tmpsyv9o7km/r.json"
+      ],
+      0,
+      "RANKED · strict winners explained\nLevel 1   A\nLevel 2   B\nLevel 3   C\n\nW = winner has fewer violations   L = more   = = equal\ninput\twinner@line\trival@line\tA\tB\tC\tdecision\nx\tw@2\tl@3\tW\tL\t=\tlevel 1 · A\ny\tw@4\tl@5\t=\tW\tL\tlevel 2 · B\n",
+      ""
+    ],
+    [
+      [
+        "python",
+        "-B",
+        "strata.py",
+        "oracle",
+        "/tmp/tmpsyv9o7km/ranks.tsv"
+      ],
+      0,
+      "RANKED · A > B > C\n",
+      ""
+    ],
+    [
+      [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover"
+      ],
+      0,
+      "",
+      "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.007s\n\nOK\n"
+    ]
+  ]
+}

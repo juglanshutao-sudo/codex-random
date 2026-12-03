@@ -1614,6 +1614,30 @@
     "path": "braess-court--4e0021--p02"
   },
   {
+    "title": "缺失的晶面",
+    "summary": "把格点平移相位和与基元相位和因式分解。对分母为四的分数坐标以四次单位根及有理权重精确求和，再和直接展开的复数和与浮点阈值分类比较。",
+    "category": "F",
+    "status": "已完成（V3 已独立复验）",
+    "source": "bragg-ledger--09cc1f--p10/project.json",
+    "source_sha256": "87721ecce99fa74c06ebf82197485f812eb0c462fa0ab6888436ad32d8fa1504",
+    "project_id": "20261202-09cc1fc359-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/bond-phases.csv",
+    "run": "python3 -B bragg.py inspect examples/diamond.json 2 2 2",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "衍射",
+      "晶面",
+      "消光规律",
+      "结构因子",
+      "diffraction",
+      "Bragg",
+      "reciprocal lattice"
+    ],
+    "path": "bragg-ledger--09cc1f--p10"
+  },
+  {
     "title": "辫渡 · Braid Ferry",
     "summary": "有限状态图上的 Artin 局部改写，精确目标判断和可逐帧重演的路径证书。",
     "category": "B",
@@ -3482,6 +3506,30 @@
     "path": "cloister-almanac--4870ed28--p09"
   },
   {
+    "title": "街机分卷归档台",
+    "summary": "按 listxml 的 ROM 名称、merge、大小和散列列出目标需求，再按父/子与明确声明的可支持来源寻找成员；流式复核真实字节并按目标名重装 ZIP。记录有名称无匹配摘要及改名同内容两类证据。",
+    "category": "C",
+    "status": "已完成（V3 已独立复验）",
+    "source": "clonezip-forge--09cc1f--p06/project.json",
+    "source_sha256": "0a322058df84aacfbf21045d47a3d1c903114b439b634cf50669d2ffb29daf1a",
+    "project_id": "20261202-09cc1fc359-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/rebuilt/audit.json",
+    "run": "python3 -B clonezip.py --xml examples/input/list.xml --machine clockj --source clockj=examples/input/clockj.zip --source clock=examples/input/clock.zip --out my-clockj",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "MAME",
+      "romset",
+      "cloneof",
+      "romof",
+      "父集",
+      "分卷",
+      "街机ROM"
+    ],
+    "path": "clonezip-forge--09cc1f--p06"
+  },
+  {
     "title": "云底折返",
     "summary": "有预测的移动热泡改变高度预算，按次序绕标记点，自主选取盘升和滑翔路线",
     "category": "B",
@@ -4184,6 +4232,29 @@
     "run": "python3 -B census.py inspect examples/solved.txt",
     "batch_id": "20261201-3bac1db6",
     "path": "corner-census--3bac--p05"
+  },
+  {
+    "title": "四角归王",
+    "summary": "Fetlar 11×11 主动夹击、王座敌性、边缘孤王、同一闭环围城、无步与重复终局",
+    "category": "B",
+    "status": "已完成（V3 已独立复验）",
+    "source": "corner-king--09cc1f--p14/project.json",
+    "source_sha256": "3c9c8978d75a4f62208c6118530f42c514f5cb90f2ed12fc9795d81c66db257c",
+    "project_id": "20261202-09cc1fc359-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-gap.png",
+    "run": "python3 -m http.server 8924 --bind 127.0.0.1",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "Fetlar",
+      "Hnefatafl",
+      "非对称棋",
+      "围城",
+      "王座",
+      "棋谱"
+    ],
+    "path": "corner-king--09cc1f--p14"
   },
   {
     "title": "等努力计数林 · Count Canopy",
@@ -5030,6 +5101,27 @@
     "path": "cut-audit--c345--p05"
   },
   {
+    "title": "容量一处变动后还能沿用多少最小割",
+    "summary": "旧割树路径见证认证单边更新后的最小割，增容只需检查首末瓶颈的跨边状态，按整批缺证点对数选择逐对求流或重建",
+    "category": "F",
+    "status": "已完成（V3 已独立复验）",
+    "source": "cut-tree-reuse--09cc1f--p04/project.json",
+    "source_sha256": "c6cf79090a295dcce8e1426eb4aef2787bf5966c271780978f1a00580bcf1a29",
+    "project_id": "20261202-09cc1fc359-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/adaptive-tree.json",
+    "run": "python3 -B cli.py examples/distinct.json --method adaptive --audit",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "minimum cut",
+      "Gomory–Hu tree",
+      "graph update",
+      "certificate"
+    ],
+    "path": "cut-tree-reuse--09cc1f--p04"
+  },
+  {
     "title": "倒片室 · Cutback Room",
     "summary": "五格底片散了，两段录音也掉了标签。你坐在剪辑台前，手边只有三条场记。把动作接回去，再听一遍它们发生的声音。",
     "category": "历史",
@@ -5087,6 +5179,27 @@
       "覆盖率"
     ],
     "path": "cycle-lens--7e91ac--p01"
+  },
+  {
+    "title": "流色印版",
+    "summary": "稳定索引与分带整数置换，最小公倍数时间环与预算内片段导出",
+    "category": "D",
+    "status": "已完成（V3 已独立复验）",
+    "source": "cycle-plates--09cc1f--p12/project.json",
+    "source_sha256": "062f461c802c6a12acbc448331c4e47c0730875e347594e6bbbe42b7272d9d48",
+    "project_id": "20261202-09cc1fc359-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "samples/coast-frames.zip",
+    "run": "python3 -m http.server 8922 --bind 127.0.0.1",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "色彩循环",
+      "索引像素",
+      "palette cycling",
+      "sprite sheet"
+    ],
+    "path": "cycle-plates--09cc1f--p12"
   },
   {
     "title": "环均值凭证",
@@ -5969,6 +6082,31 @@
     "source": "drop-score/README.md",
     "source_sha256": "becdde8d8fd4babf390fdcd43df85bfad0fcf1ca99a784ced43dbe38b5249065",
     "path": "drop-score"
+  },
+  {
+    "title": "鼓轨换谱器",
+    "summary": "按轨、端口和通道配对鼓击；保序改写击打、释放和逐音压力的键号，检查跨键目标占用。按名称和已确认的旧映射预填可编辑 CSV，将歧义交给编曲者。",
+    "category": "C",
+    "status": "已完成（V3 已独立复验）",
+    "source": "drum-map-press--09cc1f--p05/project.json",
+    "source_sha256": "ae99c0f4980394b01696958c7496db80c98d3bcacdee39909d41c9c2355ac923",
+    "project_id": "20261202-09cc1fc359-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo/recovered.ogg",
+    "run": "python3 -B drum_map.py convert samples/adjacent.mid --track 2 --channel 10 --map samples/merged.csv --output take-gm.mid --report take-gm.json",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "打击乐映射",
+      "鼓轨",
+      "鼓图",
+      "MIDI",
+      "drum map",
+      "note remapping",
+      "pedal-ledger",
+      "punch-tape"
+    ],
+    "path": "drum-map-press--09cc1f--p05"
   },
   {
     "title": "声管双探针的盲频",
@@ -10589,6 +10727,29 @@
     "path": "last-small-change--e013--p11"
   },
   {
+    "title": "有限历史能学准末次成功停止点吗",
+    "summary": "用相同历史比较末次成功阈值规则，以后缀递推计算胜率，并用二项尾概率解析评估多样本论文规则的 ε 敏感性。",
+    "category": "F",
+    "status": "已完成（V3 已独立复验）",
+    "source": "last-success-learning--09cc1f--p03/project.json",
+    "source_sha256": "a91d33b51fe59657e1d488e1e25462ec31cc5d8c51399064d1d49a2416dc8f31",
+    "project_id": "20261202-09cc1fc359-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "results/demo.json",
+    "run": "python3 -B run.py demo samples/shift.json",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "末次成功",
+      "赔率算法",
+      "最优停时",
+      "伯努利序列",
+      "ASLS",
+      "配对实验"
+    ],
+    "path": "last-success-learning--09cc1f--p03"
+  },
+  {
     "title": "该在倒数哪一次停手",
     "summary": "固定平稳成功率 30%。12 期、ρ=0.6 时，最优策略比同一条链上的独立赔率规则多赢 12.864 个百分点。ρ 在 2/7 与 (−14+5√77)/91 之间时，末三期严格停、等、停，胜过每一种单后缀。",
     "category": "F",
@@ -11268,6 +11429,30 @@
     "path": "loopledger--6f39c2--p15"
   },
   {
+    "title": "环轨吃子",
+    "summary": "有向状态记录所在交点、来向和是否过环，沿既定切线转移，遇首个占位即停，检测重复状态防止空轨死循环；普通移动独立采用八邻接。",
+    "category": "B",
+    "status": "已完成（V3 已独立复验）",
+    "source": "loopward-capture--09cc1f--p15/project.json",
+    "source_sha256": "85ca22a439857c0819f7795875c2028e09deb702167fcccf88b2fab5c734fe14",
+    "project_id": "20261202-09cc1fc359-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/desktop-route.png",
+    "run": "python3 -m http.server 8925 --bind 127.0.0.1",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "Surakarta",
+      "Bas Basan Sepur",
+      "苏拉卡尔塔",
+      "环轨吃子",
+      "泗水棋",
+      "外环吃子",
+      "terrace-herd"
+    ],
+    "path": "loopward-capture--09cc1f--p15"
+  },
+  {
     "title": "失位字",
     "summary": "从二元 VT 综合征还原单删码字及所有可能的删除位置，用独立校验器核对来源参数、等位段和算术。",
     "category": "G",
@@ -11374,6 +11559,21 @@
       "夏令时"
     ],
     "path": "lux-rotation--0c9c--p07"
+  },
+  {
+    "title": "状态合并后，记住前一步何时值得",
+    "summary": "构造可精确聚合的随机矩阵、组内隐藏出口偏好及快慢混合链。由平稳分布和转移矩阵精确算三元组概率、条件互信息、滞后转移、组内转出概率差；以独立训练轨迹估计一阶/二阶条件表，和微观前向过滤器比较。",
+    "category": "F",
+    "status": "已完成（V3 已独立复验）",
+    "source": "macrostate-memory--09cc1f--p02/project.json",
+    "source_sha256": "d80296a01ccc90b36616cd1f0c4ac3dbfa9372bc2c6cc76000031f83d59c6bff",
+    "project_id": "20261202-09cc1fc359-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-xor.json",
+    "run": "python3 -B study.py run --input examples/noisy-xor.json --lags 1 2 3 6 --lengths 100 10000",
+    "batch_id": "20261202-09cc1fc359",
+    "path": "macrostate-memory--09cc1f--p02"
   },
   {
     "title": "构建作业席",
@@ -12665,6 +12865,52 @@
     "path": "note-return--1cb6--p06"
   },
   {
+    "title": "临界点环绕簿",
+    "summary": "有限右半平面顺时针轮廓上的辐角累积，固定求值预算的局部细分，闭环根数独立评分",
+    "category": "F",
+    "status": "已完成（V3 已独立复验）",
+    "source": "nyquist-witness--09cc1f--p11/project.json",
+    "source_sha256": "b9fb43f81d64a0cae0982992ba83289cd208e2a64adc18190e87df662ae3739a",
+    "project_id": "20261202-09cc1fc359-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/lesson-four/summary.csv",
+    "run": "python3 -B run.py examples/lesson.json --methods fixed anchored_static unanchored_adaptive adaptive --out replay-four",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "Nyquist",
+      "winding number",
+      "feedback stability",
+      "adaptive sampling"
+    ],
+    "path": "nyquist-witness--09cc1f--p11"
+  },
+  {
+    "title": "OBS 素材迁移台",
+    "summary": "按原生源 UUID 和字段验证旧路径，将同名候选批量固化为可跨导出复用的规则，输出已验证的本地路径及逐源审计。",
+    "category": "C",
+    "status": "已完成（V3 已独立复验）",
+    "source": "obs-media-rehome--09cc1f--p07/project.json",
+    "source_sha256": "049cebd025b1325d9e779996a4f404fc255f3b16d02a26fd56f9d722004c1d67",
+    "project_id": "20261202-09cc1fc359-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/uuid/obs/reopen.json",
+    "run": "python3 -B demo.py",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "OBS",
+      "场景集合",
+      "迁移素材",
+      "媒体重连",
+      "路径修复",
+      "media relink",
+      "ffmpeg_source",
+      "image_source"
+    ],
+    "path": "obs-media-rehome--09cc1f--p07"
+  },
+  {
     "title": "掩星弦册",
     "summary": "在明确的天球切平面和影速下由站位与遮掩时段恢复弦端点，以阴性观测窗口约束允许轮廓",
     "category": "C",
@@ -13482,6 +13728,28 @@
     "run": "python3 -B verify.py",
     "batch_id": "20261201-fadabdc2",
     "path": "particle-order--fadabdc2--p04"
+  },
+  {
+    "title": "整数分拆均匀抽样的余量窗口",
+    "summary": "对大于 k 的部件用参数 q 的独立几何重数抽样，得到余量 r。用小部件计数 a_k(r) 构造权重 a_k(r)q^r，以 r=0…n 上的最大权重作拒绝上界；通过后按精确计数从小部件均匀补全。对照整次拒绝抽样和全部件动态规划反排名。",
+    "category": "F",
+    "status": "已完成（V3 已独立复验）",
+    "source": "partition-tilt-window--09cc1f--p01/project.json",
+    "source_sha256": "316cf1fa827dcfe74795bd227e32dca903f1656c7ff10ce7d65e7e22264d6377",
+    "project_id": "20261202-09cc1fc359-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "samples/exact-replay.json",
+    "run": "python3 -B run.py --n 12 --k 3 --q 2/3 --batch 8 --seed 17 --trace 24",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "integer partitions",
+      "Boltzmann",
+      "probabilistic divide-and-conquer",
+      "rejection sampling",
+      "unranking"
+    ],
+    "path": "partition-tilt-window--09cc1f--p01"
   },
   {
     "title": "Partner Witness · 查一对人能否出现在稳定匹配里",
@@ -14315,6 +14583,31 @@
       "约束搜索"
     ],
     "path": "pixel-retrace--7ab368--p13"
+  },
+  {
+    "title": "双面贴片坐标转换台",
+    "summary": "将位置和方向视为平面点与单位向量，各自执行单位换算、坐标系和原点变换；在规定的器件面坐标系应用零向偏差，再将方向还原为角度；输出中显式记录顺序和规则命中。",
+    "category": "C",
+    "status": "已完成（V3 已独立复验）",
+    "source": "placement-turntable--09cc1f--p08/project.json",
+    "source_sha256": "b44ee98593651d9122d69ac0bc9700db544c9e9571d3f01d0f058715b7ef1445",
+    "project_id": "20261202-09cc1fc359-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/verified/cpl.csv",
+    "run": "python3 -B turntable.py examples/mm.csv examples/profile.json --checkpoints examples/triangle-checkpoints.json --out triangle-checked",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "KiCad",
+      "CPL",
+      "pick and place",
+      "装配坐标",
+      "贴片坐标",
+      "底面角度",
+      "元件旋转",
+      "drill-register"
+    ],
+    "path": "placement-turntable--09cc1f--p08"
   },
   {
     "title": "显微图层映射簿",
@@ -19468,6 +19761,32 @@
     "path": "room-inventory--6e2fc8--p12"
   },
   {
+    "title": "回录之室",
+    "summary": "用自定短反射与衰减振荡构成离散脉冲响应，每代对前代进行线性卷积、等响处理及有界尾音保留；谱图逐步显示相对放大的房间频带。",
+    "category": "A",
+    "status": "已完成（V3 已独立复验）",
+    "source": "room-palimsest--09cc1f--p16/project.json",
+    "source_sha256": "1d6a557136ae408901120296c198a24ec4ae646036d9c30977e040ba331dc50b",
+    "project_id": "20261202-09cc1fc359-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/same-vowel-ab.wav",
+    "run": "python3 -m http.server 8926 --bind 127.0.0.1",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "room impulse",
+      "Lucier",
+      "re-record",
+      "repeated convolution",
+      "回录",
+      "反复录音",
+      "房间共振",
+      "three-door-chimes",
+      "衰减积分"
+    ],
+    "path": "room-palimsest--09cc1f--p16"
+  },
+  {
     "title": "同伴轮换证明簿",
     "summary": "Irving两阶段删表与显式轮换跟踪，独立穷举/阻塞对检验",
     "category": "G",
@@ -22111,6 +22430,21 @@
     "path": "sprite-quilt--a93e6c--p11"
   },
   {
+    "title": "芽线棋桌",
+    "summary": "保存带半边旋转顺序的平面嵌入、边界环及孤点所属面。普通连线各消耗两端一个自由度，自连消耗同点两个；新点有一度可用。用同一面内可消费的端点判终。",
+    "category": "B",
+    "status": "已完成（V3 已独立复验）",
+    "source": "sprout-atlas--09cc1f--p13/project.json",
+    "source_sha256": "8433699ac8cec429d292007b794ca036ac3ef41789e3ccf166258f7eb33c2386",
+    "project_id": "20261202-09cc1fc359-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/reroute-conflict.png",
+    "run": "python3 -m http.server 8923 --bind 127.0.0.1",
+    "batch_id": "20261202-09cc1fc359",
+    "path": "sprout-atlas--09cc1f--p13"
+  },
+  {
     "title": "数据库空间账单 · SQLite B-tree Map",
     "summary": "从 SQLite 页头和 cell 指针追踪记录溢出链，核算可用空间和跨页载荷",
     "category": "C",
@@ -22796,6 +23130,29 @@
       "event replay"
     ],
     "path": "strata-press--fe49a5ab--p10"
+  },
+  {
+    "title": "音系排序证据簿",
+    "summary": "将严格胜者与每个竞争者比较成 W/L/等号向量；递归选取所有尚无 L 的约束成层并删除已被 W 解释的行。停滞时逐行删除求包含极小的矛盾子集。",
+    "category": "G",
+    "status": "已完成（V3 已独立复验）",
+    "source": "strata-tableau--09cc1f--p09/project.json",
+    "source_sha256": "1b1aa4251e6ad3e63faa86d276bbfeb38a105f2c26a4713e10f4af0b6cf127df",
+    "project_id": "20261202-09cc1fc359-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/revision/predictions.txt",
+    "run": "python3 -B strata.py predict examples/prediction-training.tsv examples/unseen.tsv --check",
+    "batch_id": "20261202-09cc1fc359",
+    "keywords": [
+      "优选论",
+      "音系学",
+      "约束降级",
+      "比较表",
+      "删除极小核",
+      "严格胜者预测"
+    ],
+    "path": "strata-tableau--09cc1f--p09"
   },
   {
     "title": "Strata Witness · 地层关系复核台",

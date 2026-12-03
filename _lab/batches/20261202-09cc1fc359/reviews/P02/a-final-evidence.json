@@ -1,0 +1,147 @@
+{
+  "reviewer": "/root/review_a",
+  "reviewed_commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+  "python": "3.12.14",
+  "review_case_input_sha256": "9eae422f27c8ac84849c82d1fb45af7938ac94c350a44953cb1cc19b7fc21970",
+  "CK_two": 0.0,
+  "CMI": 0.19274475702175745,
+  "independent_CMI": 0.19274475702175742,
+  "multiple_lags": [
+    {
+      "lag": 1,
+      "direct": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "one_step_power": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "ck_max": 0.0
+    },
+    {
+      "lag": 2,
+      "direct": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "one_step_power": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "ck_max": 0.0
+    },
+    {
+      "lag": 3,
+      "direct": [
+        [
+          0.68,
+          0.32
+        ],
+        [
+          0.32,
+          0.68
+        ]
+      ],
+      "one_step_power": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "ck_max": 0.18000000000000005
+    },
+    {
+      "lag": 6,
+      "direct": [
+        [
+          0.5648000000000001,
+          0.4352
+        ],
+        [
+          0.4352,
+          0.5648000000000001
+        ]
+      ],
+      "one_step_power": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "ck_max": 0.06480000000000008
+    }
+  ],
+  "train_test_means": [
+    {
+      "n": 100,
+      "order2_wins": 16,
+      "loss1": 0.7132711677067705,
+      "loss2": 0.5314896170876989,
+      "filter": 0.5025865591852648,
+      "gain": 0.1817815506190715,
+      "population1": 0.7145729522716208,
+      "population2": 0.5299357122845962
+    },
+    {
+      "n": 1000,
+      "order2_wins": 16,
+      "loss1": 0.693811180051852,
+      "loss2": 0.5045042714091169,
+      "filter": 0.5025865591852648,
+      "gain": 0.1893069086427352,
+      "population1": 0.6941726780015325,
+      "population2": 0.5024404287346009
+    },
+    {
+      "n": 10000,
+      "order2_wins": 16,
+      "loss1": 0.6931942502651358,
+      "loss2": 0.5027162718007413,
+      "filter": 0.5025865591852648,
+      "gain": 0.1904779784643946,
+      "population1": 0.6933467056512819,
+      "population2": 0.500597554593047
+    }
+  ],
+  "near_reducible_stationary": [
+    0.13333333333333336,
+    0.26666666666666666,
+    0.13333333333333336,
+    0.4666666666666667
+  ],
+  "near_max_abs_error": 0.0,
+  "verify": "test_all_recorded_first_and_second_order_scores (__main__.Archive.test_all_recorded_first_and_second_order_scores) ... ok\ntest_cli_custom_and_error (__main__.Mechanisms.test_cli_custom_and_error) ... ok\ntest_filter_vs_complete_path_enumeration (__main__.Mechanisms.test_filter_vs_complete_path_enumeration) ... ok\ntest_invalid_inputs (__main__.Mechanisms.test_invalid_inputs) ... ok\ntest_stationary_mass_below_output_range (__main__.Mechanisms.test_stationary_mass_below_output_range) ... ok\ntest_training_prefix_and_independent_test (__main__.Mechanisms.test_training_prefix_and_independent_test) ... ok\ntest_transient_groups_and_sparse_chain (__main__.Mechanisms.test_transient_groups_and_sparse_chain) ... ok\ntest_weak_bridge_stationary_and_conditional_information (__main__.Mechanisms.test_weak_bridge_stationary_and_conditional_information) ... ok\ntest_xor_false_negative_and_third_lag (__main__.Mechanisms.test_xor_false_negative_and_third_lag) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 2.289s\n\nOK\n"
+}

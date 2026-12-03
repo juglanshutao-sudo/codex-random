@@ -1,0 +1,28 @@
+{
+  "reviewer": "/root",
+  "commit": "a4a7f93f751611d769df1bda2d922243cfd2aa5e",
+  "tree": "933dd394c98ee3a22fe8cea2b8f2d9f92834ae21",
+  "success": true,
+  "checks": [
+    {
+      "cmd": "reviews/independent_oracles.py 10",
+      "exit": 0,
+      "output": "150 random weighted 3-site structures, signed indices; max amplitude delta 1.0438458340849585e-14\n"
+    },
+    {
+      "cmd": "-m unittest discover",
+      "exit": 0,
+      "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.013s\n\nOK\n"
+    },
+    {
+      "cmd": "bragg.py inspect examples/diamond.json 2 0 0",
+      "exit": 0,
+      "output": "m)\n 1         0,0,0                1          1         (1,0)\n 2         1/4,1/4,1/4          1          -1        (-1,0)\nlattice_re              4\nlattice_im              0\nbasis_re                0\nbasis_im                0\nF_re                    0\nF_im                    0\nintensity               0\nrelative                0\ncategory                basis-zero\ndirect_re_over_S        0.0\ndirect_im_over_S        6.123233995736765e-17\ndirect_relative         3.7493994566546427e-33\nthreshold               1/1000000\nexact_threshold_zero    1\nfloat_threshold_zero    1\n\nEqual-site diamond symmetry (ideal scalar density, single scattering)\nconventional-cell operations 192; fix hkl 32\nsymmetry-forced zero: signed axes (1, 2, -3), shift (2, 2, 2)/8, phase exp(2πi·4/8)\nbond-midpoint orbit F: (0, 0, 0, 0), coefficients of (1,z,z²,z³), z=exp(iπ/4)\n"
+    },
+    {
+      "cmd": "bragg.py inspect examples/diamond.json 2 2 2",
+      "exit": 0,
+      "output": "s)      weight     phase     term (Re,Im)\n 1         0,0,0                1          1         (1,0)\n 2         1/4,1/4,1/4          1          -1        (-1,0)\nlattice_re              4\nlattice_im              0\nbasis_re                0\nbasis_im                0\nF_re                    0\nF_im                    0\nintensity               0\nrelative                0\ncategory                basis-zero\ndirect_re_over_S        0.0\ndirect_im_over_S        1.8369701987210297e-16\ndirect_relative         3.374459510989179e-32\nthreshold               1/1000000\nexact_threshold_zero    1\nfloat_threshold_zero    1\n\nEqual-site diamond symmetry (ideal scalar density, single scattering)\nconventional-cell operations 192; fix hkl 24\nno systematic zero from the hkl stabilizer\nbond-midpoint orbit F: (0, 0, -16, 0), coefficients of (1,z,z²,z³), z=exp(iπ/4)\n"
+    }
+  ]
+}

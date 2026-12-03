@@ -1,0 +1,312 @@
+{
+  "batch_id": "20261202-09cc1fc359",
+  "source_freeze": "7c651ea70ffbbded5de4714ff1230cfdf1478aa9",
+  "baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+  "research": 6,
+  "explicit_demand": 6,
+  "references_reviewed": 50,
+  "qualified_projects": 16,
+  "reviews": 28,
+  "projects": [
+    {
+      "slot": "P01",
+      "title": "整数分拆均匀抽样的余量窗口",
+      "directory": "partition-tilt-window--09cc1f--p01",
+      "category": "F",
+      "method": "余量抽样与精确接纳",
+      "evidence_summary": "三种抽样器覆盖 n=6 的全部 11 个分拆；补测 B=512 未出现预设的双基线速度优势。",
+      "source_commit": "a28fe1f5c040ef42117912268362f9a5ec648434",
+      "reviewed_tree": "4abcb4cc8f60884cce7e537924ecc32ac7c16cb5",
+      "reviewers": [
+        "/root/review_a",
+        "/root/review_b",
+        "/root"
+      ],
+      "research": true,
+      "demand": false,
+      "reference_count": 3,
+      "demo": "samples/exact-replay.json",
+      "run": "python3 -B run.py --n 12 --k 3 --q 2/3 --batch 8 --seed 17 --trace 24"
+    },
+    {
+      "slot": "P02",
+      "title": "状态合并后，记住前一步何时值得",
+      "directory": "macrostate-memory--09cc1f--p02",
+      "category": "F",
+      "method": "粗粒化马尔可夫链记忆",
+      "evidence_summary": "带噪 XOR 的两步残差为零，条件互信息仍有 0.192745 nat；弱通道四态链的稳态解逐项通过。",
+      "source_commit": "364ff4903b81ca27dbc7038a746118e7ed228d04",
+      "reviewed_tree": "3ee27552472940d214b12fd089d110d34ece34f8",
+      "reviewers": [
+        "/root/review_a",
+        "/root/review_b",
+        "/root"
+      ],
+      "research": true,
+      "demand": false,
+      "reference_count": 3,
+      "demo": "evidence/v3-xor.json",
+      "run": "python3 -B study.py run --input examples/noisy-xor.json --lags 1 2 3 6 --lengths 100 10000"
+    },
+    {
+      "slot": "P03",
+      "title": "有限历史能学准末次成功停止点吗",
+      "directory": "last-success-learning--09cc1f--p03",
+      "category": "F",
+      "method": "有限训练的末次成功停止",
+      "evidence_summary": "逐位置和邻域合并规则在渐变与尖峰模型上的效果反向；98,304 条追加记录可重算。",
+      "source_commit": "a28fe1f5c040ef42117912268362f9a5ec648434",
+      "reviewed_tree": "f34c1b53a61fe28c606bd76dc4bc19135ee3a051",
+      "reviewers": [
+        "/root/review_a",
+        "/root/review_b",
+        "/root"
+      ],
+      "research": true,
+      "demand": false,
+      "reference_count": 3,
+      "demo": "results/demo.json",
+      "run": "python3 -B run.py demo samples/shift.json"
+    },
+    {
+      "slot": "P04",
+      "title": "容量一处变动后还能沿用多少最小割",
+      "directory": "cut-tree-reuse--09cc1f--p04",
+      "category": "F",
+      "method": "最小割树证书复用",
+      "evidence_summary": "在 360 个扰动查询批中，93 批完全沿用旧证据、204 批按点对回退、63 批重建。",
+      "source_commit": "a4a7f93f751611d769df1bda2d922243cfd2aa5e",
+      "reviewed_tree": "5cf8897cb4bf14fa03eab49eb3f4b05152d9bc56",
+      "reviewers": [
+        "/root/review_a",
+        "/root/review_b",
+        "/root"
+      ],
+      "research": true,
+      "demand": false,
+      "reference_count": 3,
+      "demo": "evidence/adaptive-tree.json",
+      "run": "python3 -B cli.py examples/distinct.json --method adaptive --audit"
+    },
+    {
+      "slot": "P05",
+      "title": "鼓轨换谱器",
+      "directory": "drum-map-press--09cc1f--p05",
+      "category": "C",
+      "method": "鼓谱映射与键压力",
+      "evidence_summary": "同时迁移音符和复音键压力；Java Sound 回读三个同键消息均为新键 36。",
+      "source_commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+      "reviewed_tree": "218692038c0050a19d7a402c1e99bcc6b832c37c",
+      "reviewers": [
+        "/root/review_a"
+      ],
+      "research": false,
+      "demand": true,
+      "reference_count": 3,
+      "demo": "evidence/demo/recovered.ogg",
+      "run": "python3 -B drum_map.py convert samples/adjacent.mid --track 2 --channel 10 --map samples/merged.csv --output take-gm.mid --report take-gm.json"
+    },
+    {
+      "slot": "P06",
+      "title": "街机分卷归档台",
+      "directory": "clonezip-forge--09cc1f--p06",
+      "category": "C",
+      "method": "MAME 分卷扫描与重建",
+      "evidence_summary": "MAME 0.276 对原包、不完整拆卷、重建包依次返回 0、2、0；错误输入留有逐片诊断。",
+      "source_commit": "364ff4903b81ca27dbc7038a746118e7ed228d04",
+      "reviewed_tree": "86442bbed66ff47462d6ef885246349d3d5bbb04",
+      "reviewers": [
+        "/root/review_a"
+      ],
+      "research": false,
+      "demand": true,
+      "reference_count": 4,
+      "demo": "evidence/rebuilt/audit.json",
+      "run": "python3 -B clonezip.py --xml examples/input/list.xml --machine clockj --source clockj=examples/input/clockj.zip --source clock=examples/input/clock.zip --out my-clockj"
+    },
+    {
+      "slot": "P07",
+      "title": "OBS 素材迁移台",
+      "directory": "obs-media-rehome--09cc1f--p07",
+      "category": "C",
+      "method": "OBS 场景素材迁移",
+      "evidence_summary": "同名图源重排后按 UUID 绑定；原生 OBS 重开图卡逐像素一致，视频取得 6 帧不同画面。",
+      "source_commit": "daee5f4b9368bcd9c00681c6fdbb0b0e58f8219f",
+      "reviewed_tree": "38c9b5394c27e8f934b4e6993b3dda1806c79094",
+      "reviewers": [
+        "/root"
+      ],
+      "research": false,
+      "demand": true,
+      "reference_count": 4,
+      "demo": "evidence/uuid/obs/reopen.json",
+      "run": "python3 -B demo.py"
+    },
+    {
+      "slot": "P08",
+      "title": "双面贴片坐标转换台",
+      "directory": "placement-turntable--09cc1f--p08",
+      "category": "C",
+      "method": "双面贴片坐标与参照点",
+      "evidence_summary": "底面 X 或角度声明错误时阻止交付；KiCad 原生重导三个基准点后可恢复交付。",
+      "source_commit": "b7ec6ff9fc861468ec63f07be0997373332fcc08",
+      "reviewed_tree": "4e8f4c2c00fe0a15a55afe0dd40ea1744b4fb51d",
+      "reviewers": [
+        "/root"
+      ],
+      "research": false,
+      "demand": true,
+      "reference_count": 3,
+      "demo": "evidence/v3/verified/cpl.csv",
+      "run": "python3 -B turntable.py examples/mm.csv examples/profile.json --checkpoints examples/triangle-checkpoints.json --out triangle-checked"
+    },
+    {
+      "slot": "P09",
+      "title": "音系排序证据簿",
+      "directory": "strata-tableau--09cc1f--p09",
+      "category": "G",
+      "method": "严格约束排序与冲突见证",
+      "evidence_summary": "在相同约束表中找到两位可能严格胜者，各有合法见证；独立穷举核对 841 张表。",
+      "source_commit": "daee5f4b9368bcd9c00681c6fdbb0b0e58f8219f",
+      "reviewed_tree": "d1f09fb8914d1b99edd18a065f164ac27cf0b1eb",
+      "reviewers": [
+        "/root"
+      ],
+      "research": false,
+      "demand": true,
+      "reference_count": 3,
+      "demo": "evidence/revision/predictions.txt",
+      "run": "python3 -B strata.py predict examples/prediction-training.tsv examples/unseen.tsv --check"
+    },
+    {
+      "slot": "P10",
+      "title": "缺失的晶面",
+      "directory": "bragg-ledger--09cc1f--p10",
+      "category": "F",
+      "method": "晶格消光与相位",
+      "evidence_summary": "用精确相位区分金刚石 200 的强制消光与 222 的基元抵消；81 个阈值组合可复算。",
+      "source_commit": "b7ec6ff9fc861468ec63f07be0997373332fcc08",
+      "reviewed_tree": "933dd394c98ee3a22fe8cea2b8f2d9f92834ae21",
+      "reviewers": [
+        "/root/review_a",
+        "/root/review_b",
+        "/root"
+      ],
+      "research": true,
+      "demand": false,
+      "reference_count": 3,
+      "demo": "evidence/bond-phases.csv",
+      "run": "python3 -B bragg.py inspect examples/diamond.json 2 2 2"
+    },
+    {
+      "slot": "P11",
+      "title": "临界点环绕簿",
+      "directory": "nyquist-witness--09cc1f--p11",
+      "category": "F",
+      "method": "奈奎斯特环绕采样",
+      "evidence_summary": "把锚点作用与自适应细分分开；4,608 条消融可复现，远离虚轴的闭环重根回归通过。",
+      "source_commit": "a7d35bfbdd80f15d4af748db21d4a83b61c6a15f",
+      "reviewed_tree": "e21deb0be28cb182cc4874f87e172a131491814f",
+      "reviewers": [
+        "/root/review_a",
+        "/root/review_b",
+        "/root"
+      ],
+      "research": true,
+      "demand": false,
+      "reference_count": 3,
+      "demo": "evidence/v3/lesson-four/summary.csv",
+      "run": "python3 -B run.py examples/lesson.json --methods fixed anchored_static unanchored_adaptive adaptive --out replay-four"
+    },
+    {
+      "slot": "P12",
+      "title": "流色印版",
+      "directory": "cycle-plates--09cc1f--p12",
+      "category": "D",
+      "method": "索引画布与色带循环",
+      "evidence_summary": "局部放大后精绘两个相邻索引格；48 帧共 675,840 个像素与独立计算和导出图一致。",
+      "source_commit": "daee5f4b9368bcd9c00681c6fdbb0b0e58f8219f",
+      "reviewed_tree": "5766a04dc171c0aff436d53f8dbee926f4d11119",
+      "reviewers": [
+        "/root/review_ui"
+      ],
+      "research": false,
+      "demand": true,
+      "reference_count": 3,
+      "demo": "samples/coast-frames.zip",
+      "run": "python3 -m http.server 8922 --bind 127.0.0.1"
+    },
+    {
+      "slot": "P13",
+      "title": "芽线棋桌",
+      "directory": "sprout-atlas--09cc1f--p13",
+      "category": "B",
+      "method": "手绘平面连线",
+      "evidence_summary": "保留碰撞前的笔段，显示首个交点后可改线继续；3 个残局与 4 种双人开局实走至终局。",
+      "source_commit": "7c651ea70ffbbded5de4714ff1230cfdf1478aa9",
+      "reviewed_tree": "6cf996cf1e41020f1b63bd4392b0ba639e81d761",
+      "reviewers": [
+        "/root/review_ui"
+      ],
+      "research": false,
+      "demand": false,
+      "reference_count": 3,
+      "demo": "evidence/reroute-conflict.png",
+      "run": "python3 -m http.server 8923 --bind 127.0.0.1"
+    },
+    {
+      "slot": "P14",
+      "title": "四角归王",
+      "directory": "corner-king--09cc1f--p14",
+      "category": "B",
+      "method": "角堡逃逸与围城",
+      "evidence_summary": "F9 留出七格通道，F8 八子合围；末手夹吃与双方和议在棋谱中可以分别回放。",
+      "source_commit": "04cef619e336320e0049dfc049eb9871c70c0011",
+      "reviewed_tree": "83d498c337f6f8c2b88335cb1a932885c8bc7eba",
+      "reviewers": [
+        "/root/review_ui"
+      ],
+      "research": false,
+      "demand": false,
+      "reference_count": 3,
+      "demo": "evidence/v3-gap.png",
+      "run": "python3 -m http.server 8924 --bind 127.0.0.1"
+    },
+    {
+      "slot": "P15",
+      "title": "环轨吃子",
+      "directory": "loopward-capture--09cc1f--p15",
+      "category": "B",
+      "method": "外环吃子路径",
+      "evidence_summary": "B5→E1 的第二条吃子路线可逐段查看；完整复盘 69 手双人局及 40 手人机局。",
+      "source_commit": "f14f3bd23234011f7a0f0acbe6537d97e46bff56",
+      "reviewed_tree": "bd747ca848986853e2841a08b17193aa5e57c593",
+      "reviewers": [
+        "/root/review_ui"
+      ],
+      "research": false,
+      "demand": false,
+      "reference_count": 3,
+      "demo": "evidence/desktop-route.png",
+      "run": "python3 -m http.server 8925 --bind 127.0.0.1"
+    },
+    {
+      "slot": "P16",
+      "title": "回录之室",
+      "directory": "room-palimsest--09cc1f--p16",
+      "category": "A",
+      "method": "房间响应逐代回录",
+      "evidence_summary": "切换代数保留播放位置，原声与第八代可在同一个元音处对听；导出四段 PCM 逐段一致。",
+      "source_commit": "daee5f4b9368bcd9c00681c6fdbb0b0e58f8219f",
+      "reviewed_tree": "5e25c743dbed3a5d1d5963e60fd3bb5ce2a36aef",
+      "reviewers": [
+        "/root/review_ui"
+      ],
+      "research": false,
+      "demand": false,
+      "reference_count": 3,
+      "demo": "evidence/v3/same-vowel-ab.wav",
+      "run": "python3 -m http.server 8926 --bind 127.0.0.1"
+    }
+  ]
+}

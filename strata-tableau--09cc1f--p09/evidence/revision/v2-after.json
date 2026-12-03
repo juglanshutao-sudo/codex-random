@@ -1,0 +1,20 @@
+[
+  {
+    "input": "evidence/revision/duplicate-root.json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "error: snapshot contains duplicate JSON key 'format'\n"
+  },
+  {
+    "input": "evidence/revision/duplicate-nested.json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "error: snapshot contains duplicate JSON key 'status'\n"
+  },
+  {
+    "input": "evidence/session/lesson.json",
+    "exit": 0,
+    "stdout": "Replay verified · source and analysis agree\nRANKED · strict winners explained\nLevel 1   NoCoda | Fill\nLevel 2   Parse\n\nW = winner has fewer violations   L = more   = = equal\ninput\twinner@line\trival@line\tNoCoda\tParse\tFill\tdecision\n/pat/\t[pa]@2\t[pat]@3\tW\tL\t=\tlevel 1 · NoCoda\n/pat/\t[pa]@2\t[pa.tə]@4\t=\tL\tW\tlevel 1 · Fill\n/pa/\t[pa]@6\t[p]@7\tW\tW\t=\tlevel 1 · NoCoda\n/pa/\t[pa]@6\t[pa.ə]@8\t=\t=\tW\tlevel 1 · Fill\n",
+    "stderr": ""
+  }
+]

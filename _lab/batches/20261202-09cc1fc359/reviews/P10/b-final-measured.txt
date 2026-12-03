@@ -1,0 +1,168 @@
+评审乙 /root/review_b，批次 20261202-09cc1fc359
+冻结树 a4a7f93f751611d769df1bda2d922243cfd2aa5e:bragg-ledger--09cc1f--p10
+导出命令 git archive --prefix=bragg-ledger--09cc1f--p10/ -o <导出目录>/bragg-ledger--09cc1f--p10.tar a4a7f93f751611d769df1bda2d922243cfd2aa5e:bragg-ledger--09cc1f--p10
+运行路径 /tmp/09-rev-b-final/bragg-ledger--09cc1f--p10
+Python 3.12.14；P02/P11 NumPy 2.3.5；P04 以 PYTHONPATH=/tmp/p04-networkx-3.4.2.whl 指定 NetworkX 3.4.2。
+
+项目命令及其实际输出
+$ bash /tmp/09-rev-b/reproduce-b.sh 10 /tmp/09-rev-b-final
+$ python --version
+Python 3.12.14
+$ bash reproduce.sh independent-rerun
+{
+  "validation": {
+    "rows": 15960,
+    "categories": {
+      "allowed": 8610,
+      "basis-zero": 726,
+      "lattice-zero": 6624
+    },
+    "maximum_float_amplitude_error_over_S": 2.1617964691298765e-15
+  },
+  "sensitivity": {
+    "rows": 11970,
+    "threshold_cases": 36
+  }
+}
+{
+  "symmetry": [
+    {
+      "hkl": "(2, 0, 0)",
+      "point_F": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixing": 32,
+      "nontrivial_phase": 16,
+      "bond_F": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "hkl": "(2, 2, 2)",
+      "point_F": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixing": 24,
+      "nontrivial_phase": 0,
+      "bond_F": [
+        0,
+        0,
+        -16,
+        0
+      ]
+    }
+  ],
+  "ultra": {
+    "raw_rows": 3990,
+    "threshold_groups": 81,
+    "I100_relative": "0",
+    "I100_direct_relative": 3.749399456654644e-33
+  }
+}
+$ python -B /workspace/lab-09cc1fc359/_lab/batches/20261202-09cc1fc359/reviews/P10/b-probe.py
+validation, sensitivity, confusion, summary byte-identical
+all centering rules checked: {'allowed': 8610, 'basis-zero': 726, 'lattice-zero': 6624}
+all analytic relative intensities checked: 11970 delta values: 9
+category                lattice-zero
+direct_relative         3.749399456654644e-33
+exact_threshold_zero    1
+float_threshold_zero    0
+original probe exit 0
+$ python -B -m unittest -v test_boundaries
+test_cli_scope (test_boundaries.CertificateTests.test_cli_scope) ... ok
+test_explicit_glide (test_boundaries.CertificateTests.test_explicit_glide) ... ok
+test_friedel_pair (test_boundaries.CertificateTests.test_friedel_pair) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK
+$ python -B boundary_study.py --out b-boundary
+{
+  "symmetry": [
+    {
+      "hkl": "(2, 0, 0)",
+      "point_F": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixing": 32,
+      "nontrivial_phase": 16,
+      "bond_F": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "hkl": "(2, 2, 2)",
+      "point_F": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixing": 24,
+      "nontrivial_phase": 0,
+      "bond_F": [
+        0,
+        0,
+        -16,
+        0
+      ]
+    }
+  ],
+  "ultra": {
+    "raw_rows": 3990,
+    "threshold_groups": 81,
+    "I100_relative": "0",
+    "I100_direct_relative": 3.749399456654644e-33
+  }
+}
+
+独立核验脚本（在导出项目目录执行）
+import csv,gzip
+from pathlib import Path
+from fractions import Fraction as Q
+for f in Path('b-boundary').iterdir():
+    assert f.read_bytes()==(Path('evidence')/f.name).read_bytes()
+print('all 5 boundary experiment files byte identical')
+with gzip.open('b-boundary/ultra-raw.csv.gz','rt') as f:
+    rows=[(r['case'],max(abs(int(r[k])) for k in 'hkl'),r['category']!='allowed',Q(r['relative']),float(r['direct_relative'])) for r in csv.DictReader(f)]
+counts=list(csv.DictReader(open('b-boundary/ultra-thresholds.csv')))
+for c in counts:
+    tau=Q(c['threshold']); group=[(z,exact<=tau,flt<=tau) for name,lim,z,exact,flt in rows if name==c['case'] and lim<=int(c['limit'])]
+    expected=[len(group),sum(e!=f for z,e,f in group),sum(z and not f for z,e,f in group),sum(not z and f for z,e,f in group),sum(z and not e for z,e,f in group),sum(not z and e for z,e,f in group)]
+    assert expected==[int(c[k]) for k in ('rows','disagree','float_fn','float_fp','exact_fn','exact_fp')]
+    if tau==Q(1,10**40) and c['limit']=='5':print(c['case'],'1e-40 over |hkl|∞≤5',expected)
+print('all groups independently recomputed:',len(counts),'input reflections:',len(rows))
+import ast,collections
+phases=list(csv.DictReader(open('b-boundary/bond-phases.csv')))
+by={}
+for row in phases:
+    h=ast.literal_eval(row['hkl']);x=ast.literal_eval(row['xyz_in_eighths'])
+    phase=sum(i*j for i,j in zip(h,x))%8
+    assert phase==int(row['phase_residue_mod_8'])
+    by.setdefault(h,collections.Counter())[phase]+=1
+for h,c in by.items():print(h,'independent bond-F coefficients',[c[j]-c[j+4] for j in range(4)])
+
+实测输出
+all 5 boundary experiment files byte identical
+I-mono 1e-40 over |hkl|∞≤5 [1330, 666, 666, 0, 0, 0]
+F-diamond 1e-40 over |hkl|∞≤5 [1330, 620, 620, 0, 0, 0]
+P-weak-1e-16 1e-40 over |hkl|∞≤5 [1330, 0, 0, 0, 0, 0]
+all groups independently recomputed: 81 input reflections: 3990
+(2, 0, 0) independent bond-F coefficients [0, 0, 0, 0]
+(2, 2, 2) independent bond-F coefficients [0, 0, -16, 0]

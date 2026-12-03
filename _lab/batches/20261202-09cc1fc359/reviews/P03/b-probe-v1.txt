@@ -1,0 +1,17 @@
+unique raw rows: 32768 max absolute policy probability difference: 4.440892098500626e-16
+primary ('ramp', 1) 1024 mean and corrected bounds, percentage points: [2.925946, 2.37529, 3.476602]
+primary ('ramp', 4) 1024 mean and corrected bounds, percentage points: [2.802868, 2.221991, 3.383745]
+primary ('ramp', 16) 1024 mean and corrected bounds, percentage points: [0.162308, 0.089919, 0.234697]
+primary ('ramp', 64) 1024 mean and corrected bounds, percentage points: [0.020451, 0.004277, 0.036625]
+primary ('spike', 1) 1024 mean and corrected bounds, percentage points: [0.998808, 0.605387, 1.392229]
+primary ('spike', 4) 1024 mean and corrected bounds, percentage points: [1.094456, 0.406364, 1.782547]
+primary ('spike', 16) 1024 mean and corrected bounds, percentage points: [-7.15181, -7.702559, -6.601062]
+primary ('spike', 64) 1024 mean and corrected bounds, percentage points: [-10.698601, -11.122825, -10.274377]
+audit on contradictory primary verdict exit: 0
+{
+  "raw_rows": 32768,
+  "policy_evaluations": 131072,
+  "performance_rows": 128,
+  "pair_rows": 192,
+  "histogram_nonzero_bins": 3292
+}

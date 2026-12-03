@@ -1,0 +1,50 @@
+{
+  "slug": "drum-map-press",
+  "title": "鼓轨换谱器",
+  "category": "C",
+  "user": "需要把合作方提供的鼓轨送入另一款鼓音源或节奏踏板的编曲者。",
+  "action": "选中 SMF 的轨和通道，逐音高确认用途，查看目标音高碰撞，保存可直接导入的新 MIDI。",
+  "mechanism": "按绝对 tick 扫描选中声部的 Note On、Note Off、零力度 Note On，按显式映射成对重写键号；逐目标键推演活跃区间，定位合流后重叠、未映射音和所涉小节。",
+  "io": "SMF 0/1、源→目标 CSV、轨/通道选择 → 新 SMF、逐键转换计数和带 tick 的冲突清单。",
+  "delta": "pedal-ledger（20261201-1cb6b284-P05）重建踏板延音；punch-tape 面向机械纸带音域。本项目保留原曲时序，将实际音色位置映射到另一鼓组并阻止潜在误释放。",
+  "difficulties": [
+    "同 tick 的先放后击与先击后放可产生不同重叠，须保留原事件顺序和非鼓声部。",
+    "多种演奏法的源键可映到同一目标键，只有交叠区间会造成释放歧义，须能定位并复现。"
+  ],
+  "unknown": "现实音源对重复触发和 chokes 的播放方式不统一，首版只保证 SMF 事件与重叠审计。",
+  "validation": "以独立 MIDI 解析器重读完整双轨演奏；核对非鼓事件、节拍和速度事件相同，源 42/44 重合与邻接两例有不同结果；映射到目标鼓后按音名对照试听。",
+  "conditions": "Python、SMF 解析器或自带标准库实现，自写可分享鼓谱及两张明确音色表；试听可用带 GM 鼓组的合成器。",
+  "value": "需求。收件人可以定位错误鼓件和冲突的准确拍位，并把转换结果交给无鼓图编辑器的设备。",
+  "refs": [
+    {
+      "url": "https://github.com/markheath/midifilemapper",
+      "observation": "已读 README 的采样器间乐句转换及映射导入说明，作为转换流程基线。"
+    },
+    {
+      "url": "https://mido.readthedocs.io/en/stable/messages/index.html",
+      "observation": "已读消息 time 的 SMF 语义，轨内是非负整数 delta ticks，用于验证时序。"
+    },
+    {
+      "url": "https://www.steinberg.help/r/cubase-artist/15.0/en/cubase_nuendo/topics/midi_editors/midi_editors_drum_editor_drum_map_setup_dialog_r.html",
+      "observation": "已读 Cubase 鼓图界面的 I-Note、O-Note、通道三项释义；选择器显式区分输入键与输出键。"
+    }
+  ],
+  "demand": {
+    "url": "https://forum.singularsound.com/t/import-midi-file-from-toontrack/41674",
+    "date": "2026-01-14 至 01-16 发帖；2026-12-02 查阅",
+    "observation": "BeatBuddy 使用者询问能否直接导入 Toontrack 的鼓谱，回复列出映射不兼容范围并建议先转换。项目推断为用文件级转换将一次校正复用到同套鼓谱。"
+  },
+  "query": [
+    "打击乐映射",
+    "鼓轨",
+    "鼓图",
+    "MIDI",
+    "drum map",
+    "note remapping",
+    "pedal-ledger",
+    "punch-tape"
+  ],
+  "slot": "P05",
+  "code_directory": "drum-map-press--09cc1f--p05",
+  "owner": "/root/p05"
+}

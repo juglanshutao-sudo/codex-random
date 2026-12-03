@@ -1,0 +1,172 @@
+{
+  "machine": "supertnk",
+  "source": "https://www.mamedev.org/roms/supertnk/",
+  "source_zip_sha256": "c24002ca4e4a63ffe11f45cc96bed4441c2a95930bff79da413fd6197eca31c0",
+  "mame_version": "MAME v0.276 (unknown)",
+  "baseline": {
+    "exit": 0,
+    "text": "romset supertnk is good\n1 romsets found, 1 were OK."
+  },
+  "split": {
+    "supertan.2d": [
+      "supertnk.zip",
+      "supertan.2d"
+    ],
+    "supertnk.3d": [
+      "second.zip",
+      "operator-label.bin"
+    ],
+    "supertnk.4d": [
+      "supertnk.zip",
+      "supertnk.4d"
+    ],
+    "supertnk.8d": [
+      "second.zip",
+      "supertnk.8d"
+    ],
+    "supertnk.9d": [
+      "supertnk.zip",
+      "supertnk.9d"
+    ],
+    "supertnk.clr": [
+      "second.zip",
+      "supertnk.clr"
+    ],
+    "supertnk.s": [
+      "supertnk.zip",
+      "supertnk.s"
+    ],
+    "supertnk.t": [
+      "second.zip",
+      "supertnk.t"
+    ]
+  },
+  "partial": {
+    "exit": 2,
+    "text": "supertnk    : supertnk.3d (4096 bytes) - NOT FOUND\nsupertnk    : supertnk.8d (4096 bytes) - NOT FOUND\nsupertnk    : supertnk.clr (32 bytes) - NOT FOUND\nsupertnk    : supertnk.t (32 bytes) - NOT FOUND\nromset supertnk is bad\n1 romsets found, 0 were OK."
+  },
+  "tool": "Verified 8 ROM members: rebuilt/supertnk.zip (audit: rebuilt/audit.json)",
+  "members": [
+    {
+      "name": "supertan.2d",
+      "match": "name",
+      "selected": {
+        "source_id": 0,
+        "machine": "supertnk",
+        "archive": "volumes/supertnk.zip",
+        "ordinal": 0,
+        "member": "supertan.2d",
+        "size": 2048,
+        "crc": "1656a2c1",
+        "sha1": "1d49945aed105003a051cfbf646af7a4be1b7e86"
+      }
+    },
+    {
+      "name": "supertnk.3d",
+      "match": "content_alias",
+      "selected": {
+        "source_id": 1,
+        "machine": "supertnk",
+        "archive": "volumes/second.zip",
+        "ordinal": 0,
+        "member": "operator-label.bin",
+        "size": 4096,
+        "crc": "8b023a9a",
+        "sha1": "1afdc8d75f2ca04153bac20c0e3e123e2a7acdb7"
+      }
+    },
+    {
+      "name": "supertnk.4d",
+      "match": "name",
+      "selected": {
+        "source_id": 0,
+        "machine": "supertnk",
+        "archive": "volumes/supertnk.zip",
+        "ordinal": 1,
+        "member": "supertnk.4d",
+        "size": 4096,
+        "crc": "b8249e5c",
+        "sha1": "ef4bb714b0c1b97890a067f05fc50ab3426ce37f"
+      }
+    },
+    {
+      "name": "supertnk.8d",
+      "match": "name",
+      "selected": {
+        "source_id": 1,
+        "machine": "supertnk",
+        "archive": "volumes/second.zip",
+        "ordinal": 1,
+        "member": "supertnk.8d",
+        "size": 4096,
+        "crc": "d8175a4f",
+        "sha1": "cba7b426773ac86c81a9eac81087a2db268cd0f9"
+      }
+    },
+    {
+      "name": "supertnk.9d",
+      "match": "name",
+      "selected": {
+        "source_id": 0,
+        "machine": "supertnk",
+        "archive": "volumes/supertnk.zip",
+        "ordinal": 2,
+        "member": "supertnk.9d",
+        "size": 4096,
+        "crc": "a34a494a",
+        "sha1": "9b7f0560e9d569ee25eae56f31886d50a3153dcc"
+      }
+    },
+    {
+      "name": "supertnk.clr",
+      "match": "name",
+      "selected": {
+        "source_id": 1,
+        "machine": "supertnk",
+        "archive": "volumes/second.zip",
+        "ordinal": 2,
+        "member": "supertnk.clr",
+        "size": 32,
+        "crc": "9ae1faee",
+        "sha1": "19de4bb8bc389d98c8f8e35c755fad96e1a6a0cd"
+      }
+    },
+    {
+      "name": "supertnk.s",
+      "match": "name",
+      "selected": {
+        "source_id": 0,
+        "machine": "supertnk",
+        "archive": "volumes/supertnk.zip",
+        "ordinal": 3,
+        "member": "supertnk.s",
+        "size": 32,
+        "crc": "91722fcf",
+        "sha1": "f77386014b459cc151d2990ac823b91c04e8d319"
+      }
+    },
+    {
+      "name": "supertnk.t",
+      "match": "name",
+      "selected": {
+        "source_id": 1,
+        "machine": "supertnk",
+        "archive": "volumes/second.zip",
+        "ordinal": 3,
+        "member": "supertnk.t",
+        "size": 32,
+        "crc": "154390bd",
+        "sha1": "4dc0fd7bd8999d2670c8d93aaada835d2a84d4db"
+      }
+    }
+  ],
+  "rebuilt_sha256": "a32b9fb1fccb8e31e6c181cb0e72291f57dfe9882f7759dd4adba393a33cda8f",
+  "isolated_rompath_contents": [
+    "audit.json",
+    "supertnk.zip"
+  ],
+  "isolated": {
+    "exit": 0,
+    "text": "romset supertnk is good\n1 romsets found, 1 were OK."
+  }
+}
