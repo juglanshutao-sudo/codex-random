@@ -40,6 +40,46 @@
   function overlap(p,q){
     return inside(p[0],q)||inside(q[0],p)||p.some((a,i)=>q.some((b,j)=>touches(a,p[(i+1)%p.length],b,q[(j+1)%q.length])));
   }
+  // Compare two valid offset rings. Split each edge at contacts so a vertex that
+  // lies on the other boundary cannot hide interior overlap along the edge.
+  function ringContact(p,q){
+    const epsilon=1e-8;
+    let touch=null;
+    for(const [ring,other] of [[p,q],[q,p]]){
+      for(let i=0;i<ring.length;i++){
+        const a=ring[i],b=ring[(i+1)%ring.length],edge=sub(b,a);
+        const denom=edge[0]**2+edge[1]**2;
+        const at=t=>[a[0]+t*edge[0],a[1]+t*edge[1]];
+        const stops=[0,1];
+        for(let j=0;j<other.length;j++){
+          const c=other[j],d=other[(j+1)%other.length],f=sub(d,c);
+          if(!touches(a,b,c,d))continue;
+          const det=cross(edge,f),v=sub(c,a);
+          if(Math.abs(det)>epsilon){
+            const t=Math.max(0,Math.min(1,cross(v,f)/det));
+            const u=cross(v,edge)/det;
+            if(t>epsilon&&t<1-epsilon&&u>epsilon&&u<1-epsilon)return {kind:'merge',index:i,point:at(t)};
+            stops.push(t);touch??={kind:'touch',index:i,point:at(t)};
+          }else{
+            const project=v=>((v[0]-a[0])*edge[0]+(v[1]-a[1])*edge[1])/denom;
+            const l=Math.max(0,Math.min(project(c),project(d))),h=Math.min(1,Math.max(project(c),project(d)));
+            const point=at((l+h)/2);
+            if(h-l>epsilon&&(edge[0]*f[0]+edge[1]*f[1])*Math.sign(area(ring)*area(other))>0)
+              return {kind:'merge',index:i,point};
+            stops.push(l,h);
+            if(!touch||h-l>epsilon)touch={kind:'touch',index:i,point};
+          }
+        }
+        stops.sort((a,b)=>a-b);
+        for(let k=1;k<stops.length;k++){
+          if(stops[k]-stops[k-1]<epsilon)continue;
+          const point=at((stops[k]+stops[k-1])/2);
+          if(!other.some((c,j)=>touches(c,other[(j+1)%other.length],point,point))&&inside(point,other))return {kind:'merge',index:i,point};
+        }
+      }
+    }
+    return touch;
+  }
   function offset(p,d){
     const winding=Math.sign(area(p));
     const edges=p.map((a,i)=>{
@@ -63,5 +103,5 @@
   }
   function seenAngle(a,back){return ((back?180-a:a)%180+180)%180;}
   function side(c,back){return (c.slope==='out')!==back?'左':'右';}
-  Object.assign(out,{fit,area,offset,offsetIssue,crossing,inside,overlap,seenAngle,side});
+  Object.assign(out,{fit,area,offset,offsetIssue,crossing,inside,overlap,ringContact,seenAngle,side});
 })(typeof module==='undefined'?window.VeneerGeometry:module.exports);

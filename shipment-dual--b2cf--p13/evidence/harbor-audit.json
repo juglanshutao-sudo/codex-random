@@ -2,6 +2,34 @@
   "verified": "optimal",
   "cost": 47,
   "dual_bound": 47,
+  "node_subtotal": 35,
+  "arc_subtotal": 12,
+  "node_ledger": [
+    {
+      "node": "Port",
+      "supply": 8,
+      "potential": -5,
+      "dual_contribution": 40
+    },
+    {
+      "node": "Hub",
+      "supply": 0,
+      "potential": -3,
+      "dual_contribution": 0
+    },
+    {
+      "node": "City",
+      "supply": -5,
+      "potential": -1,
+      "dual_contribution": -5
+    },
+    {
+      "node": "River",
+      "supply": -3,
+      "potential": 0,
+      "dual_contribution": 0
+    }
+  ],
   "gap": 0,
   "net_shipments": {
     "Port": 8,
@@ -20,7 +48,10 @@
       "unit_cost": 8,
       "line_cost": 16,
       "forward_rc": 4,
-      "reverse_rc": null
+      "reverse_rc": null,
+      "reduced_cost": 4,
+      "bound_used": "lower",
+      "dual_contribution": 8
     },
     {
       "arc": "hub-trunk",
@@ -32,7 +63,10 @@
       "unit_cost": 2,
       "line_cost": 14,
       "forward_rc": 0,
-      "reverse_rc": 0
+      "reverse_rc": 0,
+      "reduced_cost": 0,
+      "bound_used": "either",
+      "dual_contribution": 0
     },
     {
       "arc": "city-feeder",
@@ -44,7 +78,10 @@
       "unit_cost": 2,
       "line_cost": 6,
       "forward_rc": 0,
-      "reverse_rc": 0
+      "reverse_rc": 0,
+      "reduced_cost": 0,
+      "bound_used": "either",
+      "dual_contribution": 0
     },
     {
       "arc": "river-feeder",
@@ -56,7 +93,10 @@
       "unit_cost": 3,
       "line_cost": 12,
       "forward_rc": 0,
-      "reverse_rc": 0
+      "reverse_rc": 0,
+      "reduced_cost": 0,
+      "bound_used": "either",
+      "dual_contribution": 0
     },
     {
       "arc": "return-credit",
@@ -68,7 +108,10 @@
       "unit_cost": -1,
       "line_cost": -1,
       "forward_rc": null,
-      "reverse_rc": null
+      "reverse_rc": null,
+      "reduced_cost": 4,
+      "bound_used": "fixed",
+      "dual_contribution": 4
     },
     {
       "arc": "river-direct",
@@ -80,7 +123,10 @@
       "unit_cost": 7,
       "line_cost": 0,
       "forward_rc": 2,
-      "reverse_rc": null
+      "reverse_rc": null,
+      "reduced_cost": 2,
+      "bound_used": "lower",
+      "dual_contribution": 0
     }
   ]
 }

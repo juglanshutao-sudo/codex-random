@@ -3,12 +3,12 @@
   "project_id": "20261202-b2cfc3913f-P15",
   "batch_id": "20261202-b2cfc3913f",
   "category": "F",
-  "core_mechanism": "逐叶插边穷举无根二叉拓扑；多状态 Fitch 集合计分、严格共识分割与逐位删除重评",
-  "status": "V1 待独立审查",
-  "version": "V1",
+  "core_mechanism": "逐叶插边穷举无根二叉拓扑；多状态 Fitch 集合计分、严格共识分割与逐位删除重评；按边动态规划重建最简赋值并精确统计可变位置",
+  "status": "V3 待独立回验",
+  "version": "V3",
   "run": "python3 bough.py examples/river-ferry.csv",
   "demo": "demo/river-ferry.txt",
-  "review": "",
+  "review": "../_lab/batches/20261202-b2cfc3913f/reviews/systems/P15.md",
   "keywords": [
     "文本校勘",
     "抄本传承",
@@ -30,5 +30,8 @@
   "demand_evidence": "evidence/references.md",
   "iteration_record": "evidence/stages.md",
   "coordination_commit": "50f0ba150b267c74828cfa5c3298e92e7ab17587",
-  "review_tasks": []
+  "review_tasks": [
+    "/root/systems_review"
+  ],
+  "v1_commit": "63018d0b"
 }

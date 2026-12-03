@@ -18,3 +18,9 @@
 | 夜渡投影墙 | 黑墙上的两束灯照亮左右片，用两指把两束光推开。 | 阴影和空间关系鲜明，双手动作会提高小屏和键盘使用成本，日景容易被暗幕压住。 |
 
 阅读 Codex Designer 固定提交的 [SKILL.md](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/SKILL.md)、references 下的 design-methodology.md、craft-patterns.md、delivery.md 与 examples/02-daylight-editorial-serif.md。取其实际进入画面的首动作、状态分别核验、用可读中文字体落地的做法。选用系统宋体与黑体回退，纸色 #f3efe4、墨绿 #253e3c、红褐 #974b38，桌面两栏和小屏单列。动效只描述裂口自上向下推进，减少动态时直接给出终态。
+
+## 修订实证
+
+Arp 对纸芯的启发落实在 V3 的顺纹纸边。两种工艺可以在工作台底部切换。按旧版谱读入的短纤仍能重印原样，另存新工艺以后可以带着纸纹重新回放。以相同手势、同场景的两种纸纹并列，比较毛丝伸出长度、方向和深色水面上的纸芯亮边。[返航局部的三张并列实印](evidence/v3/grain-comparison.png)
+
+Matisse 参照中的定位描图在修订中继续由数字版谱承担。透明两片保留共同底纸坐标。三幕物件的位置以绘画时同步生成的可见像素遮罩记录，旧谱同样可以读到准确的两岸归属。[物件遮罩核验](evidence/v2/subject-results.json)

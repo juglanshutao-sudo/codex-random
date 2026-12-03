@@ -1,7 +1,6 @@
 """Check a shipment certificate against the original network, without solving it."""
 import argparse
-import json
-from model import fields, integer, parse_network, read_json
+from model import configure_cli_numbers, fields, integer, parse_network, read_json, render_json
 
 
 class Rejected(ValueError):
@@ -28,7 +27,11 @@ def check_optimum(net, certificate):
     claimed = integer(certificate["cost"], "cost")
     balances = dict.fromkeys(net.supplies, 0)
     primal = 0
-    dual = -sum(potential[v] * supply for v, supply in net.supplies.items())
+    nodes = [{"node": v, "supply": supply, "potential": potential[v],
+              "dual_contribution": -potential[v] * supply}
+             for v, supply in net.supplies.items()]
+    node_subtotal = sum(row["dual_contribution"] for row in nodes)
+    arc_subtotal = 0
     ledger = []
     for a in net.arcs:
         x = flow[a.name]
@@ -40,21 +43,33 @@ def check_optimum(net, certificate):
         r = a.cost + potential[a.tail] - potential[a.head]
         forward_rc = r if x < a.upper else None
         reverse_rc = -r if x > a.lower else None
-        require(forward_rc is None or forward_rc >= 0,
-                f"{a.name}: negative forward residual reduced cost {r}")
-        require(reverse_rc is None or reverse_rc >= 0,
-                f"{a.name}: negative reverse residual reduced cost {-r}")
-        dual += min(a.lower * r, a.upper * r)
+        if forward_rc is not None and forward_rc < 0:
+            raise Rejected(f"{a.name}: negative forward residual reduced cost {r}")
+        if reverse_rc is not None and reverse_rc < 0:
+            raise Rejected(f"{a.name}: negative reverse residual reduced cost {-r}")
+        dual_contribution = min(a.lower * r, a.upper * r)
+        arc_subtotal += dual_contribution
+        if a.lower == a.upper:
+            bound = "fixed"
+        elif r == 0:
+            bound = "either"
+        else:
+            bound = "lower" if r > 0 else "upper"
         ledger.append({"arc": a.name, "from": a.tail, "to": a.head,
                        "lower": a.lower, "flow": x, "upper": a.upper,
                        "unit_cost": a.cost, "line_cost": contribution,
-                       "forward_rc": forward_rc, "reverse_rc": reverse_rc})
+                       "forward_rc": forward_rc, "reverse_rc": reverse_rc,
+                       "reduced_cost": r, "bound_used": bound,
+                       "dual_contribution": dual_contribution})
     for node, supply in net.supplies.items():
         require(balances[node] == supply, f"{node}: net shipment {balances[node]} != {supply}")
+    dual = node_subtotal + arc_subtotal
     require(primal == claimed, f"recomputed cost {primal} != claimed {claimed}")
     require(primal == dual, f"duality gap {primal - dual}")
     return {"verified": "optimal", "cost": primal, "dual_bound": dual,
-            "gap": primal - dual, "net_shipments": balances, "ledger": ledger}
+            "node_subtotal": node_subtotal, "arc_subtotal": arc_subtotal,
+            "node_ledger": nodes, "gap": primal - dual,
+            "net_shipments": balances, "ledger": ledger}
 
 
 def check_cut(net, certificate):
@@ -70,7 +85,8 @@ def check_cut(net, certificate):
     required = sum(net.supplies[v] for v in inside)
     permitted = sum(outgoing.values()) - sum(incoming.values())
     deficit = required - permitted
-    require(deficit > 0, f"cut has no deficit: required {required}, permitted {permitted}")
+    if deficit <= 0:
+        raise Rejected(f"cut has no deficit: required {required}, permitted {permitted}")
     return {"verified": "infeasible", "reason": "cut", "inside": names,
             "outgoing_upper": outgoing, "incoming_lower": incoming,
             "required_net_out": required, "max_net_out": permitted, "deficit": deficit}
@@ -97,6 +113,7 @@ def main():
     parser.add_argument("certificate", help="certificate JSON file, or - for stdin")
     parser.add_argument("--details", action="store_true", help="emit independent audit as JSON")
     args = parser.parse_args()
+    configure_cli_numbers()
     if args.network == args.certificate == "-":
         parser.error("only one input can use stdin")
     try:
@@ -107,15 +124,20 @@ def main():
         result = verify(net, read_json(args.certificate))
     except (OSError, ValueError) as exc:
         parser.exit(1, f"certificate rejected: {exc}\n")
-    if args.details:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-    elif result["verified"] == "optimal":
-        print(f"verified optimal | cost={result['cost']} dual={result['dual_bound']} gap=0")
-    elif result["reason"] == "cut":
-        print(f"verified infeasible | required={result['required_net_out']} "
-              f"max_net_out={result['max_net_out']} deficit={result['deficit']}")
-    else:
-        print(f"verified infeasible | sum_supply={result['sum_supply']}")
+    try:
+        output = render_json(result) if args.details else summary(result)
+    except ValueError as exc:
+        parser.exit(2, f"cannot encode audit: {exc}\n")
+    print(output)
+
+
+def summary(result):
+    if result["verified"] == "optimal":
+        return f"verified optimal | cost={result['cost']} dual={result['dual_bound']} gap=0"
+    if result["reason"] == "cut":
+        return (f"verified infeasible | required={result['required_net_out']} "
+                f"max_net_out={result['max_net_out']} deficit={result['deficit']}")
+    return f"verified infeasible | sum_supply={result['sum_supply']}"
 
 
 if __name__ == "__main__":

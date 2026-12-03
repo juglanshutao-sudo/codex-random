@@ -1,0 +1,73 @@
+{
+  "verified": "optimal",
+  "cost": 4,
+  "dual_bound": 4,
+  "node_subtotal": 2,
+  "arc_subtotal": 2,
+  "node_ledger": [
+    {
+      "node": "West",
+      "supply": 2,
+      "potential": -1,
+      "dual_contribution": 2
+    },
+    {
+      "node": "East",
+      "supply": -2,
+      "potential": 0,
+      "dual_contribution": 0
+    }
+  ],
+  "gap": 0,
+  "net_shipments": {
+    "West": 2,
+    "East": -2
+  },
+  "ledger": [
+    {
+      "arc": "contract",
+      "from": "West",
+      "to": "East",
+      "lower": 1,
+      "flow": 1,
+      "upper": 3,
+      "unit_cost": 5,
+      "line_cost": 5,
+      "forward_rc": 4,
+      "reverse_rc": null,
+      "reduced_cost": 4,
+      "bound_used": "lower",
+      "dual_contribution": 4
+    },
+    {
+      "arc": "overflow",
+      "from": "West",
+      "to": "East",
+      "lower": 0,
+      "flow": 2,
+      "upper": 3,
+      "unit_cost": 1,
+      "line_cost": 2,
+      "forward_rc": 0,
+      "reverse_rc": 0,
+      "reduced_cost": 0,
+      "bound_used": "either",
+      "dual_contribution": 0
+    },
+    {
+      "arc": "return",
+      "from": "East",
+      "to": "West",
+      "lower": 0,
+      "flow": 1,
+      "upper": 1,
+      "unit_cost": -3,
+      "line_cost": -3,
+      "forward_rc": null,
+      "reverse_rc": 2,
+      "reduced_cost": -2,
+      "bound_used": "upper",
+      "dual_contribution": -2
+    }
+  ]
+}

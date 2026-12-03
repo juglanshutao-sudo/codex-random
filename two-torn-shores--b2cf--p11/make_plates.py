@@ -4,7 +4,7 @@ import math
 import random
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 BASE = Path(__file__).resolve().parent
 W, H = 1000, 600
@@ -20,6 +20,9 @@ class Print:
         self.seed = seed
         self.image = Image.new("RGB", (W,H), paper)
         self.draw = ImageDraw.Draw(self.image)
+        self.subject = Image.new("1", (W,H), 0)
+        self.subject_draw = ImageDraw.Draw(self.subject)
+        self.tracking = 0
 
     def shape(self, pts, color, rough=1.7):
         # Small, irregular knife marks along the edge of each painted paper.
@@ -33,9 +36,11 @@ class Print:
                 t=i/steps
                 contour.append((a[0]+dx*t-n*dy/max(1,length), a[1]+dy*t+n*dx/max(1,length)))
         self.draw.polygon(contour, fill=color)
+        self.subject_draw.polygon(contour, fill=self.tracking)
 
     def stroke(self, pts, color, width):
         self.draw.line(pts, fill=color, width=width, joint="curve")
+        self.subject_draw.line(pts, fill=self.tracking, width=width, joint="curve")
 
     def disc(self, x,y,r,color):
         self.shape([(x+r*math.cos(t/55*math.tau),y+r*math.sin(t/55*math.tau)) for t in range(55)],color,.5)
@@ -86,6 +91,7 @@ def stamp(p,x,y,ink):
     # In-world ferry cancellation: an abstract double ring and a moving current.
     for r in (37,32):
         p.draw.ellipse((x-r,y-r,x+r,y+r),outline=ink,width=2)
+        p.subject_draw.ellipse((x-r,y-r,x+r,y+r),outline=p.tracking,width=2)
     for i in range(3):
         pts=[(x-49+k*4,y-4+7*i+math.sin(k/3)*2.8) for k in range(27)]
         p.stroke(pts,ink,1)
@@ -107,7 +113,9 @@ def departure():
         y=p.rng.randrange(292,490); x=p.rng.gauss(652,28+(y-290)*.13)
         p.shape([(x,y),(x+22,y-1),(x+10,y+2)],"#e4c991",.3)
     # Ferry rope overlaps an iron mooring ring on the near pier.
+    p.tracking = 1
     ferry(p,540,385,1.16,(INK,"#e5cd97",RUST,"#43666a"))
+    p.tracking = 0
     p.stroke([(382,391),(313,421),(230,442),(133,452)],INK,3)
     p.stroke([(382,389),(310,419),(230,440),(133,450)],"#dfbe86",1)
     p.shape([(0,375),(88,394),(313,490),(263,506),(0,443)],"#dd9768")
@@ -142,8 +150,10 @@ def missed():
     p.stroke([(365,264),(365,278),(375,280)],INK,2)
     p.shape([(158,386),(332,390),(358,400),(153,399)],"#954836")
     for x in [165,331]:p.shape([(x,399),(x+7,399),(x+8,436),(x-1,436)],INK)
+    p.tracking = 1
     p.shape([(216,381),(241,379),(251,387),(225,389)],CREAM)
     p.stroke([(221,382),(232,385),(241,381)],"#a47655",1)
+    p.tracking = 0
     p.shape([(721,306),(741,306),(735,313),(723,313)],INK)
     for _ in range(172):
         x=p.rng.randrange(W);y=p.rng.randrange(H)
@@ -163,9 +173,11 @@ def home():
     p.shape([(0,278),(1000,265),(1000,H),(0,H)],"#456d72")
     p.waves(280,["#738c87","#254e5c","#83918a"],580)
     p.shape([(1000,222),(898,247),(800,289),(740,321),(685,331),(708,342),(815,318),(911,303),(1000,285)],"#182f3f")
+    p.tracking = 1
     p.shape([(726,303),(745,209),(756,209),(767,292)],"#cbb58d")
     p.shape([(741,217),(743,196),(758,195),(761,216)],"#dda755")
     p.shape([(736,196),(749,184),(763,194),(763,198)],"#182f3f")
+    p.tracking = 0
     p.shape([(745,201),(402,180),(231,187),(745,212)],"#9b9c83")
     for i in range(4):
         x=800+i*40; y=259-i*13
@@ -186,5 +198,7 @@ def home():
 
 if __name__=="__main__":
     for key,create in [('departure',departure),('missed',missed),('home',home)]:
-        image=create().ink()
+        plate=create()
+        plate.subject.save(BASE/'plates'/f'{key}-subject.png',optimize=True)
+        image=plate.ink()
         image.save(BASE/'plates'/f'{key}.png',optimize=True)

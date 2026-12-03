@@ -20,6 +20,6 @@
 <section class="edition" aria-label="保存作品与版谱"><h2>收存这份双联画</h2>
 <div class="save-actions"><button id="poster" class="solid">下载合装 PNG ↓</button><button id="west">左片 PNG</button><button id="east">右片 PNG</button><button id="recipe">存版谱 JSON</button><button id="restore">读入版谱</button></div>
 <input id="file" type="file" accept=".json,application/json" hidden>
-<div class="stock"><label for="seed">纸纹种子</label><input id="seed" type="number" min="0" max="999999" step="1"><button id="apply">换纸纹</button><span>同一版谱可重新撕出相同的断口。</span></div>
+<div class="stock"><label for="seed">纸纹种子</label><input id="seed" type="number" min="0" max="999999" step="1"><button id="apply">换纸纹</button><label for="finish">断口工艺</label><select id="finish"><option value="fiber/3">顺纹纸边</option><option value="pulp/1">初版短纤</option></select><span>同一版谱可重新撕出相同的断口。</span></div>
 </section></main><script src="tear.js"></script><script src="studio.js"></script>
 </body></html>

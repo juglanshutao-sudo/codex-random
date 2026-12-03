@@ -12,6 +12,8 @@ from pathlib import Path
 import sys
 from typing import TextIO
 
+from reconstruction import describe_reconstruction, reconstruct
+
 
 @dataclass(frozen=True)
 class Site:
@@ -94,6 +96,7 @@ class Tree:
     newick: str
     splits: tuple[tuple[int, ...], ...]
     steps: tuple[tuple[int, int], ...]
+    edges: tuple[tuple[int, int], ...]
 
 
 def prepare_tree(edges, names):
@@ -127,7 +130,7 @@ def prepare_tree(edges, names):
     steps.append((a, b))
     steps.append((0, len(names) + len(steps) - 1))
     newick = f"({newick_name(names[0])},{text_a},{text_b});"
-    return Tree(newick, tuple(sorted(splits)), tuple(steps))
+    return Tree(newick, tuple(sorted(splits)), tuple(steps), tuple(edges))
 
 
 def site_cost(tree, masks):
@@ -143,9 +146,13 @@ def site_cost(tree, masks):
     return cost
 
 
+def ordered_trees(names):
+    return sorted((prepare_tree(edges, names) for edges in topologies(len(names))), key=lambda t: t.splits)
+
+
 def analyze(matrix):
     names, sites = matrix.names, matrix.sites
-    trees = sorted((prepare_tree(edges, names) for edges in topologies(len(names))), key=lambda t: t.splits)
+    trees = ordered_trees(names)
     split_keys = sorted({s for tree in trees for s in tree.splits})
     split_ids = {k: f"S{i:02}" for i, k in enumerate(split_keys, 1)}
     ids = [f"T{i:03}" for i in range(1, len(trees) + 1)]
@@ -196,6 +203,19 @@ def analyze(matrix):
     }
 
 
+def tree_list(ids):
+    """Use inclusive ranges for long consecutive runs of stable T identifiers."""
+    result = []
+    start = end = ids[0]
+    for item in ids[1:] + [None]:
+        if item and int(item[1:]) == int(end[1:]) + 1:
+            end = item
+            continue
+        result.append(start if start == end else f"{start}–{end}")
+        start = end = item
+    return "、".join(result)
+
+
 def readable(report):
     sites = [s["id"] for s in report["sites"]]
     optimal = set(report["optimal"])
@@ -207,7 +227,23 @@ def readable(report):
     for tree in report["trees"]:
         if tree["id"] in optimal:
             lines.append(f"{tree['id']}  {tree['newick']}  逐位 {tree['site_costs']}")
-    lines.extend(["", "二　内部边在最优树中的频数",
+    winners = [tree for tree in report["trees"] if tree["id"] in optimal]
+    lines.extend(["", "二　逐处核对见证的读法",
+                  "? 表示原文缺损，| 分隔择一的备选读法，∅ 表示确知省文。"])
+    if len(winners) > 1:
+        lines.append("这些树全篇总变化数并列；个别位点仍可由不同的树解释得更省。")
+    for i, site in enumerate(report["sites"]):
+        groups = {}
+        for name, cell in zip(report["witnesses"], site["cells"]):
+            groups.setdefault(cell, []).append(name)
+        readings = "　".join(f"「{cell}」{'、'.join(group)}" for cell, group in groups.items())
+        lines.append(f"{site['id']}　{readings}")
+        costs = {}
+        for tree in winners:
+            costs.setdefault(tree["site_costs"][i], []).append(tree["id"])
+        if len(costs) > 1:
+            lines.append("  此处变化　" + "　".join(f"{tree_list(ids)} {cost} 步" for cost, ids in sorted(costs.items())))
+    lines.extend(["", "三　内部边在最优树中的频数",
                   "末列为逐位分差（无此边的最低分 减 有此边的最低分），正值支持此边。"])
     for split in report["splits"]:
         if split["optimum_count"]:
@@ -215,10 +251,10 @@ def readable(report):
             lines.append(f"{split['id']}  {side}   {split['optimum_count']}/{len(optimal)}   {split['site_margins']}")
     if not report["splits"]:
         lines.append("三叶无内部边。")
-    lines.extend(["", "三　分别删去一个位点后，重新在全部树中取最小值"])
+    lines.extend(["", "四　分别删去一个位点后，重新在全部树中取最小值"])
     for row in report["leave_one_out"]:
         stable = "、".join(row["strict"]) or "无"
-        lines.append(f"删 {row['omitted']}　{row['score']} 步 / {len(row['trees'])} 树　严格共识 {stable}")
+        lines.append(f"删 {row['omitted']}　{row['score']} 步 / {len(row['trees'])} 树　赢家 {tree_list(row['trees'])}　严格共识 {stable}")
     new_ids = set(s for row in report["leave_one_out"] for s in row["gained"])
     for split in report["splits"]:
         if split["id"] in new_ids and not split["optimum_count"]:
@@ -233,11 +269,33 @@ def main(argv=None):
     parser.add_argument("matrix", help="异文 CSV 路径或 -")
     parser.add_argument("-f", "--format", choices=("report", "json", "newick"), default="report",
                         help="report 为中文报告，json 含全部候选树，newick 每行一棵最优树")
+    parser.add_argument("--tree", help="重建的候选树编号，例如 T003")
+    parser.add_argument("--site", help="重建的完整位点名，例如 '02 行人'")
+    parser.add_argument("--limit", type=int, help="最多展示的重建方案数，默认 3；总数与边计数均精确")
     args = parser.parse_args(argv)
+    if (args.tree is None) != (args.site is None):
+        parser.error("--tree 与 --site 需同时给出")
+    if args.limit is not None and (args.tree is None or args.limit < 1):
+        parser.error("--limit 需用于指定树和位点的重建，取正整数")
+    if args.tree is not None and args.format == "newick":
+        parser.error("逐位重建请使用 report 或 json 格式")
     try:
         data = sys.stdin.buffer.read() if args.matrix == "-" else Path(args.matrix).read_bytes()
         matrix = read_matrix(io.StringIO(data.decode("utf-8-sig"), newline=""))
-        result = analyze(matrix)
+        if args.tree is None:
+            result = analyze(matrix)
+        else:
+            trees = ordered_trees(matrix.names)
+            by_id = {f"T{i:03}": tree for i, tree in enumerate(trees, 1)}
+            if args.tree not in by_id:
+                raise ValueError(f"未知树号 {args.tree}；可用 T001 至 T{len(trees):03}")
+            site = next((s for s in matrix.sites if s.name == args.site), None)
+            if site is None:
+                raise ValueError(f"未知位点 {args.site}；请输入 CSV 中完整的位点名")
+            tree = by_id[args.tree]
+            result = reconstruct(tree, matrix.names, site, args.tree, args.limit or 3)
+            if result["score"] != site_cost(tree, site.masks):
+                raise RuntimeError("重建与 Fitch 位点计分不一致")
     except (OSError, ValueError, csv.Error) as exc:
         parser.exit(2, f"无法分析：{exc}\n")
     result["input_sha256"] = hashlib.sha256(data).hexdigest()
@@ -248,6 +306,8 @@ def main(argv=None):
         for tree in result["trees"]:
             if tree["id"] in winners:
                 print(tree["newick"])
+    elif args.tree is not None:
+        print(describe_reconstruction(result), end="")
     else:
         print(readable(result), end="")
 

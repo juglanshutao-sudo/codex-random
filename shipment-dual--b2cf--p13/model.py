@@ -1,7 +1,23 @@
 """Wire format shared by the CLI solver and the independent checker."""
 import json
+import os
 import sys
 from dataclasses import dataclass
+
+
+def configure_cli_numbers():
+    """Allow exact products typical of contracts. Honor explicit interpreter limits."""
+    if not hasattr(sys, "set_int_max_str_digits"):
+        return
+    explicit_limit = ("int_max_str_digits" in sys._xoptions or
+                      (not sys.flags.ignore_environment and "PYTHONINTMAXSTRDIGITS" in os.environ))
+    if not explicit_limit:
+        sys.set_int_max_str_digits(16384)
+
+
+def render_json(value):
+    # Finish all number conversions before sending the first byte to a pipeline.
+    return json.dumps(value, indent=2, ensure_ascii=False)
 
 
 def unique_object(pairs):

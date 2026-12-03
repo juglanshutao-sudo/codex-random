@@ -1,10 +1,8 @@
 """Compute an exact bounded minimum-cost flow or a witness of infeasibility."""
 import argparse
-import json
-import sys
 from collections import deque
 from dataclasses import dataclass
-from model import parse_network, read_json
+from model import configure_cli_numbers, parse_network, read_json, render_json
 
 
 def feasible_start(net):
@@ -137,12 +135,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("network", help="network JSON file, or - for stdin")
     args = parser.parse_args()
+    configure_cli_numbers()
     try:
         certificate = solve(parse_network(read_json(args.network)))
     except (ValueError, OSError) as exc:
         parser.exit(2, f"invalid input: {exc}\n")
-    json.dump(certificate, sys.stdout, ensure_ascii=False, indent=2)
-    print()
+    try:
+        output = render_json(certificate)
+    except ValueError as exc:
+        parser.exit(2, f"cannot encode certificate: {exc}\n")
+    print(output)
 
 
 if __name__ == "__main__":

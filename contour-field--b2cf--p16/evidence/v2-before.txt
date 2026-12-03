@@ -1,0 +1,33 @@
+test_moved_v1_and_individual_semantic_mutations (test_metadata.PortableAsset.test_moved_v1_and_individual_semantic_mutations) ... 
+  test_moved_v1_and_individual_semantic_mutations (test_metadata.PortableAsset.test_moved_v1_and_individual_semantic_mutations) (field='row_order') ... FAIL
+  test_moved_v1_and_individual_semantic_mutations (test_metadata.PortableAsset.test_moved_v1_and_individual_semantic_mutations) (field='signed_inside') ... FAIL
+  test_moved_v1_and_individual_semantic_mutations (test_metadata.PortableAsset.test_moved_v1_and_individual_semantic_mutations) (field='linear_data') ... FAIL
+
+======================================================================
+FAIL: test_moved_v1_and_individual_semantic_mutations (test_metadata.PortableAsset.test_moved_v1_and_individual_semantic_mutations) (field='row_order')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-6bda/contour-field--b2cf--p16/test_metadata.py", line 30, in test_moved_v1_and_individual_semantic_mutations
+    self.assertEqual(failed.returncode,2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_moved_v1_and_individual_semantic_mutations (test_metadata.PortableAsset.test_moved_v1_and_individual_semantic_mutations) (field='signed_inside')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-6bda/contour-field--b2cf--p16/test_metadata.py", line 30, in test_moved_v1_and_individual_semantic_mutations
+    self.assertEqual(failed.returncode,2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_moved_v1_and_individual_semantic_mutations (test_metadata.PortableAsset.test_moved_v1_and_individual_semantic_mutations) (field='linear_data')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-6bda/contour-field--b2cf--p16/test_metadata.py", line 30, in test_moved_v1_and_individual_semantic_mutations
+    self.assertEqual(failed.returncode,2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.538s
+
+FAILED (failures=3)

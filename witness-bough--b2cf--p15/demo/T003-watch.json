@@ -1,0 +1,146 @@
+{
+  "tree": "T003",
+  "newick": "('A','B',('C',('D','E')));",
+  "site": "05 更次",
+  "score": 1,
+  "alphabet": [
+    "三",
+    "再",
+    "初"
+  ],
+  "all_missing": false,
+  "assignment_count": 1,
+  "pattern_count": 1,
+  "nodes": [
+    {
+      "id": "I1",
+      "possible_states": [
+        "初"
+      ]
+    },
+    {
+      "id": "I2",
+      "possible_states": [
+        "初"
+      ]
+    },
+    {
+      "id": "I3",
+      "possible_states": [
+        "初"
+      ]
+    },
+    {
+      "id": "W1",
+      "possible_states": [
+        "初"
+      ],
+      "witness": "A",
+      "observation": "初"
+    },
+    {
+      "id": "W2",
+      "possible_states": [
+        "初"
+      ],
+      "witness": "B",
+      "observation": "?"
+    },
+    {
+      "id": "W3",
+      "possible_states": [
+        "初"
+      ],
+      "witness": "C",
+      "observation": "初|再"
+    },
+    {
+      "id": "W4",
+      "possible_states": [
+        "初"
+      ],
+      "witness": "D",
+      "observation": "初"
+    },
+    {
+      "id": "W5",
+      "possible_states": [
+        "三"
+      ],
+      "witness": "E",
+      "observation": "三"
+    }
+  ],
+  "edges": [
+    {
+      "nodes": [
+        "I1",
+        "W1"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "I1",
+        "W2"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "I1",
+        "I2"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "W3",
+        "I2"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "W4",
+        "I3"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "I2",
+        "I3"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "W5",
+        "I3"
+      ],
+      "changed_classes": 1
+    }
+  ],
+  "examples": [
+    {
+      "states": {
+        "I1": "初",
+        "I2": "初",
+        "I3": "初",
+        "W4": "初",
+        "W5": "三",
+        "W3": "初",
+        "W1": "初",
+        "W2": "初"
+      },
+      "changes": [
+        [
+          "W5",
+          "I3"
+        ]
+      ]
+    }
+  ],
+  "input_sha256": "52d5de81d5090a9db304d031cc4fd71e7f8712eff9c5a82b32e85f1e9b658853"
+}

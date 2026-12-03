@@ -5,9 +5,17 @@
   "owner": "/root/p10",
   "batch_id": "20261202-b2cfc3913f",
   "core_mechanism": "用同一共享边标识配对底板孔和嵌片。用厚度与倾角估计横向偏移并与明确测量平面的切缝比较，翻转片层要同时翻转纹向和切侧；用独立试片图显示预测的缝隙或干涉。",
-  "version": "V1",
-  "status": "V1 已冻结，待独立审查",
+  "version": "V3",
+  "status": "V2、V3 已修订，待独立复验",
   "run": "python -m http.server 3000",
   "demo": "index.html",
-  "review": null
+  "review": "docs/iterations.md",
+  "keywords": [
+    "镶嵌",
+    "双斜切",
+    "木皮",
+    "偏移曲线",
+    "试片校准",
+    "套准图稿"
+  ]
 }

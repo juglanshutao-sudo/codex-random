@@ -73,6 +73,10 @@ def read_asset(meta_path):
     meta = json.loads(meta_path.read_text())
     if not isinstance(meta,dict) or meta.get('format')!='contour-field/1':
         raise ValueError("unsupported metadata version")
+    for field, expected in [('row_order','top-down'), ('signed_inside','positive'), ('linear_data',True)]:
+        value = meta.get(field)
+        if type(value) is not type(expected) or value != expected:
+            raise ValueError(f"unsupported {field}: expected {expected!r}, received {value!r}")
     n = meta.get('width')
     view,band = meta.get('viewport'),meta.get('half_range')
     if (type(n) is not int or n!=meta.get('height') or not 4<=n<=1024 or

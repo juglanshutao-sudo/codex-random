@@ -49,6 +49,26 @@ python -B -m unittest -v
 
 针孔检测还检查包住小孔的 5×5 单位窗口，逐双线性单元取截断矩形四角的极小值。12 像素时整个窗口都属于填充区。24 像素时窗口中有微小负区，但原孔中心被填满。尖端高度用 0.05 单位网格估计，网格分辨率限制了该项精度。平均覆盖误差衡量栅格输出，边界残差衡量原边界采样位置上解码距离的绝对值；后者受带宽饱和限制，不能直接充当重建轮廓的 Hausdorff 距离。这些结论依赖本字样、视口对齐和采样条件。
 
+## 同一张 24 像素纹理的网格相位
+
+![固定纹理密度时的针孔与尖端局部放大，以及所有相位的孔心开闭](demo/phase-plate.png)
+
+固定矢量、半范围 6 和视口边长 104，把视口原点在每个轴上平移 0、1/8、…、7/8 个纹素。对于 64 个组合，原孔心在 **13 种相位开放，51 种相位封闭**。观察包住孔的整个 5×5 世界单位窗口，可在 40 种相位找到开口，另有 24 种完全封住。图版中的橙色十字固定在矢量孔心。原点相位的小开口退到底部；在 512×512 的局部负区掩膜中，质心坐标为 (73.838, 14.296)，距离原孔心 1.711 单位，剩余面积约 0.060 平方单位。[64 行原始读数](evidence/phase-sweep.csv) · [汇总及三种资产的量测](evidence/phase-summary.json)
+
+固定观察窗口，在每一条穿过尖端的双线性单元竖边上，直接求解与零等值线的交点。每个高度的横向最大值位于单元边缘，因此这些竖边的最高交点给出整个窗口的顶部。64 相位中，尖端退缩最小为 **0.451** 单位，相位 (1/8, 6/8)；最大为 **3.869** 单位，相位 (4/8, 3/8)。本法给出原点相位 1.032 单位，前表的 1.10 使用固定 0.05 单位二维网格估计。两者均在同一世界坐标测量。这些极值适用于本次 8×8 相位集合。
+
+三种案例均随附原始灰度贴图、世界坐标和量测，可独立重放。下面两条命令分别重做封窗与保孔例；随后可用原有的 `contour.py render` 入口生成任何支持尺寸的覆盖图。
+
+```sh
+python -B phase.py --replay 4 7 --out phase-sealed
+python -B phase.py --replay 0 3 --out phase-open
+python -B contour.py render phase-open/field.json phase-open/display.png --size 144
+```
+
+## 资产读取核验
+
+元数据的行序 `top-down`、内部符号 `positive` 和布尔标志 `linear_data=true` 确定灰度图如何解释。`render` 在创建输出前验证三项，对与格式约定冲突的值返回退出码 2，并指出字段。V1 发布的原始资产搬至新目录仍可生成与随附图逐字节相同的 48 像素结果。[V1 独立评审](../_lab/batches/20261202-b2cfc3913f/reviews/systems/P16.md) · [V2 入口回归](evidence/v2-tests.txt)
+
 ## 复算
 
 ```sh
@@ -56,6 +76,8 @@ python -B evidence/v0_trial.py
 python -B experiment.py
 python -B contour.py bake examples/keel.json demo/keel --size 48
 python -B plate.py
+python -B phase.py
+python -B phase_plate.py
 ```
 
 [实验参数和汇总](evidence/experiment.json)记录种子与超采样率。[查阅的三份公开参照](evidence/references.md)及[阶段记录](evidence/stages.md)随附。样本由本项目独立绘制，可随本工程复算和修改；不依赖外部字体文件。

@@ -151,6 +151,14 @@ class Command(unittest.TestCase):
         return subprocess.run([sys.executable, "-B", str(HERE/"bough.py"), *args], input=data,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
 
+    def test_report_explains_conflicts_and_winners(self):
+        text = self.invoke(str(HERE/"examples"/"river-ferry.csv")).stdout.decode()
+        for phrase in ["「埠」A、B", "「津」C、D、E", "「客」A、C", "「人」B、D、E",
+                       "「初|再」C", "「?」B", "「∅」D", "总变化数并列",
+                       "T003 1 步　T006 2 步", "T006 1 步　T003 2 步",
+                       "删 01 渡口　5 步 / 1 树　赢家 T006", "删 02 行人　5 步 / 1 树　赢家 T003"]:
+            self.assertIn(phrase, text)
+
     def test_newick_and_invalid_cli(self):
         raw = (HERE/"examples"/"crossed.csv").read_bytes()
         result = self.invoke("-", "-f", "newick", data=raw)

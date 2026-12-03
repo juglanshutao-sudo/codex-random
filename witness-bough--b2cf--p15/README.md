@@ -13,6 +13,22 @@ python3 bough.py - < examples/crossed.csv
 
 **读懂渡口样本。** 15 棵候选里有两棵同为 7 步。第一棵要用两步解释“客 / 人”，另一棵要用两步解释“埠 / 津”。两棵都把 D、E 与 A、B、C 分开。这个分割在最优树中为 2/2，是严格共识。分别删除渡口或行人的词形后，最低都降为 5 步，留下的那棵树恰好相反。删除全缺的“残尾”一行仍为 7 步。可在[两棵 Newick 树](demo/river-ferry.nwk)或[完整候选及逐位分数](demo/river-ferry.json)中复查。程序把所有字母按代号排序，Newick 中最外层三个分支仅用于书写无根树。
 
+## 在一棵树上定位异文变化
+
+```sh
+python3 bough.py examples/river-ferry.csv --tree T003 --site '02 行人'
+python3 bough.py examples/river-ferry.csv --tree T003 --site '05 更次' --limit 1 -f json
+python3 bough.py examples/river-ferry.csv --tree T003 --site '07 残尾' -f json
+```
+
+同一棵 T003 上，“行人”恰有两套最简的两步解释。第一套在通往 A、C 的两条末端边改变；第二套在通往 B 的末端边和通往 D、E 二本一侧的内部边改变。可把每套方案相邻两端的赋值一一比较，数回这两步。[文字复算表](demo/T003-traveller.txt) · [结构化方案](demo/T003-traveller.json)
+
+W 节点注明见证与实际所见，I 节点为该棵无根树的内部接点。节点可取状态列出该点在任一最简方案中出现过的读法。每条边的分子计所有发生变化的最简完整赋值，分母计该位点和该树的所有最简赋值。可用 `--limit N` 指定打印的完整方案数，默认三个。这项限制只影响展示。计数也包含缺文、歧义末端的不同补法。一个节点的可取状态可能与另一节点相关，复验时应选同一份完整方案。
+
+在“更次”上，B 所见 `?`，C 所见 `初|再`，在此模型最简方案中都取“初”，共一步。对于“残尾”，五本悉缺，任意同一个未知读法均可达到零步，JSON 的具体赋值数为 null，只计一种相等模式。原观察记录原样留在各 W 节点。[歧义和缺文](demo/T003-watch.json) · [全缺位点](demo/T003-missing.json)
+
+重建按边将树分成两半，分别求每个端点读法的最小变化数与赋值数；等成本的互斥选择相加，独立子树的方案数相乘。两端相同的最优方案数从总数减去，即得该边改变的方案数。程序同时用 Fitch 递推复核得分。这里的数字刻画给定无根拓扑上的各种可能解释；认定历史抄写方向或祖本原文还需外部证据。
+
 ## 输入与解释
 
 ```csv
@@ -47,4 +63,6 @@ python3 -B bough.py examples/river-ferry.csv -f newick | diff - demo/river-ferry
 
 固定样本的原始结果见 [V0 计分核对](evidence/V0-result.txt)和 [V1 测试记录](evidence/V1-tests.txt)。测试把四叶的缺文完成方式、内部点状态直接穷举；五叶独立列出全部 15 种“双樱桃”组合，在 64 组确定的多状态输入上比较全部分数。其余校验覆盖标准 CSV、Newick 转义、位点顺序互换、确切省文及删除后原落败树进入赢家集合。
 
-项目编号为 20261202-b2cfc3913f-P15，类别 F，目录 witness-bough--b2cf--p15，负责人 /root/p15。本版为 V1，待独立审查。
+V3 的四叶赋值穷举覆盖 768 个情形，五叶样本另有 105 个树与位点组合。[V2 验证](evidence/V2-tests.txt) · [V3 验证](evidence/V3-tests.txt) · [独立 V1 审查](../_lab/batches/20261202-b2cfc3913f/reviews/systems/P15.md)
+
+项目编号为 20261202-b2cfc3913f-P15，类别 F，目录 witness-bough--b2cf--p15，负责人 /root/p15。本版为 V3，待独立回验。

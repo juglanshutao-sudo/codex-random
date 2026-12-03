@@ -1,0 +1,28 @@
+{
+  "format": "contour-field/1",
+  "texture": "field.png",
+  "width": 24,
+  "height": 24,
+  "viewport": [
+    0.16666666666666652,
+    2.7916666666666665,
+    104.0
+  ],
+  "half_range": 6,
+  "fill": "evenodd",
+  "active_contours": [
+    0,
+    1,
+    2
+  ],
+  "signed_inside": "positive",
+  "linear_data": true,
+  "row_order": "top-down",
+  "viewport_order": [
+    "xmin",
+    "ymin",
+    "side"
+  ],
+  "texel_center": "u=(col+0.5)/width, v=(row+0.5)/height; x=xmin+u*side, y=ymin+(1-v)*side",
+  "decode": "d=(code/255-0.5)*2*half_range; use linear filtering, clamp to edge"
+}

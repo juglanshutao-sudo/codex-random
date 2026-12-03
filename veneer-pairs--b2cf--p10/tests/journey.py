@@ -42,7 +42,7 @@ with TemporaryDirectory(prefix='veneer-qa-') as tmp, sync_playwright() as pw:
  page.wait_for_function("document.querySelector('#status').textContent.includes('打开失败')")
  assert page.evaluate("JSON.parse(localStorage.getItem('veneer-pairs.b2cf.v1'))")==project
  for stock in ('060','120'):
-  page.locator('#file').set_input_files(ROOT/'examples'/f'feather-{stock}.veneer.json')
+  page.locator('#file').set_input_files(ROOT/'examples'/f'feather-spaced-{stock}.veneer.json')
   page.wait_for_function("document.querySelector('#status').textContent.includes('已打开')")
   page.locator('#output').click()
   with page.expect_download() as download:page.locator('#exportHtml').click()

@@ -4,9 +4,10 @@
 
 ## 从合同到交班
 
-实测环境为 Python 3.12.14，依赖仅 Python 标准库。以下均从本目录运行。读入、求解、校验和示例数据均可离线使用。
+建议 Python 3.11 及以上，实测环境为 Python 3.12.14，依赖仅 Python 标准库。以下均从本目录运行。读入、求解、校验和示例数据均可离线使用。
 
 ```sh
+python3 -B demo.py
 python3 -B ship.py examples/harbor.json
 python3 -B ship.py examples/harbor.json | python3 -B verify.py examples/harbor.json - --details
 python3 -B verify.py examples/blocked.json examples/blocked.cert.json --details
@@ -14,7 +15,7 @@ python3 -B verify.py examples/blocked.json examples/blocked.cert.json --details
 
 港口要净发 8 箱，城市收 5 箱、河站收 3 箱。直送城市的合同至少发 2 箱，河站还必须返运 1 箱，返运抵扣 1 个费用单位。最优计划从港口直送城市 2 箱、送中转站 7 箱；中转站分送城市 3 箱、河站 4 箱。各线费用为 16、14、6、12、−1、0，合计 **47**。相同数值的对偶下界证明任何改派都无法更便宜。[完整线路与对偶复算](evidence/harbor-audit.json)
 
-修改一份输入后运行 `python3 -B ship.py my-network.json > my-plan.json`。复核端只需 `verify.py`、`model.py` 和两份 JSON。运行 `python3 -B verify.py my-network.json my-plan.json --details`。逐行查看 `line_cost` 与可调整方向的 `forward_rc`、`reverse_rc`。`null` 表示该方向已无调整空间。去掉 `--details` 可得到一行结论。批处理可读取退出码：求解器成功生成任一种证书均为 0，输入错误为 2。复核器通过为 0，证书被拒为 1，原始网络无效为 2。
+修改一份输入后运行 `python3 -B ship.py my-network.json > my-plan.json`。复核端只需 `verify.py`、`model.py` 和两份 JSON。运行 `python3 -B verify.py my-network.json my-plan.json --details`。逐行查看 `line_cost` 与可调整方向的 `forward_rc`、`reverse_rc`。`null` 表示该方向已无调整空间。去掉 `--details` 可得到一行结论。批处理可读取退出码：求解器成功生成任一种证书均为 0，输入错误为 2。复核器通过为 0，证书被拒为 1，原始网络无效为 2。输出超出十进制位数限制时两个命令都以 2 退出，标准输出为空。
 
 ### 录入约定
 
@@ -46,6 +47,17 @@ python3 -B verify.py examples/blocked.json examples/blocked.cert.json --details
 下界 = −Σ节点 p × 净发货量 + Σ线路 min(lower × r, upper × r)
 ```
 
+### 按交班账逐笔复算
+
+运行 `python3 -B demo.py`，会对港口和返利样本分别求解、独立复核，随后用原合同再计算每个节点与线路的贡献，最后加总并对账。也可运行 `python3 -B demo.py rebate` 单独查看返运回路。[两例演示实录](evidence/v3-demo.txt)
+
+详情中的 `node_ledger` 逐行列出净发量、节点势及二者乘积的相反数；这些数之和是 `node_subtotal`。`ledger` 给出每条线路的 `reduced_cost`、`bound_used` 和 `dual_contribution`。分别用上下界乘以约化费用，取较小的乘积。`lower` 或 `upper` 指明所取一端，`fixed` 表示两端相等，`either` 表示约化费用为 0。逐行相加得到 `arc_subtotal`，两份小计相加得到 `dual_bound`。
+
+| 合同 | 节点贡献，依输入顺序 | 线路贡献，依输入顺序 | 下界与实际成本 |
+|---|---|---|---|
+| [港口](evidence/harbor-audit.json) | 40，0，−5，0 | 8，0，0，0，4，0 | 35 + 12 = 47，实际 47 |
+| [返利回路](evidence/rebate-audit.json) | 2，0 | 4，0，−2 | 2 + 2 = 4，实际 4 |
+
 ## 反例与可复现试验
 
 ```sh
@@ -61,5 +73,11 @@ python3 -B verify.py examples/rebate.json examples/rebate.expensive.json
 |---|---|---|
 | V0 | 先枚举两站全部流量，手算返利下界与锁定线路阻割 | 验证最优 4 与不可行缺口 2；仅检查给定小图。[预判、需求与三个参照](evidence/protocol.md) · [实测输出](evidence/v0.txt) |
 | V1 | 实现下界消除、辅助最大流、残量负环消除、原图双证书和独立复算 CLI | 600 个确定性小图、11,541 种流量组合，294 个最优、106 个阻割、200 个总账不平，全部符合枚举。另测过固定返运、平行线、巨大整数、脱离主线的负环和证书篡改。[逐例结果](evidence/corpus.csv) · [测试记录](evidence/v1-tests.txt) |
+| V2 | 独审复现锁量和单价各为 10²²⁰⁰ 时写出半份证书。改为先完整序列化再发送 | 4,401 位成本和审计下界均可完整复核。显式限制到 4,300 位时，超限证书及超限明细都返回 2，stdout 为零字节。另测两笔超长费用恰好抵消时可以输出简报。[边界回归](evidence/v2-tests.txt) |
+| V3 | 交班账增加节点与线路对偶贡献、限界选择和两项小计，保留原证书及校验入口 | 港口和返利样本按原合同分别复算得 47、4；验证四种限界、势的平移和负费用自环。[完整测试](evidence/v3-tests.txt) |
 
-负环消除每次都降低费用，但改进轮数可能很大，费用值范围也会影响最坏时间；本版用于小网络的精确审计。Python 整数运算无固定 64 位上限，数据规模仍受内存和解释器 JSON 整数长度限制。V1 已交付作者验证，独立复验与后续版本记录待补。
+### 数字边界
+
+CLI 默认将支持该设置的解释器十进制整数转换限制设为每个数 16,384 位。使用者显式给出的 `-X int_max_str_digits` 或 `PYTHONINTMAXSTRDIGITS` 设置优先。给求解和复核两个进程使用相同设置即可处理同一份证书。详情中的逐线费用与节点贡献可能长于费用总计。运算使用精确整数，命令在整份结果可编码后才写出标准输出。
+
+负环消除每次都降低费用，但改进轮数可能很大，费用值范围也会影响最坏时间；本版用于小网络的精确审计。数据规模仍受内存约束。V1 独立评审已记录。V2 和 V3 的独立回验状态以批次评审记录为准。[独立评审](../_lab/batches/20261202-b2cfc3913f/reviews/systems/P13.md)
