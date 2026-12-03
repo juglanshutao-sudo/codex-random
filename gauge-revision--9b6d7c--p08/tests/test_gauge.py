@@ -33,7 +33,7 @@ class Comparison(unittest.TestCase):
 
     def execute(self, *extra, error=None, directory=None):
         inputs = directory or self.inputs
-        cmd = [sys.executable, str(ROOT / 'gauge.py'), '--station', '01010000',
+        cmd = [sys.executable, '-B', str(ROOT / 'gauge.py'), '--station', '01010000',
                '--timeline', str(inputs / 'timeline.csv'), '--observations', str(inputs / 'observations.csv'),
                '--cadence-minutes', '60', '--out', str(self.out), *extra]
         result = subprocess.run(cmd, text=True, capture_output=True)

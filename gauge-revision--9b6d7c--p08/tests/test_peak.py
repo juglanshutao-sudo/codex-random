@@ -22,7 +22,7 @@ class HandoffPeak(unittest.TestCase):
                 obs = src / 'observations.csv'
                 obs.write_text(obs.read_text().replace('02:00:00Z,3', '02:00:00Z,2'))
             out = root / 'out'
-            result = subprocess.run([sys.executable, str(ROOT / 'gauge.py'), '--station', '001',
+            result = subprocess.run([sys.executable, '-B', str(ROOT / 'gauge.py'), '--station', '001',
                                      '--timeline', str(src/'timeline.csv'), '--observations',
                                      str(src/'observations.csv'), '--cadence-minutes', '60',
                                      '--out', str(out)], text=True, capture_output=True)

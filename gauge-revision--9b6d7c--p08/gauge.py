@@ -16,15 +16,17 @@ import shutil
 import sys
 import tempfile
 
+from handoff import Coverage, impact_report
+
 DATES = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)')
 TIMELINE = 'station edition rating from_utc until_utc table form stage_unit flow_unit datum'.split()
 OBSERVATIONS = 'station time stage stage_unit datum'.split()
 METHOD = 'expanded_adjacent_linear'
 SIDES = ('old', 'new')
-SIDE_FIELDS = 'rating form status q h_lo q_lo h_hi q_hi domain_min domain_max outside_direction'.split()
+SIDE_FIELDS = 'rating form status q h_lo q_lo h_hi q_hi domain_min domain_max outside_direction timeline_row table'.split()
 DETAIL = ['station', 'time_utc', 'stage', 'stage_unit', 'flow_unit', 'datum', 'method']
 DETAIL += [f'{side}_{k}' for side in SIDES for k in SIDE_FIELDS]
-DETAIL += ['comparison', 'delta_q', 'delta_pct', 'pct_status']
+DETAIL += ['source_row', 'period', 'grid_position', 'comparison', 'delta_q', 'delta_pct', 'pct_status']
 RUN_FIELDS = 'station first_utc last_utc samples old_rating new_rating peak_time_utc peak_delta_q peak_magnitude_q flow_unit method'.split()
 
 
@@ -110,6 +112,8 @@ class Period:
     rating: str
     form: str
     curve: Curve
+    line: int
+    table: str
 
 
 @dataclass
@@ -157,7 +161,7 @@ def schedules(path, station):
             if rating in signatures and signatures[rating] != identity:
                 raise ValueError(f'{rating}: a rating ID names different tables')
             signatures[rating] = identity
-            by_side[side].append(Period(begin, end, rating, form, curve))
+            by_side[side].append(Period(begin, end, rating, form, curve, line, table))
         except ValueError as exc:
             raise ValueError(f'{path.name}:{line}: {exc}') from exc
     timelines = {}
@@ -175,10 +179,12 @@ def schedules(path, station):
 def observations(path, station, settings, begin, end):
     rows, digest = read_csv(path, OBSERVATIONS)
     selected = {}
+    station_in_file = False
     for line, row in rows:
         if row['station'] != station:
             continue
         try:
+            station_in_file = True
             t = instant(row['time'])
             if (begin and t < begin) or (end and t >= end):
                 continue
@@ -186,12 +192,12 @@ def observations(path, station, settings, begin, end):
                 raise ValueError(f'duplicate sample at {stamp(t)}')
             if (row['stage_unit'], row['datum']) != (settings[0], settings[2]):
                 raise ValueError('observation units/datum differ from rating')
-            selected[t] = number(row['stage']) if row['stage'] else None
+            selected[t] = (number(row['stage']) if row['stage'] else None, line)
         except ValueError as exc:
             raise ValueError(f'{path.name}:{line}: {exc}') from exc
-    if not selected:
+    if not selected and not (station_in_file and begin and end):
         raise ValueError(f'{station}: no observations in selection')
-    return sorted(selected.items()), digest
+    return [(t, *selected[t]) for t in sorted(selected)], digest
 
 
 def evaluate(period, height):
@@ -199,7 +205,7 @@ def evaluate(period, height):
     if not period:
         result['status'] = 'no_rating'
         return result, None
-    result.update(rating=period.rating, form=period.form)
+    result.update(rating=period.rating, form=period.form, timeline_row=period.line, table=period.table)
     curve = period.curve
     result.update(domain_min=display(curve.heights[0]), domain_max=display(curve.heights[-1]))
     if height is None:
@@ -246,6 +252,9 @@ def run(args):
         raise ValueError('empty or reversed selection window')
     timelines, settings, timeline_hash, hashes = schedules(args.timeline, args.station)
     samples, observation_hash = observations(args.observations, args.station, settings, begin, end)
+    coverage = Coverage(timelines, samples, begin, end, args.cadence_minutes)
+    recorded = stamp(instant(args.recorded_at)) if args.recorded_at else None
+    context = dict(case_id=args.case_id, reason=args.reason, recorded_at_utc=recorded)
     tmp = Path(tempfile.mkdtemp(prefix='.gauge-', dir=args.out.parent))
     try:
         counts = Counter()
@@ -257,8 +266,10 @@ def run(args):
         with (tmp / 'samples.csv').open('w', newline='', encoding='utf-8') as src:
             writer = csv.DictWriter(src, DETAIL)
             writer.writeheader()
-            for t, height in samples:
+            for t, height, source_line in samples:
                 row, delta = compare(args.station, t, height, timelines, settings)
+                row['source_row'] = source_line
+                row['period'], row['grid_position'] = coverage.add(t, row)
                 writer.writerow(row)
                 counts[row['comparison']] += 1
                 if not delta:
@@ -284,7 +295,8 @@ def run(args):
             writer = csv.DictWriter(src, RUN_FIELDS)
             writer.writeheader()
             writer.writerows(segments)
-        summary = dict(station=args.station, start_utc=stamp(begin) if begin else None,
+        periods, gaps, balance = coverage.finish(tmp)
+        summary = dict(review_context=context, coverage=balance, station=args.station, start_utc=stamp(begin) if begin else None,
                        until_utc=stamp(end) if end else None, cadence_minutes=args.cadence_minutes,
                        samples=len(samples), changed=counts['changed'], same=counts['same'],
                        unavailable=counts['unavailable'], affected_runs=len(segments), method=METHOD,
@@ -293,6 +305,7 @@ def run(args):
                                         magnitude_q=display(overall_peak[0])) if overall_peak else None,
                        sha256=dict(timeline=timeline_hash, observations=observation_hash, tables=hashes))
         (tmp / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        impact_report(tmp / 'impact.md', summary, periods, gaps, segments)
         tmp.rename(args.out)
     finally:
         if tmp.exists():
@@ -313,6 +326,9 @@ def main():
     parser.add_argument('--start', help='inclusive ISO timestamp with offset')
     parser.add_argument('--until', help='exclusive ISO timestamp with offset')
     parser.add_argument('--cadence-minutes', required=True, type=int, help='expected sample spacing')
+    parser.add_argument('--case-id', help='review case identifier for the handoff report')
+    parser.add_argument('--reason', help='review context or reason for changing the rating')
+    parser.add_argument('--recorded-at', help='ISO timestamp of the supplied review record')
     parser.add_argument('--out', required=True, type=Path, help='new output directory')
     args = parser.parse_args()
     try:
