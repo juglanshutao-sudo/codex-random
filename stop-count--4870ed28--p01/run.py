@@ -4,10 +4,10 @@ import csv
 import gzip
 import io
 import json
-import sys
+from contextlib import ExitStack
 from pathlib import Path
 
-from stopcount import analyze
+from stopcount import analyze, matched_fixed, matching_cost
 
 
 def display(value):
@@ -26,13 +26,23 @@ def write(writer, row):
 
 def study(out):
     out.mkdir(parents=True, exist_ok=True)
-    # A deterministic gzip header keeps bytewise reruns comparable.
-    with (out/'states.csv.gz').open('wb') as binary, gzip.GzipFile(
-            fileobj=binary, filename='', mode='wb', mtime=0) as zipped, io.TextIOWrapper(
-            zipped, encoding='utf8',newline='') as states, (out/'summary.csv').open(
-            'w',encoding='utf8',newline='') as summary:
-        sw = rw = None
-        count = state_count = 0
+    # An empty gzip filename and fixed time keep repeated archives comparable.
+    with ExitStack() as files:
+        def open_table(name):
+            path = out / name
+            if name.endswith('.gz'):
+                binary = files.enter_context(path.open('wb'))
+                zipped = files.enter_context(gzip.GzipFile(
+                    fileobj=binary, filename='', mode='wb', mtime=0))
+                return files.enter_context(io.TextIOWrapper(zipped,encoding='utf8',newline=''))
+            return files.enter_context(path.open('w',encoding='utf8',newline=''))
+
+        states = open_table('states.csv.gz')
+        summary = open_table('summary.csv')
+        match_states = open_table('matched-states.csv.gz')
+        match_summary = open_table('matched.csv')
+        sw = rw = mw = msw = None
+        count = state_count = match_count = match_state_count = 0
         for p in (.05,.1,.25,.5,.8,.95):
             configs = [('fixed',0,c) for c in (12,30)]
             for r in (1,3,6):
@@ -50,7 +60,19 @@ def study(out):
                     write(rw,{**tag,**row})
                 count += 1
                 state_count += len(rows)
-    print(f'{count} scenarios, {state_count} terminal states -> {out}')
+                if design != 'fixed':
+                    cost = matching_cost(design,r,c,p)
+                    mixed, comparison = matched_fixed(cost,p)
+                    if mw is None:
+                        mw = csv_writer(match_summary,{**tag,**comparison})
+                        msw = csv_writer(match_states,{**tag,**mixed[0]})
+                    write(mw,{**tag,**comparison})
+                    for row in mixed:
+                        write(msw,{**tag,**row})
+                    match_count += 1
+                    match_state_count += len(mixed)
+    print(f'{count} scenarios, {state_count} terminal states; ' 
+          f'{match_count} matched controls, {match_state_count} control states -> {out}')
 
 
 def main():
@@ -64,6 +86,8 @@ def main():
     case.add_argument('--limit',type=int,default=600)
     case.add_argument('--confidence',type=float,default=.95)
     case.add_argument('--states',action='store_true',help='JSON 同时输出每个终止状态')
+    case.add_argument('--match-cost',action='store_true',
+                      help='在同一真值下，混合相邻固定次数以匹配平均成本（至多 512）')
     experiment = sub.add_parser('study',help='重建预置实验')
     experiment.add_argument('--out',required=True,type=Path)
     args = parser.parse_args()
@@ -76,6 +100,14 @@ def main():
                           r=None if args.design=='fixed' else args.r,
                           cap=None if args.design=='inverse' else args.cap,
                           limit=args.limit if args.design=='inverse' else None,summary=summary)
+            if args.match_cost:
+                if args.design == 'fixed':
+                    raise ValueError('--match-cost applies to capped or inverse designs')
+                cost = matching_cost(args.design,args.r,args.cap,args.p)
+                mixed, comparison = matched_fixed(cost,args.p,args.confidence)
+                result['matched_fixed'] = comparison
+                if args.states:
+                    result['matched_states'] = mixed
             if args.states:
                 result['states'] = rows
             print(json.dumps(result,indent=2,allow_nan=False))

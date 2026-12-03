@@ -27,9 +27,19 @@ for key,label,style,color in [('mse_proportion','Terminal fraction','o','#12645e
                label=label,color=color,markersize=7)
 right.set(ylabel='Mean squared error')
 for ax in (left,right):
-    ax.set(xlabel='True success probability',xticks=x)
+    ax.set(xlabel='True success probability (%)',xticks=x,
+           xticklabels=[str(round(100*p)) for p in x])
     ax.grid(axis='y',alpha=.2)
     ax.spines[['right','top']].set_visible(False)
     ax.legend(frameon=False,fontsize=8)
 fig.suptitle('Stop on 3 successes or 12 trials',fontsize=14)
+# Verify the two closest labels at the publication size, on both axes.
+fig.set_dpi(150)
+fig.canvas.draw()
+for ax in (left,right):
+    boxes = [tick.get_window_extent() for tick in ax.get_xticklabels()]
+    gap = min(b.x0 - a.x1 for a,b in zip(boxes,boxes[1:]))
+    if gap < 4:
+        raise RuntimeError(f'Insufficient horizontal tick separation: {gap:.1f} pixels')
+    print(f'{ax.get_ylabel()}: closest x labels separated by {gap:.1f} px')
 fig.savefig(here/'coverage-risk.png',dpi=150,metadata={'Software':'stop-count'})
