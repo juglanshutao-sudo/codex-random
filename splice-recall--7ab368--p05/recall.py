@@ -294,14 +294,49 @@ def run(bundle, output, reverse=False):
     return manifest
 
 
+def reopen(bundle, output, reverse=False, sample=None):
+    """Rebuild in isolation, then compare the three original report files."""
+    if not output.is_dir():
+        raise InputError(f"no report directory: {output}")
+    with tempfile.TemporaryDirectory(prefix="check-splice-") as scratch:
+        rebuilt = Path(scratch) / "replay"
+        manifest = run(bundle, rebuilt, reverse)
+        for name in ("manifest.json", "ledger.csv", "pieces.csv"):
+            expected, archived = rebuilt / name, output / name
+            if not archived.is_file():
+                raise InputError(f"missing archived report file: {name}")
+            if expected.read_bytes() != archived.read_bytes():
+                raise InputError(f"replay differs in {name}; check case, direction and archived report")
+        if sample is None:
+            return manifest, None
+        _, ledger = table(rebuilt / "ledger.csv", ["sample_id"])
+        sample_rows = [r for _, r in ledger if r["sample_id"] == sample]
+        if not sample_rows:
+            raise InputError(f"unknown sample in checked report: {sample!r}")
+        _, pieces = table(rebuilt / "pieces.csv", ["sample_id"])
+        return manifest, {"summary": sample_rows[0],
+                          "pieces": [row for _, row in pieces if row["sample_id"] == sample]}
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("bundle", type=Path, help="case folder with two splice versions")
-    cli.add_argument("output", type=Path, help="new report directory")
+    cli.add_argument("output", type=Path, help="new report directory, or an archived one with --check")
     cli.add_argument("--reverse", action="store_true", help="use revised edition as the baseline")
+    cli.add_argument("--check", action="store_true", help="reopen and replay an archived report")
+    cli.add_argument("--sample", metavar="ID", help="show one sample and all of its pieces after checking")
     args = cli.parse_args()
+    if args.sample is not None and not args.check:
+        cli.error("--sample requires --check")
     try:
-        m = run(args.bundle, args.output, args.reverse)
+        if args.check:
+            m, sample = reopen(args.bundle, args.output, args.reverse, args.sample)
+            if sample is not None:
+                print(json.dumps(sample, ensure_ascii=False, indent=2))
+                return
+            print("Verified archived manifest, ledger and pieces by replay.")
+        else:
+            m = run(args.bundle, args.output, args.reverse)
     except (OSError, ValueError, csv.Error) as err:
         cli.exit(2, f"splice-recall: {err}\n")
     print(f"{m['site']} | {m['old']} → {m['new']} | {m['samples']} samples, {m['pieces']} pieces")
