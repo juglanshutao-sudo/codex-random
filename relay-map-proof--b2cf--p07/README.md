@@ -48,3 +48,5 @@ python -m unittest -v
 [测试记录](evidence/tests.txt) · [浏览器实测](evidence/browser.txt) · [样本核读](evidence/fixtures.json) · [界面比较](evidence/design.md)
 
 Python 3.12.14 与 Chromium 156.0.8078.79 实测。可选界面检查另需 Python Playwright 与系统 Chromium，运行 `python experiments/browser_check.py`。完整自动组报告可从原始 Purple Pen 样本随时重建。官方 Step4 的完整复验方法与许可说明见来源记录。
+
+V2 保留上一次成功的 XML、可比队及人工基准，错误导入后仍可按原组继续核对。V3 按每队的有向赛段及次数重新分组，在每个可比组旁标出成员与支持数。松林案例换用离群的 R1T3 为基准后，R1T1、R1T2、R1T4 仍归为同一类；人工基准独立保留。多数支持是调查线索，配图计划决定哪张图应取回。第三棒的东西叉在区间 2、3 分开，可从逐棒配图追查。两项修改由批次主会话接续，工作台和离线报告均可复验。[两次换基准结果](evidence/grouping.txt) · [浏览器复验](evidence/browser-v23.txt)

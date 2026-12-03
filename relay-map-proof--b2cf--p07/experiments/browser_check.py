@@ -38,10 +38,16 @@ def test():
             page.emulate_media(media="print")
             assert not page.locator("aside").is_visible() and page.locator("article:visible").count()==1
             page.emulate_media(media="screen")
+            saved_teams=page.locator("article").count()
+            saved_selection=page.locator("[name=selected]").input_value()
+            saved_ref=page.locator("[name=reference]").input_value()
             page.locator("summary").click()
             page.locator("[name=xml]").set_input_files({"name":"wrong.xml","mimeType":"application/xml","buffer":b"<broken"})
             page.get_by_text("重新核对",exact=True).click()
             assert page.get_by_text("未生成校样单",exact=True).is_visible()
+            assert page.locator("article").count()==saved_teams
+            assert page.locator("[name=reference]").input_value()==saved_ref
+            assert page.locator("[name=selected]").input_value()==saved_selection
             page.get_by_text("返回并修正",exact=True).click()
             page.locator("summary").evaluate("(x)=>x.parentElement.open=true")
             page.locator("[name=xml]").set_input_files(HERE/"samples/purple-relay.xml")

@@ -81,8 +81,10 @@ class LocalDesk(BaseHTTPRequestHandler):
             # Recover the previous source even when the replacement XML is invalid.
             try:
                 previous=base64.b64decode(parts.get("source",b""),validate=True)
-                old=audit(previous)
-            except ValueError:
+                last_selection=selection(parts.get("prior_selected",b"").decode())
+                last_reference=parts.get("prior_reference",b"").decode() or None
+                old=audit(previous,last_selection,last_reference)
+            except (ValueError,UnicodeError):
                 previous=input_bytes(HERE/"samples/pine-relay.xml")
                 old=audit(previous)
             notice='<div class="error" role="alert"><b>未生成校样单</b><p>'+h(e)+'</p><button onclick="document.querySelector(&quot;details&quot;).open=true;document.querySelector(&quot;summary&quot;).focus()">返回并修正</button></div>'

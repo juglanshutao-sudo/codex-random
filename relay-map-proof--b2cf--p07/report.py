@@ -17,6 +17,21 @@ def j(text):
 def loc(hits):
     return "、".join(f'{p["leg"]}.{p["order"]} {h(p["course"])} · 区间 {p["segment"]}' for p in hits) or "无"
 
+def peer_groups(teams):
+    """Compare complete assignments by their directed traversals, including multiplicity."""
+    grouped={}
+    for team in teams:
+        if team["status"]=="incomplete" or team.get("reasons"):
+            continue
+        counts=Counter()
+        for assignment in team["maps"]:
+            route=assignment["route"]
+            counts.update(zip(route,route[1:]))
+        signature=tuple(sorted(counts.items()))
+        grouped.setdefault(signature,[]).append(team["key"])
+    return sorted(grouped.values(),key=lambda members:(-len(members),members))
+
+
 def report(d,live_raw=None):
     teams=[t for g in d["groups"] for t in g["teams"]]
     count=Counter(t["status"] for t in teams)
@@ -26,6 +41,9 @@ def report(d,live_raw=None):
     cards=[]
     for gi,g in enumerate(d["groups"],1):
         nav.append(f'<h3>第 {g["race"]} 阶段 · {h(g["class"] or "班组待确认")}</h3><p>{h(" / ".join(g["families"]) or "无路线族")} · {len(g["teams"])} 队</p>')
+        classes=peer_groups(g["teams"])
+        groups_text="；".join(f"{len(members)} 队（{h('、'.join(members))}）" for members in classes)
+        nav.append(f'<p class="peer-groups">相同赛段组成：{groups_text or "无完整分派"}。支持数仅供取图核查。</p>')
         for t in g["teams"]:
             key=t["key"]
             status=t["status"]
@@ -45,6 +63,7 @@ def report(d,live_raw=None):
     setup=""
     if live_raw is not None:
         setup=f'''<details class="setup"><summary>导入 XML 或调整可比组</summary><form action="/audit" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="prior_selected" value="{h(",".join(d["selection"]))}"><input type="hidden" name="prior_reference" value="{h(d["reference"] or "")}">
         <input type="hidden" name="source" value="{base64.b64encode(live_raw).decode()}"><label>替换 CourseData 文件 <input type="file" name="xml" accept=".xml"></label>
         <label>指定分派记录（逗号分隔；空白使用自动组）<input name="selected" value="{h(",".join(d["selection"]))}" placeholder="R1T1,R1T2"></label>
         <label>基准记录（留空自动）<input name="reference" value="{h(d["reference"] or "")}" placeholder="R1T1"></label><button>重新核对</button></form></details>'''
