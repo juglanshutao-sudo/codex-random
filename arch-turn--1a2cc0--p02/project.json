@@ -10,7 +10,7 @@
   "run": "python -B experiment.py --rise-span .075 --arc-step .14 --load-step .27 --out /tmp/arch-demo",
   "demo": "evidence/matrix/rise-0.075/equilibrium.png",
   "verify": "python -B verify.py",
-  "review": "preregistration.md",
-  "version": "V1",
-  "status": "V1 冻结，待三方独立评审"
+  "review": "reviews/repro-v1.md",
+  "version": "V2",
+  "status": "近折点分支判定已修正，等待独立复验与深化"
 }

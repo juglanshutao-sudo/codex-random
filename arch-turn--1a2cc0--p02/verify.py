@@ -13,6 +13,8 @@ def dimensional_load(x, h):
 
 
 def main():
+    from check_folds import check
+    check()
     f_error, k_error, balance, plane = 0., 0., 0., 0.
     checked = []
     for h in [.025,.075,.15]:

@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from math import expm1, hypot, isfinite, log1p, sqrt
 
 TOL = 1e-11
+POSITION_RADIUS = 1e-8
 
 
 @dataclass(frozen=True)
@@ -51,8 +52,34 @@ def newton(arch, target, initial, limit=40):
     for iteration in range(limit + 1):
         equation = arch.load(x) - target
         if abs(equation) <= TOL:
-            status = "converged"
-            break
+            peak, trough = arch.peak_x, 2 - arch.peak_x
+            peak_load, trough_load = arch.load(peak), arch.load(trough)
+            if ((x <= trough and target > peak_load)
+                    or (x >= peak and target < trough_load)):
+                status = "branch_infeasible"
+                break
+            label = arch.segment(x, target)
+            if label in ("peak", "trough"):
+                x = peak if label == "peak" else trough
+                equation = arch.load(x) - target
+                status = "converged"
+                break
+            # A force residual alone provides almost no position information
+            # at a fold. Check a small interval on the same monotone branch.
+            left, right = x - POSITION_RADIUS, x + POSITION_RADIUS
+            if label == "upper":
+                right = min(right, peak)
+            elif label == "inverted":
+                left = max(left, trough)
+            else:
+                left, right = max(left, peak), min(right, trough)
+            low, high = sorted((arch.load(left), arch.load(right)))
+            if low <= target <= high:
+                status = "converged"
+                break
+            if abs(arch.tangent(x)) < 1e-13:
+                status = "unresolved_fold"
+                break
         if iteration == limit:
             status = "iteration_limit"
             break
