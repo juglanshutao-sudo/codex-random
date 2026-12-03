@@ -48,3 +48,5 @@ python3 tests/score.py --output /tmp/ferry-scroll-score
 表演与乐谱测试均临时启动回环文件服务，真实拖动、转柄、长按、下载 PDF，并在 320 px 宽的触控环境派发触摸事件。纸样测试用 MuPDF 读取成品中的黑色箭尖及读数口墨线，由实测中心裁出五幕，再与浏览器画面对照。乐谱测试实录一场演出，在新的浏览器会话打开下载文件，拿实际画带位移和五张停点截图核验节奏与落点。运行时间与点击时序会让长按的具体位移略有变动。
 
 [参照与设计](evidence/research.md) · [V0](evidence/v0.md) · [V1](evidence/v1.md) · [V2 纸样修正](evidence/v2.md) · [V3 排练与回放](evidence/v3.md) · [独立评审](reviews/product.md)。当前验证覆盖数字表演与 PDF 重拼，尚无纸箱装配、真实人群辨识或印刷色样的实测。
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。
