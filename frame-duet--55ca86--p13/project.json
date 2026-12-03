@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "title": "双向帧谱",
+  "category": "G",
+  "purpose": "数据编解码器实现者",
+  "main_user_action": "用声明式小型协议描述生成对称读写，并重放分段数据",
+  "core_mechanism": "同一类型化字段序列控制增量解码与编码，对切分等价、长度依赖和不完整帧给出见证",
+  "inputs_outputs": "schema及帧流→解码事件、重编码和失败位置",
+  "distinct_from_related_projects": [
+    "transducer-desk针对词串机等价，本项针对有界二进制数据编解码与分块输入"
+  ],
+  "project_path": "frame-duet--55ca86--p13",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "71adda8b99914ca783737e77f6cd8178",
+  "claim_event_id": "55ca865826-intake-P13",
+  "claim_sequence": 1332,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "V1 implemented and verified",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立审查 V1 冻结版本",
+  "version": "1.0.0",
+  "run": "python3 duet.py --help",
+  "demo": "python3 tools/replay.py /tmp/duet-session",
+  "review": "pending independent review",
+  "verification": "python3 tools/verify.py"
+}

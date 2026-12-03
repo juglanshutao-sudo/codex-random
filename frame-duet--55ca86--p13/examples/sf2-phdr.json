@@ -1,0 +1,34 @@
+{
+  "name": "SoundFont preset header, 38 bytes",
+  "fields": [
+    {
+      "name": "preset_name",
+      "type": "bytes",
+      "size": 20
+    },
+    {
+      "name": "preset",
+      "type": "u16le"
+    },
+    {
+      "name": "bank",
+      "type": "u16le"
+    },
+    {
+      "name": "bag_index",
+      "type": "u16le"
+    },
+    {
+      "name": "library",
+      "type": "u32le"
+    },
+    {
+      "name": "genre",
+      "type": "u32le"
+    },
+    {
+      "name": "morphology",
+      "type": "u32le"
+    }
+  ]
+}
