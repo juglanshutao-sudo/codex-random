@@ -77,3 +77,17 @@ ffmpeg -y -f cdg -i examples/night-line.cdg -i examples/night-line.mp3 \
 ```
 
 本项目原创代码、示例、图片及配乐按 [MIT 许可](LICENSE) 提供。外部资料仅作技术参考；软件不复制其源文件或资源。Python、Pillow 和 FFmpeg 分别使用其各自许可证，FFmpeg 发行构建与所启用的编解码器决定其分发许可。仓库不捆绑这些运行时。
+
+## V2 · 将滚屏差异定位到一个像素
+
+独立初审 R1 要求为滚屏争议提供可手推的色带。V1 给出了整帧差数，V2 新增 `pixel` 子命令，可查取景前的内存坐标、颜色索引、RGBA、细滚指针与包位置。以下场景只需两种字块墨色、六个边缘标记和一条滚屏指令：
+
+```sh
+python3 -B scroll_proof.py
+python3 phosphor.py pixel evidence/v2/fine-x.cdg --packet 24 --xy 0 0
+python3 phosphor.py pixel evidence/v2/fine-x.cdg --packet 25 --xy 0 0
+```
+
+第一行可见字块的六个原始索引为 `2 2 3 3 2 2`。第 24 包后，屏幕 (0,0) 对应内存 (6,12)，因此取 2。第 25 包（字节 600）设 PH=2、PV=0，屏幕首像素取字块第 3 列，即内存 (8,12) 的 3。独立 FFmpeg 7.1.5 同一点输出索引 4，对应左侧暂存字块。在 [16 × 12 像素的原样放大图](evidence/v2/fine-x-crop.png) 中可直接比较首列与中间色带。[IEC 60908 第 22.4、22.5.4–5 节](https://decode-orc.github.io/analogue-video-specifications/efm/IEC-60908-1999/IEC-60908-1999/)
+
+两种粗滚各自检查四个方向及对角。水平、垂直单轴的八组都与 FFmpeg 整幅内存一致。向右滚动后的内存 (0,12) 在 Preset 为填色 10，在 Copy 为从 (294,12) 环回的 5。向右下 Copy 后内存 (0,0) 则应由 (294,204) 环回得 9，FFmpeg 得 1。另一份 [先设边框、后右移的轨道](evidence/v2/border-right.cdg) 在第 26 包把暂存边缘色 4 带入屏幕 (0,0)，FFmpeg 显示边框色 11。两种差异由独立轨道分别触发。14 个轨道共 869,184 个索引，与直接按原始色块坐标反推的判据均一致。当前边界仍为软件与公开规范复核，未覆盖实机。[逐案源坐标、实测索引与首个差异位置](evidence/v2/pixel-traces.json) · [原始运行记录](evidence/v2/checks.txt) · [V2 源码指纹](evidence/v2/source.sha256)

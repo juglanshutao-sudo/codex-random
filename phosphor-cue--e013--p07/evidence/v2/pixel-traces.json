@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "ffmpeg_version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "results": [
+    {
+      "case": "preset-right",
+      "packet": 25,
+      "view": "memory",
+      "witness": [
+        0,
+        12
+      ],
+      "before": 4,
+      "pre_scroll_source": null,
+      "expected": 10,
+      "ours": 10,
+      "ffmpeg": 10,
+      "raster_pixels": 64800,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 0,
+      "first_ffmpeg_difference": null
+    },
+    {
+      "case": "preset-left",
+      "packet": 25,
+      "view": "memory",
+      "witness": [
+        299,
+        12
+      ],
+      "before": 5,
+      "pre_scroll_source": null,
+      "expected": 10,
+      "ours": 10,
+      "ffmpeg": 10,
+      "raster_pixels": 64800,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 0,
+      "first_ffmpeg_difference": null
+    },
+    {
+      "case": "preset-down",
+      "packet": 25,
+      "view": "memory",
+      "witness": [
+        6,
+        0
+      ],
+      "before": 6,
+      "pre_scroll_source": null,
+      "expected": 10,
+      "ours": 10,
+      "ffmpeg": 10,
+      "raster_pixels": 64800,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 0,
+      "first_ffmpeg_difference": null
+    },
+    {
+      "case": "preset-up",
+      "packet": 25,
+      "view": "memory",
+      "witness": [
+        6,
+        215
+      ],
+      "before": 7,
+      "pre_scroll_source": null,
+      "expected": 10,
+      "ours": 10,
+      "ffmpeg": 10,
+      "raster_pixels": 64800,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 0,
+      "first_ffmpeg_difference": null
+    },
+    {
+      "case": "preset-diagonal",
+      "packet": 25,
+      "view": "memory",
+      "witness": [
+        0,
+        0
+      ],
+      "before": 8,
+      "pre_scroll_source": null,
+      "expected": 10,
+      "ours": 10,
+      "ffmpeg": 10,
+      "raster_pixels": 64800,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 0,
+      "first_ffmpeg_difference": null
+    },
+    {
+      "case": "copy-right",
+      "packet": 25,
+      "view": "memory",
+      "witness": [
+        0,
+        12
+      ],
+      "before": 4,
+      "pre_scroll_source": [
+        294,
+        12
+      ],
+      "expected": 5,
+      "ours": 5,
+      "ffmpeg": 5,
+      "raster_pixels": 64800,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 0,
+      "first_ffmpeg_difference": null
+    },
+    {
+      "case": "copy-left",
+      "packet": 25,
+      "view": "memory",
+      "witness": [
+        299,
+        12
+      ],
+      "before": 5,
+      "pre_scroll_source": [
+        5,
+        12
+      ],
+      "expected": 4,
+      "ours": 4,
+      "ffmpeg": 4,
+      "raster_pixels": 64800,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 0,
+      "first_ffmpeg_difference": null
+    },
+    {
+      "case": "copy-down",
+      "packet": 25,
+      "view": "memory",
+      "witness": [
+        6,
+        0
+      ],
+      "before": 6,
+      "pre_scroll_source": [
+        6,
+        204
+      ],
+      "expected": 7,
+      "ours": 7,
+      "ffmpeg": 7,
+      "raster_pixels": 64800,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 0,
+      "first_ffmpeg_difference": null
+    },
+    {
+      "case": "copy-up",
+      "packet": 25,
+      "view": "memory",
+      "witness": [
+        6,
+        215
+      ],
+      "before": 7,
+      "pre_scroll_source": [
+        6,
+        11
+      ],
+      "expected": 6,
+      "ours": 6,
+      "ffmpeg": 6,
+      "raster_pixels": 64800,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 0,
+      "first_ffmpeg_difference": null
+    },
+    {
+      "case": "copy-diagonal",
+      "packet": 25,
+      "view": "memory",
+      "witness": [
+        0,
+        0
+      ],
+      "before": 8,
+      "pre_scroll_source": [
+        294,
+        204
+      ],
+      "expected": 9,
+      "ours": 9,
+      "ffmpeg": 1,
+      "raster_pixels": 64800,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 504,
+      "first_ffmpeg_difference": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "fine-x",
+      "packet": 25,
+      "view": "display",
+      "witness": [
+        0,
+        0
+      ],
+      "before": 2,
+      "pre_scroll_source": [
+        8,
+        12
+      ],
+      "expected": 3,
+      "ours": 3,
+      "ffmpeg": 4,
+      "raster_pixels": 55296,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 96,
+      "first_ffmpeg_difference": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "fine-y",
+      "packet": 25,
+      "view": "display",
+      "witness": [
+        0,
+        0
+      ],
+      "before": 2,
+      "pre_scroll_source": [
+        6,
+        18
+      ],
+      "expected": 3,
+      "ours": 3,
+      "ffmpeg": 3,
+      "raster_pixels": 55296,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 0,
+      "first_ffmpeg_difference": null
+    },
+    {
+      "case": "fine-xy",
+      "packet": 25,
+      "view": "display",
+      "witness": [
+        0,
+        0
+      ],
+      "before": 2,
+      "pre_scroll_source": [
+        8,
+        18
+      ],
+      "expected": 2,
+      "ours": 2,
+      "ffmpeg": 4,
+      "raster_pixels": 55296,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 96,
+      "first_ffmpeg_difference": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "border-right",
+      "packet": 26,
+      "view": "display",
+      "witness": [
+        0,
+        0
+      ],
+      "before": 2,
+      "pre_scroll_source": [
+        0,
+        12
+      ],
+      "expected": 4,
+      "ours": 4,
+      "ffmpeg": 11,
+      "raster_pixels": 55296,
+      "oracle_mismatches": 0,
+      "ffmpeg_mismatches": 1152,
+      "first_ffmpeg_difference": [
+        0,
+        0
+      ]
+    }
+  ]
+}

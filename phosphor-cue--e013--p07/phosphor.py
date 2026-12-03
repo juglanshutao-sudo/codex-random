@@ -123,6 +123,22 @@ class Graphics:
             tv[start:start+288] = indices[y*288:(y+1)*288]
         return WIDTH, HEIGHT, tv
 
+    def pixel(self, view, x, y):
+        width,height = (288,192) if view == 'display' else (WIDTH,HEIGHT)
+        if not (0 <= x < width and 0 <= y < height):
+            raise ValueError(f'pixel outside {width}x{height} {view} view')
+        coord = None
+        if view == 'memory':
+            coord = (x,y)
+        elif view == 'display':
+            coord = (x+6+self.offset[0],y+12+self.offset[1])
+        elif 6 <= x < 294 and 12 <= y < 204:
+            coord = (x+self.offset[0],y+self.offset[1])
+        index = self.vram[coord[1]*WIDTH+coord[0]] if coord else self.border
+        return dict(view=view, xy=[x,y], source='memory' if coord else 'border',
+                    memory_xy=coord, offset=self.offset, index=index,
+                    rgba=(*self.colors[index],self.alpha[index]))
+
     def png(self, view):
         w, h, data = self.image(view)
         def chunk(kind, payload):
@@ -198,7 +214,10 @@ def run(args):
                 else:
                     print(json.dumps(dict(packet=number, seconds=stamp, byte=number*PACKET,
                                           instruction=name, status=status, detail=detail)))
-    if not scan:
+    if args.action == 'pixel':
+        point = state.pixel(args.view, *args.xy)
+        print(json.dumps(dict(packet=last, byte=last*PACKET, **point)))
+    if args.action == 'frame':
         data = state.png(args.view)
         with tempfile.NamedTemporaryFile(dir=args.output.parent, delete=False) as temporary:
             staging = Path(temporary.name)
@@ -237,12 +256,15 @@ def main():
     scan.add_argument('--format', choices=('tsv','jsonl'), default='tsv')
     scan.add_argument('--all-packets', action='store_true', help='include non-graphics packet slots')
     frame = actions.add_parser('frame', help='replay packets and export an indexed PNG')
-    group = frame.add_mutually_exclusive_group()
-    group.add_argument('--at', metavar='SECONDS|MM:SS', help='inclusive packet start time (default end)')
-    group.add_argument('--packet', type=int, help='inclusive packet number, starting at zero')
-    frame.add_argument('--view', choices=('display','tv','memory'), default='display')
+    pixel = actions.add_parser('pixel', help='locate a displayed index in graphics memory')
+    pixel.add_argument('--xy', type=int, nargs=2, required=True, metavar=('X','Y'))
+    for sub in (pixel, frame):
+        group = sub.add_mutually_exclusive_group()
+        group.add_argument('--at', metavar='SECONDS|MM:SS', help='inclusive packet start time (default end)')
+        group.add_argument('--packet', type=int, help='inclusive packet number, starting at zero')
+        sub.add_argument('--view', choices=('display','tv','memory'), default='display')
     frame.add_argument('-o','--output', type=Path, required=True)
-    for sub in (scan, frame):
+    for sub in (scan, frame, pixel):
         sub.add_argument('track', type=Path)
         sub.add_argument('--channel', type=channels, default=(0,1), help='tile channels, e.g. 0,2 or all (default 0,1)')
         sub.add_argument('--transparency', choices=('index','table'), default='table',
