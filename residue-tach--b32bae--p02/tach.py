@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import brentq
 
-from precision import Profile, equivalent_bands
+from precision import Profile, equivalent_bands, exact_scores, known_speed
 
 TAU = 2 * math.pi
 
@@ -145,6 +145,31 @@ def fit(case):
         groups.setdefault(group, []).append((row, band))
         aliases[id(row)] = alias
 
+    # Attainability is a property of a *speed*, while equality is a property of
+    # its profile score. A truncated edge and a stationary peak can share a value.
+    certificates = []
+    approximate = sorted(members[0][0]["resultant"] for members in groups.values())
+    if any(b-a < 1e-10 for a,b in zip(approximate,approximate[1:])):
+        rational = {}
+        for group,members in groups.items():
+            for row,band in members:
+                proven = known_speed(case, band, row["kind"], row["speed"])
+                if proven is not None:
+                    rational[group] = proven
+                    break
+        if len(rational) > 1:
+            signatures = exact_scores(case,rational)
+            values = {}
+            for key,signature in signatures.items():
+                values.setdefault(signature,[]).append(str(rational[key]))
+            certificates = [dict(equal_speeds=speeds, method="exact cyclotomic reduction")
+                            for speeds in values.values() if len(speeds)>1]
+            merged = {}
+            for group,members in groups.items():
+                proven_group = ("exact_value", signatures[group]) if group in signatures else group
+                merged.setdefault(proven_group,[]).extend(members)
+            groups = merged
+
     # Rank distinct classes first; all exact periodic copies inherit the same score.
     scores = {group: members[0][0]["resultant"] for group,members in groups.items()}
     ordered = sorted(scores.values(), reverse=True)
@@ -202,7 +227,10 @@ def fit(case):
     gap = comparison[1]["log_gap_from_supremum"] if len(comparison)>1 and not uncertain else None
     return dict(**common, status=status, best_speeds=sorted(p["speed"] for p in best),
                 gap_log_likelihood=gap, peaks=peaks, upper_limit=upper, tie_witness=witness,
-                within_rms_limit=model_ok)
+                within_rms_limit=model_ok, equal_score_certificates=certificates,
+                upper_limit_shares_attained_optimum=(
+                    None if uncertain or upper is None else
+                    bool(best and any(r is upper for r,_ in groups[ranked[0]]))))
 
 
 def nearest_arc(times, angles, lo, hi):

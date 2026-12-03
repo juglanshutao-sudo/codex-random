@@ -2,15 +2,18 @@ test_acceleration_residual (test_tach.TachTests.test_acceleration_residual) ... 
 test_against_exact_oracle_with_nonzero_time_origin (test_tach.TachTests.test_against_exact_oracle_with_nonzero_time_origin) ... ok
 test_baseline_can_lose_full_turn (test_tach.TachTests.test_baseline_can_lose_full_turn) ... ok
 test_direction_and_origin (test_tach.TachTests.test_direction_and_origin) ... ok
+test_distinguishes_nearly_reflected_endpoints (test_tach.TachTests.test_distinguishes_nearly_reflected_endpoints) ... ok
 test_flat_edge_and_wide_window (test_tach.TachTests.test_flat_edge_and_wide_window) ... ok
 test_full_profile_vs_independent_dense_scan (test_tach.TachTests.test_full_profile_vs_independent_dense_scan) ... ok
 test_independent_review_oracle (test_tach.TachTests.test_independent_review_oracle) ... ok
 test_invalid_input_and_cli_recovery (test_tach.TachTests.test_invalid_input_and_cli_recovery) ... ok
 test_one_sided_window_and_uniform_density (test_tach.TachTests.test_one_sided_window_and_uniform_density) ... ok
+test_sparse_and_dense_cyclotomic_certificates (test_tach.TachTests.test_sparse_and_dense_cyclotomic_certificates) ... ok
 test_structural_alias_vs_equal_reflected_peaks (test_tach.TachTests.test_structural_alias_vs_equal_reflected_peaks) ... ok
+test_v4_endpoint_cases (test_tach.TachTests.test_v4_endpoint_cases) ... ok
 test_zero_residual_does_not_identify_dynamics (test_tach.TachTests.test_zero_residual_does_not_identify_dynamics) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.846s
+Ran 14 tests in 1.427s
 
 OK

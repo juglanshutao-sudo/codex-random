@@ -118,6 +118,44 @@ class TachTests(unittest.TestCase):
         self.assertEqual((witness["initial_speed"],witness["final_speed"]),("-1/40","3/8"))
         self.assertEqual((witness["displacement"],witness["extra_reading"]),("7/5","17/40"))
 
+    def test_v4_endpoint_cases(self):
+        from endpoint_oracle import verify
+        report = verify()
+        self.assertEqual(len(report),21)
+        self.assertEqual(report["reflected_equal"]["best_speeds"],[.05])
+        self.assertEqual(report["stationary_upper_longer"]["best_speeds"],[.0625,.125])
+        self.assertEqual(report["interior_rational_equal"]["best_speeds"],[-.5])
+
+    def test_distinguishes_nearly_reflected_endpoints(self):
+        for hi,expected in [
+            (.0749999,"unique_peak"), (.0750001,"unattained_upper_limit"),
+            (float(np.nextafter(.075,0)),"unique_peak"),
+            (float(np.nextafter(.075,1)),"unattained_upper_limit"),
+        ]:
+            case = sample(4,[0,.25,0],[.05,hi],1e12)
+            self.assertEqual(fit(case)["status"],expected)
+
+    def test_sparse_and_dense_cyclotomic_certificates(self):
+        from endpoint_oracle import difference_remainder
+        from precision import exact_scores
+        speeds = {i:F(i,40) for i in range(-16,17)}
+        equal,distinct = 0,0
+        for m in range(1,8):
+            case=sample(m,[.125,.75,.625])
+            s=exact_scores(case,speeds)
+            for i,v in speeds.items():
+                for j,w in speeds.items():
+                    if i >= j:
+                        continue
+                    _,rem = difference_remainder(case,v,w)
+                    self.assertEqual(s[i] == s[j],not rem)
+                    if rem:
+                        distinct += 1
+                    else:
+                        equal += 1
+        self.assertGreater(equal,0)
+        self.assertGreater(distinct,0)
+
     def test_invalid_input_and_cli_recovery(self):
         invalid = [("angles",[0,0,1]),("angles",[0,0,float("nan")]),("kappa",-1),
                    ("window",[.5,-.5]),("times",[0,2.5,8]),("times",[0,0,8])]

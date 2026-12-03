@@ -1,0 +1,334 @@
+{
+  "reflected_equal": {
+    "status": "unique_peak",
+    "best_speeds": [
+      0.05
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": true,
+    "certificates": [
+      {
+        "equal_speeds": [
+          "1/20",
+          "3/40"
+        ],
+        "method": "exact cyclotomic reduction"
+      }
+    ],
+    "reference_upper_minus_lower_log_score": "-1.93033409605051084430210706505188336322814234296e-85",
+    "reference_status": "unique_peak",
+    "exactly_equal_speeds": [
+      "1/20",
+      "3/40"
+    ],
+    "root_order": 20,
+    "difference_polynomial_remainder": []
+  },
+  "reflected_shorter": {
+    "status": "unique_peak",
+    "best_speeds": [
+      0.05
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "-0.000000000301592894737411279279528718020438658171588001636",
+    "reference_status": "unique_peak"
+  },
+  "reflected_longer": {
+    "status": "unattained_upper_limit",
+    "best_speeds": [],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "0.00000000030159289475182902250473656852728823286534312312",
+    "reference_status": "unattained_upper_limit"
+  },
+  "mirror_equal": {
+    "status": "unique_peak",
+    "best_speeds": [
+      -0.075
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": true,
+    "certificates": [
+      {
+        "equal_speeds": [
+          "-3/40",
+          "-1/20"
+        ],
+        "method": "exact cyclotomic reduction"
+      }
+    ],
+    "reference_upper_minus_lower_log_score": "1.93033409605051084430210706505188336322814234296e-85",
+    "reference_status": "unique_peak",
+    "exactly_equal_speeds": [
+      "-3/40",
+      "-1/20"
+    ],
+    "root_order": 20,
+    "difference_polynomial_remainder": []
+  },
+  "mirror_shorter": {
+    "status": "unique_peak",
+    "best_speeds": [
+      -0.075
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "-0.000000000301592894737411279279528718020438658171588001636",
+    "reference_status": "unique_peak"
+  },
+  "mirror_longer": {
+    "status": "unattained_upper_limit",
+    "best_speeds": [],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "0.00000000030159289475182902250473656852728823286534312312",
+    "reference_status": "unattained_upper_limit"
+  },
+  "drift_equal": {
+    "status": "unique_peak",
+    "best_speeds": [
+      0.15
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": true,
+    "certificates": [
+      {
+        "equal_speeds": [
+          "3/20",
+          "7/40"
+        ],
+        "method": "exact cyclotomic reduction"
+      }
+    ],
+    "reference_upper_minus_lower_log_score": "-7.72133638420204337720842826020753345291256937185e-85",
+    "reference_status": "unique_peak",
+    "exactly_equal_speeds": [
+      "3/20",
+      "7/40"
+    ],
+    "root_order": 20,
+    "difference_polynomial_remainder": []
+  },
+  "drift_shorter": {
+    "status": "unique_peak",
+    "best_speeds": [
+      0.15
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "-0.000000000301592894737411279279528718020438658171588001636",
+    "reference_status": "unique_peak"
+  },
+  "drift_longer": {
+    "status": "unattained_upper_limit",
+    "best_speeds": [],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "0.00000000030159289475182902250473656852728823286534312312",
+    "reference_status": "unattained_upper_limit"
+  },
+  "stationary_upper_equal": {
+    "status": "unique_peak",
+    "best_speeds": [
+      0.0625
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": true,
+    "certificates": [
+      {
+        "equal_speeds": [
+          "1/16",
+          "1/8"
+        ],
+        "method": "exact cyclotomic reduction"
+      }
+    ],
+    "reference_upper_minus_lower_log_score": "-1.93033409605051084430210706505188336322814234296e-85",
+    "reference_status": "unique_peak",
+    "exactly_equal_speeds": [
+      "1/16",
+      "1/8"
+    ],
+    "root_order": 4,
+    "difference_polynomial_remainder": []
+  },
+  "stationary_upper_shorter": {
+    "status": "unique_peak",
+    "best_speeds": [
+      0.0625
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "-7.57985618003662741926449010026800879793800069356e-21",
+    "reference_status": "unique_peak"
+  },
+  "stationary_upper_longer": {
+    "status": "tied_peaks",
+    "best_speeds": [
+      0.0625,
+      0.125
+    ],
+    "upper_limit": false,
+    "upper_shares_attained_optimum": null,
+    "certificates": [
+      {
+        "equal_speeds": [
+          "1/8",
+          "1/16"
+        ],
+        "method": "exact cyclotomic reduction"
+      }
+    ],
+    "reference_upper_minus_lower_log_score": "-7.57985618003662741926449010026800879793800069356e-21",
+    "reference_status": "tied_peaks",
+    "exactly_equal_speeds": [
+      "1/16",
+      "1/8"
+    ],
+    "root_order": 4,
+    "difference_polynomial_remainder": []
+  },
+  "stationary_lower_equal": {
+    "status": "unique_peak",
+    "best_speeds": [
+      -0.125
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": true,
+    "certificates": [
+      {
+        "equal_speeds": [
+          "-1/8",
+          "-1/16"
+        ],
+        "method": "exact cyclotomic reduction"
+      }
+    ],
+    "reference_upper_minus_lower_log_score": "1.93033409605051084430210706505188336322814234296e-85",
+    "reference_status": "unique_peak",
+    "exactly_equal_speeds": [
+      "-1/8",
+      "-1/16"
+    ],
+    "root_order": 4,
+    "difference_polynomial_remainder": []
+  },
+  "stationary_lower_shorter": {
+    "status": "unique_peak",
+    "best_speeds": [
+      -0.125
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "-0.000000000603185789489240301784764028735023299734137151192",
+    "reference_status": "unique_peak"
+  },
+  "stationary_lower_longer": {
+    "status": "unattained_upper_limit",
+    "best_speeds": [],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "0.000000000603185789489240301784764028735023299734137151192",
+    "reference_status": "unattained_upper_limit"
+  },
+  "asymmetric_equal": {
+    "status": "unique_peak",
+    "best_speeds": [
+      -0.35
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": true,
+    "certificates": [
+      {
+        "equal_speeds": [
+          "-7/20",
+          "-49/160"
+        ],
+        "method": "exact cyclotomic reduction"
+      }
+    ],
+    "reference_upper_minus_lower_log_score": "0.0",
+    "reference_status": "unique_peak",
+    "exactly_equal_speeds": [
+      "-7/20",
+      "-49/160"
+    ],
+    "root_order": 160,
+    "difference_polynomial_remainder": []
+  },
+  "asymmetric_shorter": {
+    "status": "unique_peak",
+    "best_speeds": [
+      -0.35
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "-0.00000000056590368165248783574699396173110393367242611487",
+    "reference_status": "unique_peak"
+  },
+  "asymmetric_longer": {
+    "status": "unattained_upper_limit",
+    "best_speeds": [],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "0.000000000565903681648249459849372213570118516735130220843",
+    "reference_status": "unattained_upper_limit"
+  },
+  "interior_rational_equal": {
+    "status": "unique_peak",
+    "best_speeds": [
+      -0.5
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": true,
+    "certificates": [
+      {
+        "equal_speeds": [
+          "-1/2",
+          "-7/16"
+        ],
+        "method": "exact cyclotomic reduction"
+      }
+    ],
+    "reference_upper_minus_lower_log_score": "0.0823645977334990843876677258640009475676967674033",
+    "reference_status": "unique_peak",
+    "exactly_equal_speeds": [
+      "-1/2",
+      "-7/16"
+    ],
+    "root_order": 16,
+    "difference_polynomial_remainder": []
+  },
+  "interior_rational_shorter": {
+    "status": "unique_peak",
+    "best_speeds": [
+      -0.5
+    ],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "0.0823645975026698761145140708190886631657160561168",
+    "reference_status": "unique_peak"
+  },
+  "interior_rational_longer": {
+    "status": "unattained_upper_limit",
+    "best_speeds": [],
+    "upper_limit": true,
+    "upper_shares_attained_optimum": false,
+    "certificates": [],
+    "reference_upper_minus_lower_log_score": "0.0823645979643282926656920067272867242891404543743",
+    "reference_status": "unattained_upper_limit"
+  }
+}
