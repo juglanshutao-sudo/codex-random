@@ -39,8 +39,9 @@ def compile_map(scale, kb, device, program, chunk):
     absolute = 69 + 12 * (math.log2(kb.hz) - math.log2(440))
     entries, rows = [], []
     for key in range(128):
-        cycle, slot, degree, cents = kb.location(key, scale)
-        row = dict(key=key, status="outside", cycle=cycle, slot=slot, degree=degree,
+        cycle, slot, mapped_degree, cents = kb.location(key, scale)
+        row = dict(key=key, status="outside", cycle=cycle, slot=slot,
+                   degree=kb.slots[slot] if kb.slots else slot, mapped_degree=mapped_degree,
                    target_hz=None, target_midi=None, word=None, decoded_midi=None,
                    decoded_hz=None, error_cents=None)
         rows.append(row)

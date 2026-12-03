@@ -74,8 +74,10 @@ class Keyboard:
         cycle, slot = divmod(key-self.middle, size)
         degree = self.slots[slot] if self.slots else slot
         stride = self.stride if self.slots and self.stride else len(scale.notes)
-        cents = None if degree is None else scale.cents(degree) + cycle * scale.cents(stride)
-        return cycle, slot, degree, cents
+        if degree is None:
+            return cycle, slot, None, None
+        mapped_degree = cycle * stride + degree
+        return cycle, slot, mapped_degree, scale.cents(mapped_degree)
 
     def validate(self):
         if not (0 <= self.first <= self.last <= 127 and 0 <= self.middle <= 127
@@ -83,8 +85,6 @@ class Keyboard:
             raise ValueError("KBM MIDI keys must be 0..127 with first <= last")
         if not math.isfinite(self.hz) or self.hz <= 0 or self.stride < 0:
             raise ValueError("KBM requires positive finite reference Hz and nonnegative formal octave")
-        if not self.slots and self.stride:
-            raise ValueError("use formal octave 0 for a size-0 linear KBM")
 
 
 def read_keyboard(path):
@@ -94,8 +94,10 @@ def read_keyboard(path):
     size, first, last, middle, ref = [read_number(path, x, int) for x in rows[:5]]
     hz = read_number(path, rows[5], float)
     stride = read_number(path, rows[6], int)
-    if size < 0 or len(rows) != 7+size:
+    if size > 16384:
+        raise ValueError(f"{path}: map exceeds 16384 supported slots")
+    if size < 0 or len(rows) > 7+size:
         raise ValueError(f"{path}: expected {size} mapping entries, got {len(rows)-7}")
     slots = tuple(None if row[1].split()[0].lower() == "x" else read_number(path, row, int)
                   for row in rows[7:])
-    return Keyboard(first, last, middle, ref, hz, stride, slots)
+    return Keyboard(first, last, middle, ref, hz, stride, slots + (None,) * (size-len(slots)))

@@ -6,7 +6,7 @@ import sys
 import wave
 from mts_read import read_stream
 
-RATE = 24000
+RATE = 32000
 
 
 def render(args):
@@ -26,23 +26,30 @@ def render(args):
     end = 0
     with args.score.open(newline="", encoding="utf-8-sig") as file:
         reader = csv.DictReader(file)
-        if not {"beat","key","beats","gain"}.issubset(reader.fieldnames or []):
-            raise ValueError("score needs beat,key,beats,gain columns")
-        for line, row in enumerate(reader, 2):
-            beat, length, gain = (float(row[k]) for k in ("beat","beats","gain"))
-            key = int(row["key"])
+        fields = ("beat","key","beats","gain")
+        if sorted(reader.fieldnames or []) != sorted(fields):
+            raise ValueError("score header must contain beat,key,beats,gain exactly once")
+        for row in reader:
+            line = reader.line_num
+            if None in row or any(row[field] in (None, "") for field in fields):
+                raise ValueError(f"score line {line}: expected four populated columns")
+            try:
+                beat, length, gain = (float(row[k]) for k in ("beat","beats","gain"))
+                key = int(row["key"])
+            except ValueError as err:
+                raise ValueError(f"score line {line}: invalid number ({err})") from err
             if not (0 <= beat and 0 < length and 0 <= key <= 127 and 0 <= gain <= 1
                     and all(map(math.isfinite, (beat, length, gain)))):
                 raise ValueError(f"score line {line}: invalid beat, key, duration or gain")
             start = round(beat * 60 / args.bpm * RATE)
             hold = round(length * 60 / args.bpm * RATE)
             end = max(end, start+hold)
-            if key in pitches:
+            if key in pitches and gain > 0:
                 voices.append((start, hold, pitches[key], gain))
             else:
                 silent += 1
     if not voices:
-        raise ValueError("score has no events with a tuned key")
+        raise ValueError("score has no events with a tuned key and positive gain")
     if end > RATE*600:
         raise ValueError("audition renders at most ten minutes per score")
     tail = round(RATE * .28)

@@ -2,10 +2,11 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import wave
 
-wav = Path(__file__).resolve().parents[1]/"demo"/"lantern.wav"
+wav = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]/"demo"/"lantern.wav"
 with tempfile.TemporaryDirectory() as tmp:
     capture = Path(tmp)/"speaker.raw"
     env = dict(os.environ, SDL_AUDIODRIVER="disk", SDL_DISKAUDIOFILE=str(capture))
