@@ -27,3 +27,24 @@ python3 -B -m unittest -v
 若机器分别有 m、n 个状态，搜索最多访问 5mn 个轨道，每个标签至多看三个代表。求解器给不同结果提供实际会话。检查器独立实现转移语义，在固定三名的具体状态图中排除所有更短词。对于等价证书，检查器核对初态、接受一致与全部后继闭包。两者复用输入格式校验。支持单寄存器、确定性、有限标签和终态接受。全局新鲜性、多寄存器、非确定性及字符排序不在当前语言内。
 
 [立项与三份参照](docs/brief.md) · [演进与复现](docs/phases.md)
+
+## 只准备几张订单能测出差异
+
+测试者可以限定最多同时用到几种标识。profile 为一、二、三种名字分别导出最短区分词，或针对该预算的封闭等价证书。check 按各个预算分别核对证明，再由核验过的最短距离重算最优点。接受空词已产生差异时，最少名字与最少步数都为零。三个预算都等价时 optimum 为 null。
+
+```bash
+python3 -B freshword.py profile examples/tradeoff-left.json examples/tradeoff-right.json > tradeoff.json
+python3 -B check.py examples/tradeoff-left.json examples/tradeoff-right.json tradeoff.json
+```
+
+在这对规则中，预留订单走 reserve，扫描订单走 scan。重复预留同一张订单四次即可触发差异。希望尽快发现回归时，扫描三张不同的订单只需三步。两种决策的代价如下。[完整证书](evidence/v3-tradeoff.json) · [独立核验](evidence/v3-check-tradeoff.json)
+
+| 最多可用名字数 | 最少步数 | 一条触发路径 |
+| --- | --- | --- |
+| 1 | 4 | 对 a 做四次 reserve |
+| 2 | 4 | 对 a 做四次 reserve |
+| 3 | 3 | 依次对 a、b、c 做 scan |
+
+原始 scan 示例还能证明两种名字下的所有长度都测不出差异。预算一与预算二的等价证明分别包含 3 与 5 个轨道，预算三最短为 3 步。[各预算证明](evidence/v3-three-names.json) · [核验输出](evidence/v3-check-three-names.json)
+
+replay 读取裸数组时可以查看双方同判的会话。输入差异证书对象时会同时检查版本、字段、区分行为与该作用域内的最短性。要逐步回放 profile 的某个有差异的预算，可将 cases 中该预算的完整对象单独保存后交给 replay。无限域比较覆盖任意多个名字；有限预算比较还检查具体词使用的不同名字总数。

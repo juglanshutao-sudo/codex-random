@@ -1,0 +1,76 @@
+{
+  "format": "freshword/profile/1",
+  "cases": [
+    {
+      "format": "freshword/budget/1",
+      "result": "different",
+      "word": [
+        [
+          "reserve",
+          "a"
+        ],
+        [
+          "reserve",
+          "a"
+        ],
+        [
+          "reserve",
+          "a"
+        ],
+        [
+          "reserve",
+          "a"
+        ]
+      ],
+      "budget": 1
+    },
+    {
+      "format": "freshword/budget/1",
+      "result": "different",
+      "word": [
+        [
+          "reserve",
+          "a"
+        ],
+        [
+          "reserve",
+          "a"
+        ],
+        [
+          "reserve",
+          "a"
+        ],
+        [
+          "reserve",
+          "a"
+        ]
+      ],
+      "budget": 2
+    },
+    {
+      "format": "freshword/budget/1",
+      "result": "different",
+      "word": [
+        [
+          "scan",
+          "a"
+        ],
+        [
+          "scan",
+          "b"
+        ],
+        [
+          "scan",
+          "c"
+        ]
+      ],
+      "budget": 3
+    }
+  ],
+  "optimum": {
+    "fewest_names": 1,
+    "steps_at_fewest": 4,
+    "shortest_steps": 3,
+    "names_for_shortest": 3
+  }
+}

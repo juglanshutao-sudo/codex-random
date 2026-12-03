@@ -4,10 +4,16 @@
   "title": "新字见证 · Freshword",
   "category": "G",
   "core_mechanism": "相等关系轨道商、广度优先最短数据词和可独立检查的归纳闭包",
-  "keywords": ["register automata", "orbit finite", "equivalence", "data words", "最短反例"],
-  "status": "V1 冻结，独立评审待执行",
-  "version": "V1",
+  "keywords": [
+    "register automata",
+    "orbit finite",
+    "equivalence",
+    "data words",
+    "最短反例"
+  ],
+  "status": "V3 冻结，独立复验待执行",
+  "version": "V3",
   "run": "python3 -B freshword.py compare examples/left.json examples/right.json",
-  "demo": "evidence/replay.json",
-  "review": "docs/phases.md"
+  "demo": "evidence/v3-tradeoff.json",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P13/reproduction/review.md"
 }
