@@ -1,0 +1,6 @@
+{"functions":{
+  "left":{"params":["remaining","tag"],"body":{"if0":"remaining",
+    "zero":{"return":"tag"},
+    "positive":{"call":"right","args":["tag",{"pred":"remaining"}]}}},
+  "right":{"params":["label","count"],"body":{"call":"left","args":["count","label"]}}
+}}

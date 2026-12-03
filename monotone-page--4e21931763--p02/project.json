@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P02",
+  "title": "只升不降的存储页",
+  "category": "G",
+  "core_mechanism": "单调位集合格上的最坏保证与期望寿命动态规划",
+  "status": "独立复验通过",
+  "version": "V3",
+  "keywords": [
+    "写一次存储",
+    "编码理论",
+    "动态规划",
+    "精确期望"
+  ],
+  "run": "python -B wom.py compare",
+  "demo": "examples/replay.json",
+  "review": "RELEASE.md",
+  "reviewed_commit": "4fac197b3d08d89d377e3b2ca9cff7f30828c7c7"
+}

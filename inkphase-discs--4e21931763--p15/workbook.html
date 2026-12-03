@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纸盘校读 · 黑白转色谱</title><link rel="stylesheet" href="style.css">
+<header><div class="wordmark"><span class="mark" aria-hidden="true"></span>黑白转色谱 <i>Inkphase Discs</i></div><a href="index.html">返回读谱器</a></header>
+<main class="work"><h1>纸盘校读</h1><p>把折页右下方的十次停格观察抄在这里，再揭开谱面核对。</p>
+<div class="work-select"><label>折页 <select id="edition"></select></label><a href="plates/folio.pdf" download>下载空白折页 ↓</a></div>
+<h2>量一段长度</h2><label>校准线的实测长度 <input type="number" id="length" min="0" step="any" inputmode="decimal" placeholder="50.00"> mm</label>
+<p id="scale" aria-live="polite"></p>
+<h2>读两个墨边</h2><p id="instruction"></p><div id="trials"></div>
+<div class="work-actions"><button id="compare">核对读数</button><button id="export">导出记录 CSV</button></div>
+<section id="result" aria-live="polite" hidden><h2>与印谱核对</h2><p id="matches"></p>
+<p id="diagnosis"></p><div id="offsets"></div></section>
+<p class="tip" id="saved" role="status"></p></main>
+<script src="geometry.js"></script><script src="paper.js"></script><script src="workbook.js"></script></html>

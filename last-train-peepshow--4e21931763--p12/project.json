@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P12",
+  "title": "末班车从书里开过",
+  "category": "A",
+  "core_mechanism": "两条等距侧褶展开六张纸景，三个偏置视孔沿各自透视光路露出不同人物与远墙尾句。",
+  "status": "独立复验通过",
+  "version": "V3",
+  "keywords": [
+    "隧道书",
+    "纸剧场",
+    "视差",
+    "剪刻",
+    "风琴折",
+    "可打印"
+  ],
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "RELEASE.md",
+  "reviewed_commit": "4ee7510bb3ec8c27c052fb0f21e8299552a9efd6"
+}

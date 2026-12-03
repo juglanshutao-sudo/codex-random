@@ -1,0 +1,26 @@
+The Last Ferry / Dress 02 [1c93b21c924d] · 12 calls · 3 dressers minimum
+Incompatible duties: Q10#1, Q11#1, Q12#1
+  Q10#1 / Q11#1: overlap 25s
+  Q10#1 / Q12#1: overlap 25s
+  Q11#1 / Q12#1: overlap 25s
+Saved sources and derived JSON replayed; every one of 14 distinct duties is covered. HTML exactly matches published demo.
+The Last Ferry / Dress 03 · passage closed [163559a28318] · 12 calls · 4 dressers minimum
+Short by 1.
+Incompatible duties: Q01#1, Q01#2, Q03#1, Q03#2
+  Q01#1 / Q01#2: overlap 20s
+  Q01#1 / Q03#1: gap 10s, walk 35s
+  Q01#1 / Q03#2: gap 10s, walk 35s
+  Q01#2 / Q03#1: gap 10s, walk 35s
+  Q01#2 / Q03#2: gap 10s, walk 35s
+  Q03#1 / Q03#2: overlap 25s
+Cannot issue tracks: Q03: Mira still in Q01; overlap 6s
+Cannot issue tracks: Q07: harbour badge needed at rack Starboard wing; found rack Port wing
+Cannot issue tracks: Q01: yellow slicker needed at rack Port wing; found rack Starboard wing
+Cannot issue tracks: T06: transfer Port wing → Starboard wing needs 10s; window is 9s
+Cannot issue tracks: Q07: linen coat needed at rack Starboard wing; found busy T06
+Cannot issue tracks: T06: transfer has no open route Port wing → Starboard wing
+Cannot issue tracks: Expected CSV header: id,scene,start,end,cue_in,cue_out,actor,from,to,look,carry,duties
+Cannot issue tracks: Saved plan differs from its recomputed source; rebuild from CSV and venue
+After correction the saved plan is byte-identical. Wrong/stale data never replaced the previous plan.
+Zero-assistant change replayed with zero tracks.
+PASS

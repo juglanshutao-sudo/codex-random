@@ -1,0 +1,24 @@
+test_added_and_removed (test_revision.RevisionTest.test_added_and_removed) ... ok
+test_both_edits_and_reopen (test_revision.RevisionTest.test_both_edits_and_reopen) ... ok
+test_hand_plot_has_negative_axis_and_register (test_revision.RevisionTest.test_hand_plot_has_negative_axis_and_register) ... ok
+test_input_errors_publish_no_bundle (test_revision.RevisionTest.test_input_errors_publish_no_bundle) ... ok
+test_input_notes_can_change_without_flow_change (test_revision.RevisionTest.test_input_notes_can_change_without_flow_change) ... ok
+test_neighbor_and_moved_wall (test_revision.RevisionTest.test_neighbor_and_moved_wall) ... ok
+test_reversed_and_unit_reentry (test_revision.RevisionTest.test_reversed_and_unit_reentry) ... ok
+test_cli_error_recovery (test_section.MidsectionTest.test_cli_error_recovery) ... ok
+test_correction_propagates (test_section.MidsectionTest.test_correction_propagates) ... ok
+test_invalid_and_row_context (test_section.MidsectionTest.test_invalid_and_row_context) ... ok
+test_irregular_wall_reverse_and_banks (test_section.MidsectionTest.test_irregular_wall_reverse_and_banks) ... ok
+test_published_report_and_reopen (test_section.MidsectionTest.test_published_report_and_reopen) ... ok
+test_reverse_traverse_and_conversion (test_section.MidsectionTest.test_reverse_traverse_and_conversion) ... ok
+test_zero_and_cancelled (test_section.MidsectionTest.test_zero_and_cancelled) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.337s
+
+OK
+30 station IDs, source lines, Decimal widths and discharges verified.
+Total ft³/s 59.761145 wet area ft² 51.55 maximum discrepancy from rounded print 0.00042
+Bundle byte-identical to archive. CSV/JSON/SVG reopened. Existing output rejected.
+Independent decreasing traverse, two walls, mixed point readings, cancellation and US conversion passed.
+section: line 3 station 'A': v08 requires a number, got ''

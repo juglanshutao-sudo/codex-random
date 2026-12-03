@@ -1,0 +1,3 @@
+two-call square [(0, 0, True), (1, 1, False)]
+two-call square [(0, 0, False), (1, 1, True)]
+Each immediate positional baseline fails; both two-call idempotents descend.

@@ -1,0 +1,5 @@
+{
+  "nodes": {"a":"Tie","b":"Tie","c":"Tie","d":"Tie"},
+  "free": ["left","right"], "loops": 2,
+  "wires": [["a.0","b.0"],["c.0","d.0"],["a.1","c.1"],["b.1","d.1"],["@left","@right"]]
+}

@@ -1,0 +1,149 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] Linux-6.18.64-x86_64-with-glibc2.41
+all surjective 2-cell tables, including null states: [(2, 50), (3, 60), (4, 24)]
+rs3 minflip 2 20/9
+rs3 maximin 2 20/9
+rs3 expect 2 20/9
+klarner5 minflip 3 13/4
+klarner5 maximin 3 13/4
+klarner5 expect 3 13/4
+linear7 minflip 3 538096/117649
+linear7 maximin 3 538096/117649
+linear7 expect 3 538096/117649
+extended9 minflip 4 33661687/5764801
+extended9 maximin 4 33726911/5764801
+extended9 expect 4 4841857/823543
+preset state-policy triples: 2040
+{
+  "rs3": {
+    "maximin_reference_rounds": 2,
+    "states": 8,
+    "complete_histories_checked": 16
+  },
+  "klarner5": {
+    "maximin_reference_rounds": 3,
+    "states": 32,
+    "complete_histories_checked": 125
+  },
+  "linear7": {
+    "maximin_reference_rounds": 3,
+    "states": 128
+  },
+  "extended9": {
+    "maximin_reference_rounds": 4,
+    "states": 512
+  },
+  "review-tie3": {
+    "maximin_reference_rounds": 1,
+    "states": 8
+  },
+  "extra4": {
+    "maximin_reference_rounds": 1,
+    "states": 16
+  },
+  "two_cells_four_symbols": {
+    "surjective_tables": 24,
+    "best_guarantee": 1
+  },
+  "policy_certificates": {
+    "examples": 2,
+    "paired_replays": 4
+  }
+}
+{
+  "book": "extra4",
+  "greedy_mean": "29/16",
+  "best_minflip_mean": "29/16",
+  "unrestricted_mean": "35/16",
+  "tie_gain": "0",
+  "extra_flip_gain": "3/8",
+  "strict_extra_pairs_all_states": 1,
+  "first_greedy_tie_difference": null,
+  "first_required_extra_on_optimal_path": {
+    "requests": [
+      1
+    ],
+    "before": "0000",
+    "request": 1,
+    "minimum_flips": 1,
+    "actions": {
+      "minflip": {
+        "after": "1000",
+        "flips": 1,
+        "continuation_under_policy": "0"
+      },
+      "minflip-expect": {
+        "after": "1000",
+        "flips": 1,
+        "continuation_under_policy": "0"
+      },
+      "expect": {
+        "after": "0011",
+        "flips": 2,
+        "continuation_under_policy": "3/4"
+      }
+    },
+    "best_minimum_cost_continuation_with_full_future": "0",
+    "full_continuation": "3/4"
+  }
+}
+{
+  "book": "extra4",
+  "policy": "minflip-expect",
+  "steps": [
+    {
+      "step": 1,
+      "request": 1,
+      "before": "0000",
+      "after": "1000",
+      "read": 1,
+      "flips": 1,
+      "accepted": true
+    },
+    {
+      "step": 2,
+      "request": 0,
+      "before": "1000",
+      "after": null,
+      "read": null,
+      "flips": 0,
+      "accepted": false
+    }
+  ],
+  "accepted": 1,
+  "flips": 1
+}
+{
+  "book": "extra4",
+  "policy": "expect",
+  "steps": [
+    {
+      "step": 1,
+      "request": 1,
+      "before": "0000",
+      "after": "0011",
+      "read": 1,
+      "flips": 2,
+      "accepted": true
+    },
+    {
+      "step": 2,
+      "request": 0,
+      "before": "0011",
+      "after": "0111",
+      "read": 0,
+      "flips": 1,
+      "accepted": true
+    },
+    {
+      "step": 3,
+      "request": 1,
+      "before": "0111",
+      "after": "1111",
+      "read": 1,
+      "flips": 1,
+      "accepted": true
+    }
+  ],
+  "accepted": 3,
+  "flips": 4
+}

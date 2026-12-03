@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>气密试验归算台 · Pressure Fit</title><link rel="stylesheet" href="style.css">
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M3 29V9l13-5v25zM16 4h17v25H16M6 32h25"/><circle cx="24" cy="18" r="5"/></g></svg><b>Pressure Fit</b></div><div class="actions"><label class="button">打开场册<input id="open" type="file" accept=".json,application/json"></label><button id="save" class="primary">导出场册 ↓</button></div></header>
+<main><div id="message" role="status" aria-live="polite"></div>
+<div class="heading"><div><div class="overline">建筑气密测量 / 漏风量归算</div><h1>气密试验归算台</h1></div><label class="pressure">参考压差 <span><input id="reference" type="number" step="any" min="0.000001" value="50"> Pa</span></label></div>
+<section class="runbar"><label>试验场次 <select id="switch"></select></label><div class="actions"><button id="edit" aria-controls="editor">编辑读数</button><button id="newRun">新增场次</button></div></section>
+<section id="editor" hidden><h2 id="editTitle">场次资料与读数</h2><form id="form"><div class="fields">
+<label>场次名称<input name="name" required></label><label>建筑标识<input name="building" required></label><label>封堵状态 / 方法<input name="preparation" required></label>
+<label>体积 (m³)<input name="volumeM3" type="number" step="any" required></label>
+<label>方向<select name="direction"><option value="negative">负压</option><option value="positive">正压</option></select></label>
+<label>阶段<select name="stage"><option value="original">独立场次</option><option value="before">改造前</option><option value="after">改造后</option></select></label>
+<label>建筑压力<select name="pressureMode"><option value="raw">原始压力，扣前后平均基线</option><option value="corrected">已校正，直接使用</option></select></label>
+<label>试前基线 (Pa)<input type="number" step="any" name="baselinePrePa"></label><label>试后基线 (Pa)<input type="number" step="any" name="baselinePostPa"></label>
+<label>风量来源<select name="flowKind"><option value="envelope">已换算包络条件 Qenv</option><option value="fan">风机原始 Vr</option></select></label>
+<label>输入风量单位<select name="flowUnit"><option>L/s</option><option>cfm</option><option>m3/h</option></select></label>
+<label>出处 / 记录人<input name="source" required></label></div>
+<label class="csv">室内减室外的建筑压差 (Pa) 和所选单位的包络风量<textarea name="csv" rows="7" spellcheck="false" required></textarea></label>
+<div class="actions"><label class="button">从 CSV 填入<input id="csvFile" type="file" accept=".csv,text/csv"></label><button class="primary" type="submit">应用并归算</button><button type="button" id="cancel">取消编辑</button></div><p role="alert" id="editError"></p></form></section>
+<section class="summary" aria-label="归算结果"><div class="metric"><div id="qLabel"></div><strong id="q"></strong> <span>L/s</span></div><div class="metric"><div id="achLabel"></div><strong id="ach"></strong> <span>h⁻¹</span></div><div class="metric"><div>幂律指数 n</div><strong id="n"></strong></div></section>
+<section class="plotPanel"><div class="plotTitle"><div><h2>包络漏风曲线</h2><div id="range"></div></div><span class="rangeState" id="state"></span></div><svg id="plot" role="img" aria-label="实测风量、拟合曲线与参考压差"></svg><div class="legend"><span><i class="dot"></i>实测点</span><span><i class="line"></i>幂律拟合</span><span><i class="dash"></i>参考压差</span></div></section>
+<section class="subsection"><div><h2>归算依据</h2><dl id="basis"></dl></div><aside><h3>拟合诊断</h3><div id="diagnostics"></div><p id="note"></p></aside></section>
+<section class="sensitivity" id="sensitivity"><div class="sectionTop"><h2>压力范围与舍入敏感度</h2><button id="saveStudy" type="button">导出情景 JSON ↓</button></div>
+<p>调整最低净压可重拟合高压子集。输入出版或仪表的舍入步长，半步为读数误差情景。</p>
+<form id="studyForm"><label>最低净压 (Pa)<input id="minNet" type="number" min="0" step="any" value="0" required></label><label>压力步长 (Pa)<input id="pressureStep" type="number" min="0" step="any" value="0.1" required></label><label><span id="flowStepLabel">风量步长 (L/s)</span><input id="flowStep" type="number" min="0" step="any" value="0.1" required></label><button class="primary">计算情景</button></form><div id="studyResult" aria-live="polite"></div></section>
+<section class="readings"><div class="sectionTop"><h2>逐点残差</h2><button id="exportCsv">导出残差 CSV ↓</button></div><p>相对残差以预测风量为分母。剔除影响为移去该点后，参考风量的百分比变化。</p><div class="scroller" tabindex="0" aria-label="逐点残差表，窄屏可横向滚动"><table><thead><tr><th>点</th><th>输入 Pa</th><th>净压 Pa</th><th>实测 L/s</th><th>拟合 L/s</th><th>残差 L/s</th><th>相对 %</th><th>剔除影响 %</th></tr></thead><tbody id="table"></tbody></table></div></section>
+<section class="foot"><div><h2>改造前后比较</h2><p id="comparison"></p></div><button id="print">打印本场报告</button></section><div class="source" id="source"></div>
+</main><script src="fit.js"></script><script src="sample.js"></script><script src="app.js"></script></html>

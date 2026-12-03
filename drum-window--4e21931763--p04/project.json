@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P04",
+  "title": "磁鼓的下一扇窗",
+  "category": "G",
+  "core_mechanism": "磁鼓指令布局逐拍重放与精确枚举，比较已知频数最优和未知频数的最小最坏后悔",
+  "status": "独立复验通过",
+  "version": "V3",
+  "keywords": [
+    "磁鼓存储",
+    "指令布局",
+    "精确枚举",
+    "工作负载偏移",
+    "最小最大后悔"
+  ],
+  "run": "python drum.py examples/counterflow.json",
+  "demo": "demo.html",
+  "review": "RELEASE.md",
+  "reviewed_commit": "d24ef171c830ee274c2e4c47b7d8296901c9ad2f"
+}
