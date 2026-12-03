@@ -2,7 +2,7 @@
   "title": "曲线里程钉 · Cord Stations",
   "category": "G",
   "batch_id": "20261202-1369b9aa2b",
-  "project_id": "cord-stations--1369b9aa2b--p16",
+  "project_id": "20261202-1369b9aa2b-P16",
   "slot": "P16",
   "owner": "/root/p16",
   "core_mechanism": "精确二分三次 Bézier 与向外舍入的弦长和折线界，反求复合路径绝对站距的参数、位置及残差上界",
@@ -13,9 +13,9 @@
     "站距",
     "复合曲线"
   ],
-  "status": "v5-ready",
+  "status": "已完成",
   "version": "5.0.0",
   "run": "python cord.py examples/hem.json",
   "demo": "examples/hem.svg",
-  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P16/root-v1.md"
+  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P16/README.md"
 }

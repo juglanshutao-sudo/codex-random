@@ -295,6 +295,27 @@
     "path": "arc-design--3bac--p01"
   },
   {
+    "title": "胶片卷尺 · Archive Reel Ruler",
+    "summary": "按片包和芯的直径范围求环形面积界，再按有效层厚、片规和速率生成逐卷片长与时长清单",
+    "category": "C",
+    "status": "已完成",
+    "source": "archive-reel-ruler--1369b9aa2b--p06/project.json",
+    "source_sha256": "73e0c1c187646f1c43e69bf414c0f1d8b2d1b582a66c7d9a400feead15b7dcdb",
+    "project_id": "20261202-1369b9aa2b-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P06/README.md",
+    "demo": "examples/catalog.csv",
+    "run": "python3 ruler.py examples/bench.csv",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "电影胶片",
+      "档案编目",
+      "有效层厚",
+      "实物卷测量"
+    ],
+    "path": "archive-reel-ruler--1369b9aa2b--p06"
+  },
+  {
     "title": "平移面积台",
     "summary": "全局或首点坐标与普通或多部分累加的因子对照，分别以原始坐标和已读入坐标的精确面积为基线",
     "category": "F",
@@ -709,6 +730,28 @@
     "run": "python3 ledger.py audit examples/pier.csv examples/pier/delivery",
     "batch_id": "20261201-atlas-6e2fc8",
     "path": "bext-ledger--6e2fc8--p08"
+  },
+  {
+    "title": "斜裁包边制图台 · Bias Tube Studio",
+    "summary": "Reconstruct the pressed parallelogram, intersect cut boundaries with inset tube seams, and trace open-boundary strip components at signed offsets.",
+    "category": "C",
+    "status": "已完成",
+    "source": "bias-tube-studio--1369b9aa2b--p08/project.json",
+    "source_sha256": "814f1df9d553b6aa28a56ee63eeba44b55414914373295a4a957ad3afeec7a98",
+    "project_id": "20261202-1369b9aa2b-P08",
+    "version": "3.0.0",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P08/README.md",
+    "demo": "demo/satomi-18in.pdf",
+    "run": "python -m http.server 8000",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "bias binding",
+      "continuous tube",
+      "seam allowance",
+      "quilt",
+      "strip tracing"
+    ],
+    "path": "bias-tube-studio--1369b9aa2b--p08"
   },
   {
     "title": "引文行囊 · Bib Portage",
@@ -2657,6 +2700,28 @@
     "path": "clock-trail--891262b57f--p06"
   },
   {
+    "title": "三钟归因台",
+    "summary": "三组同步成对方差线性逆解，对比相关性造成的偏差与有限样本误差",
+    "category": "F",
+    "status": "已完成",
+    "source": "clock-triad--1369b9aa2b--p01/project.json",
+    "source_sha256": "d49eaaadb8a67c0d87513e74cfc1b8b7a916102905c8ca15f523596094a0355f",
+    "project_id": "20261202-1369b9aa2b-P01",
+    "version": "V4",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P01/README.md",
+    "demo": "evidence/demo.txt",
+    "run": "python -B run.py examples/bench.json",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "三角帽",
+      "计量",
+      "频率稳定度",
+      "协方差",
+      "不可识别"
+    ],
+    "path": "clock-triad--1369b9aa2b--p01"
+  },
+  {
     "title": "岸格雨量账",
     "summary": "球面格交面积与部分覆盖分母归一比较，用解析岸线测局部误差",
     "category": "F",
@@ -3018,6 +3083,28 @@
     "run": "打开 index.html",
     "batch_id": "20261202-a83f6b",
     "path": "cord-exchange--a83f6b--p09"
+  },
+  {
+    "title": "曲线里程钉 · Cord Stations",
+    "summary": "精确二分三次 Bézier 与向外舍入的弦长和折线界，反求复合路径绝对站距的参数、位置及残差上界",
+    "category": "G",
+    "status": "已完成",
+    "source": "cord-stations--1369b9aa2b--p16/project.json",
+    "source_sha256": "2b5dc30ba33e64e96f49afdef18e16d622af270992d0ea0e310bbc2d0b5f4cc1",
+    "project_id": "20261202-1369b9aa2b-P16",
+    "version": "5.0.0",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P16/README.md",
+    "demo": "examples/hem.svg",
+    "run": "python cord.py examples/hem.json",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "Bezier",
+      "弧长反求",
+      "区间证书",
+      "站距",
+      "复合曲线"
+    ],
+    "path": "cord-stations--1369b9aa2b--p16"
   },
   {
     "title": "Corner Cartographer",
@@ -7985,6 +8072,29 @@
     "path": "lead-tail--8e47ad13--p01"
   },
   {
+    "title": "车床挂轮选配台 · Leadscrew Exchange",
+    "summary": "精确分数挂轮搜索、库存件数和轴位中心距约束、保存与复算安装次序",
+    "category": "C",
+    "status": "已完成",
+    "source": "leadscrew-exchange--1369b9aa2b--p05/project.json",
+    "source_sha256": "1fa8f867f06c877956758faf471d880b3b55d468f184062bdb7eadd6cb3ed978",
+    "project_id": "20261202-1369b9aa2b-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P05/README.md",
+    "demo": "evidence/v3-shaft.txt",
+    "run": "python3 gears.py plan examples/shaft-window.json --mode compound",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "change gears",
+      "挂轮",
+      "车床",
+      "丝杠",
+      "库存",
+      "螺距"
+    ],
+    "path": "leadscrew-exchange--1369b9aa2b--p05"
+  },
+  {
     "title": "目录交接 · Leaf Delta",
     "summary": "按内容寻址的 Merkle 子树差异遍历",
     "category": "G",
@@ -9124,6 +9234,28 @@
     "run": "python mro_loom.py inspect examples/stream.json Writer --trace",
     "batch_id": "20261201-228c491e5f",
     "path": "mro-loom--228c491e5f--p13"
+  },
+  {
+    "title": "暮鸟领航",
+    "summary": "用有限旗讯改变局部同步鸟群的离散高度，使其在指定拍点和高度带归巢；复用同一规则显示精确一步预览。",
+    "category": "B",
+    "status": "已完成",
+    "source": "murmuration-desk--1369b9aa2b--p09/project.json",
+    "source_sha256": "396c02166ab5dd1df4133f214293533bbe1a4b2bb12a2ce9aef0933183eb7cd7",
+    "project_id": "20261202-1369b9aa2b-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P09/README.md",
+    "demo": "index.html",
+    "run": "在浏览器打开 index.html，或 python -m http.server 8000",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "回合游戏",
+      "椋鸟",
+      "局部邻域",
+      "可预测轨迹",
+      "原创风景"
+    ],
+    "path": "murmuration-desk--1369b9aa2b--p09"
   },
   {
     "title": "Museum of Loans · 借展博物馆",
@@ -10467,6 +10599,28 @@
     "path": "photon-stop--7f42--p01"
   },
   {
+    "title": "短语分包台 · Phrase Packets",
+    "summary": "精确有理权重的 Tunstall 满前缀树，用定宽短语编号与真实符号数帧头回收末短语并逐项计费，可选绑定有序模型摘要",
+    "category": "G",
+    "status": "已完成",
+    "source": "phrase-packets--1369b9aa2b--p14/project.json",
+    "source_sha256": "6390b10aa1781248603aa6cc54c63bb0372a474836b22a0ca22487d660ea0425",
+    "project_id": "20261202-1369b9aa2b-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P14/README.md",
+    "demo": "evidence/relay-bound-replay.json",
+    "run": "python3 -B packets.py replay --bound examples/relay-model.json examples/relay-window.bound.pp",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "Tunstall",
+      "变长到定长",
+      "有限帧",
+      "前缀树",
+      "编码回放"
+    ],
+    "path": "phrase-packets--1369b9aa2b--p14"
+  },
+  {
     "title": "无量纲群工坊 · Pi Forge",
     "summary": "用精确有理数消元构造量纲矩阵的零空间和可乘方验证证书",
     "category": "G",
@@ -10811,6 +10965,27 @@
     "path": "playlist-resettle--deda--p08"
   },
   {
+    "title": "校准转台 · Plumb Rotor",
+    "summary": "单位方向的加权 Wahba 四元数特征解、并列最优旋转见证和逐条剔除可辨识性诊断",
+    "category": "G",
+    "status": "已完成",
+    "source": "plumb-rotor--1369b9aa2b--p13/project.json",
+    "source_sha256": "7c12e0577fcffa2e7f97c2dd5b0174acce9642d6432bb8e9209113b9647c30c9",
+    "project_id": "20261202-1369b9aa2b-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P13/README.md",
+    "demo": "evidence/fixture-v3.txt",
+    "run": "python -B rotor.py examples/fixture.json --leave-one-out",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "三维方向",
+      "夹具标定",
+      "四元数",
+      "谱间隙"
+    ],
+    "path": "plumb-rotor--1369b9aa2b--p13"
+  },
+  {
     "title": "Plural Press",
     "summary": "按 PO 条目上下文及复数槽逐项比较带格式标志的占位符签名",
     "category": "C",
@@ -11074,6 +11249,27 @@
     "run": "python3 -B press_trace.py rehearse examples/exchange.json --count 3.5",
     "batch_id": "20261201-fadabdc2",
     "path": "press-trace--fadabdc2--p13"
+  },
+  {
+    "title": "素数证词 · Prime Affidavit",
+    "summary": "Build bounded partial n−1 Pocklington proof trees and replay every factor, modular-power and gcd claim with a standalone verifier.",
+    "category": "G",
+    "status": "已完成",
+    "source": "prime-affidavit--1369b9aa2b--p15/project.json",
+    "source_sha256": "e5f350ab5b2920a13dc8ade61ccc4c8fd553d37b3f3bf9d456d0a9ff487a997c",
+    "project_id": "20261202-1369b9aa2b-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P15/README.md",
+    "demo": "examples/998244353.json",
+    "run": "python3 verify.py 998244353 examples/998244353.json",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "Pocklington",
+      "primality certificates",
+      "partial factorization",
+      "integer arithmetic"
+    ],
+    "path": "prime-affidavit--1369b9aa2b--p15"
   },
   {
     "title": "折光邮局 · Prism Post",
@@ -13207,6 +13403,28 @@
     "path": "projects/wheel-tags--3eeb--p07"
   },
   {
+    "title": "缺席者的提词本",
+    "summary": "三名演员各凭自己的角色册与唯一句末尾词完成五段分支广播",
+    "category": "A",
+    "status": "已完成",
+    "source": "promptbook-for-a-missing-chair--1369b9aa2b--p12/project.json",
+    "source_sha256": "7b95b524f687d42cf52181aa9dc50d709ae3e8f4489c3249066f5ae0f79807ee",
+    "project_id": "20261202-1369b9aa2b-P12",
+    "version": "3.0.0",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P12/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "室内剧",
+      "角色分册",
+      "广播",
+      "听觉接词",
+      "分支节目单"
+    ],
+    "path": "promptbook-for-a-missing-chair--1369b9aa2b--p12"
+  },
+  {
     "title": "Proof Loom · 序列推演机",
     "summary": "无割经典命题序列演算，独立证明树检查器与反例赋值",
     "category": "G",
@@ -13559,6 +13777,28 @@
     "path": "radiant-rest--a9f31e--p01"
   },
   {
+    "title": "基数余环台",
+    "summary": "约分、互素余分母剥离与可验证的乘法阶，同缓存查询流事件比较",
+    "category": "F",
+    "status": "已完成",
+    "source": "radix-orbit--1369b9aa2b--p04/project.json",
+    "source_sha256": "d12668f35ce82ff8b89344e25312c7d90c28de682020a64a30750629f451d3b4",
+    "project_id": "20261202-1369b9aa2b-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P04/README.md",
+    "demo": "evidence/v1-demo.json",
+    "run": "python3 orbit.py examples/trace.json",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "数论",
+      "基数展开",
+      "乘法阶",
+      "精确算术",
+      "摊还分析"
+    ],
+    "path": "radix-orbit--1369b9aa2b--p04"
+  },
+  {
     "title": "玻璃雨记",
     "summary": "液滴沉积、碰并守恒、重力脱钉与残留水迹场驱动分镜",
     "category": "A",
@@ -13687,6 +13927,28 @@
     "run": "python3 ledger.py verify evidence/cancel-certificate.json",
     "batch_id": "20261201-68f0cdf3",
     "path": "rank-cancellation--68f0cdf3--p03"
+  },
+  {
+    "title": "秩选量测台",
+    "summary": "平衡秩集抽样与等精测和等预算两种独立简单随机对照",
+    "category": "F",
+    "status": "已完成",
+    "source": "rank-measure--1369b9aa2b--p02/project.json",
+    "source_sha256": "0d981f9669fb417ba1c75c5c007f475048743770630b3048f9239e598844b851",
+    "project_id": "20261202-1369b9aa2b-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P02/README.md",
+    "demo": "evidence/v3/verification.txt",
+    "run": "python rank_measure.py examples/abalone_weight.json",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "秩集抽样",
+      "抽样设计",
+      "排序误差",
+      "精测预算",
+      "蒙特卡洛"
+    ],
+    "path": "rank-measure--1369b9aa2b--p02"
   },
   {
     "title": "秩带 · RankRibbon",
@@ -16006,6 +16268,27 @@
     "path": "shuttle-score"
   },
   {
+    "title": "目镜漂移标定簿 · Sidereal Crossing",
+    "summary": "关跟踪恒星过场计时按赤纬校正，逐光路出具可追溯真视场标定卡",
+    "category": "C",
+    "status": "已完成",
+    "source": "sidereal-crossing--1369b9aa2b--p07/project.json",
+    "source_sha256": "7eceb234fc5d11567a4890ba98c2ae95d643970ae579280d7e007df90ed7e95f",
+    "project_id": "20261202-1369b9aa2b-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P07/README.md",
+    "demo": "evidence/v3/published-scenario.txt",
+    "run": "python3 crossing.py examples/published.csv --center-bound-arcmin 5",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "天文观测",
+      "目镜",
+      "真视场",
+      "漂移法"
+    ],
+    "path": "sidereal-crossing--1369b9aa2b--p07"
+  },
+  {
     "title": "恒星转盘",
     "summary": "将恒星坐标与纬度地平遮罩统一投影，在球面高度上独立校验可见星",
     "category": "D",
@@ -17897,6 +18180,28 @@
     "path": "take-roll--7f42--p05"
   },
   {
+    "title": "双工序换组台",
+    "summary": "两机流水车间，以有向族换型下的等预算移位搜索检验 Johnson 种子和族聚类种子，用全排列校验小实例最优差距。",
+    "category": "F",
+    "status": "已完成",
+    "source": "tandem-order--1369b9aa2b--p03/project.json",
+    "source_sha256": "aab12d17de368a04132544878102d92d9539e9629b06cd424f85871c3995bc10",
+    "project_id": "20261202-1369b9aa2b-P03",
+    "version": "3.0",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P03/README.md",
+    "demo": "examples/print-shop-report.json",
+    "run": "python3 tandem.py examples/print-shop.json",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "flow shop",
+      "Johnson",
+      "换型",
+      "排序",
+      "配对实验"
+    ],
+    "path": "tandem-order--1369b9aa2b--p03"
+  },
+  {
     "title": "Taper Atelier",
     "summary": "将半径与高度剖面的每段展开为环形扇区或圆筒矩形，选取共同分片数，并添加接缝、粘贴边和套准标记。",
     "category": "D",
@@ -18134,6 +18439,50 @@
     "run": "python -m http.server 8091 --bind 127.0.0.1",
     "batch_id": "20261202-7e32a9",
     "path": "tether-depot--7e32a9--p11"
+  },
+  {
+    "title": "没有低音手的三重奏 · The Absent Bass",
+    "summary": "两个可拆分的上声部以偶数与奇数分音、错拍与错峰进入，描出同一条未发声的低音旋律；听者可以记录并重演声部切换。",
+    "category": "A",
+    "status": "已完成",
+    "source": "the-absent-bass--1369b9aa2b--p11/project.json",
+    "source_sha256": "0b70b83b2cbc315693eb99bbdb90a58dafa0e24850ae27b0efc137f45b1152c4",
+    "project_id": "20261202-1369b9aa2b-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P11/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "互动室内乐",
+      "缺失基频",
+      "分音谱",
+      "加法合成",
+      "演出存档"
+    ],
+    "path": "the-absent-bass--1369b9aa2b--p11"
+  },
+  {
+    "title": "最后一只抽屉",
+    "summary": "三次交接改变后续证言。前两件物品的持有人决定迟来的夹件，第三件与离店决定改变纸样的位置和次晨行动。",
+    "category": "B",
+    "status": "已完成",
+    "source": "the-last-drawer--1369b9aa2b--p10/project.json",
+    "source_sha256": "f7bdca21ca19c6b8954cd659366093065e13f3e7d75044db500cb9d607c243d5",
+    "project_id": "20261202-1369b9aa2b-P10",
+    "version": "V3.1",
+    "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P10/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000",
+    "batch_id": "20261202-1369b9aa2b",
+    "keywords": [
+      "中文互动小说",
+      "缝纫铺",
+      "物件叙事",
+      "证言",
+      "可打印收据"
+    ],
+    "path": "the-last-drawer--1369b9aa2b--p10"
   },
   {
     "title": "热波测深实验",
