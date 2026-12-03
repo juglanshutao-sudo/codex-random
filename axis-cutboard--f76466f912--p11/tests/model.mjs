@@ -26,3 +26,23 @@ const nearDoc={...doc,shots:[near]};
 assert.ok(asPaper(nearDoc).includes(projectionText(nearView)));
 assert.deepEqual(readProject(asPaper(nearDoc)),nearDoc);
 console.log('V2: near-axis 0.1m; x =',nearView.a.x.toFixed(2),nearView.b.x.toFixed(2),';',cut(q,near).detail,projectionText(nearView),'— same on paper.');
+const {neutralBridge,gaze}=await import('../model.mjs');
+const bridge=neutralBridge(c);
+assert.equal(bridge.seconds,2);
+assert.equal(bridge.reset,false);
+assert.equal(cut(b,bridge).code,'neutral');
+assert.equal(cut(bridge,c).code,'rebuild');
+assert.equal(view(bridge).side,0);
+assert.deepEqual([gaze(bridge,view(bridge),'a').pose,gaze(bridge,view(bridge),'b').pose].sort(),['back','front']);
+assert.equal(view(bridge).a.x.toFixed(4),view(bridge).b.x.toFixed(4));
+assert.throws(()=>neutralBridge({...q,a:q.b}),/演员轴/);
+assert.throws(()=>neutralBridge({...q,a:{x:0,y:0},b:{x:100,y:64}}),/0.8/);
+for(const [a,b] of [[{x:0,y:9},{x:0,y:30}],[{x:95,y:2},{x:90,y:18}],[{x:40,y:30},{x:40.5,y:30.6}]]){
+  const insert=neutralBridge({...q,a,b});
+  assert.ok(Math.abs(view(insert).raw)<1e-9);
+  assert.ok(view(insert).a.depth>=8-1e-9&&view(insert).b.depth>=8-1e-9);
+  validate({...doc,shots:[insert]});
+}
+const bridgedDoc={...doc,shots:[a,b,bridge,c]};
+assert.deepEqual(readProject(asPaper(bridgedDoc)),bridgedDoc);
+console.log('V3: crossing → neutral → rebuild; actual collinear, front-facing and back-facing subjects, 2s retained by exported HTML; diagonal, vertical, too-close and no-room fixtures PASS.');

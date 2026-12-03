@@ -82,3 +82,34 @@ export function cut(prev,s){
 }
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const sideText=v=>v.side===null?'轴未定':v.side===0?'轴上':v.side>0?'＋侧':'－侧';
+
+// Relative gaze at an actor, measured against the ray from that actor to the lens.
+export function gaze(s,v,key){
+  const other=key==='a'?'b':'a',p=s[key],q=s[other],projected=v[key];
+  const span=distance(p,q),toCamera=distance(p,s.c);
+  if(span<0.35||toCamera<0.3||!projected)return {pose:'unknown',label:'方向未定'};
+  const dx=q.x-p.x,dy=q.y-p.y,dot=(dx*(s.c.x-p.x)+dy*(s.c.y-p.y))/(span*toCamera);
+  if(dot>Math.cos(Math.PI/12))return {pose:'front',label:'朝向镜头'};
+  if(dot<-Math.cos(Math.PI/12))return {pose:'back',label:'背向镜头'};
+  const lateral=(p.x-s.c.x)*-v.fy+(p.y-s.c.y)*v.fx;
+  const slope=(-dx*v.fy+dy*v.fx)*projected.depth-lateral*(dx*v.fx+dy*v.fy);
+  return slope<0?{pose:'left',label:'看向画左'}:{pose:'right',label:'看向画右'};
+}
+
+export function neutralBridge(s){
+  const span=distance(s.a,s.b);
+  if(span<0.35)throw Error('演员轴未定。先分开 A 与 B，再插入中性镜。');
+  const dx=(s.b.x-s.a.x)/span,dy=(s.b.y-s.a.y)/span;
+  // Each candidate lies beyond one actor, along the line away from the other.
+  function candidate(origin,ux,uy){
+    const reach=(value,unit,max)=>Math.abs(unit)<1e-10?Infinity:(unit>0?max-value:-value)/unit;
+    const clearance=Math.min(reach(origin.x,ux,width),reach(origin.y,uy,height));
+    if(clearance<8)return null;
+    const travel=Math.min(24,clearance);
+    return point(clamp(origin.x+ux*travel,0,width),clamp(origin.y+uy*travel,0,height));
+  }
+  const candidates=[candidate(s.a,-dx,-dy),candidate(s.b,dx,dy)].filter(Boolean);
+  if(!candidates.length)throw Error('动作轴两端可用距离都不足 0.8 米。向舞台内侧移动演员后再试。');
+  candidates.sort((a,b)=>distance(a,s.c)-distance(b,s.c));
+  return {...clone(s),id:uid(),title:'轴上过渡',note:'摄影机沿 A→B 动作轴拍摄，过渡到下一机位。',seconds:2,lens:24,aim:'both',reset:false,c:candidates[0]};
+}

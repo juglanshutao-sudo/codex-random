@@ -1,4 +1,4 @@
-import {sample,validate,view,cut,clone,uid,clamp,projectionText,sideText,esc} from './model.mjs';
+import {sample,validate,view,cut,clone,uid,clamp,projectionText,sideText,esc,gaze,neutralBridge} from './model.mjs';
 import {frame,stage} from './drawing.mjs';
 import {asPaper,readProject} from './paper.mjs';
 const $=id=>document.getElementById(id), key='axis-cutboard.v1';
@@ -23,9 +23,32 @@ function drawViews(){
   $('cutTitle').textContent=w.title;$('detail').textContent=w.detail;
   const before=w.old?sideText(w.old)+' '+projectionText(w.old)+' → ':'';
   $('order').textContent=before+sideText(w.v)+' '+projectionText(w.v);
+  $('compare').hidden=pos===0;
+  $('comparePair').textContent=pos?pad(pos)+' / '+pad(pos+1):'';
+  if($('compare').open&&pos)drawPair();
+  $('bridge').disabled=doc.shots.length>=120;
   document.querySelector('.witness').dataset.code=w.code;
   for(const b of document.querySelectorAll('[data-select]'))b.setAttribute('aria-pressed',String(b.dataset.select===active));
 }
+function drawPair(){
+  if(!pos)return;
+  $('pairFrames').innerHTML=[pos-1,pos].map((i,j)=>{
+    const s=doc.shots[i],v=view(s);
+    const position=`C (${(s.c.x/10).toFixed(2)}, ${(s.c.y/10).toFixed(2)}) m`;
+    const eyes=['a','b'].map(k=>k.toUpperCase()+' '+gaze(s,v,k).label).join(' · ');
+    return `<figure><figcaption>${j?'切入':'切出'} ${pad(i+1)}　${esc(s.title)}</figcaption>${frame(s)}<div><b>${sideText(v)} · ${s.lens} mm</b><span>${position}</span></div><p>${esc(projectionText(v))}</p><p>视线　${eyes}</p></figure>`;
+  }).join('');
+}
+$('compare').ontoggle=()=>{if($('compare').open)drawPair();};
+$('bridge').onclick=()=>{
+  if(!pos||doc.shots.length>=120)return;
+  try{
+    const bridge=neutralBridge(shot());
+    doc.shots.splice(pos,0,bridge);
+    saveDraw();
+    msg('已插入 2 秒轴上镜。选择下一镜可检查空间重建。');
+  }catch(e){msg(e.message);}
+};
 function tile(s,i){
   return `<button class="shot" data-shot="${i}" aria-current="${i===pos}" aria-label="选择镜头 ${i+1} ${esc(s.title)}"><span class="thumb">${frame(s)}</span><span class="strip-meta"><span>${pad(i+1)}</span><span>${s.seconds}s</span></span><strong>${esc(s.title)||'未命名镜头'}</strong></button>`;
 }
@@ -84,7 +107,7 @@ $('lens').oninput=()=>{stop();shot().lens=Number($('lens').value);$('focal').tex
 $('aim').onchange=()=>{shot().aim=$('aim').value;saveDraw();};
 $('reset').onchange=()=>{shot().reset=$('reset').checked;saveDraw();};
 for(const [id,prop] of [['shotTitle','title'],['note','note']]){
-  $(id).oninput=()=>{stop();shot()[prop]=$(id).value;changeThumb();persist();};
+  $(id).oninput=()=>{stop();shot()[prop]=$(id).value;changeThumb();if($('compare').open)drawPair();persist();};
 }
 $('seconds').onchange=()=>{
   const n=$('seconds').valueAsNumber;if(!Number.isInteger(n)||n<1||n>60){$('seconds').value=shot().seconds;msg('每镜时长为 1 至 60 整秒');return;}

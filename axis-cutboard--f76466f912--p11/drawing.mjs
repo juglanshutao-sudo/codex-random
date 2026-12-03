@@ -1,12 +1,20 @@
-import {view,order,esc,sideText} from './model.mjs';
+import {view,order,esc,gaze} from './model.mjs';
 const num=x=>Number(x.toFixed(2));
 const ink='#242b2b', teal='#347671',rust='#b35e43',gold='#f5bc56';
-function actorFigure(p,key,face){
+function actorFigure(p,key,pose){
+  const face=pose==='left'?-1:1;
   if(!p)return '';
   const color=key==='a'?teal:rust, accent=key==='a'?'#81aaa0':'#d99574';
   const hair=key==='a'
     ? '<path d="M-9 15Q-14 6-8 0Q-1-5 7 0L11 6L5 6L4 14L0 10L-1 23L-11 25Z" fill="#263433"/>'
     : '<path d="M-10 10L-11 4Q-7-3 0-2L8 0L12 4L9 7L3 5L0 11L-3 10L-4 15L-9 16Z" fill="#543c31"/>';
+  if(pose==='front'||pose==='back'){
+    const front=pose==='front',hairColor=key==='a'?'#263433':'#543c31';
+    const head=front
+      ? `<path d="M-8 5Q0-4 8 5L8 13Q5 21 0 21Q-7 18-8 13Z" fill="#d2a88a"/><path d="M-9 11Q-11-4 1-3Q10-3 10 10L6 5L1 6L-4 3L-7 10Z" fill="${hairColor}"/><path d="M-5 10h2m6 0h2m-6 6h3" fill="none"/>`
+      : `<path d="M-9 9Q-10-4 0-3Q11-4 10 10L8 19L-8 19Z" fill="${hairColor}"/><path d="M-6 6Q-2 1 4 2" stroke="#ffffff44" fill="none"/>`;
+    return `<g transform="translate(${num(p.x)} ${num(p.y)}) scale(${num(p.scale*.155)})" stroke="${ink}" stroke-width="1.25" stroke-linejoin="round"><path d="M-15 68h30l1 39H4L0 80l-5 27h-11Z" fill="#414a49"/><path d="M-8 20L-17 24Q-23 30-25 66L-19 69L-15 42L-15 73Q0 77 15 73V42L19 69L25 66Q23 30 17 24L8 20Z" fill="${color}"/><path d="M-6 17v5q6 5 12 0v-5Z" fill="#bd9275"/>${front?'<path d="M-8 22L0 31L8 22M0 31v40" fill="none"/>':'<path d="M-13 33Q0 39 13 33" fill="none"/>'}${head}</g>`;
+  }
   return `<g transform="translate(${num(p.x)} ${num(p.y)}) scale(${num(face*p.scale*.155)} ${num(p.scale*.155)})" stroke="${ink}" stroke-width="1.25" stroke-linejoin="round">
   <path d="M-16 68L14 67L12 107L2 107L0 79L-5 107L-16 107Z" fill="#414a49"/>
   <path d="M-8 20Q-16 22-19 31L-25 65L-20 69L-15 57L-16 74Q0 77 17 70L14 32Q11 24 5 22Z" fill="${color}"/>
@@ -57,8 +65,7 @@ export function frame(s,{hud=false,index=1}={}){
     contents+=station(s,v);
     const figures=['a','b'].filter(k=>v[k]).sort((x,y)=>v[y].depth-v[x].depth);
     for(const k of figures){
-      const j=k==='a'?'b':'a',p=v[k],rel=(s[j].x-s[k].x)*-v.fy+(s[j].y-s[k].y)*v.fx;
-      contents+=actorFigure(p,k,rel>=0?1:-1);
+      contents+=actorFigure(v[k],k,gaze(s,v,k).pose);
     }
   }else contents+='<text x="320" y="180" fill="#323831" text-anchor="middle" font-size="21">移动机位以确定拍摄方向</text>';
   if(hud){
