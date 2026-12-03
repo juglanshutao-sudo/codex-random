@@ -82,10 +82,14 @@ def run(cfg, dest):
                     theoretical = analytic(n, cfg["alpha"]**(1/n), base, split, end, recovery,
                                            [1,1] if method == "metres" else [a,b])
                     lo, hi = wilson(hits, repeats)
+                    finite = repeats - beyond
+                    finite_hits = hits - beyond  # Every open interval covers this in-window truth.
                     results.append(dict(scenario=scenario["name"], n=n, method=method, repeats=repeats,
                                         covered=hits, coverage=hits/repeats, ci_low=lo, ci_high=hi,
                                         exact=theoretical, outside=beyond, outside_fraction=beyond/repeats,
-                                        mean_finite_width_m=width/(repeats-beyond) if repeats>beyond else "",
+                                        finite=finite, finite_fraction=finite/repeats, finite_covered=finite_hits,
+                                        finite_conditional_coverage=finite_hits/finite if finite else "",
+                                        mean_finite_width_m=width/finite if finite else "",
                                         mean_last_bias_m=bias_sum/repeats))
     with (dest/"coverage.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=results[0], lineterminator="\n")
