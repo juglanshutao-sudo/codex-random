@@ -20,15 +20,16 @@
   "claim_event_id": "55ca865826-intake-P05",
   "claim_sequence": 1324,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v2_frozen",
-  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "status": "v3_frozen_pending_external_retest",
+  "last_material_progress_at": "2026-12-03T10:38:26.406047+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "Author regressions passed, observation-window reports next",
+  "blocker_or_next_action": "Frozen for external retest",
   "run": "python3 seamseed.py data/ge-wlf.ms3",
-  "demo": "sh demo/replay.sh",
+  "demo": "python3 demo/day_handoff.py /tmp/seamseed-handoff && sh demo/replay.sh",
   "review": {
     "v1": "Independent product review requested changes",
-    "v2": "Author regression complete, external retest pending"
+    "v2": "Author regression complete, external retest pending",
+    "v3": "Author verified daily handoff, external retest pending"
   },
-  "version": "V2"
+  "version": "V3"
 }

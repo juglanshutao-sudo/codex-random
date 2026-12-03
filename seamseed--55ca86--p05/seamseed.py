@@ -12,6 +12,7 @@ import struct
 import sys
 
 from clock_axis import NS, utc_start, utc_label
+from window_report import parse_endpoint, window_ledger, write_csv
 
 HEADER = struct.Struct('<2sBBIHHBBBBdIIBBHI')
 FRAME_LIMIT = 64 * 1024 * 1024
@@ -194,7 +195,7 @@ def analyze_source(sid, arrival, tolerance):
     return summary, events
 
 
-def audit(paths, tolerance_ns=1000):
+def audit(paths, tolerance_ns=1000, window=None, expected_sources=()):
     if tolerance_ns < 0:
         raise ValueError('tolerance_ns must be nonnegative')
     records, intervals, problems = [], defaultdict(list), []
@@ -208,23 +209,49 @@ def audit(paths, tolerance_ns=1000):
         summary, found = analyze_source(sid, arrival, tolerance_ns)
         sources.append(summary)
         events.extend(found)
-    return dict(schema='seamseed/1', tolerance_ns=tolerance_ns, coverage='trusted record headers, half-open',
+    report = dict(schema='seamseed/1', tolerance_ns=tolerance_ns, coverage='trusted record headers, half-open',
                 records=records, sources=sources, events=events, file_problems=problems,
                 event_counts=dict(sorted(Counter(e['kind'] for e in events).items())))
+    if window is not None:
+        report['window'] = window_ledger(window, expected_sources, records, intervals)
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('inputs', nargs='+', metavar='FILE')
     parser.add_argument('--tolerance-ns', type=int, default=1000, help='label smaller or equal deviations within_tolerance (default 1000)')
-    parser.add_argument('--format', choices=('text', 'json'), default='text')
+    parser.add_argument('--window', nargs=2, metavar=('START_UTC', 'END_UTC'),
+                        help='daily slices of a half-open window; date-only endpoints mean UTC midnight')
+    parser.add_argument('--expect-source', action='append', default=[], metavar='SID',
+                        help='also report this source even when absent (repeatable, requires --window)')
+    parser.add_argument('--format', choices=('text', 'json', 'daily-csv', 'gap-csv'), default='text')
     args = parser.parse_args()
     if args.tolerance_ns < 0:
         parser.error('--tolerance-ns must be nonnegative')
-    report = audit(args.inputs, args.tolerance_ns)
+    if (args.expect_source or args.format.endswith('-csv')) and not args.window:
+        parser.error('--expect-source and CSV exports require --window START_UTC END_UTC')
+    if any(not sid or any(not 33 <= ord(c) < 127 for c in sid) for sid in args.expect_source):
+        parser.error('--expect-source requires a nonempty printable ASCII identifier')
+    window = None
+    if args.window:
+        try:
+            window = tuple(parse_endpoint(t) for t in args.window)
+            if window[1] <= window[0]:
+                raise ValueError('window end must follow window start')
+        except (ValueError, OverflowError) as error:
+            parser.error(str(error))
+    report = audit(args.inputs, args.tolerance_ns, window, args.expect_source)
     records = report['records']
     if args.format == 'json':
         print(json.dumps(report, ensure_ascii=True, indent=2, allow_nan=False))
+    elif args.format.endswith('-csv'):
+        write_csv(report['window'], args.format, sys.stdout)
+        for issue in report['file_problems']:
+            print(f"input problem: {issue}", file=sys.stderr)
+        for record in records:
+            if record['issues']:
+                print(f"excluded {record['file']}@{record['offset']} {','.join(record['issues'])}", file=sys.stderr)
     else:
         print(f"{len(records)} records | {len(report['sources'])} trusted sources | tolerance {args.tolerance_ns} ns")
         for s in report['sources']:
@@ -238,6 +265,11 @@ def main():
                 print(f"excluded {r['file']}@{r['offset']} {','.join(r['issues'])} crc={r['crc_stored']}/{r['crc_computed']}")
         for p in report['file_problems']:
             print(f"input problem: {p}")
+        if window:
+            print('UTC daily coverage within requested window')
+            for day in report['window']['days']:
+                print(f"{day['source']} {day['utc_date']} {day['start_utc']} .. {day['end_exclusive_utc']}"
+                      f" covered={day['covered_ns']} uncovered={day['uncovered_ns']} ns")
     return int(bool(report['file_problems'] or any(r['issues'] for r in records)))
 
 
