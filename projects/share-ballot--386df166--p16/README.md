@@ -16,6 +16,18 @@ python tests/probe.py
 
 **手算码头街区。** 预算 12，每人起始余额 3。三票支持的坡道花费 8，每票付 8/3。长椅花费 3，两位支持者余下 1/3 与 3，第一位付清 1/3，另一位补 8/3。此时总余款 1，遮阳项目的两位支持者只能凑齐 2/3，离成本 2 尚差 4/3。另一个样例两个项目均有两张有效票，按 ID 顺序选 paths，两票各付 1，预算耗尽。
 
+## 从公开格式复算
+
+三条命令均按文件扩展名读取 Pabulib 的 UTF-8 `.pb` 批准票，读取 META、PROJECTS、VOTES 三段；列名决定位置，支持引用字段、分号、换行和 BOM。项目和选票 ID 沿用下文的 ASCII 规则。防止数据遗漏的检查包括声明数量、重复 ID、未知项目及行宽。每行 VOTES 代表一张独立等权批准票，空白票也拥有份额。对有类别预算、区域配额、排斥关系或其他附加规则的实例，计算解释为单总预算下的重算，额外字段不参与选择。
+
+```sh
+python share.py verify examples/quayside.pb examples/quayside.ledger.json
+python -m unittest discover -s tests -v
+python tests/public_instance.py
+```
+
+前两条完全离线。最后一条联网从固定提交读取真实的 2022 年图卢兹第 11 区实例，核对原始文件 SHA-256，在内存中计算、逐项验账，仅输出汇总。262 张批准票、10 项、总预算 €400,000，在本文规则下顺序选 203、119、127，余 €336,000。该文件记录的市政规则是 greedy，因此这个结果是按基本等份法计算的情景。没有随仓库分发该市政数据或逐票账本。[Pabulib 固定版本](https://github.com/pabulib/pabulib_files/blob/433d5522e8c20f554695f7b18e8567405fcac4b5/pb_files/France_Toulouse_2022_11_-_Bonhoure_Guilhemery_Chateau_de_lHers_Limayrac_Cote_Pavee.pb) · [真实运行结果](evidence/v3-public.txt)
+
 ## 规则和输入
 
 JSON 对象含 budget、projects、ballots。项目 ID 映射到正成本，选票 ID 映射到批准项目 ID 数组。空白票保留其等份，至少一张票。ID 用 ASCII 字母、数字、连字符和下划线，最多 128 字符。非负金额可以写作 JSON 整数，或字符串形式的十进制与分数，如 `"0.10"`、`"1/3"`。成本严格为正。重复键、重复批准、未知项目及 JSON 浮点金额均会返回错误。
@@ -38,4 +50,4 @@ JSON 对象含 budget、projects、ballots。项目 ID 映射到正成本，选�
 
 源码、测试及随附选票为本项目原创，未打包外部投票资料、库代码或市政选民信息。参照仅作为方法与格式资料。实现用 Python 的 fractions、json 与 hashlib，CLI 已在 Linux/Python 3.12 实跑。输出账本含逐票明细，适用于可公开的匿名或虚构选票。
 
-[开发与验证记录](ITERATIONS.md) · [实际演示输出](evidence/v1-replay.txt) · [完整账本](examples/quayside.ledger.json)
+[独立审查](reviews/p15.md) · [开发与验证记录](ITERATIONS.md) · [实际演示输出](evidence/v2-replay.txt) · [完整账本](examples/quayside.ledger.json)
