@@ -1,5 +1,6 @@
 import {canonical,deal,duration,groupNames,judge,motif,numerals,samples,serial,voices} from './core.mjs';
 import {foldSvg,readRound,recordRound,roundNotes} from './archive.mjs';
+import {installReader} from './study.mjs';
 const $=s=>document.querySelector(s);
 const storageKey='fiveIncenses.gallery.v1';
 function readShelf(){
@@ -62,6 +63,17 @@ async function readyAudio(){
   if(context.state!=='running') await context.resume();
   if(context.state!=='running') throw Error('audio unavailable');
 }
+function playTone(id){
+  if(!buffers.has(id)){
+    const samplesOut=samples(id,context.sampleRate);
+    const buf=context.createBuffer(1,samplesOut.length,context.sampleRate);
+    buf.copyToChannel(samplesOut,0);buffers.set(id,buf);
+  }
+  const node=context.createBufferSource();node.buffer=buffers.get(id);
+  node.connect(context.destination);node.start();
+  return node;
+}
+const openReader=installReader({readyAudio,playTone});
 async function run(picks) {
   cancel();const ticket=token;queue=picks.slice();running=true;readout();
   if(!silent){
@@ -74,13 +86,7 @@ async function run(picks) {
     active=queue[0];const id=truth[active];
     $('#cue').textContent='第'+numerals[active]+'声（听完计入）'+(silent?'　'+voices[id].shape+'　'+'●'.repeat(voices[id].pulses):'');
     if(!silent){
-      if(!buffers.has(id)){
-        const samplesOut=samples(id,context.sampleRate);
-        const buf=context.createBuffer(1,samplesOut.length,context.sampleRate);
-        buf.copyToChannel(samplesOut,0);buffers.set(id,buf);
-      }
-      source=context.createBufferSource();source.buffer=buffers.get(id);
-      source.connect(context.destination);source.start();
+      source=playTone(id);
     }
     readout();
     await new Promise(r=>setTimeout(r,duration*1000+40));
@@ -161,8 +167,8 @@ function navigate(shelf){
   $('#toShelf').setAttribute('aria-current',shelf?'page':'false');$('#toGame').setAttribute('aria-current',shelf?'false':'page');
   if(!shelf)return;
   library=readShelf();$('#count').textContent=library.length;
-  $('#shelf').innerHTML='<span class="kicker">PRINT ARCHIVE</span><h2>我的折帖</h2>'+(library.length?'':'<p>收藏尚空。完成一席三札后，即可收下自己的折帖。</p>')+library.slice().reverse().map((x,i)=>'<article class="shelfItem"><h3>折帖 '+format(library.length-i)+'</h3><p class="date"></p>'+prints(x.rounds)+'<button class="minor">导出 SVG</button></article>').join('');
-  $('#shelf').querySelectorAll('article').forEach((el,i)=>{const x=library[library.length-i-1];el.querySelector('.date').textContent=x.date;el.querySelector('button').onclick=()=>download(x.rounds)});
+  $('#shelf').innerHTML='<span class="kicker">PRINT ARCHIVE</span><h2>我的折帖</h2>'+(library.length?'':'<p>收藏尚空。完成一席三札后，即可收下自己的折帖。</p>')+library.slice().reverse().map((x,i)=>'<article class="shelfItem"><h3>折帖 '+format(library.length-i)+'</h3><p class="date"></p>'+prints(x.rounds)+'<button class="submit openFold">展开回听</button> <button class="minor exportFold">导出 SVG</button></article>').join('');
+  $('#shelf').querySelectorAll('article').forEach((el,i)=>{const x=library[library.length-i-1];el.querySelector('.date').textContent=x.date;el.querySelector('.openFold').onclick=()=>openReader(x,silent);el.querySelector('.exportFold').onclick=()=>download(x.rounds)});
 }
 $('#play').onclick=togglePlay;
 $('#mode').onclick=()=>{cancel();silent=!silent;readout()};

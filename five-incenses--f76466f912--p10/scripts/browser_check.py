@@ -19,24 +19,7 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietHandler, d
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/"
 # Tap the SAME playing source into a MediaStreamDestination in addition to its regular output.
-tap = """
-window.captureInfo=[];
-const original=AudioNode.prototype.connect;
-AudioNode.prototype.connect=function(...args){
- const result=original.apply(this,args);
- if(this instanceof AudioBufferSourceNode && args[0]===this.context.destination){
-   window.captureInfo.push({state:this.context.state,time:this.context.currentTime,duration:this.buffer.duration});
-   if(!window.recStream){
-    window.recStream=this.context.createMediaStreamDestination();
-    window.recorder=new MediaRecorder(window.recStream.stream);
-    window.chunks=[];window.recorder.ondataavailable=e=>window.chunks.push(e.data);
-    window.recorder.start(200);
-   }
-   if(window.recorder.state==='recording') original.call(this,window.recStream);
- }
- return result;
-};
-"""
+tap = (root/'scripts/audio-tap.js').read_text()
 with sync_playwright() as driver:
     browser = driver.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox","--disable-dev-shm-usage"])
     desktop = browser.new_context(viewport={"width":1280,"height":820}, reduced_motion="reduce")
@@ -76,8 +59,17 @@ with sync_playwright() as driver:
     assert len(tree.findall(".//{http://www.w3.org/2000/svg}svg"))==3
     states=page.evaluate("captureInfo")
     assert len(states)>=8 and all(x["state"]=="running" for x in states)
+    exported=json.loads(tree.findtext(".//{http://www.w3.org/2000/svg}metadata"))["rounds"]
+    stored=page.evaluate("JSON.parse(localStorage.getItem('fiveIncenses.gallery.v1'))")[0]["rounds"]
+    assert stored==exported and [r["guess"] for r in stored]==[[0]*5,list(range(5)),list(range(5))]
+    page.click("#restart")
+    assert "已听 0/5" in page.locator("#progress").inner_text() and page.locator("#reveal").is_disabled()
     page.reload();page.click("#toShelf")
     assert page.locator(".shelfItem").count()==1
+    page.click(".openFold");page.click(".listenOriginal")
+    page.wait_for_function("document.querySelector('.readerCue').textContent==='听毕'")
+    page.screenshot(path=out/"reopened-desktop.png")
+    page.click(".closeReader")
     mobile=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,device_scale_factor=1)
     phone=mobile.new_page();phone.goto(url);phone.tap("#mode");phone.tap("#positions button:nth-child(2)")
     phone.wait_for_timeout(180);assert phone.locator("#cue").inner_text()
@@ -86,9 +78,9 @@ with sync_playwright() as driver:
     phone.locator("select").nth(1).select_option("2")
     assert "已记 1/5" in phone.locator("#progress").inner_text()
     assert phone.evaluate("document.documentElement.scrollWidth===innerWidth")
-    phone.tap("#rules");assert phone.locator("dialog").is_visible();phone.tap("#closeHelp")
+    phone.tap("#rules");assert phone.locator("#help").is_visible();phone.tap("#closeHelp")
     assert not errors,errors
-    result={"desktop":[1280,820],"mobile":[390,844],"browser":browser.version,"audioConnections":states,"recordedBytes":(out/"browser-playback.webm").stat().st_size,"firstRound":"pause/resume, five positions, wrong pair replay","complete":"3 rounds, SVG parsed, collection survived reload","phone":"tap silent mode, position, select group, open and close help; no horizontal overflow","pageErrors":errors}
+    result={"desktop":[1280,820],"mobile":[390,844],"browser":browser.version,"audioConnections":states,"recordedBytes":(out/"browser-playback.webm").stat().st_size,"firstRound":"pause/resume, five positions, wrong pair replay","complete":"3 rounds, stored and SVG records identical, fresh seat, reload and archived full-sequence audio","phone":"tap silent mode, position, select group, open and close help; no horizontal overflow","pageErrors":errors}
     (out/"browser-check.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False))
     browser.close()
