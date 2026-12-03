@@ -5,7 +5,7 @@
   "category": "C",
   "project_id": "20261202-f3af00c7-P06",
   "batch_id": "20261202-f3af00c7",
-  "status": "V3 候选待独立复验",
+  "status": "已通过独立复验",
   "keywords": [
     "书籍编辑",
     "MakeIndex",
@@ -16,5 +16,7 @@
   "demo": "examples/proof.txt",
   "run": "python3 galley.py examples/book.idx",
   "version": "V3",
-  "review": "P06/root-v1.md，LG-01、LG-02 已修正，待独立复验"
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "9b716985a86255990cdd8065d4ce638e9fca5580"
 }
