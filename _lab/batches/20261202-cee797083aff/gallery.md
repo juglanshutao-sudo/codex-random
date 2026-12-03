@@ -8,33 +8,49 @@
 
 按正向 Gilbert–Shannon–Reeds 模型，在每个标号排列上用逆位置序列的下降点数得到 a=2^k 次序概率。把质量分别投影到牌色串与每手指定颜色的张数，计算相对于均匀标号排列的对应总变差。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../riffle-projection--cee797--p01)
+```text
+python3 riffle.py
+```
+
+[源码与说明](../../../riffle-projection--cee797--p01) · [演示或结果](../../../riffle-projection--cee797--p01/examples/RRRBBB.txt)
 
 ### P02　相同度数的二分图，匹配计数估计会差多少？
 
 用独立随机正负符号替换邻接矩阵的非零项，取整数行列式平方估计永久量；以子集逐行 DP 求精确匹配数。对同阶二正则图扫描交替环数并独立计算矩。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../sign-permanent--cee797--p02)
+```text
+python3 -B study.py --out run
+```
+
+[源码与说明](../../../sign-permanent--cee797--p02) · [演示或结果](../../../sign-permanent--cee797--p02/evidence/v1/summary.csv)
 
 ### P03　同样的请求频率会颠倒自组织列表的平均查找代价吗？
 
 生成留在上次请求或按固定边际重新抽样的平稳序列，在同一请求上累计位置代价；小列表上按排列与上次请求联合状态作逐步概率递推，得到有限时域期望。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../list-inertia--cee797--p03)
+```text
+python3 -B reproduce.py
+```
+
+[源码与说明](../../../list-inertia--cee797--p03) · [演示或结果](../../../list-inertia--cee797--p03/demo/principal/summary.csv)
 
 ### P04　相同的分区边际能支持两种相反的组间差吗？
 
 逐区以整数界 max(0,A+Y−N)≤x≤min(A,Y) 约束 A 组参与数；求全区加权率差的精确可达端点及各区端点表，再将按区参与率对 A 组占比的生态回归点估计与端点比较。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../margin-witness--cee797--p04)
+```text
+python3 margin_witness.py examples/release.csv --merge examples/release_map.csv
+```
+
+[源码与说明](../../../margin-witness--cee797--p04) · [演示或结果](../../../margin-witness--cee797--p04/evidence/release.json)
 
 ## 资料处理
 
@@ -42,33 +58,49 @@
 
 按 Tucson RWL 固定列、系列 ID 和十年行拼接各芯的公历年份，识别宽度精度与终止标记。用每芯有效均值作水平基线，以比值标准化，按年用 Tukey 双权重位置估计合并，同时导出权重、算术平均对照和当年样芯深度。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../ringwidth-chronology--cee797--p05)
+```text
+python3 chronology.py year demo 1183
+```
+
+[源码与说明](../../../ringwidth-chronology--cee797--p05) · [演示或结果](../../../ringwidth-chronology--cee797--p05/demo/annual.csv)
 
 ### P06　棋谱重复局面取证
 
 按合法着法重放主线，为每个半回合按棋子布局、行棋方、有效易位权和合法吃过路兵可能性构造等价键，登记从初始局面起的出现序号；把已发生三次、拟走后第三次和已发生五次分别定位。
 
-状态为在研。
+状态为待独立复验。
 
-[源码与说明](../../../repetition-witness--cee797--p06)
+```text
+python3 witness.py examples/lindores-window.pgn
+```
+
+[源码与说明](../../../repetition-witness--cee797--p06) · [演示或结果](../../../repetition-witness--cee797--p06/evidence/real-game.txt)
 
 ### P07　探空气压层水汽积分
 
 逐次解码 IGRA 的压强、温度与露点差，按声明的饱和水汽压公式推算露点水汽压及混合比；裁剪到目标压力边界并按气压对水汽混合比做梯形积分，列出插值来源、被排除层和未覆盖区间。
 
-状态为在研。
+状态为V1待独立评审。
 
-[源码与说明](../../../sounding-column--cee797--p07)
+```text
+python3 column.py integrate data/AQM00091765_2026010100.txt --station AQM00091765 --utc 2026-01-01T00 --bottom 1000 --top 500
+```
+
+[源码与说明](../../../sounding-column--cee797--p07) · [演示或结果](../../../sounding-column--cee797--p07/evidence/real.json)
 
 ### P08　双相钢邻点取向差
 
 解析相号、方形网格坐标及 Bunge 欧拉角，把取向转为旋转，在立方晶系 24 个正旋转对称操作下求代表等价类的最小夹角，再按显式四邻域与角阈值对同相有效邻点求均值。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../cubic-neighbors--cee797--p08)
+```text
+python kam.py inspect data/sdss.ang --at 5 0 --threshold 5
+```
+
+[源码与说明](../../../cubic-neighbors--cee797--p08) · [演示或结果](../../../cubic-neighbors--cee797--p08/examples/steel-5deg/audit.json)
 
 ## 系统语义
 
@@ -100,9 +132,13 @@
 
 按固定 UCD 版本递归典范分解、按 combining class 稳定重排、执行受阻合成和 Hangul 算法。在能证明的安全边界前提交；保留仍可能与后续块重排或合成的尾段，末尾 flush。确定性字节输出需要跨块保留状态。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../normalization-splice--cee797--p12)
+```text
+python3 -B splice.py inspect examples/seams.json
+```
+
+[源码与说明](../../../normalization-splice--cee797--p12) · [演示或结果](../../../normalization-splice--cee797--p12/evidence/demo.json)
 
 ## 创作与游戏
 
@@ -134,6 +170,10 @@
 
 完整普通 Sprouts 的组合走法：面中边界圈记录顶点出现位置与孤立点。取同圈的两个可用角时拆面并分配其余边界分量；异圈则用新边连接边界。自环耗同一顶点两条余命，新点度二。全盘以同一面的可用端点/余命判终局。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../inside-the-bud--cee797--p16)
+```text
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+[源码与说明](../../../inside-the-bud--cee797--p16) · [演示或结果](../../../inside-the-bud--cee797--p16/index.html)
