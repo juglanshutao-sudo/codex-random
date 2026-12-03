@@ -1,4 +1,4 @@
-import {compile,mm,TAU,camera,visible} from './model.mjs';
+import {compile,surfaceLength,mm,TAU,camera,visible} from './model.mjs';
 const PT=72/25.4, W=210,H=297;
 const F=n=>(n*PT).toFixed(4);
 const pagePt=(x,y)=>F(x)+' '+F(H-y);
@@ -76,6 +76,7 @@ export function patternPDF(d) {
     const col=Math.floor(i/8),j=i%8,x=18+col*45,y=221+j*7;
     cover.line(x,y-1,x+7,y-1,d.rows[i].color,1.75);cover.text(x+9,y,'R'+(i+1)+' / '+d.rows[i].group,9);
   }
+  cover.text(17,278,'Surface thread: '+mm(surfaceLength(seg,d.circumference))+' mm total. Excludes anchoring and tails.',9);
   cover.text(17,287,'01  /  MEASURING STRIPS');
   d.rows.forEach((row,ri)=>{
     const s=new Sheet();sheets.push(s);const a=seg.slice(ri*8,ri*8+8),n=a[0].a.fraction,f=a[0].b.fraction;
@@ -90,6 +91,7 @@ export function patternPDF(d) {
       s.text(x+45,y+23,'M'+st.a.line+' > M'+st.b.line,10);
       s.text(x+45,y+30,j%2?'inner / near N':'outer / near EQ',8);
     });
+    s.text(16,273,'Surface thread for this round: '+mm(surfaceLength(a,d.circumference))+' mm. Allow extra for anchoring.',9);
     s.text(16,280,'Return to the first meridian after stitch 8. Park the thread and follow the next round.',9);
     s.text(16,288,String(ri+2).padStart(2,'0')+'  /  STITCH CARD');
   });

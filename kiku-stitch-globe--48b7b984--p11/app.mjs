@@ -1,4 +1,4 @@
-import {example,compile,validate,clamp,TAU,mm} from './model.mjs';
+import {example,surfaceLength,compile,validate,clamp,TAU,mm} from './model.mjs';
 import {Globe} from './globe.mjs';
 import {patternPDF} from './pdf.mjs';
 const $=id=>document.getElementById(id),key='temari-studio:p11:v1',globe=new Globe($('globe'));
@@ -52,6 +52,7 @@ function render(){
     b.onclick=()=>{selected=i;group=row.group;render();$('rows').children[i].focus({preventScroll:true});};fragment.append(b);
   });$('rows').replaceChildren(fragment);
   const row=d.rows[selected];$('rowLabel').textContent='正在编辑 · 第 '+(selected+1)+' 圈 · '+row.group+' 组';
+  $('length').textContent='本圈球面线长 '+mm(surfaceLength(seg.slice(selected*8,selected*8+8),d.circumference))+' mm（另留固定线头）';
   $('color').value=row.color;$('gap').value=mm(q*row.gap);$('gap').min=mm(q*.004);$('gap').max=mm(q*.1);
   const first=!d.rows.slice(0,selected).some(r=>r.group===row.group);
   $('gap').disabled=first;$('gapLabel').title=first?'每组首圈由定位点决定':'至同组前一圈的距离';

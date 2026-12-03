@@ -62,6 +62,14 @@ export function compile(d) {
     });
   });
 }
+// Total length of the laid great-circle arcs, excluding buried yarn and finishing tails.
+export function surfaceLength(segments, circumference) {
+  const radius = circumference / TAU;
+  return radius * segments.reduce((sum, segment) => {
+    const angle = Math.acos(clamp(dot(segment.a.p, segment.b.p), -1, 1));
+    return sum + angle;
+  }, 0);
+}
 export function camera(yaw,tilt) {
   const c=Math.cos(yaw),s=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
   return p=>[-s*p[0]+c*p[1],ct*c*p[0]+ct*s*p[1]-st*p[2],st*c*p[0]+st*s*p[1]+ct*p[2]];
