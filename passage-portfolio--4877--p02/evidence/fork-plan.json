@@ -1,6 +1,7 @@
 {
   "budget": 5,
   "baseline_dci": 36.08033241,
+  "baseline_dci_exact": "13025/361",
   "exact": {
     "ids": [
       "crossing",
@@ -8,7 +9,9 @@
     ],
     "spent": 5,
     "dci": 65.096952909,
-    "gain_points": 29.016620499
+    "gain_points": 29.016620499,
+    "dci_exact": "23500/361",
+    "gain_points_exact": "10475/361"
   },
   "greedy": {
     "ids": [
@@ -17,22 +20,30 @@
     ],
     "spent": 5,
     "dci": 65.096952909,
-    "gain_points": 29.016620499
+    "gain_points": 29.016620499,
+    "dci_exact": "23500/361",
+    "gain_points_exact": "10475/361"
   },
   "greedy_steps": [
     {
       "id": "pipe",
       "cost": 3,
       "marginal_points": 16.274238227,
+      "marginal_points_exact": "5875/361",
+      "points_per_cost_exact": "5875/1083",
       "points_per_cost": 5.424746076
     },
     {
       "id": "crossing",
       "cost": 2,
       "marginal_points": 12.742382271,
+      "marginal_points_exact": "4600/361",
+      "points_per_cost_exact": "2300/361",
       "points_per_cost": 6.371191136
     }
   ],
   "lost_gain_fraction": 0.0,
+  "lost_gain_fraction_exact": "0",
+  "oracle_dci_exact": "23500/361",
   "oracle_dci": 65.096952909
 }

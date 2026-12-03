@@ -20,6 +20,14 @@ class PassageTests(unittest.TestCase):
         self.assertEqual(river.index(path_scorer(river)(1)), 100)
         self.assertEqual(report(river, 3, True)["exact"]["ids"], ["bridge"])
 
+    def test_positive_gain_below_display_precision(self):
+        a = 10**16
+        river = River(("small", "large"), (1, a), (Barrier("pass", 0, 1, Fraction(0), 1),))
+        r = report(river, 1, True)
+        self.assertEqual(r["exact"]["gain_points"], 0)
+        self.assertEqual(Fraction(r["exact"]["gain_points_exact"]), Fraction(200*a, (a+1)**2))
+        self.assertLess(Fraction(r["baseline_dci_exact"]), Fraction(r["oracle_dci_exact"]))
+
     def test_singleton_and_ties(self):
         single = River(("origin",), (1,), ())
         answer = report(single, 0, True)

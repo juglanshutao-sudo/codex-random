@@ -93,23 +93,29 @@ def report(river, budget, verify):
 
     def result(mask, index):
         return {"ids": river.ids(mask), "spent": river.cost(mask),
-                "dci": round(float(index), 9), "gain_points": round(float(index - base), 9)}
+                "dci": round(float(index), 9), "gain_points": round(float(index - base), 9),
+                "dci_exact": str(index), "gain_points_exact": str(index - base)}
 
     output = {
-        "budget": budget, "baseline_dci": round(float(base), 9),
+        "budget": budget, "baseline_dci": round(float(base), 9), "baseline_dci_exact": str(base),
         "exact": result(exact.mask, exact_dci),
         "greedy": result(greedy_mask, greedy_dci),
         "greedy_steps": [{"id": river.edges[i].name, "cost": river.edges[i].cost,
                           "marginal_points": round(float(river.index(gain)), 9),
+                          "marginal_points_exact": str(river.index(gain)),
+                          "points_per_cost_exact": str(river.index(gain) / river.edges[i].cost),
                           "points_per_cost": round(float(river.index(gain) / river.edges[i].cost), 9)}
                          for i, gain in trace],
         "lost_gain_fraction": (round(float((exact_dci - greedy_dci) / (exact_dci - base)), 9)
                                if exact_dci > base else None),
     }
+    output["lost_gain_fraction_exact"] = (str((exact_dci - greedy_dci) / (exact_dci - base))
+                                         if exact_dci > base else None)
     if verify:
         oracle, _ = exhaustive(river, budget, score)
         if oracle != exact.total:
             raise RuntimeError("独立枚举复核失败")
+        output["oracle_dci_exact"] = str(river.index(oracle))
         output["oracle_dci"] = round(float(river.index(oracle)), 9)
     return output
 
