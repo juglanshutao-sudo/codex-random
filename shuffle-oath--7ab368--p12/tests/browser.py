@@ -55,7 +55,19 @@ def run(browser,url,name,width,height):
     page.locator('#file').set_input_files({'name':'again.json','mimeType':'application/json','buffer':raw})
     page.wait_for_selector('.cluster')
     assert '#08' in page.locator('.mini').first.inner_text()
-    page.locator('#scrub').fill('3')
+    slider=page.locator('#scrub')
+    slider.scroll_into_view_if_needed()
+    box=slider.bounding_box()
+    y=box['y']+box['height']/2
+    page.mouse.move(box['x']+box['width']-8,y)
+    page.mouse.down()
+    page.mouse.move(box['x']+3,y,steps=36)
+    page.mouse.up()
+    assert slider.input_value()=='0'
+    assert page.locator('.mini').count()==0
+    slider.press('ArrowRight')
+    assert slider.input_value()=='1'
+    slider.fill('3')
     assert page.locator('.mini').count()==3
     bad=json.loads(raw);bad['moves']='L'*12
     page.locator('#file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':json.dumps(bad).encode()})
@@ -70,7 +82,7 @@ def run(browser,url,name,width,height):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors,errors
     page.close()
-    return {'viewport':[width,height],'mix':'RLLRRLRRLLRR','hiddenUntilPrediction':True,'exportImportExact':True,'invalidPreservedActiveReplay':True,'counterexampleSeen':True,'restoredLastCompleted':True,'uncaughtErrors':errors}
+    return {'viewport':[width,height],'mix':'RLLRRLRRLLRR','hiddenUntilPrediction':True,'continuousDragToZero':True,'exportImportExact':True,'invalidPreservedActiveReplay':True,'counterexampleSeen':True,'restoredLastCompleted':True,'uncaughtErrors':errors}
 
 with hosting() as url,sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])

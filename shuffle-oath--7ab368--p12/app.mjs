@@ -29,6 +29,10 @@ function side(text,title,p,buttons){return progress(text,phase.indexOf(stage))+'
 function label(s){return '<div class="tablelabel">'+s+'</div>'}
 function track(){return '<div class="track" aria-hidden="true">'+Array.from({length:rec.k*4},(_,i)=>'<i class="'+(rec.moves[i]||'').toLowerCase()+'"></i>').join('')+'</div>'}
 function restoreFocus(id){if(id){const q=document.querySelector('[data-a="'+id+'"]:not(:disabled)');if(q)q.focus({preventScroll:true})}}
+function replayTable(examine,n){
+  const at=trace(examine,step)
+      $('#table').innerHTML=label('逐手复演 · REPLAY')+'<div class="spread">'+(at.out.length?'<div class="cards" style="flex-wrap:wrap">'+at.out.map(miniface).join('')+'</div>':'尚未取牌')+'</div><div class="tablefoot">第 '+step+' / '+n+' 手 · 左余 '+at.left.length+' · 右余 '+at.right.length+'</div>'
+}
 function render(){
   const keyboard=document.activeElement?.matches(':focus-visible'),active=keyboard&&document.activeElement?.dataset.a
   const desk=$('#desk'),table=$('#table'),below=$('#below'),n=4*rec.k
@@ -38,7 +42,7 @@ function render(){
     desk.innerHTML=side('THE DEAL','亲手分牌','从右叠顶上取牌，一张张盖到左叠。发多少张，由你决定。',action('give','发一张到左叠','primary',!state.right.length)+action('startmix','开始交织')+action('settings','调整符印与切点','minor',rec.dealt>0))
     table.innerHTML=label('分牌台 · THE DEAL')+'<div class="piles">'+pile('left',rec.dealt,false)+pile('right',n-rec.dealt,n>rec.dealt,'give')+'</div><div class="tablefoot">已发 '+rec.dealt+' / '+n+' 张 · 切点 '+rec.cut+'</div>'
   } else if(stage==='mix'){
-    desk.innerHTML=side('THE WEAVE','两叠交织','每次任选一叠，放出它的顶牌。连续从同一边取也可以。',action('L','取左叠一张','primary',!state.left.length)+action('R','取右叠一张','secondary',!state.right.length)+action('undo','撤回上一手','minor',!rec.moves.length))
+    desk.innerHTML=side('THE WEAVE','两叠交织','每次任选一叠，放出它的顶牌。连续从同一边取也可以。',action('L','取左叠一张','secondary',!state.left.length)+action('R','取右叠一张','secondary',!state.right.length)+action('undo','撤回上一手','minor',!rec.moves.length))
     table.innerHTML=label('交织台 · THE WEAVE')+'<div class="piles">'+pile('left',state.left.length,!!state.left.length,'L')+pile('right',state.right.length,!!state.right.length,'R')+'</div><div class="tablefoot">'+track()+'已入列 '+rec.moves.length+' / '+n+' 张'+(rec.moves?' · 上手取'+(rec.moves.at(-1)==='L'?'左':'右')+'叠':'')+'</div>'
   } else if(stage==='predict'){
     desk.innerHTML=side('THE OATH','签下预测','即将每 '+rec.k+' 张分成一组。你猜，这四组暗牌会出现什么？签下后才能翻面。',action('all','每组都能集齐符印','primary')+action('repeat','至少一组有重复'))
@@ -49,11 +53,10 @@ function render(){
     const hit=(groups(rec).every(g=>g.good))===(rec.prediction==='all')
     desk.innerHTML=side('THE REVEAL',viewRule===rec.rule?(hit?'预测命中':'预言之外'):'重做准备','你签下「'+predicted+'」。原局'+(groups(rec).every(g=>g.good)?'四组都集齐了符印。':'出现了重复符印。')+(viewRule===rec.rule?'每张牌的小号可用于复核。':'现在用同一取牌顺序检验另一种准备。'),action('again','另开一桌','primary')+action('download','下载本局局谱'))
     if(step===null){table.innerHTML=label('摊牌 · THE REVEAL')+spread(gs)+'<div class="tablefoot">'+ruleNames[viewRule]+' · '+(bad<0?'四组都集齐':'最先出错的是第 '+(bad+1)+' 组')+'</div>'}else{
-      const at=trace(examine,step)
-      table.innerHTML=label('逐手复演 · REPLAY')+'<div class="spread">'+(at.out.length?'<div class="cards" style="flex-wrap:wrap">'+at.out.map(miniface).join('')+'</div>':'尚未取牌')+'</div><div class="tablefoot">第 '+step+' / '+n+' 手 · 左余 '+at.left.length+' · 右余 '+at.right.length+'</div>'
+      replayTable(examine,n)
     }
     below.innerHTML='<div class="review"><h3>复演这场牌局</h3><p>从切点 '+rec.cut+' 起步，向左发 '+rec.dealt+' 张。L 表示左叠，R 表示右叠。</p><div class="log">'+rec.moves.split('').join(' ')+'</div><label>复演手数 <input id="scrub" type="range" min="0" max="'+n+'" value="'+(step===null?n:step)+'"> <output>'+(step===null?n:step)+' / '+n+'</output></label><div class="row">'+action('full','摊开各组')+action('why','读解魔术')+'</div><h3>若改变一个条件</h3><p>保留你的每一手，改变准备或分组后再看。某些错洗也会碰巧集齐。</p><div class="row">'+Object.entries(ruleNames).map(([key,name])=>'<button data-a="rule-'+key+'" aria-pressed="'+(viewRule===key)+'">'+(viewRule===key?'✓ ':'')+name+'</button>').join('')+'</div>'+action('example','打开必败示例牌序','minor')+'</div>'
-    $('#scrub').oninput=e=>{step=+e.target.value;render();$('#scrub').focus({preventScroll:true})}
+    $('#scrub').oninput=e=>{step=Number(e.target.value);replayTable(examine,n);below.querySelector('output').textContent=step+' / '+n}
   }
   restoreFocus(active)
 }
