@@ -21,7 +21,16 @@
 
 ## 复现与复核
 
-在本目录运行 `./run.sh`，会重新生成两张纹纸、两份发行 PDF、母样、背签、分配表、预览和测试报告。只验已有发行物可运行 `python src/verify.py`。复现环境为 Python 3.12、NumPy 2.3.5、Pillow 13.0、SciPy 1.17、ReportLab 4.4.9、PyMuPDF 1.26.6、fontTools 4.61.1 与 Poppler 的 pdftotext，使用 Debian 的 Noto CJK Serif / Sans，简体字形位于 TTC 第 2 号索引。字体按实用字形转成嵌入式 TrueType 子集，六页中文标题、工序与背签可搜索、复制。纸纹采用固定种子 2747、7113。
+在本目录运行 `./run.sh`，会重新生成两张纹纸、两份发行 PDF、母样、背签、分配表、预览和测试报告。只验已有发行物可运行 `python src/verify.py`。复现环境为 Python 3.12、NumPy 2.3.5、Pillow 13.0、SciPy 1.17、ReportLab 4.4.9、PyMuPDF 1.26.6、fontTools 4.61.1 与 Poppler 的 pdftotext。字体按实用字形转成嵌入式 TrueType 子集，六页中文标题、工序与背签可搜索、复制。纸纹采用固定种子 2747、7113。
+
+字体默认取自 Debian 的 `/usr/share/fonts/opentype/noto`。若使用其他安装位置，运行 `NOTO_CJK_DIR="/你的字体目录" ./run.sh`。目录中需同时存在以下两份字体合集。构建器按 PostScript 名称查找简体中文常规字体面，Debian 参考发行版内两者的索引均为 2（从 0 起算）。
+
+| 工单用途 | 合集文件 | 所需字体面 |
+|---|---|---|
+| 工序与片签正文 | `NotoSansCJK-Regular.ttc` | `NotoSansCJKsc-Regular` |
+| 作品与印张题名 | `NotoSerifCJK-Regular.ttc` | `NotoSerifCJKsc-Regular` |
+
+已在默认目录与另一处显式指定的目录独立重建全套发行物，逐字节比对 PDF、纹纸、刀路、分配表、盲图与答案。[字体路径与反例实测](evidence/font-location-check.json)
 
 核验程序独立读取印制包里的纹纸、第三页刀线和调配 CSV。它把刀线作为墙做连通分区，以片内标记点取出七片，用各自原始坐标重装，再直接与成品 PDF 内的两幅无题图心逐像素比较。程序也核对了两张装配底板和刀模的全部分界、PDF 页框、定位、50 毫米尺、分配守恒、刀缝膨胀后各片连接情况及成品摘要。
 
@@ -34,6 +43,8 @@
 ## 无题观画
 
 把[纯图心图版](evidence/blind-diptych.png)、[390 像素缩图](evidence/blind-small.png)与[观画提问](evidence/blind-prompt.md)单独给读者。记录读者的左右判断与具体观察后再核对题签。V2 抽签决定左右，V3 用同一抽签反排，避免两个版本的相同时刻固定在同侧。另需独立洗牌时，可运行 `python src/blind_proof.py --out /tmp/ferry-view`，它会在该目录生成无题图及独立答案文件。
+
+两位独立读者先看无题图，都辨出了左幅已近入夜，也都认为两幅遮去另一半仍能各自成画。第一位将右幅低日与细长水光读作晨光。第二位第一眼更接近落日前的傍晚，理由是暖黄天空、背光暗山与飞鸟，也认为清晨的读法成立。右幅的题名《晨潮》给出了作者的时刻设定，低日自身容许两种读法。
 
 暮板的月牙取自赭金纸上圆片，三扇金窗开在靛青纸的屋墙里，窗下横波的灯光回到赭金纸。晨板转为铜红日轮，一缕细碎亮水从远岸直落到船下。两板共同使用原来的七个形状。片名「日轮」沿用作 02 号装配标记。
 
