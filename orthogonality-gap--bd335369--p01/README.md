@@ -76,3 +76,10 @@ python coordinates.py --out reproduced-coordinates --redraw reproduced-coordinat
 [分解与高精度测量](qr_lab.py) · [主扫描](experiment.py) · [有理数复验](audit.py) · [阶段记录](evidence/stages.md) · [立项目标](BRIEF.md)。另有可选的 SciPy/LAPACK 基线核查，使用 `python lapack_check.py`。已在 30 个样本上运行，独立反射实现和 LAPACK 均保持小正交缺陷；完整数值及版本见[对照记录](evidence/lapack.json)。
 
 完整性审计重算全部内积并交叉核对见证。用 `python challenge_audit.py` 可在临时副本上重做五类破坏试验。[修复前](evidence/challenges-v1.txt) · [修复后](evidence/challenges-v2.txt)
+
+审计脚本会核对全部 Gram 条目；重构残差的独立因子核算覆盖见证行。如需检查归档中每一行的重构残差，可在同一运行环境重新生成主表并逐字节比较。终验已执行该项比较。
+
+~~~sh
+python -B experiment.py --out replay-full
+cmp results/measurements.csv replay-full/measurements.csv
+~~~
