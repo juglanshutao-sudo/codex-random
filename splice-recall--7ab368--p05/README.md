@@ -55,3 +55,7 @@ Drury 等以高分辨率 XRF 与照片修订 U1488 的拼接，报告单芯偏�
 ## 重开旧报告，核查一件实物
 
 运行 `python3 -B recall.py examples/u1488/case evidence/demo --check` 会在临时目录从原始输入重算、核对归档清单和两张表的全部字节。输入来源、版本顺序、样品结果或逐段文件不同，命令将指出第一个不匹配文件并以 2 退出；原件只读。反向报告核对时也带上 `--reverse`。加 `--sample U1488A-14H-3-113-115` 能提取已核对的样品与所有分段，见[一次实际重开](evidence/v3-sample.json)。[独立问题与复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P05/workflow/)
+
+## 本次交付的复验依据
+
+用 U1488 的 101 个已发表采样地址和 2 个构造样品重算两版，追到两条失去拼接归属的实际地址。 受验版本 `5241b63a0ecf`。[workflow 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P05/workflow/V3.md) · [批次复现入口](../_lab/batches/20261202-7ab3684e07cb/README.md)

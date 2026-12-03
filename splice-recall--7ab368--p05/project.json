@@ -9,11 +9,24 @@
   "inputs_outputs": "两版尺度表与样品→带物理出处的迁移/复核清单",
   "nearest_difference": "SPLAT 用当前拼接法选样；本题审计已经取走的样品在尺度修订前后的位置",
   "owner": "/root/p05",
-  "status": "待独立复验",
+  "status": "已完成",
   "version": "V3",
   "entry": "recall.py",
   "demo": "evidence/v3-sample.json",
   "evidence": "evidence/demo/manifest.json",
   "verify": "python3 -B -m unittest discover -v -s tests",
-  "run": "python3 recall.py examples/u1488/case evidence/demo --check --sample U1488A-14H-3-113-115"
+  "run": "python3 recall.py examples/u1488/case evidence/demo --check --sample U1488A-14H-3-113-115",
+  "technical_form": "Python 标准库、离线 CSV 复核",
+  "keywords": [
+    "岩芯",
+    "取样",
+    "拼接",
+    "IODP"
+  ],
+  "directory": "splice-recall--7ab368--p05",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P05/",
+  "reviewed_commit": "5241b63a0ecfea4be2cc5c1aba90196df74fcf4c",
+  "reviewed_project_tree": "a4496a101ab96fc49656ff076d5a69b317eaa6ac",
+  "verified_result": "用 U1488 的 101 个已发表采样地址和 2 个构造样品重算两版，追到两条失去拼接归属的实际地址。",
+  "verified_evidence": "evidence/v3-sample.json"
 }

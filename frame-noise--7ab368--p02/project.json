@@ -9,7 +9,7 @@
   "inputs_outputs": "窗与位移→谱界、RMS、失效条件",
   "nearest_difference": "Sonogram Letterpress 和 Spectral Void 处理声音编辑，本项检验可逆帧的两种噪声放大",
   "owner": "/root/p02",
-  "status": "V3 候选，待独立复验",
+  "status": "已完成",
   "version": "V3",
   "entry": "frame_noise.py",
   "demo": "examples/registered.json",
@@ -18,5 +18,17 @@
   "run": "python phase_scan.py examples/registered.json --output result.json",
   "exhibit_image": "evidence/coverage.png",
   "revision_owner": "/root/exp12",
-  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P02/"
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P02/",
+  "technical_form": "Python、NumPy 复数离散帧实验",
+  "keywords": [
+    "STFT",
+    "伪逆",
+    "周期窗",
+    "噪声"
+  ],
+  "directory": "frame-noise--7ab368--p02",
+  "reviewed_commit": "f37ddff4d585499be23c96a0d4bd2d388bbca4cf",
+  "reviewed_project_tree": "a96391d6cfc38d76853b87f2b4944411f5f7e80c",
+  "verified_result": "352 个等功率相位方向产生不同的恢复增益；显式伪逆独立核对，并区分真盲区与超出浮点能量范围。",
+  "verified_evidence": "evidence/phase-scan.json"
 }

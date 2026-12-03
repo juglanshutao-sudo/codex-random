@@ -9,7 +9,7 @@
   "inputs_outputs": "数据与擦除几何→实际解码、反例与区间图表",
   "nearest_difference": "Stripe Salvage 做 RS 文件重组；这里检验擦除间隔如何击穿固定等成本分组",
   "owner": "/root/p01",
-  "status": "V3 候选，待独立复验",
+  "status": "已完成",
   "version": "V3",
   "entry": "loom.py",
   "demo": "examples/resonance.json",
@@ -18,5 +18,17 @@
   "run": "python3 loom.py stream output --distance 6",
   "exhibit_image": "evidence/gap-profile.svg",
   "revision_owner": "/root/exp12",
-  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P01/"
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P01/",
+  "technical_form": "Python 离线编码实验",
+  "keywords": [
+    "异或校验",
+    "交织",
+    "擦除",
+    "码流"
+  ],
+  "directory": "burst-loom--7ab368--p01",
+  "reviewed_commit": "39df1a9f778acf43e24a2c52a0293ca89923a9eb",
+  "reviewed_project_tree": "d9f15647128f330f4e67943f4514c4368e6f1181",
+  "verified_result": "在轮转排布下，间距 6 的双突发在同帧 23 个相位全部失效，跨帧 7 个相位有 2 个失效。",
+  "verified_evidence": "evidence/stream"
 }

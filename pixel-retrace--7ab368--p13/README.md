@@ -82,3 +82,7 @@ python3 paths.py replay examples/ribbons.loom branch7.json --write branch7.loom
 本例两个编辑次序均可行。在 6 次锚点展开中共试 54 个编辑提案，得到 8 条达到目标的源路径。修改 2 行的两条会带动 2 个邻格；修改 5 行的四条带动 1 个邻格；修改 8 行的两条均无连带变化。两次序即使画面相同，也可能留下不同的源码和哈希。排名按沿途改行总数、终图连带格数、步骤数、步骤内容排序。每个输出含检查点可重放，候选较多时只保存排名最前的 `--keep` 条，完整路径计数另列。[完整解](evidence/v3/search.json) · [零连带变化](evidence/v3/zero-collateral.svg)
 
 `--depth` 范围 1..4，`--budget` 范围 1..256。每一预算单位是一次“从一个状态展开一个未满足的目标”；另列实试单步提案总数。预算仅 1 时，第一次展开找到两个下一步，尚未走到终点，`stop=budget`。若深度 1、预算充足则确实走遍单步域，`stop=domain_complete_within_depth` 且无解。最多 10 个目标、64 个钉子、32 条返回路径。[耗尽预算的原始结果](evidence/v3/partial.json)
+
+## 本次交付的复验依据
+
+独立保存并重开八条双目标修补路径，得到四幅可区分终图，全部保留中间两处锁点。 受验版本 `68a7c6b89a66`。[source 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P13/source/V3.md) · [批次复现入口](../_lab/batches/20261202-7ab3684e07cb/README.md)

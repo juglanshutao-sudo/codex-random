@@ -9,13 +9,25 @@
   "inputs_outputs": "费用矩阵与边际→运输表、代价差和证据",
   "nearest_difference": "Mass Ruler 比较直方图候选排名；不检查局部费用违反与固定边际失优",
   "owner": "/root/p03",
-  "status": "候选版本，待独立复验",
+  "status": "已完成",
   "version": "V3",
   "entry": "freight.py",
-  "demo": "README.md",
+  "demo": "evidence/v3/sensitivity.svg",
   "evidence": "evidence/v3/tariff-study.json",
   "verify": "python3 -B verify.py",
   "run": "python3 -B tariffs.py examples/sensitivity.json --cell 2 2 --at 5/2",
   "exhibit_image": "evidence/v3/sensitivity.svg",
-  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P03/"
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P03/",
+  "technical_form": "Python 精确整数和有理数实验",
+  "keywords": [
+    "运输",
+    "供需边际",
+    "Monge",
+    "费率"
+  ],
+  "directory": "monge-freight--7ab368--p03",
+  "reviewed_commit": "519c741ce3a6651fbaa963f5d948e030f121d1a3",
+  "reviewed_project_tree": "f24da748009284f0921fa13be1ed4a5c972debf6",
+  "verified_result": "309,141 个运输情景经独立方法重算；连续附加费的换档点保留并列最优表。",
+  "verified_evidence": "evidence/v3/tariff-study.json"
 }

@@ -55,3 +55,7 @@ python evidence/interoperability.py
 `python accord.py audit evidence/v3-publication` 从封存输入和裁决重新合稿、重开 EAF，再逐字节比对成品和核对来源文件。未经同步的 EAF 修改或裁决理由变动都会使验证失败。该操作检查包内一致性；需要验证发件人身份时仍须另有可信签名或校验值。
 
 [选择 B 的交付 EAF](evidence/v3-publication/merged.eaf) 含 4 层、8 条注释、6 个时槽和 5 个重命名。MPI EAF 3.0 XSD 与独立 pympi-ling 1.71 均重开成功，实测三段主层时间、词所属的父注释和前驱正确。[核验命令结果](evidence/v3-audit.json) · [外部读回](evidence/v3-interop.txt) · [时槽追溯](evidence/v3-slot-trace.json) · [人工取舍](evidence/v3-decision-trace.json)
+
+## 本次交付的复验依据
+
+实际导出 4 层、8 条注释、6 个时槽的 EAF，用 MPI XSD 与 pympi 重开，独立追溯 14 个实体。 受验版本 `ff071a504c7b`。[workflow 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P07/workflow/V3.md) · [批次复现入口](../_lab/batches/20261202-7ab3684e07cb/README.md)

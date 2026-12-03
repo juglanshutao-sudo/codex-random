@@ -9,15 +9,28 @@
   "inputs_outputs": "周期牌组与玩家洗序→预言结果、见证及复播记录",
   "nearest_difference": "传统洗牌概率与普通牌戏不要求玩家构造保序交织并验证分组不变量",
   "owner": "/root/p12",
-  "status": "候选版本，待独立复验",
+  "status": "已完成",
   "version": "V3",
   "entry": "index.html",
   "run": "python3 -m http.server 8000",
   "demo": "examples/salon.json",
-  "exhibit_image": "evidence/desktop-interleave.png",
+  "exhibit_image": "evidence/desktop-v3-witness.png",
   "verify": "node tests/verify.mjs",
   "evidence": [
     "evidence/",
     "ITERATIONS.md"
-  ]
+  ],
+  "technical_form": "浏览器组合数学互动作品",
+  "keywords": [
+    "Gilbreath",
+    "洗牌",
+    "交织",
+    "反例"
+  ],
+  "directory": "shuffle-oath--7ab368--p12",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P12/",
+  "reviewed_commit": "ff96d07e639c3dcb0e5916c0771eb263810b4372",
+  "reviewed_project_tree": "7e37863842f05d7992a92e4ba87c5c7308b3da41",
+  "verified_result": "有一局须改两手才会破坏分组结果；可保存失败洗序，逐张回放。",
+  "verified_evidence": "evidence/desktop-v3-witness.png"
 }

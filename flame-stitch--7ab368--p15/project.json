@@ -9,12 +9,26 @@
   "inputs_outputs": "阶差与布目→可复建纹样、逐色针位和施工图",
   "nearest_difference": "走针格谱用横纵跑针奇偶划分连通区域；本作是长直针端点和带级阶移",
   "owner": "/root/p15",
-  "status": "待独立复验",
+  "status": "已完成",
   "version": "V3",
   "implementation_owner": "/root/lateb",
   "entry": "index.html",
   "demo": "index.html",
-  "exhibit_image": "evidence/v3/desktop.png",
+  "exhibit_image": "evidence/v3/desktop-progress.png",
   "run": "python -m http.server 8000",
-  "verify": "node tests/verify.mjs && python tests/browser.py"
+  "verify": "node tests/verify.mjs && python tests/browser.py",
+  "technical_form": "浏览器 Bargello 长直针制图与进度保存",
+  "keywords": [
+    "刺绣",
+    "逐针",
+    "图纸",
+    "配线"
+  ],
+  "directory": "flame-stitch--7ab368--p15",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P15/",
+  "reviewed_commit": "9f6b8d5c7eceb9517918a9c6196451266c7709a8",
+  "reviewed_project_tree": "ee800074fcf8b3f21d0281c58f771f095801a1ed",
+  "verified_result": "4 列窄谱能完整输出图例，施工进度可以按针勾选、撤销、存档和恢复。",
+  "evidence": "evidence",
+  "verified_evidence": "evidence/v3-browser.json"
 }

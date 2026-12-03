@@ -9,7 +9,7 @@
   "inputs_outputs": "原创图对和频率参数→复合影像、近远观看和分层说明",
   "nearest_difference": "柱镜多视图/立体图依赖视差，此作依赖空间频率和观察尺度",
   "owner": "/root/p10",
-  "status": "候选版本，待独立复验",
+  "status": "已完成",
   "version": "V3",
   "entry": "index.html",
   "demo": "index.html",
@@ -17,5 +17,17 @@
   "verify": "python tools/verify.py",
   "run": "python3 -m http.server 8000",
   "exhibit_image": "evidence/v3/desktop.png",
-  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P10/"
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P10/",
+  "technical_form": "浏览器 Canvas 合成、PNG 导出",
+  "keywords": [
+    "空间频率",
+    "混合影像",
+    "尺度",
+    "盲读"
+  ],
+  "directory": "distant-double--7ab368--p10",
+  "reviewed_commit": "cefe9bf8c60d84e23077dc55899463f104ca4ca5",
+  "reviewed_project_tree": "15adee590fea589d138162ab6f1ec88ea4cb85a5",
+  "verified_result": "三对原创图在近远初次盲读中均被辨认；自调校样跨浏览器上下文重开后生成相同 PNG。",
+  "verified_evidence": "evidence/v3/results.json"
 }

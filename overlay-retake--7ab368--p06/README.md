@@ -48,3 +48,7 @@ python tools/check_audio.py finished/draft.epub
 ```
 
 [完整配音 EPUB](evidence/v3-demo/draft.epub) 含全部 14 个新版定位，10 段采用旧录音（11.685 秒），4 段采用新录音，全书 17.150 秒。导出后逐段重开验证顺序、锚点、音频字节与裁点，并实际用 FFmpeg 解码 14 段。只使用自动建议时仍可产生部分覆盖草稿。独立图像描述、不同朗读者的音色与现场听审留给制作团队。[裁决样本](examples/editor/decisions.json) · [成书报告](evidence/v3-demo/report.json) · [逐段解码](evidence/v3-decoded.txt) · [EPUBCheck 5.4.0](evidence/v3-epubcheck.txt)
+
+## 本次交付的复验依据
+
+成书覆盖 14 个文本段，其中 10 段复用、4 段补录，共 17.150 秒；验证者逐段解码，EPUBCheck 零错误零警告。 受验版本 `ec79ac55b33c`。[workflow 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P06/workflow/V3.md) · [批次复现入口](../_lab/batches/20261202-7ab3684e07cb/README.md)

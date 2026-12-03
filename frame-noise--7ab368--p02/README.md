@@ -68,3 +68,7 @@ python verify.py
 | H=32 | 0.61442–62.05643 | 14.08027 |
 
 在 H=32 时，只改频率之间的相位，就能使误差增益相差 101 倍。H=8、无底座 Hann 的 q=0 可把全部扰动放进合成算子的零空间，即使原始分析仍然可逆。这组方向只代表频率间线性相位锁定，不能由此推断实际量化误差的分布。登记网格的 `trials` 只用于原球面随机试验；相位实验固定枚举所有 q。[逐方向记录](evidence/phase-scan.json) · [汇总表](evidence/phase-scan.txt) · [复算记录](evidence/v3-verify.txt)
+
+## 本次交付的复验依据
+
+352 个等功率相位方向产生不同的恢复增益；显式伪逆独立核对，并区分真盲区与超出浮点能量范围。 受验版本 `f37ddff4d585`。[method 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P02/method/V3.md) · [replica 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P02/replica/V3.md) · [theory 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P02/theory/V3.md) · [批次复现入口](../_lab/batches/20261202-7ab3684e07cb/README.md)

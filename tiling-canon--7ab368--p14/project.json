@@ -9,15 +9,28 @@
   "inputs_outputs": "拍点动机→入场谱、覆盖证书与多音色音频",
   "nearest_difference": "节奏相位展示不要求所有声部对一个周期的唯一覆盖",
   "owner": "/root/p14",
-  "status": "候选版本，待独立复验",
+  "status": "已完成",
   "version": "V3",
   "entry": "index.html",
   "run": "python3 -m http.server 8000",
   "demo": "examples/beech/mix.wav",
-  "exhibit_image": "evidence/v3/desktop.png",
+  "exhibit_image": "evidence/v3/desktop-repair.png",
   "verify": "node tests/verify.cjs",
   "evidence": [
     "evidence/",
     "ITERATIONS.md"
-  ]
+  ],
+  "technical_form": "浏览器节奏编辑、Web Audio 与 WAV",
+  "keywords": [
+    "节奏卡农",
+    "精确覆盖",
+    "循环群",
+    "静音"
+  ],
+  "directory": "tiling-canon--7ab368--p14",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P14/",
+  "reviewed_commit": "dafca8f95800e675a126c271382f2300c081c938",
+  "reviewed_project_tree": "dfc6f021c292937dd3e4ace3c47c85014fabd4ef",
+  "verified_result": "12 拍总谱可切换到 0 个可听拍而播放仍继续；固定声部的独立 11,880 种组合证实最少移动两声部。",
+  "verified_evidence": "evidence/v3"
 }

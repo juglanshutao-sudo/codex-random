@@ -79,3 +79,7 @@ python -B precision.py --grid examples/grid.json --out precision-run --digits 16
 | 272 | 0 | 69 | 157 |
 
 每档 380 点。16 位时有 17 个点碰巧恢复原符号。272 位下 380 个符号均匹配 Q，但仍有 69 个与 P 不同，223 个求值与 Q 数值不完全相等。该阈值取决于这张网格。十进制 16 位与 53 位二进制的基数、舍入位置不同，不能把 16 位行解释成原始 binary64 方法的重放。[1900 行运行数据](evidence/v3/precision.csv) · [分档汇总](evidence/v3/precision.json)
+
+## 本次交付的复验依据
+
+在 272 位十进制精度下，380 个结果全部与存储多项式同号，仍有 69 个与原多项式异号。 受验版本 `82e59f715b8d`。[method 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P04/method/V3.md) · [replica 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P04/replica/V3.md) · [theory 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P04/theory/V3.md) · [批次复现入口](../_lab/batches/20261202-7ab3684e07cb/README.md)

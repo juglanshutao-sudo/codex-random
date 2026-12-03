@@ -59,3 +59,7 @@ python3 well_datum.py --readings examples/readings.csv \
 ## 按发布批次交接
 
 在生成目录打开 `releases.csv`。每个发布批次按井及新版垂直基准分组，列出需修订与待查的原始观测编号、尚有将来签单的观测数，以及已能比较的最大绝对修订幅度。当前不可比较时该数值留空；无批次标识也原样留存。同一生效时刻有多份将来签单时，`prospective_state=multiple`，可回读明细上的编号及修订账。对照[有签认基准转换](evidence/v3/with-tie/releases.csv)与[撤去转换](evidence/v3/no-tie-releases.csv)时 2024-Q4 的结果。[独立审查](../_lab/batches/20261202-7ab3684e07cb/reviews/P08/workflow/)
+
+## 本次交付的复验依据
+
+两条公开测尺图重算为 1.2192 m、1.95072 m；撤回基准转换后留存原高程并把对应发布批次移入复核。 受验版本 `362faa6a740d`。[workflow 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P08/workflow/V3.md) · [批次复现入口](../_lab/batches/20261202-7ab3684e07cb/README.md)

@@ -90,3 +90,7 @@ python3 -B tariff_study.py
 `bands` 中 `start` 和 `end` 均含于区间，`end: null` 表示无上界。每个组给出 `base_cost`、`units`、`equal_plans` 与见证整表。`boundaries` 在各端点列出并列组及精确总价；可选的 `--at` 对任意给定的非负有理费率输出相同字段。费用与区间界以有理数字符串存储。限单路线的线性附加费、原表的整数边际与完整可用路线。
 
 另对 3×3 平方距离底价进行了事后敏感性实验，取总量 3–6、所有严格正边际、九个收费位置，共 1314 个连续费率问题。726 个无正切换点，490 个有一个，94 个有两个，4 个有三个。在所有 690 个正切换点中此次观察到的均为整数。逐端点、各有界区间中点及尾区间各取一点，共 4008 次用所有可行表直接计费，最优费、最优运量集合与并列表数逐次一致。其中 64 次有至少三种并列最优运量。[完整计数和可复核实例](evidence/v3/tariff-study.json)
+
+## 本次交付的复验依据
+
+309,141 个运输情景经独立方法重算；连续附加费的换档点保留并列最优表。 受验版本 `519c741ce3a6`。[method 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P03/method/V3.md) · [replica 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P03/replica/V3.md) · [theory 复验](../_lab/batches/20261202-7ab3684e07cb/reviews/P03/theory/V3.md) · [批次复现入口](../_lab/batches/20261202-7ab3684e07cb/README.md)

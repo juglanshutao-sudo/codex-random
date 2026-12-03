@@ -9,7 +9,7 @@
   "inputs_outputs": "卡片与转序→逐梭图、操作谱、捻转记录",
   "nearest_difference": "旧四综织机反求穿综踏盘；本项目每卡四孔旋转而不依赖提综",
   "owner": "/root/p11",
-  "status": "候选版本，待独立复验",
+  "status": "已完成",
   "version": "V3",
   "entry": "index.html",
   "demo": "examples/ravine.score.html",
@@ -19,5 +19,18 @@
     "ITERATIONS.md"
   ],
   "run": "python3 -m http.server 8000",
-  "exhibit_image": "evidence/desktop.png"
+  "exhibit_image": "evidence/desktop-v3-weave.png",
+  "technical_form": "浏览器四孔卡织谱编辑与输出",
+  "keywords": [
+    "卡织",
+    "捻度",
+    "穿卡",
+    "跟谱"
+  ],
+  "directory": "tablet-score--7ab368--p11",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P11/",
+  "reviewed_commit": "2d42a29bf62c71fe199b85bf344ec97349919856",
+  "reviewed_project_tree": "496bd8ee638dd7bdc3e954bdb8974f7f1dfa1bb6",
+  "verified_result": "六卡五梭复测保留组外转向 FFFBFF；可保存、重开并继续跨轮跟谱。",
+  "verified_evidence": "evidence/v3-browser.json"
 }
