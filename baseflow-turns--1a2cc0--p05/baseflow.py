@@ -87,7 +87,7 @@ def load_days(path, station, start, end):
                             for i in range((upper - lower).days + 1)]
 
 
-def separate(days, width, factor):
+def separate(days, width, factor, phase=0):
     blocks = []
     segment = 0
     cursor = 0
@@ -102,7 +102,14 @@ def separate(days, width, factor):
             cursor += 1
         minima = []
         details = []
-        for begin in range(first, cursor, width):
+        aligned = min(first + phase, cursor)
+        if first < aligned:
+            minimum = min(range(first, aligned), key=lambda i: days[i].flow)
+            blocks.append(dict(segment=segment, block=0, start=days[first].time,
+                               end=days[aligned-1].time, minimum_day=days[minimum].time,
+                               minimum=days[minimum].flow, previous=None, scaled=None, following=None,
+                               decision="leading_partial"))
+        for begin in range(aligned, cursor, width):
             stop = min(begin + width, cursor)
             minimum = min(range(begin, stop), key=lambda i: days[i].flow)
             complete = stop - begin == width
@@ -166,13 +173,14 @@ def chart(days, summary):
     y = lambda v: y0 + height*(1-float(v)/roof)
     station = escape(summary["station"])
     bfi = "—" if summary["bfi"] is None else f'{summary["bfi"]:.3f}'
+    phase_note = f'   ·   block offset {summary["phase"]} d' if summary.get("phase") else ""
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="454" viewBox="0 0 1000 454" role="img">',
              f'<title>{station} · daily hydrograph separation</title>',
              f'<desc>Observed flow and estimated base flow. BFI {bfi}. Dates {summary["start"]} through {summary["end"]}. Unsupported dates have no base-flow line.</desc>',
              '<rect width="100%" height="100%" fill="#f7faf8"/>',
              '<g font-family="system-ui, sans-serif" fill="#183c40">',
              f'<text x="80" y="43" font-size="26" font-weight="bold">Daily hydrograph · {station}</text>',
-             f'<text x="80" y="77" font-size="17">BFI {bfi}   ·   {summary["supported_days"]} of {len(days)} days supported</text>',
+             f'<text x="80" y="77" font-size="17">BFI {bfi}   ·   {summary["supported_days"]} of {len(days)} days supported{phase_note}</text>',
              '<text x="80" y="109" font-size="15">Discharge (ft³/s)</text>']
     observed = [(i, d) for i, d in enumerate(days) if d.flow is not None]
     if observed:
@@ -180,10 +188,11 @@ def chart(days, summary):
         peak_label = f"Peak: {peak_day.time} · {peak_day.flow} ft³/s"
         parts += [f'<text x="960" y="109" text-anchor="end" font-size="15">{peak_label}</text>',
                   f'<path d="M{x(peak_idx):.2f} {y0}v{height}" stroke="#80501a" stroke-dasharray="3 5"><title>{peak_label}</title></path>']
-    last_tick = x0
+    # Reserve the widths of the full ISO labels at both endpoints.
+    last_tick = x0 + 55
     for i, d in enumerate(days):
         position = x(i)
-        if d.time.day == 1 and position-last_tick >= 65 and x0+width-position >= 75:
+        if d.time.day == 1 and position-last_tick >= 65 and x0+width-position >= 115:
             parts += [f'<path d="M{position:.2f} {y0+height}v6" stroke="#657770"/>',
                       f'<text x="{position:.2f}" y="404" text-anchor="middle" font-size="12">{d.time:%Y-%m}</text>']
             last_tick = position
@@ -225,7 +234,54 @@ def write_csv(path, fields, rows):
         writer.writerows(rows)
 
 
-def publish(dest, days, blocks, summary):
+def write_phase_comparison(folder, days, summary):
+    """Compare estimates on identical dates; keep unsupported and zero distinct."""
+    width = summary["block_days"]
+    selected = summary.get("phase", 0)
+    profiles = []
+    rows = []
+    for offset in range(width):
+        if offset == selected:
+            current, stats = days, summary
+        else:
+            current = [Day(d.time, d.flow, status="outside_anchors") for d in days]
+            blocks = separate(current, width, Decimal(summary["factor"]), offset)
+            stats = summarize(summary["station"], current, blocks, width, Decimal(summary["factor"]))
+        bases = [d.base for d in current]
+        supported = [d.time for d in current if d.base is not None]
+        profiles.append(bases)
+        rows.append(dict(phase=offset, supported_days=len(supported),
+                         first_supported=supported[0] if supported else None,
+                         last_supported=supported[-1] if supported else None,
+                         turns=stats["turning_blocks"], isolated_turns=stats["isolated_turns"],
+                         own_bfi=stats["bfi"]))
+
+    common = [idx for idx, vals in enumerate(zip(*profiles)) if all(v is not None for v in vals)]
+    common_days = set(common)
+    common_flow = sum(days[idx].flow for idx in common)
+    for row, bases in zip(rows, profiles):
+        base_sum = sum(bases[idx] for idx in common)
+        row.update(common_days=len(common), common_total_ft3=common_flow*86400,
+                   common_base_ft3=base_sum*86400, common_bfi=base_sum/common_flow if common_flow else None)
+    write_csv(folder/"phase-summary.csv", rows[0].keys(), rows)
+
+    base_fields = [f"base_{idx}" for idx in range(width)]
+    with (folder/"phase-daily.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["time", "total", "supported_phases", "common", "common_min",
+                         "common_max", "common_spread", *base_fields])
+        for idx, values in enumerate(zip(*profiles)):
+            supported = sum(value is not None for value in values)
+            low = high = spread = None
+            if idx in common_days:
+                low, high = min(values), max(values)
+                spread = high-low
+            writer.writerow([days[idx].time, days[idx].flow, supported, idx in common_days,
+                             low, high, spread, *values])
+    return rows
+
+
+def publish(dest, days, blocks, summary, compare=False):
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists():
         raise ValueError(f"destination already exists: {dest}")
@@ -239,7 +295,9 @@ def publish(dest, days, blocks, summary):
                   "previous","scaled","following","decision"), blocks)
         (temp/"summary.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
         (temp/"hydrograph.svg").write_text(chart(days, summary)+"\n", encoding="utf-8")
+        phases = write_phase_comparison(temp, days, summary) if compare else None
         os.rename(temp, dest)
+        return phases
     finally:
         if temp.exists():
             shutil.rmtree(temp)
@@ -254,6 +312,10 @@ def main():
     cli.add_argument("--end", type=iso, help="inclusive ISO calendar date")
     cli.add_argument("--block-days", type=int, default=5)
     cli.add_argument("--factor", default="0.9")
+    cli.add_argument("--phase", type=int, default=0,
+                     help="days skipped before the first full block of EACH uninterrupted run")
+    cli.add_argument("--compare-phases", action="store_true",
+                     help="write all block offsets and compare BFIs on shared supported dates")
     args = cli.parse_args()
     try:
         factor = Decimal(args.factor)
@@ -262,9 +324,19 @@ def main():
         if args.start and args.end and args.start > args.end:
             raise ValueError("start must be on or before end")
         site, days = load_days(args.input, args.station, args.start, args.end)
-        blocks = separate(days, args.block_days, factor)
+        if not 0 <= args.phase < args.block_days:
+            raise ValueError("phase must satisfy 0 <= phase < block-days")
+        if args.compare_phases and args.block_days > len(days):
+            raise ValueError("comparison requires at least one full block length in the calendar range")
+        blocks = separate(days, args.block_days, factor, args.phase)
         summary = summarize(site, days, blocks, args.block_days, factor)
-        publish(args.output, days, blocks, summary)
+        if args.phase:
+            summary["phase"] = args.phase
+        phases = publish(args.output, days, blocks, summary, args.compare_phases)
+        if phases:
+            ratios = [p["common_bfi"] for p in phases if p["common_bfi"] is not None]
+            bounds = f"{min(ratios):.6f} to {max(ratios):.6f}" if ratios else "undefined"
+            print(f'{len(phases)} phases · {phases[0]["common_days"]} shared days · common BFI {bounds}')
         print(f'{site} · {summary["supported_days"]}/{len(days)} days supported · BFI {summary["bfi"]} · {args.output}')
     except (ValueError, InvalidOperation, OSError, csv.Error) as exc:
         cli.exit(2, f"baseflow: {exc}\n")

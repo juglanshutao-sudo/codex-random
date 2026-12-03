@@ -3,9 +3,9 @@
   "project_id": "20261202-1a2cc08d37-P05",
   "batch_id": "20261202-1a2cc08d37",
   "category": "C",
-  "core_mechanism": "分段极小值经相邻块转折判据连接，守恒限幅并按实际支撑区间积分基流。",
-  "version": "V2",
-  "status": "转折日和洪峰定位已修正，待独立复验和深化",
+  "core_mechanism": "按连续观测段的极小值转折分割基流与快流，在所有分块相位的共有日期上对比体积和基流指数。",
+  "version": "V3",
+  "status": "V3 已冻结，待独立复验",
   "run": "python baseflow.py examples/difficult-run.csv my-water-year",
   "demo": "examples/water-year-2002/hydrograph.svg",
   "review": "reviews/p08-v1.md"

@@ -3,11 +3,11 @@ import argparse
 import csv
 from hashlib import sha256
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 
 from adif import parse
-from worksheet import BANDS, inventory, make_sheet
+from worksheet import BANDS, inventory, make_sheet, summarize, upper
+from reconcile import AUDIT_COLUMNS, reconcile
 
 CARD_HEADER = 'source_sha256 record grid call utc checked'.split()
 GRID_HEADER = 'grid status records first_qso first_call first_utc proof_qso proof_call proof_utc proof_source'.split()
@@ -54,6 +54,7 @@ def main():
         if name == 'report':
             p.add_argument('--at',required=True,help='从 list 复制 呼号@完整本台格')
             p.add_argument('--band',required=True,type=str.lower,choices=list(BANDS))
+            p.add_argument('--lotw',type=Path,help='与本地日志逐条对账的 LoTW 原格式报告')
             p.add_argument('--cards',type=Path,help='已核对的 paper-template.csv')
             p.add_argument('--out',required=True,type=Path,help='要新建的报告目录')
     args = parser.parse_args()
@@ -79,7 +80,19 @@ def main():
             return
         at = args.at.strip().upper()
         cards = card_checks(args.cards,digest)
-        sheet,hist,templates,pending,outside = make_sheet(records,header,at,args.band,cards)
+        hist,templates,pending,outside = make_sheet(records,header,at,args.band,cards)
+        grid_header, evidence_header = GRID_HEADER, EVIDENCE_HEADER
+        audit, report_digest = [], ''
+        if args.lotw:
+            if upper(header, 'PROGRAMID') == 'LOTW':
+                raise ValueError('--lotw 附在普通日志上；单一 LoTW 报告可直接导入')
+            report_bytes = args.lotw.read_bytes()
+            report_digest = sha256(report_bytes).hexdigest()
+            report_header, report_records = parse(report_bytes)
+            audit = reconcile(records, hist, report_header, report_records, at, args.band)
+            grid_header = GRID_HEADER + ['proof_report_qso']
+            evidence_header = EVIDENCE_HEADER + ['lotw_report_qso']
+        sheet = summarize(hist)
         nproof = sum(bool(row['proof_source']) for row in sheet)
         summary = (f'{at}  ·  {args.band}\n{len(records)} 条输入  ·  {outside} 条其他地点/波段'
                    f'  ·  {len(pending)} 条排除或待补\n{len(sheet)} 个已联络方格  ·  {nproof} 个有逐格证据'
@@ -89,12 +102,16 @@ def main():
         with TemporaryDirectory(dir=args.out.parent) as d:
             result = Path(d)/'report'
             result.mkdir()
-            csv_file(result,'grids.csv',GRID_HEADER,([r[k] for k in GRID_HEADER] for r in sheet))
-            csv_file(result,'evidence.csv',EVIDENCE_HEADER,([r[k] for k in EVIDENCE_HEADER] for r in hist))
+            csv_file(result,'grids.csv',grid_header,([r[k] for k in grid_header] for r in sheet))
+            csv_file(result,'evidence.csv',evidence_header,([r[k] for k in evidence_header] for r in hist))
             csv_file(result,'review.csv',['record','reason'],pending)
             csv_file(result,'paper-template.csv',CARD_HEADER,
                      ([digest,n,g,c,t,'Y' if (n,g) in cards else ''] for n,g,c,t in templates))
-            (result/'summary.txt').write_text(summary + f'输入 SHA-256  {digest}\n',encoding='utf8')
+            source_info = f'输入 SHA-256  {digest}\n'
+            if args.lotw:
+                csv_file(result,'reconciliation.csv',AUDIT_COLUMNS,audit)
+                source_info += f'LoTW 报告 SHA-256  {report_digest}\n'
+            (result/'summary.txt').write_text(summary + source_info,encoding='utf8')
             result.rename(args.out)
         print(summary,end='')
         print(f'已写入 {args.out}')

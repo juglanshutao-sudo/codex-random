@@ -1,0 +1,33 @@
+--- worksheet.py
++++ worksheet.py
+@@ -54,10 +54,19 @@
+     return value.isoformat(' ') + 'Z'
+ 
+ 
+-def site_of(record):
+-    own = upper(record,'STATION_CALLSIGN') or upper(record,'APP_LOTW_OWNCALL')
++def station_call(record):
++    standard = upper(record, 'STATION_CALLSIGN')
++    legacy = upper(record, 'APP_LOTW_OWNCALL')
++    if standard and legacy and standard != legacy:
++        raise ValueError('本台呼号冲突：STATION_CALLSIGN 与 APP_LOTW_OWNCALL 不同')
++    own = standard or legacy
+     if not CALL.fullmatch(own):
+         raise ValueError('缺少或无效本台 STATION_CALLSIGN')
++    return own
++
++
++def site_of(record):
++    own = station_call(record)
+     try:
+         loc = location(record, 'MY_')
+     except ValueError as e:
+@@ -69,7 +78,7 @@
+     call = upper(record,'CALL')
+     if not CALL.fullmatch(call):
+         raise ValueError('缺少或无效对台 CALL')
+-    if call.endswith('/AM') or upper(record,'STATION_CALLSIGN').endswith('/AM'):
++    if call.endswith('/AM') or station_call(record).endswith('/AM'):
+         raise ValueError('航空移动通联')
+     if upper(record,'SAT_NAME') or upper(record,'SAT_MODE') or upper(record,'PROP_MODE') == 'SAT':
+         raise ValueError('卫星通联')

@@ -34,6 +34,61 @@ def sample(path, dates):
             writer.writerow(["USGS-demo","00060","00003",f"2020-01-{day:02}",value,"ft^3/s"])
 
 
+def check_phases(tmp):
+    out = tmp/"all-phases"
+    run(SOURCE, out, "--compare-phases")
+    daily = read(out/"phase-daily.csv")
+    summary = read(out/"phase-summary.csv")
+    common = [r for r in daily if r["common"] == "True"]
+    assert len(common) == 344 and len(summary) == 5
+    assert all(r["common_total_ft3"] == "896290272.00" for r in summary)
+    for offset, record in enumerate(summary):
+        independent = tmp/f"shift-{offset}"
+        run(SOURCE, independent, "--phase", str(offset))
+        assert [d["base"] for d in read(independent/"daily.csv")] == [d[f"base_{offset}"] for d in daily]
+        # Distinct denominator built from the observed flow on the intersected dates.
+        ratio = sum(D(d[f"base_{offset}"]) for d in common) / sum(D(d["total"]) for d in common)
+        assert ratio == D(record["common_bfi"])
+    assert min(D(r["common_bfi"]) for r in summary).quantize(D("0.000001")) == D("0.465777")
+    assert max(D(r["common_bfi"]) for r in summary).quantize(D("0.000001")) == D("0.475763")
+    worst = max(common, key=lambda r: D(r["common_spread"]))
+    assert worst["time"] == "2002-06-25" and D(worst["common_spread"]).quantize(D(".001")) == D("6.631")
+    for name in ("daily.csv", "blocks.csv", "summary.json", "hydrograph.svg"):
+        assert (out/name).read_bytes() == (tmp/"full"/name).read_bytes()
+    print("实站 5 种起点已逐日与各相位单跑核对；344 个共有日期，BFI 范围 0.465777–0.475763。")
+
+    raw = [13,11,2,5,10,3,4,9,13,2,2,3,1,1,4]
+    source = tmp/"phase-input.csv"
+    sample(source, enumerate(raw, 1))
+    handout = tmp/"phase-hand"
+    run(source, handout, "--block-days", "2", "--compare-phases", "--phase", "1")
+    rows = read(handout/"phase-summary.csv")
+    hand_days = read(handout/"phase-daily.csv")
+    # Phase 0 anchors (3,2),(10,2); phase 1 anchors (6,3),(13,1).
+    # On days 6..10 the measured sum is 31; the base sums are 10 and 85/7.
+    assert [(r["first_supported"],r["last_supported"]) for r in rows] == [
+        ("2020-01-03","2020-01-10"), ("2020-01-06","2020-01-13")]
+    for r, expected in zip(rows, (D(10)/31, D(85)/217)):
+        assert int(r["common_days"]) == 5 and abs(D(r["common_bfi"])-expected) < D("1e-25")
+    assert read(handout/"blocks.csv")[0]["decision"] == "leading_partial"
+    assert hand_days[2]["common_spread"] == ""
+    assert [r["base"] for r in read(handout/"daily.csv")] == [r["base_1"] for r in hand_days]
+
+    sample(source, enumerate(raw[:14]+[""]+raw[:14], 1))
+    segmented = tmp/"phase-gaps"
+    run(source, segmented, "--block-days","2","--compare-phases")
+    g = read(segmented/"phase-daily.csv")
+    for i in range(14):
+        assert (g[i]["base_0"],g[i]["base_1"]) == (g[i+15]["base_0"],g[i+15]["base_1"])
+    assert g[14]["supported_phases"] == "0"
+    sample(source, enumerate([0,0,0,0,0,0,0], 1))
+    run(source, tmp/"phase-empty", "--block-days","2","--compare-phases")
+    assert all(r["common_days"] == "0" and not r["common_bfi"]
+               for r in read(tmp/"phase-empty"/"phase-summary.csv"))
+    run(source, tmp/"phase-invalid", "--block-days","2","--phase","2",ok=False)
+    print("手算两相位共有期 BFI 为 10/31 与 85/217，缺段重置、缺支撑留空及相位越界均通过。")
+
+
 def main():
     with tempfile.TemporaryDirectory() as temp:
         tmp = Path(temp)
@@ -97,6 +152,7 @@ def main():
         assert json.loads((tmp/"zero"/"summary.json").read_text())["bfi"] is None
         run(SOURCE, tmp/"range","--start","2002-04-02","--end","2002-04-09")
         assert len(read(tmp/"range"/"daily.csv")) == 8
+        check_phases(tmp)
         saved = (out/"summary.json").read_bytes()
         assert "already exists" in run(SOURCE, out, ok=False).stderr
         assert (out/"summary.json").read_bytes() == saved

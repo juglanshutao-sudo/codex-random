@@ -54,10 +54,19 @@ def stamp(record):
     return value.isoformat(' ') + 'Z'
 
 
-def site_of(record):
-    own = upper(record,'STATION_CALLSIGN') or upper(record,'APP_LOTW_OWNCALL')
+def station_call(record):
+    standard = upper(record, 'STATION_CALLSIGN')
+    legacy = upper(record, 'APP_LOTW_OWNCALL')
+    if standard and legacy and standard != legacy:
+        raise ValueError('本台呼号冲突：STATION_CALLSIGN 与 APP_LOTW_OWNCALL 不同')
+    own = standard or legacy
     if not CALL.fullmatch(own):
         raise ValueError('缺少或无效本台 STATION_CALLSIGN')
+    return own
+
+
+def site_of(record):
+    own = station_call(record)
     try:
         loc = location(record, 'MY_')
     except ValueError as e:
@@ -69,7 +78,7 @@ def contact(record):
     call = upper(record,'CALL')
     if not CALL.fullmatch(call):
         raise ValueError('缺少或无效对台 CALL')
-    if call.endswith('/AM') or upper(record,'STATION_CALLSIGN').endswith('/AM'):
+    if call.endswith('/AM') or station_call(record).endswith('/AM'):
         raise ValueError('航空移动通联')
     if upper(record,'SAT_NAME') or upper(record,'SAT_MODE') or upper(record,'PROP_MODE') == 'SAT':
         raise ValueError('卫星通联')
@@ -108,7 +117,6 @@ def inventory(records):
 
 
 def make_sheet(records, header, at, band, inspected):
-    groups = defaultdict(list)
     history, pending, templates = [], [], []
     lotw_report = upper(header, 'PROGRAMID') == 'LOTW'
     outside = 0
@@ -157,10 +165,16 @@ def make_sheet(records, header, at, band, inspected):
                     used.add((n,grid))
             item = dict(record=n,grid=grid,call=q['call'],utc=q['utc'],mode=q['mode'],
                         source=source,note=note,card_flag=card,lotw_flag=lotw)
-            groups[grid].append(item)
             history.append(item)
     if set(inspected) != used:
         raise ValueError('纸卡核对表含不属于本日志、当前地点/波段或可复核纸卡的条目')
+    return history, templates, pending, outside
+
+
+def summarize(history):
+    groups = defaultdict(list)
+    for item in history:
+        groups[item['grid']].append(item)
     sheet = []
     for grid, items in sorted(groups.items()):
         items.sort(key=lambda x: (x['utc'], x['record']))
@@ -170,5 +184,5 @@ def make_sheet(records, header, at, band, inspected):
                           records=len(items),first_qso=first['record'],first_call=first['call'],
                           first_utc=first['utc'],proof_qso=proof.get('record',''),
                           proof_call=proof.get('call',''),proof_utc=proof.get('utc',''),
-                          proof_source=proof.get('source','')))
-    return sheet, history, templates, pending, outside
+                          proof_source=proof.get('source',''),proof_report_qso=proof.get('lotw_report_qso','')))
+    return sheet
