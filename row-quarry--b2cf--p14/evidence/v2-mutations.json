@@ -1,0 +1,32 @@
+[
+  {
+    "case": "entry",
+    "exit": 2,
+    "detail": "row-quarry: score disagrees with recipe arrangement (sections, rhythm, entry or notes)"
+  },
+  {
+    "case": "rhythm",
+    "exit": 2,
+    "detail": "row-quarry: score disagrees with recipe arrangement (sections, rhythm, entry or notes)"
+  },
+  {
+    "case": "candidate",
+    "exit": 2,
+    "detail": "row-quarry: score row disagrees with the numbered search candidate"
+  },
+  {
+    "case": "unselected_candidate",
+    "exit": 2,
+    "detail": "row-quarry: search.json disagrees with a replay of the recipe search"
+  },
+  {
+    "case": "missing_search",
+    "exit": 2,
+    "detail": "row-quarry: [Errno 2] No such file or directory: '<take>/search.json'"
+  },
+  {
+    "case": "section_start",
+    "exit": 2,
+    "detail": "row-quarry: score disagrees with recipe arrangement (sections, rhythm, entry or notes)"
+  }
+]

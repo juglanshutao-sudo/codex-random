@@ -1,0 +1,304 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>variations · 分图校样</title><style>:root{color-scheme:light;font:16px/1.55 "Noto Sans CJK SC",system-ui,sans-serif;color:#243830;background:#edf1ea}*{box-sizing:border-box}body{margin:0}header{display:flex;justify-content:space-between;align-items:center;background:#173d32;color:#fff;padding:13px max(5vw,16px);border-bottom:5px solid #cde06d}header span,.muted,footer,.folio,small{font-size:.83rem}header span{color:#cfdfd2}main{width:min(1150px,92vw);margin:auto}.top,.headline,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{padding:30px 0 18px}.folio{letter-spacing:.12em;color:#496256}.top h1,h2{font-family:"Noto Serif CJK SC",serif;line-height:1.3;margin:.26em 0;font-weight:800}.top h1{font-size:clamp(1.85rem,4vw,3rem)}h2{font-size:2rem}p{margin:.4em 0;color:#526052}.actions{flex-wrap:wrap}button,summary,select,input{font:inherit}button,select{cursor:pointer}.actions button,.setup button{padding:8px 14px;border:1px solid #64776b;background:white;color:#293b32;border-radius:4px}.actions button:first-child,.setup button{background:#254d3b;color:white}.setup{margin-bottom:16px}.setup summary{cursor:pointer;font-weight:650}.setup form{display:flex;align-items:end;flex-wrap:wrap;gap:15px;padding:14px;background:white}label{display:block;font-size:.85rem}.setup input{display:block;max-width:100%;padding:6px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#dbe6d7;border-block:1px solid #99b39c}.metrics div{padding:12px 18px;color:#344e3a;font-size:.86rem}.metrics b{font:700 1.8rem/1.3 Georgia,serif;padding-right:10px}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;margin-top:20px}aside,article{border:1px solid #bcc8bb;background:#fff}aside{align-self:start;padding:16px}aside select{width:100%;padding:6px;margin:7px 0 12px}aside h3{font-size:.96rem;margin:10px 0 2px}aside p{font-size:.82rem;padding-bottom:7px}nav{max-height:56vh;overflow:auto}nav button{display:flex;justify-content:space-between;gap:4px;width:100%;text-align:left;background:white;border:0;border-top:1px solid #d6ded3;padding:10px 5px;color:#243830}nav button[aria-current=true]{background:#e8f0df;border-left:4px solid #305b3c}button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #385bc2}article{padding:22px 28px}article h3{font-size:1rem;margin:20px 0 8px}.stamp{border:2px solid currentColor;padding:3px 10px;white-space:nowrap;transform:rotate(-3deg)}.difference,.lack{color:#97351f}.extra{color:#5e3e85}.match,.baseline{color:#24553b}.incomplete{color:#735517}table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{padding:7px;text-align:left;border-bottom:1px solid #dce1d9;overflow-wrap:anywhere}thead{background:#eef1e9;color:#425846;font-size:.8rem}th:first-child{white-space:nowrap}small{display:block;color:#586859}.hits td{font-size:.82rem;color:#56625a;background:#fafbf7}.muted{color:#5b685f}footer{padding:24px 0 32px;color:#56655b}code{overflow-wrap:anywhere}article[hidden]{display:none}@media(max-width:720px){main{width:94vw}.layout{display:block}.top{align-items:flex-start;flex-direction:column;padding-top:18px}header span{display:none}.metrics div{padding:8px;text-align:center}.metrics b{display:block;padding:0}.layout aside{padding:10px 14px;margin-bottom:10px}aside select{margin:2px 0}nav{display:none}article{padding:15px 12px}h2{font-size:1.55rem}.hits td{word-break:break-word}.actions button{padding:6px 10px}.setup form{display:block}.setup label{margin-bottom:6px}}@media print{body,main{background:white;width:100%}.layout{display:block}header,aside,.actions,.setup,.metrics,.top p{display:none}article{border:0;padding:0}tr{break-inside:avoid}.top{padding:0}.top h1{font-size:1.3rem}footer{font-size:8pt}}
+.error{margin:16px 0;padding:12px 16px;background:#fff1e6;border-left:5px solid #97351f}.error button{background:white;padding:5px 8px;border:1px solid #78614f}
+</style>
+    <header><b>◩　接力分图校样</b><span>赛前技术监督 · CourseData 3.0</span></header><main>
+    <div class="top"><div><div class="folio">比赛 / 分图记录</div><h1>variations</h1><p>对照每队合计的有向赛段，追回配图差异。</p></div>
+    <div class="actions"><button id="save">保存证书</button><button id="print">打印当前队</button></div></div>
+    <div class="metrics"><div><b>2</b>参核队次</div><div><b>1</b>可比组</div><div><b>0</b>差异队次</div><div><b>0</b>不可比较</div></div>
+    <div class="layout"><aside><label for="picker">选择分图记录</label><select id="picker"><option value="R1T61">1 · R1T61 · 相符</option><option value="R1T62">2 · R1T62 · 基准</option></select><nav><h3>第 1 阶段 · 班组待确认</h3><p>DoubleBranch · 2 队</p><button type="button" data-team="R1T61"><b>#1 </b><span class="match">相符</span></button><button type="button" data-team="R1T62"><b>#2 </b><span class="baseline">基准</span></button></nav></aside><section><article id="R1T61" data-status="match"><div class="folio">分图核对单 / R1T61</div><div class="headline"><h2>#1　队</h2><b class="stamp match">相符</b></div>
+            <p>第 1 阶段（XML raceNumber 未填） · 班组待确认 · 对照 R1T62 · 40 次赛段</p><h3>赛段差异</h3><ul></ul><p>与基准队的有向赛段及次数逐项相符。</p><h3>逐棒配图</h3><table><thead><tr><th>棒.序</th><th>路线 / 族</th><th>有序控制点</th></tr></thead><tbody><tr><th>1.1</th><td><strong>DoubleBranch AE</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 48 → 36 → 38 → 49 → 39 → FIN1</td></tr><tr><th>2.1</th><td><strong>DoubleBranch BD</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 40 → 43 → 38 → 39 → FIN1</td></tr><tr><th>3.1</th><td><strong>DoubleBranch AC</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 48 → 36 → 38 → 50 → 39 → FIN1</td></tr><tr><th>4.1</th><td><strong>DoubleBranch BE</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 40 → 43 → 38 → 49 → 39 → FIN1</td></tr><tr><th>5.1</th><td><strong>DoubleBranch AD</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 48 → 36 → 38 → 39 → FIN1</td></tr><tr><th>6.1</th><td><strong>DoubleBranch BC</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 40 → 43 → 38 → 50 → 39 → FIN1</td></tr></tbody></table></article><article id="R1T62" data-status="baseline"><div class="folio">分图核对单 / R1T62</div><div class="headline"><h2>#2　队</h2><b class="stamp baseline">基准</b></div>
+            <p>第 1 阶段（XML raceNumber 未填） · 班组待确认 · 对照 R1T62 · 40 次赛段</p><h3>赛段差异</h3><ul></ul><p>此队提供本组比较基准。</p><h3>逐棒配图</h3><table><thead><tr><th>棒.序</th><th>路线 / 族</th><th>有序控制点</th></tr></thead><tbody><tr><th>1.1</th><td><strong>DoubleBranch BD</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 40 → 43 → 38 → 39 → FIN1</td></tr><tr><th>2.1</th><td><strong>DoubleBranch AC</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 48 → 36 → 38 → 50 → 39 → FIN1</td></tr><tr><th>3.1</th><td><strong>DoubleBranch BE</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 40 → 43 → 38 → 49 → 39 → FIN1</td></tr><tr><th>4.1</th><td><strong>DoubleBranch AD</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 48 → 36 → 38 → 39 → FIN1</td></tr><tr><th>5.1</th><td><strong>DoubleBranch BC</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 40 → 43 → 38 → 50 → 39 → FIN1</td></tr><tr><th>6.1</th><td><strong>DoubleBranch AE</strong><small>DoubleBranch</small></td><td>STA1 → 31 → 48 → 36 → 38 → 49 → 39 → FIN1</td></tr></tbody></table></article></section></div>
+    <footer>结论限于所选分派与基准的相对一致性。自动组按阶段、已填班组、路线族集合和并行人数建立，班组缺失时须由监督确认。<br>输入 SHA-256 <code>1ba6334fccff3953466cceb1791d06b12da47fabde74741e16ca2529a00ef701</code></footer></main>
+    <script id="proof" type="application/json">{
+  "creator": "Purple Pen version 3.2.0 Alpha 1",
+  "event": "variations",
+  "format": "relay-proof/1",
+  "groups": [
+    {
+      "base": "R1T62",
+      "class": "",
+      "families": [
+        "DoubleBranch"
+      ],
+      "manual": true,
+      "race": 1,
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "teams": [
+        {
+          "bib": "1",
+          "class": "",
+          "differences": [],
+          "errors": [],
+          "key": "R1T61",
+          "maps": [
+            {
+              "course": "DoubleBranch AE",
+              "family": "DoubleBranch",
+              "leg": 1,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "48",
+                "36",
+                "38",
+                "49",
+                "39",
+                "FIN1"
+              ]
+            },
+            {
+              "course": "DoubleBranch BD",
+              "family": "DoubleBranch",
+              "leg": 2,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "40",
+                "43",
+                "38",
+                "39",
+                "FIN1"
+              ]
+            },
+            {
+              "course": "DoubleBranch AC",
+              "family": "DoubleBranch",
+              "leg": 3,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "48",
+                "36",
+                "38",
+                "50",
+                "39",
+                "FIN1"
+              ]
+            },
+            {
+              "course": "DoubleBranch BE",
+              "family": "DoubleBranch",
+              "leg": 4,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "40",
+                "43",
+                "38",
+                "49",
+                "39",
+                "FIN1"
+              ]
+            },
+            {
+              "course": "DoubleBranch AD",
+              "family": "DoubleBranch",
+              "leg": 5,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "48",
+                "36",
+                "38",
+                "39",
+                "FIN1"
+              ]
+            },
+            {
+              "course": "DoubleBranch BC",
+              "family": "DoubleBranch",
+              "leg": 6,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "40",
+                "43",
+                "38",
+                "50",
+                "39",
+                "FIN1"
+              ]
+            }
+          ],
+          "name": "1",
+          "reasons": [],
+          "segments": 40,
+          "status": "match"
+        },
+        {
+          "bib": "2",
+          "class": "",
+          "differences": [],
+          "errors": [],
+          "key": "R1T62",
+          "maps": [
+            {
+              "course": "DoubleBranch BD",
+              "family": "DoubleBranch",
+              "leg": 1,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "40",
+                "43",
+                "38",
+                "39",
+                "FIN1"
+              ]
+            },
+            {
+              "course": "DoubleBranch AC",
+              "family": "DoubleBranch",
+              "leg": 2,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "48",
+                "36",
+                "38",
+                "50",
+                "39",
+                "FIN1"
+              ]
+            },
+            {
+              "course": "DoubleBranch BE",
+              "family": "DoubleBranch",
+              "leg": 3,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "40",
+                "43",
+                "38",
+                "49",
+                "39",
+                "FIN1"
+              ]
+            },
+            {
+              "course": "DoubleBranch AD",
+              "family": "DoubleBranch",
+              "leg": 4,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "48",
+                "36",
+                "38",
+                "39",
+                "FIN1"
+              ]
+            },
+            {
+              "course": "DoubleBranch BC",
+              "family": "DoubleBranch",
+              "leg": 5,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "40",
+                "43",
+                "38",
+                "50",
+                "39",
+                "FIN1"
+              ]
+            },
+            {
+              "course": "DoubleBranch AE",
+              "family": "DoubleBranch",
+              "leg": 6,
+              "order": 1,
+              "route": [
+                "STA1",
+                "31",
+                "48",
+                "36",
+                "38",
+                "49",
+                "39",
+                "FIN1"
+              ]
+            }
+          ],
+          "name": "2",
+          "reasons": [],
+          "segments": 40,
+          "status": "baseline"
+        }
+      ]
+    }
+  ],
+  "races": [
+    {
+      "courses": 19,
+      "index": 1,
+      "number": ""
+    }
+  ],
+  "reference": "R1T62",
+  "selection": [
+    "R1T61",
+    "R1T62"
+  ],
+  "sha256": "1ba6334fccff3953466cceb1791d06b12da47fabde74741e16ca2529a00ef701"
+}</script><script>const initial="R1T61";const cert = JSON.parse(document.getElementById('proof').textContent);
+const picker = document.getElementById('picker');
+const resetKey = 'relay-map:' + cert.sha256 + ':' + cert.selection.join(',') + ':' + (cert.reference || '');
+function selectTeam(key) {
+  if (!document.getElementById(key)) key = initial;
+  picker.value = key;
+  for (const card of document.querySelectorAll('article')) card.hidden = card.id !== key;
+  for (const btn of document.querySelectorAll('[data-team]')) btn.setAttribute('aria-current', String(btn.dataset.team === key));
+  try { localStorage.setItem(resetKey, key); } catch (_) {}
+}
+let last = initial;
+try { last = localStorage.getItem(resetKey) || initial; } catch (_) {}
+selectTeam(last);
+picker.onchange = () => selectTeam(picker.value);
+for (const btn of document.querySelectorAll('[data-team]')) btn.onclick = () => selectTeam(btn.dataset.team);
+document.getElementById('print').onclick = () => window.print();
+document.getElementById('save').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(cert,null,2)], {type:'application/json'}));
+  const a = document.createElement('a');
+  a.href=url; a.download='relay-proof.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url),1500);
+};
+</script></html>

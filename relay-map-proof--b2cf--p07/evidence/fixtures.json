@@ -1,0 +1,79 @@
+{
+  "IOF Step4": {
+    "input_sha256": "0fe2d5f571438983e6110f32abe6a8f7d85156df57dd0dd644a3e7e486acf49d",
+    "courses": 3,
+    "groups": [
+      {
+        "route_families": [
+          "Open long",
+          "Open short"
+        ],
+        "teams": 2,
+        "roles": {
+          "baseline": 1,
+          "match": 1
+        },
+        "map_count_per_team": [
+          5
+        ],
+        "segments_per_team": [
+          17
+        ]
+      }
+    ]
+  },
+  "Purple Pen": {
+    "input_sha256": "1ba6334fccff3953466cceb1791d06b12da47fabde74741e16ca2529a00ef701",
+    "courses": 19,
+    "groups": [
+      {
+        "route_families": [
+          "NestedBranch"
+        ],
+        "teams": 60,
+        "roles": {
+          "baseline": 1,
+          "match": 59
+        },
+        "map_count_per_team": [
+          4
+        ],
+        "segments_per_team": [
+          24
+        ]
+      },
+      {
+        "route_families": [
+          "DoubleBranch"
+        ],
+        "teams": 4,
+        "roles": {
+          "baseline": 1,
+          "match": 3
+        },
+        "map_count_per_team": [
+          6
+        ],
+        "segments_per_team": [
+          40
+        ]
+      },
+      {
+        "route_families": [
+          "ThreeLoop"
+        ],
+        "teams": 8,
+        "roles": {
+          "baseline": 1,
+          "match": 7
+        },
+        "map_count_per_team": [
+          4
+        ],
+        "segments_per_team": [
+          52
+        ]
+      }
+    ]
+  }
+}

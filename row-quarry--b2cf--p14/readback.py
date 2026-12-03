@@ -8,6 +8,9 @@ import struct
 import sys
 import wave
 
+from recipe import load_recipe, search
+from score import arrange
+
 
 def require(ok, msg):
     if not ok:
@@ -98,8 +101,18 @@ def measure_signal(samples, start, stop, channel, rate):
 def verify(folder):
     folder = Path(folder)
     score = json.loads((folder/"score.json").read_text(encoding="utf-8"))
-    spec = json.loads((folder/"recipe.json").read_text(encoding="utf-8"))
-    row = score["row"]
+    spec = load_recipe(folder/"recipe.json")
+    saved_search = json.loads((folder/"search.json").read_text(encoding="utf-8"))
+    replay = search(spec)
+    require(saved_search == replay, "search.json disagrees with a replay of the recipe search")
+    candidate = score["candidate"]
+    require(type(candidate) is int and 1 <= candidate <= len(replay["candidates"]),
+            "candidate number is outside the recipe search results")
+    row = replay["candidates"][candidate-1]["row"]
+    require(score["row"] == row, "score row disagrees with the numbered search candidate")
+    replay_score = arrange(spec, row)
+    replay_score["candidate"] = candidate
+    require(score == replay_score, "score disagrees with recipe arrangement (sections, rhythm, entry or notes)")
     require(sorted(row)==list(range(12)), "row repeats or omits a pitch")
     deltas = [(row[i+1]-row[i])%12 for i in range(11)]
     require(sorted(deltas)==list(range(1,12)), "row omits a directed interval")
@@ -150,6 +163,8 @@ def verify(folder):
         measured.append(round(heard)%12)
     peak = max(map(abs,data))
     require(0 < peak < 32767, "silent or full-scale recording")
-    return dict(midi_notes=len(midi),pcm_notes=len(measured),seconds=round(frames/rate,3),
+    return dict(candidate=candidate, search_candidates=len(replay["candidates"]),
+                verified_sections=len(replay_score["sections"]),
+                midi_notes=len(midi),pcm_notes=len(measured),seconds=round(frames/rate,3),
                 frames=frames,peak=peak,worst_cents=round(worst,4),
                 recovered_pcs={"upper":measured[:len(midi)//2], "lower":measured[len(midi)//2:]})

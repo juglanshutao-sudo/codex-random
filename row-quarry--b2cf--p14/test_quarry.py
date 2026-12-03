@@ -71,7 +71,7 @@ class QuarryTests(unittest.TestCase):
     def test_wav_corruption_is_detected(self):
         from readback import verify
         with tempfile.TemporaryDirectory() as temp:
-            for name in ("score.json","recipe.json","duet.mid"):
+            for name in ("score.json","recipe.json","search.json","duet.mid"):
                 shutil.copy(Path("examples/faultline")/name,temp)
             with wave.open("examples/faultline/duet.wav","rb") as original:
                 with wave.open(str(Path(temp)/"duet.wav"),"wb") as silent:
@@ -79,6 +79,29 @@ class QuarryTests(unittest.TestCase):
                     silent.writeframes(b"\x00" * (original.getnframes()*4))
             with self.assertRaisesRegex(ValueError,"no measurable signal"):
                 verify(temp)
+
+    def test_recipe_and_search_mutations(self):
+        from evidence.verify_mutations import MUTATIONS, run
+        for change in MUTATIONS:
+            with self.subTest(change=change):
+                self.assertEqual(run(change)["exit"],2)
+
+    def test_compare_uses_performed_register_and_preserves_candidate_numbers(self):
+        from readback import decode_midi
+        args = [sys.executable,"-B","quarry.py","compare","examples/faultline.json","--json"]
+        result = subprocess.run(args,check=True,capture_output=True)
+        choices = json.loads(result.stdout)["candidates"]
+        self.assertEqual([x["pick"] for x in choices],list(range(1,9)))
+        _,_,events = decode_midi(Path("examples/faultline/duet.mid"))
+        first = [key for ch,t,d,key,v in events if ch==0][:12]
+        self.assertEqual(choices[5]["midi"],first)
+        self.assertEqual((choices[5]["span"],choices[5]["turns"],choices[5]["max_leap"]),(11,4,6))
+        self.assertEqual((choices[6]["span"],choices[6]["turns"],choices[6]["max_leap"]),(17,5,8))
+        selected = subprocess.run(args+["--part","lower","--section","3"],check=True,capture_output=True)
+        lower = json.loads(selected.stdout)["candidates"][5]
+        self.assertEqual(lower["midi"],[key for ch,t,d,key,v in events if ch==1][24:36])
+        bad = subprocess.run(args+["--section","5"],capture_output=True)
+        self.assertEqual(bad.returncode,2)
 
     def test_demo_readback(self):
         with tempfile.TemporaryDirectory() as tmp:

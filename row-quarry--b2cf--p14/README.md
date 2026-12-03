@@ -4,11 +4,30 @@
 
 **先听一遍。** 高频的短槌先叩出原形，低声部稍后从另一方向进入。第二段交换原形与倒影，第三段让高声部倒读开头的旋律。结尾两条线错开三个十六分音符，回到开头的材料。全长 17.32 秒。[试听 WAV](examples/faultline/duet.wav) · [导入 MIDI](examples/faultline/duet.mid) · [逐音坐标](examples/faultline/score.json)
 
+## 选你想听的走向
+
+配方固定了音级，演奏还要选八度。先听两版的前 2.7 秒，高声部前三音相同，末音都是 A。第 6 条收在 A5，第 7 条收在低一个八度的 A4。第 7 条约 2.08 秒发生全句最大的向下跳进，从 D6 落到 F♯5；第 6 条在同一点只下行四个半音。两版采用相同的四段编配、速度与音色。[第 6 条 WAV](examples/faultline/duet.wav) · [第 7 条 WAV](examples/faultline-07/duet.wav) · [第 7 条 MIDI](examples/faultline-07/duet.mid)
+
+| 首段高声部 | MIDI 音域 | 跨度（半音） | 最大跳进（半音） | 转向次数 | 逐音方向 |
+|---:|---:|---:|---:|---:|---|
+| 1 | 73–88 | 15 | 6 | 5 | ↓↑↑↓↑↑↑↓↓↓↑ |
+| 2 | 68–83 | 15 | 6 | 6 | ↓↑↑↓↑↑↓↓↓↑↓ |
+| 3 | 65–81 | 16 | 6 | 3 | ↓↓↓↓↑↑↑↑↓↑↑ |
+| 4 | 65–81 | 16 | 6 | 3 | ↓↓↓↓↑↑↓↑↑↑↑ |
+| 5 | 74–85 | 11 | 6 | 7 | ↑↓↑↓↑↑↓↓↑↑↓ |
+| 6 | 74–85 | 11 | 6 | 4 | ↑↑↓↓↑↑↑↓↓↓↑ |
+| 7 | 69–86 | 17 | 8 | 5 | ↑↑↓↓↑↑↓↑↓↓↓ |
+| 8 | 71–85 | 14 | 6 | 9 | ↑↓↑↓↑↓↑↑↓↑↓ |
+
+第 3、4 条的三个统计数相同，第八个音却分处不同走向，两条方向线可以帮你选。用 compare 查看别的段落或低声部，--json 可取回演奏 MIDI 音号和每一步带方向的半音数。turns 计算十一个相邻走向中的方向变化次数。搜索、比较和导出使用同一组候选编号。
+
 ## 做一首自己的习作
 
 需要 Python 3.10 或更新，仅用标准库。在项目目录执行。复制配方后改动其中几项，先搜索，再按候选编号选取一条。输出目录的父目录需已存在，工具会新建指定目录。
 
 ```sh
+python3 -B quarry.py compare examples/faultline.json
+python3 -B quarry.py compare examples/faultline.json --section 3 --part lower --json
 python3 -B quarry.py search examples/faultline.json
 python3 -B quarry.py compose examples/faultline.json my-take --pick 6
 python3 -B quarry.py verify my-take
@@ -40,10 +59,12 @@ python3 -B -m unittest -v
 python3 -B evidence/v0_probe.py
 python3 -B evidence/census.py
 python3 -B quarry.py verify examples/faultline
+python3 -B quarry.py verify examples/faultline-07
+python3 -B evidence/verify_mutations.py
 ```
 
-solver.py 搜索与归并音列。score.py 生成乐句、标准 MIDI 和 22.05 kHz 立体声 PCM。readback.py 从 MIDI 二进制恢复两条轨道、音量、准确时值和速度，再从 WAV 中分离左右声部，在 MIDI 指明的音窗内按过零周期测频。该验证器面向本合成器自己的干声与固定声像，不是通用录音转谱工具。
+solver.py 搜索与归并音列。score.py 生成乐句、标准 MIDI 和 22.05 kHz 立体声 PCM。readback.py 从配方重新运行搜索，核对 search.json 中的所有候选、所选编号和行，并用配方重演整个乐谱的时序与音区。接着从 MIDI 二进制恢复两条轨道、音量、准确时值和速度，再从 WAV 中分离左右声部，在 MIDI 指明的音窗内按过零周期测频。该验证器面向本合成器自己的干声与固定声像，不是通用录音转谱工具。
 
-本作是命令行声音作品，工作入口为离线配方、读谱数据和可播放的乐段。编配、音色与示例配方均为本项目原创，无录音采样。参考文档只用于核对理论与格式。独立评审批次尚待回传。
+本作是命令行声音作品，工作入口为离线配方、读谱数据和可播放的乐段。编配、音色与示例配方均为本项目原创，无录音采样。参考文档只用于核对理论与格式。V1 独立审查指出的回读漏洞已修正，V3 等待独立复验。
 
 [参照与差距](evidence/references.md) · [阶段与实测](evidence/stages.md) · [再现用配方](examples/faultline.json)

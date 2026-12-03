@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "title": "接力分图公平性校样",
+  "project_id": "20261202-b2cfc3913f-P07",
+  "batch_id": "20261202-b2cfc3913f",
+  "slot": "P07",
+  "path": "relay-map-proof--b2cf--p07",
+  "owner": "/root/p07",
+  "category": "C",
+  "core_mechanism": "按阶段和路线族解析有序分图，保留有方向、可重复赛段的每次出现，按可比组汇总并对照基准，证书可从原始 IOF XML 重算。",
+  "status": "V1 已冻结，待独立评审",
+  "version": "V1",
+  "run": "python proof.py serve",
+  "demo": "demo/pine-proof.html",
+  "review": null,
+  "keywords": ["定向运动","IOF CourseData","接力分图","多重集","赛前核对","Purple Pen"]
+}
