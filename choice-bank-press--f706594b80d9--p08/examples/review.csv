@@ -1,0 +1,13 @@
+source_line,item_id,title,type,item_file,choice_id,choice_text,source_fraction,qti_fraction,correct_response_member,selected_feedback,general_feedback
+2,ITEM_0001,Accession,single,items/ITEM_0001.xml,C1,A-7,0,0,False,This changes the separator.,Compare the transcription with the physical label.
+2,ITEM_0001,Accession,single,items/ITEM_0001.xml,C2,A#7,1,1,True,Keep the mark exactly.,Compare the transcription with the physical label.
+2,ITEM_0001,Accession,single,items/ITEM_0001.xml,C3,A 7,0.5,0.5,False,"The digits survive, but the separator is missing.",Compare the transcription with the physical label.
+2,ITEM_0001,Accession,single,items/ITEM_0001.xml,C4,B#7,-0.25,-0.25,False,This points to a different collection.,Compare the transcription with the physical label.
+11,ITEM_0002,Handling,multiple,items/ITEM_0002.xml,C1,Support it with a board,0.5,0.5,True,The support limits bending.,
+11,ITEM_0002,Handling,multiple,items/ITEM_0002.xml,C2,Handle its mount,0.5,0.5,True,Hold the mount by its edges.,
+11,ITEM_0002,Handling,multiple,items/ITEM_0002.xml,C3,Fold it to fit,-1,-1,False,A crease is permanent.,
+11,ITEM_0002,Handling,multiple,items/ITEM_0002.xml,C4,Stack loose prints,-0.25,-0.25,False,Surfaces may rub.,
+19,ITEM_0003,Handling,true/false,items/ITEM_0003.xml,C1,True,1,1,True,"Yes, reproduce visible marks.",
+19,ITEM_0003,Handling,true/false,items/ITEM_0003.xml,C2,False,0,0,False,Recheck the printed punctuation.,
+22,ITEM_0004,Last check,true/false,items/ITEM_0004.xml,C1,True,0,0,False,The two signs differ.,Save the image alongside the text.
+22,ITEM_0004,Last check,true/false,items/ITEM_0004.xml,C2,False,1,1,True,Record the mark you see.,Save the image alongside the text.

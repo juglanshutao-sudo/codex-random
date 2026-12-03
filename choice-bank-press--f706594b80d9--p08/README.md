@@ -1,0 +1,54 @@
+# Choice Bank Press
+
+把 Moodle GIFT 的单选、多选和判断题编译成 QTI 3 题库 ZIP。教学设计师可以随包交付一张逐选项校对表，也可以检查每种合法作答能得到多少分、会触发哪些反馈。
+
+**先看成品。** [四题题库 ZIP](examples/field-notes.zip) · [GIFT 原稿](examples/field-notes.gift) · [迁移校对表](examples/review.csv) · [27 种作答的评分和反馈](evidence/responses.csv)
+
+## 转换一套题
+
+Python 3.10 或更新版本即可。下列命令在本项目目录执行。
+
+```bash
+python press.py convert examples/field-notes.gift -o bank.zip
+python press.py review examples/field-notes.gift bank.zip -o review.csv
+python press.py review examples/field-notes.gift bank.zip --responses -o scores.csv
+```
+
+第一步把每道题写成独立 XML，并在 ZIP 根目录的 `imsmanifest.xml` 登记资源。第二、三步重新打开交付的 ZIP，逐题比较题干、选项、标准答案、评分和反馈。通过后才会写入 CSV。重复题名保留，按源文件顺序分配独立 ID。题目插入或移动后须重新生成整套题库与校对表。
+
+校对表示例中的第一题有一个 50% 部分正确项和一个 −25% 罚分项。第二题是多选，选中两个保护动作再加选一个 −25% 的动作，得 0.75 分。CSV 使用 1 表示满分，保留源行号、条目标识和包内文件路径。阅卷用表包含答案，供教学设计人员使用。
+
+## 输入约定
+
+| GIFT 内容 | 本工具的处理 |
+| --- | --- |
+| UTF-8、可选 BOM、独占一行的 `//` 注释、空行分题、可选 `::题名::` | 保留顺序和行号。含换行的纯文本写成 QTI 换行元素 |
+| `{=正确 ~错误 ~%50%部分正确}` | 单选，须有一个满分项。按选中项计分，允许负分 |
+| `{~%50%甲 ~%50%乙 ~%-100%丙}` | 多选，正分恰好合计 100%。勾选项分数相加，限于 0 至 1；最多 12 项，可复核全部 4096 种作答 |
+| `{TRUE}`、`{F#答错反馈#答对反馈}` | True / False 单选。判定对错后将两条反馈关联到相应选项 |
+| 选项后的 `#反馈`、结尾的 `####通用反馈` | 提交非空答案后触发选中项反馈和通用反馈。空答得零分 |
+| `\{`、`\}`、`\=`、`\~`、`\#`、`\:`、`\\`、`\n` | 按字面保留特殊字符，`\n` 表示换行 |
+| 默认正文、`[plain]`、`[moodle]`、`[html]` | 支持文本内容。纯 HTML 字符数据会折叠普通空白、解码实体。带实际标签的 HTML、Markdown、嵌入文件需要另行处理；要显示字面标签可使用 `[plain]` |
+
+百分比范围为 −100 到 100，最多七位小数。该配置覆盖得分清楚的选择题子集。分类指令、描述、简答、数值、匹配、论述及题后还有正文的填空式写法会报告源行、列及原因。每次转换遇到首处错误就退出，旧成品仍可使用；修正后重跑同一命令。可比较[含数值题的失败样例](examples/repair.gift)与[改写后的样例](examples/repaired.gift)。
+
+## 验证
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+测试含手算分数表、重复题名、转义、负分、反馈、损坏评分规则、错误修复与可复现导出。回读器面向本工具输出的 QTI 响应处理结构。另有两项独立核对可运行。
+
+```bash
+# 官方 Moodle 4.5 实际题库夹具；脚本先核对 SHA-256
+curl -fsSL https://raw.githubusercontent.com/moodle/moodle/MOODLE_405_STABLE/question/format/gift/tests/fixtures/questions.gift.txt -o /tmp/moodle-questions.gift.txt
+python tools/upstream_check.py /tmp/moodle-questions.gift.txt
+
+# 官方 QTI 3.0.1 item schema，首次获取约 18 MiB；之后可离线复用缓存
+python -m pip install 'lxml>=5,<7'
+python tools/schema_check.py --cache /tmp/press-qti-schemas --fetch examples/field-notes.zip
+python tools/schema_check.py --cache /tmp/press-qti-schemas examples/field-notes.zip
+```
+
+本版证据覆盖题目 XSD、资源引用、ZIP 回读以及评分、反馈的逐个组合。实际 LMS 导入与播放器中的反馈呈现仍待验证。参照来源和原始验证分别见[调研与样本说明](evidence/references.md)、[阶段与验证记录](evidence/stages.md)和[实际运行输出](evidence/v1.txt)。独立评审路径由批次评审完成后登记在 [project.json](project.json)。

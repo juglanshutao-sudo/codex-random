@@ -1,0 +1,51 @@
+source_line,item_id,selection,source_score,package_score,visible_feedback
+2,ITEM_0001,,0,0,
+2,ITEM_0001,C1,0,0,"This changes the separator.
+Compare the transcription with the physical label."
+2,ITEM_0001,C2,1,1,"Keep the mark exactly.
+Compare the transcription with the physical label."
+2,ITEM_0001,C3,0.5,0.5,"The digits survive, but the separator is missing.
+Compare the transcription with the physical label."
+2,ITEM_0001,C4,-0.25,-0.25,"This points to a different collection.
+Compare the transcription with the physical label."
+11,ITEM_0002,,0,0,
+11,ITEM_0002,C1,0.5,0.5,The support limits bending.
+11,ITEM_0002,C2,0.5,0.5,Hold the mount by its edges.
+11,ITEM_0002,C3,0,0,A crease is permanent.
+11,ITEM_0002,C4,0,0,Surfaces may rub.
+11,ITEM_0002,C1 C2,1,1,"The support limits bending.
+Hold the mount by its edges."
+11,ITEM_0002,C1 C3,0,0,"The support limits bending.
+A crease is permanent."
+11,ITEM_0002,C1 C4,0.25,0.25,"The support limits bending.
+Surfaces may rub."
+11,ITEM_0002,C2 C3,0,0,"Hold the mount by its edges.
+A crease is permanent."
+11,ITEM_0002,C2 C4,0.25,0.25,"Hold the mount by its edges.
+Surfaces may rub."
+11,ITEM_0002,C3 C4,0,0,"A crease is permanent.
+Surfaces may rub."
+11,ITEM_0002,C1 C2 C3,0,0,"The support limits bending.
+Hold the mount by its edges.
+A crease is permanent."
+11,ITEM_0002,C1 C2 C4,0.75,0.75,"The support limits bending.
+Hold the mount by its edges.
+Surfaces may rub."
+11,ITEM_0002,C1 C3 C4,0,0,"The support limits bending.
+A crease is permanent.
+Surfaces may rub."
+11,ITEM_0002,C2 C3 C4,0,0,"Hold the mount by its edges.
+A crease is permanent.
+Surfaces may rub."
+11,ITEM_0002,C1 C2 C3 C4,0,0,"The support limits bending.
+Hold the mount by its edges.
+A crease is permanent.
+Surfaces may rub."
+19,ITEM_0003,,0,0,
+19,ITEM_0003,C1,1,1,"Yes, reproduce visible marks."
+19,ITEM_0003,C2,0,0,Recheck the printed punctuation.
+22,ITEM_0004,,0,0,
+22,ITEM_0004,C1,0,0,"The two signs differ.
+Save the image alongside the text."
+22,ITEM_0004,C2,1,1,"Record the mark you see.
+Save the image alongside the text."

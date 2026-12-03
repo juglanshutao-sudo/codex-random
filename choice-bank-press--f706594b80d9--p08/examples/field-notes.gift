@@ -1,0 +1,23 @@
+// Original training questions for a museum digitization team.
+::Accession::[plain]Which label preserves the accession mark A\#7?
+{
+    ~A-7 # This changes the separator.
+    =A\#7 # Keep the mark exactly.
+    ~%50%A 7 # The digits survive, but the separator is missing.
+    ~%-25%B\#7 # This points to a different collection.
+    ####Compare the transcription with the physical label.
+}
+
+::Handling::Which two actions protect the print?
+{
+    ~%50%Support it with a board # The support limits bending.
+    ~%50%Handle its mount # Hold the mount by its edges.
+    ~%-100%Fold it to fit # A crease is permanent.
+    ~%-25%Stack loose prints # Surfaces may rub.
+}
+
+::Handling::[plain]A literal \{brace\} and a tilde \~ can appear on a label.
+{TRUE#Recheck the printed punctuation.#Yes, reproduce visible marks.}
+
+::Last check::A transcription may silently substitute \= for a tilde.
+{F#The two signs differ.#Record the mark you see.####Save the image alongside the text.}
