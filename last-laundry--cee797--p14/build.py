@@ -14,6 +14,7 @@ ED = ROOT / 'edition'
 BOOK = '最后一筐床单'
 ORDER = ('ABCD', 'BEDF', 'EGFH', 'GCHA')
 POEMS = json.loads((ROOT / 'poems.json').read_text())
+SCORES = json.loads((ROOT / 'score.json').read_text())
 PAPER = (0.981, .969, .930)
 INK = (.145, .164, .148)
 RUST = (.548, .232, .158)
@@ -114,6 +115,11 @@ def output_pdf():
     cover()
     for p in POEMS:
         poem_pages(p)
+    toc=[[1,BOOK,1],[1,'读前',2]]+[[level,title,page_no] for i,p in enumerate(POEMS)
+            for level,title,page_no in [(1,p['title'],3+i*2),(2,'句路',4+i*2)]]
+    finish_pdf(doc,text_ops,'last-laundry.pdf','洗衣房三首 · 中文联章诗',toc)
+
+def finish_pdf(doc, text_ops, filename, subject, toc):
     font_dir=Path(os.getenv('NOTO_CJK_DIR','/usr/share/fonts/opentype/noto'))
     for name,basename in [('Song','Serif'),('Hei','Sans')]:
         font=TTFont(font_dir/f'Noto{basename}CJK-Regular.ttc',fontNumber=2)
@@ -132,10 +138,9 @@ def output_pdf():
             p.insert_font(fontname=name,fontbuffer=buf.getvalue())
     for pg,x,y,txt,s,f,c in text_ops:
         doc[pg].insert_text((x,y),txt,fontsize=s,fontname=f,color=c)
-    doc.set_metadata({'title':BOOK,'subject':'洗衣房三首 · 中文联章诗'})
-    doc.set_toc([[1,BOOK,1],[1,'读前',2]]+[[level,title,page_no] for i,p in enumerate(POEMS)
-                     for level,title,page_no in [(1,p['title'],3+i*2),(2,'句路',4+i*2)]])
-    doc.save(ED/'last-laundry.pdf', garbage=4, deflate=True, no_new_id=True)
+    doc.set_metadata({'title':BOOK,'subject':subject})
+    doc.set_toc(toc)
+    doc.save(ED/filename, garbage=4, deflate=True, no_new_id=True)
     doc.close()
 
 def reading_text():
@@ -156,10 +161,60 @@ def web():
             notes.append(f'<h3>{v}</h3><blockquote>'+'<br>'.join(block[u-1:u+2])+f'</blockquote><p>{t}</p>')
         content.append(f'<article id="p{i}"><header><span>洗衣房三首　／　{p["part"]}</span><time>{p["time"]}</time></header><h2>{p["title"]}</h2>{body}<details><summary>翻看《{p["title"]}》的背页</summary><section>'+''.join(notes)+f'<h3>双声朗读</h3><p>{p["read"]}</p></section></details></article>')
     css=(ROOT/'reader.css').read_text()
-    html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+BOOK+'</title><style>'+css+'</style><main><div class="intro"><div><p class="eyebrow">停业前夜　／　洗衣房三首</p><h1>'+BOOK+'</h1><p>最后一筐床单要在天亮前发还。</p></div><img alt="" src="yard.svg"></div><nav aria-label="诗目">'+nav+'</nav>'+''.join(content)+'<footer><a href="last-laundry.pdf">双面印刷本 PDF</a><a href="reading.txt">纯文本朗读本</a></footer></main></html>'
+    html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+BOOK+'</title><style>'+css+'</style><main><div class="intro"><div><p class="eyebrow">停业前夜　／　洗衣房三首</p><h1>'+BOOK+'</h1><p>最后一筐床单要在天亮前发还。</p></div><img alt="" src="yard.svg"></div><nav aria-label="诗目">'+nav+'</nav>'+''.join(content)+'<footer><a href="last-laundry.pdf">双面印刷本 PDF</a><a href="reading.txt">纯文本朗读本</a><a href="rehearsal.html">双人排练本</a></footer></main></html>'
     (ED/'reader.html').write_text(html)
+
+def score_pages():
+    booklet = fitz.open()
+    ops = []
+    pages = []
+    for number, (poem, score) in enumerate(zip(POEMS, SCORES), 1):
+        assert poem['title'] == score['title']
+        leaf = booklet.new_page(width=W,height=H)
+        leaf.draw_rect(leaf.rect, color=None, fill=PAPER)
+        def line(x,y,txt,size=13,font='Song',color=INK):
+            ops.append((leaf.number,x,y,txt,size,font,color))
+        line(36,43,'最后一筐床单　／　双人排练本',10,'Hei',RUST)
+        rule(leaf,55,36,383)
+        line(35,92,poem['title'],28)
+        line(240,91,poem['time'],11,'Hei',MUTED)
+        role_text='甲 · '+score['cast'][0]+'　　　乙 · '+score['cast'][1]
+        line(37,120,role_text,13,'Hei')
+        line(37,143,'两人依行号顺读。甲乙兼读叙述，遇对白入角色。',10,'Song',MUTED)
+        rows=[]
+        for k,(stanza,voices) in enumerate(zip(stanzas(poem),score['voices'])):
+            assert len(voices)==4 and set(voices)<=set('甲乙')
+            web_lines=[]
+            for j,(verse,voice) in enumerate(zip(stanza,voices)):
+                n=k*4+j+1
+                y=178+k*84+j*17.5
+                line(37,y,f'{n:02d}',8.8,'Hei',MUTED)
+                line(58,y,voice,10,'Hei',RUST)
+                line(84 if voice=='甲' else 100,y,verse,13.3)
+                part='a' if voice=='甲' else 'b'
+                web_lines.append(f'<li class="score-row" data-part="{part}"><span class="num">{n:02d}</span><span class="who">{voice}</span><span class="verse">{verse}</span></li>')
+            rows.append('<ol class="score-block" start="'+str(4*k+1)+'">'+''.join(web_lines)+'</ol>')
+        rule(leaf,511,36,383)
+        line(37,532,'排练提示',9.5,'Hei',RUST)
+        cue=score['cue']
+        # 为每页设置统一的提示区，标点不落行首。
+        split=next((j+1 for j,c in enumerate(cue) if c=='。' and j>=12),len(cue))
+        if split>28:
+            split=next((j+1 for j,c in enumerate(cue) if c in '。，' and j>=8),len(cue))
+        line(92,532,cue[:split],10.3)
+        if cue[split:]:
+            line(92,549,cue[split:],10.3)
+        line(36,573,'排练用谱',9,'Hei',MUTED)
+        line(365,573,f'{number:02d}',10,'Hei',MUTED)
+        pages.append(f'<article id="s{number}"><header><span>排练谱　／　{poem["part"]}</span><time>{poem["time"]}</time></header><h2>{poem["title"]}</h2><p class="role-list">{role_text}</p>'+''.join(rows)+f'<p class="cue"><strong>排练提示</strong>{cue}</p></article>')
+    finish_pdf(booklet,ops,'rehearsal.pdf','洗衣房三首 · 双人排练用谱',[[1,p['title'],i] for i,p in enumerate(POEMS,1)])
+    css=(ROOT/'reader.css').read_text()+(ROOT/'score.css').read_text()
+    nav=''.join(f'<a href="#s{i}">{p["title"]}</a>' for i,p in enumerate(POEMS,1))
+    html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>双人排练本 · '+BOOK+'</title><style>'+css+'</style><main><a class="score-top" href="reader.html">返回三首诗</a><p class="eyebrow">'+BOOK+'</p><h1>双人排练本</h1><p class="score-intro">两人依行号顺读。甲乙兼读叙述，遇对白入角色。选择自己的声部，带侧线的行轮到你开口。</p><fieldset><legend>标出我的行</legend><label><input name="focus" type="radio" id="both" checked>合排</label><label><input name="focus" type="radio" id="focus-a">甲声部</label><label><input name="focus" type="radio" id="focus-b">乙声部</label></fieldset><nav aria-label="排练诗目">'+nav+'</nav>'+''.join(pages)+'<footer class="score-foot"><a href="rehearsal.pdf">打印三页双人谱 PDF</a><a href="reader.html">回到诗册</a></footer></main></html>'
+    (ED/'rehearsal.html').write_text(html)
 
 if __name__=='__main__':
     output_pdf()
     reading_text()
     web()
+    score_pages()

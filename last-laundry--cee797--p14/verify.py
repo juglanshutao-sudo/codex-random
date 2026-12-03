@@ -92,3 +92,7 @@ def main():
 
 if __name__=='__main__':
     main()
+    from editorial_check import verify_editorial
+    from score_check import check_score
+    verify_editorial()
+    print(f'{len(check_score())} 张分谱核对正文、换声、实际墨迹和三个声部反例。')
