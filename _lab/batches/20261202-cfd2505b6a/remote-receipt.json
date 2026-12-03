@@ -1,0 +1,169 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "mode": "create_batch",
+  "readback_at": "2026-12-03T13:10:40.939390+00:00",
+  "source_branch": "lab/batch-20261202-cfd2505b6a",
+  "source_commit": "6b00f64267f88a4d13a11e38c893783be0755766",
+  "delivery_branch": "main",
+  "delivery_commit": "54e3b2b6f15f78128fbf47de415a7ba424fd6d07",
+  "latest_main_at_readback": "54e3b2b6f15f78128fbf47de415a7ba424fd6d07",
+  "registry_branch": "lab/coordination",
+  "claim_commit": "f2fb2e31d487a82b4d85417ee791530cce75a0ae",
+  "completion_transaction": "fcb6dae030a528b2ceb9a4266362a8d8236506ef",
+  "latest_registry_at_readback": "fcb6dae030a528b2ceb9a4266362a8d8236506ef",
+  "catalog_before": 1679,
+  "catalog_after": 1695,
+  "bundle": {
+    "file": "offline.zip",
+    "format": "ZIP of published project blobs, individually hash-checked against the delivery tree",
+    "source_commit": "54e3b2b6f15f78128fbf47de415a7ba424fd6d07",
+    "bytes": 12566703,
+    "sha256": "e0474a4ca2487056aa064c6fbefe6a1228b860ee10a154e259eb3bd72a284543"
+  },
+  "projects": [
+    {
+      "project_id": "20261202-cfd2505b6a-P01",
+      "directory": "panel-tickets--cfd2505b6a--p01",
+      "tree": "97f2a79523e7d542ccda666c85e695909b8bd722",
+      "verified_commit": "01dd1b7ecfb7fc2e2d0848bbf7da47ab3feca659",
+      "demo": "evidence/opportunity.png",
+      "review": "reviews/README.md",
+      "register_sequence": 1434
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P02",
+      "directory": "roundness-nulls--cfd2505b6a--p02",
+      "tree": "7fb7e9eae4cbeb8e9ae3f9ddbc3271efdcbd1134",
+      "verified_commit": "fbc8204f5f4b3362163563a11cbeca58f5eb1b76",
+      "demo": "demo/index.html",
+      "review": "reviews/README.md",
+      "register_sequence": 1435
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P03",
+      "directory": "fare-hold--cfd2505b6a--p03",
+      "tree": "1eb2b190899fe530e7b2766206d5cbed9dc4accb",
+      "verified_commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49",
+      "demo": "figures/decisions.png",
+      "review": "reviews/README.md",
+      "register_sequence": 1436
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P04",
+      "directory": "integer-dominance--cfd2505b6a--p04",
+      "tree": "e91300c216dbc276b2e895e8ca97320d63c92de4",
+      "verified_commit": "84f6383747454cd458a292d1b4158e2b5140a06b",
+      "demo": "evidence/v3/frontier.png",
+      "review": "reviews/README.md",
+      "register_sequence": 1437
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P05",
+      "directory": "glyph-lease--cfd2505b6a--p05",
+      "tree": "7a5b672af4bc17bdd43931417fd07812c1b60844",
+      "verified_commit": "dd867f71ffc3af3e94a671e3a5136d9ae755ddec",
+      "demo": "examples/ferry.gif",
+      "review": "reviews/README.md",
+      "register_sequence": 1438
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P06",
+      "directory": "sounding-layers--cfd2505b6a--p06",
+      "tree": "faf89490110768f610a480a35446ef4996d4f625",
+      "verified_commit": "703b9ad28d2bc0693cc0dd06807e0b6cebb5fe9e",
+      "demo": "examples/fairbanks-merged-00.svg",
+      "review": "reviews/README.md",
+      "register_sequence": 1439
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P07",
+      "directory": "paste-window--cfd2505b6a--p07",
+      "tree": "616d6159a891772a8f89898d0911a898e5cc8a46",
+      "verified_commit": "23245de498c6034aee07f4b95e3fb3f0984fd0e4",
+      "demo": "index.html",
+      "review": "reviews/README.md",
+      "register_sequence": 1440
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P08",
+      "directory": "roast-phases--cfd2505b6a--p08",
+      "tree": "46ccb87a2da0c01fb8376a8cf3c11c1485207fa4",
+      "verified_commit": "4cf1d7ff10aed628205fb8b37f4f74ccdbe4a174",
+      "demo": "sample-report/sheet.svg",
+      "review": "reviews/README.md",
+      "register_sequence": 1441
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P09",
+      "directory": "eccentric-gore--cfd2505b6a--p09",
+      "tree": "170af5aeb15aac3dcda70fc93d3f282592ec5198",
+      "verified_commit": "528eea2c64cdaae599698a5fde3f898e54daf362",
+      "demo": "index.html",
+      "review": "reviews/README.md",
+      "register_sequence": 1442
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P10",
+      "directory": "waybill-shift--cfd2505b6a--p10",
+      "tree": "6ce90c239b512fcb0cec5487e49663f4fd7ff490",
+      "verified_commit": "4f09d64715689aeb2dd9b16d65e4ed2a7f2542d2",
+      "demo": "evidence/receipt-shift-1.html",
+      "review": "reviews/README.md",
+      "register_sequence": 1443
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P11",
+      "directory": "copyists-crossing--cfd2505b6a--p11",
+      "tree": "05adcae682a12cd931aecc0a0b4e8716d2d0683c",
+      "verified_commit": "df4024fe5d41c1c3fa5a1fbc5bb4c0d03dcffec1",
+      "demo": "index.html",
+      "review": "reviews/README.md",
+      "register_sequence": 1444
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P12",
+      "directory": "dovetail-dividers--cfd2505b6a--p12",
+      "tree": "5aa9cf58b5d95fe3782d616f57c1c8d5318e1ac0",
+      "verified_commit": "8cf0895b04028bac7f8e3cfb02e9dff30ecd60c0",
+      "demo": "demo/pair.pdf",
+      "review": "reviews/README.md",
+      "register_sequence": 1445
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P13",
+      "directory": "submerged-third--cfd2505b6a--p13",
+      "tree": "291499e4535ee28282c4b0cf566ccd9ab6174bc8",
+      "verified_commit": "4a6754b5cf6f91b66e09d870cdb73c036011f54b",
+      "demo": "release/concert.m4a",
+      "review": "reviews/README.md",
+      "register_sequence": 1446
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P14",
+      "directory": "once-ledger--cfd2505b6a--p14",
+      "tree": "1437da837a66a4fb0ec5cf7be8556b2a7bd7cc31",
+      "verified_commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409",
+      "demo": "demo.py",
+      "review": "reviews/README.md",
+      "register_sequence": 1447
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P15",
+      "directory": "five-vowel-house--cfd2505b6a--p15",
+      "tree": "f0a9cc9eaf96521037b54689de146ab24ea9508b",
+      "verified_commit": "16a306c5efd348572ec35bee935b9c9457762452",
+      "demo": "edition/five-windows.pdf",
+      "review": "reviews/README.md",
+      "register_sequence": 1448
+    },
+    {
+      "project_id": "20261202-cfd2505b6a-P16",
+      "directory": "ferry-of-sounds--cfd2505b6a--p16",
+      "tree": "f73ae4ff9d28af1cbc0a23d6a262b6fc63c3a898",
+      "verified_commit": "8b9a5472f849d6a20ce8708629878b57bfa9cde3",
+      "demo": "index.html",
+      "review": "reviews/README.md",
+      "register_sequence": 1449
+    }
+  ]
+}
