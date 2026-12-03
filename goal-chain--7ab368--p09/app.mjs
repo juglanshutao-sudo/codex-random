@@ -1,4 +1,4 @@
-import {W,H,LIMIT,scenarios,start,name,leaps,solve,apply,record,validate,goal} from './engine.mjs';
+import {W,H,LIMIT,scenarios,start,name,leaps,solve,apply,record,validate,goal,continuations} from './engine.mjs';
 const $ = id=>document.getElementById(id);
 const KEY = 'endline.club.1';
 let book={selected:'switchback', chapter:'switchback', records:{}}, storageOK=true, warning='';
@@ -56,6 +56,30 @@ function startReplay(rec,imported) {
   const checked=validate(rec);
   source={saved:book.selected,imported};
   current=rec;states=checked;cursor=0;warning='';hint=null;focusCell=state().ball;draw();
+}
+function compareRoutes(){
+  const rows=document.createElement('div');rows.className='branchlist';
+  for(const branch of continuations(state())){
+    const line=document.createElement('div');
+    const destination=name(branch.to);
+    line.append(textEl('strong',destination),
+      textEl('span',branch.wins?'可进门 · 最少 '+branch.actions.length+' 跳':'本手无法进目标门'),
+      makeButton('试看','branch-'+destination,()=>{
+        const frame=cursor,parent=current;
+        current=record(parent.id,[...parent.actions.slice(0,frame),...branch.actions]);
+        source.parent={record:parent,frame};
+        states=validate(current);$('dialog').close();step(frame+1);
+        ($('next').disabled?$('returnRoute'):$('next')).focus({preventScroll:true});
+      }));
+    rows.append(line);
+  }
+  modal('比较下一跳',textEl('p','从当前帧试走不同落点。可进门的分支会附上最短后续，原局谱可随时取回。'),rows);
+}
+function returnToRoute(){
+  const parent=source.parent;
+  delete source.parent;
+  current=parent.record;states=validate(current);step(parent.frame);
+  $('compare')?.focus({preventScroll:true});
 }
 function undo() {
   if(!current.actions.length)return;
@@ -130,7 +154,7 @@ function draw() {
   const previouslyFocused = document.activeElement?.id;
   const s=state(),cfg=config(),duel=current.id==='duel',replaying=cursor!==null;
   $('tactics').classList.toggle('active',!duel);$('duel').classList.toggle('active',duel);
-  $('fieldmode').textContent=replaying?'局谱回放':duel?'双人对局':'战术演练';
+  $('fieldmode').textContent=replaying?(source.parent?'分支试演':'局谱回放'):duel?'双人对局':'战术演练';
   $('turn').textContent=replaying?'FRAME '+String(cursor).padStart(2,'0')+' / '+String(current.actions.length).padStart(2,'0'):'TURN '+String(s.turn).padStart(2,'0')+' / '+(duel?LIMIT:'01');
   $('attack').textContent=(duel?club(s.team)+'方 · ':'')+(s.team==='east'?'攻东门 →':'← 攻西门');
   $('booklabel').textContent=duel?'LOCAL DERBY':'TACTICAL PLAYBOOK';
@@ -153,6 +177,8 @@ function draw() {
   const add=(...args)=>buttons.append(makeButton(...args));
   if(replaying) {
     add('上一步','prev',()=>step(cursor-1),{disabled:cursor===0});add('下一步','next',()=>step(cursor+1),{disabled:cursor===current.actions.length,primary:true});
+    if(source.parent)add('回原局谱','returnRoute',returnToRoute);
+    else if(!duel&&!s.result&&leaps(s.ball,s.bridges).length)add('比较下一跳','compare',compareRoutes);
     add('退出回放','exit',()=>{enter(source.saved);$('replay').focus();});
   } else {
     if(duel && !s.result && !s.chain.length && leaps(s.ball,s.bridges).some(h=>!goal(h.to))) add(placeOnly?'取消放桥':'只放桥','placeMode',()=>{placeOnly=!placeOnly;warning=placeOnly?'放桥模式：选择内场空格，含虚线圈。':'';draw();},{primary:placeOnly});
@@ -162,7 +188,7 @@ function draw() {
     add('撤回','undo',undo,{disabled:!current.actions.length});add('重开','restart',retry);
   }
   $('replay').disabled=replaying||!current.actions.length;
-  $('persist').textContent=replaying?(source.imported?'正在查看导入的局谱。':'正在查看本局记录。'):(storageOK?'进度已自动保存在此浏览器。':'浏览器存储不可用，请导出局谱留存。');
+  $('persist').textContent=replaying?(source.parent?'分支试演，可单独导出这条变化。':source.imported?'正在查看导入的局谱。':'正在查看本局记录。'):(storageOK?'进度已自动保存在此浏览器。':'浏览器存储不可用，请导出局谱留存。');
   board(s);ledger(cursor??current.actions.length);
   $('changeChapter').hidden=duel||replaying;
   $('changeChapter').textContent=cfg.title+' · 换章';

@@ -37,9 +37,19 @@ def run(capture=False):
                 page.reload();assert "球" in cell("F2").get_attribute("aria-label")
                 click("F5")
                 assert page.locator("#log .logline").count()==3
-                if capture:page.screenshot(path=ROOT/"evidence"/f"v2-{'mobile' if width<500 else 'desktop'}.png",full_page=True)
+                if capture:page.screenshot(path=ROOT/"evidence"/f"v3-{'mobile' if width<500 else 'desktop'}.png",full_page=True)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 click("I5");assert "进球" in status()
+                page.click("#replay");page.click("#compare")
+                assert "最少 3 跳" in page.locator("#dlgbody").inner_text()
+                if capture:page.screenshot(path=ROOT/"evidence"/f"v3-branches-{'mobile' if width<500 else 'desktop'}.png")
+                page.click("#branch-B6");assert "攻势结束" in status()
+                page.click("#returnRoute");assert "00 / 03" in page.locator("#turn").inner_text()
+                page.click("#compare");page.click("#branch-F2");assert "01 / 03" in page.locator("#turn").inner_text()
+                page.keyboard.press("Enter");page.keyboard.press("Enter");assert "进球" in status()
+                with page.expect_download() as branch_download:page.click("#save")
+                assert len(json.loads(branch_download.value.path().read_text())["actions"])==3
+                page.click("#returnRoute");page.click("#exit")
                 page.click("#advance");assert "回撤借道" in page.locator("#title").inner_text()
                 page.click("#duel");click("F4")
                 page.click("#placeMode");click("G4");assert "桥子" in cell("G4").get_attribute("aria-label")
@@ -71,7 +81,7 @@ def run(capture=False):
                 page.keyboard.press("ArrowUp");page.keyboard.press("ArrowUp");page.keyboard.press("Enter")
                 assert "球" in cell("F2").get_attribute("aria-label")
                 assert not errors,errors
-                results.append({"viewport":[width,height],"firstGoal":"I5","derbyGoal":"I4","exportMatches":True,"reloadedAt":"F2","badImportPreserved":True,"keyboardLanding":"F2","pageErrors":errors})
+                results.append({"viewport":[width,height],"firstGoal":"I5","derbyGoal":"I4","exportMatches":True,"reloadedAt":"F2","badImportPreserved":True,"keyboardLanding":"F2","frameEnterCount":6,"branchesChecked":["B6:miss","F2:east"],"pageErrors":errors})
                 ctx.close()
             browser.close()
     finally:

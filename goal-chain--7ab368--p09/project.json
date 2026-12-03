@@ -9,12 +9,15 @@
   "inputs_outputs": "棋局与落点→合法路段、得分、回放及战术解",
   "nearest_difference": "同期 Falling Boughs 为双色接地剪枝，Bagh-Chal 为非对称围猎。本作的公共棋子既为两队架桥也在跨越后同时消失",
   "owner": "/root/p09",
-  "status": "回放焦点已修复，待复验",
-  "version": "V2",
+  "status": "候选版本，待独立复验",
+  "version": "V3",
   "entry": "index.html",
-  "demo": "examples/derby.json",
-  "evidence": "evidence",
-  "verify": "node tests/verify.mjs",
+  "demo": "index.html",
+  "evidence": "evidence/v3-browser.json",
+  "verify": "node tests/verify.mjs && python3 -B tests/browser.py",
   "browser_verify": "python tests/browser.py",
-  "license": "MIT"
+  "license": "MIT",
+  "run": "python3 -m http.server 8000",
+  "exhibit_image": "evidence/v3-desktop.png",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P09/"
 }

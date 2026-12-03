@@ -91,3 +91,17 @@ export function validate(data) {
   }
   return states;
 }
+
+// Analyze each legal first jump in the small single-possession chapters.
+export function continuations(state) {
+  if(state.id==='duel'||state.result)return [];
+  return leaps(state.ball,state.bridges).map(hop=>{
+    const first={type:'jump',to:hop.to};
+    const next=apply(state,first);
+    let suffix=[];
+    if(!next.result)suffix=solve(next.ball,next.bridges,next.team);
+    const wins=next.result===next.team||(!next.result&&suffix!==null);
+    return {to:hop.to,over:hop.over,wins,
+      actions:[first,...(suffix||[]).map(h=>({type:'jump',to:h.to}))]};
+  });
+}
