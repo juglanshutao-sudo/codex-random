@@ -9,13 +9,13 @@
 从本目录运行，需要 Python 3.9+，仅用标准库，离线可用。中文名称按 UTF-8 读写。
 
 ```sh
-python3 desk.py --book examples/workbook.pzn compare 蓝一 蓝二 --context 红一
+python3 desk.py --book examples/workbook.pzn compare 蓝一 蓝二
 python3 desk.py --book examples/workbook.pzn inspect 令牌
 python3 desk.py compare '*' 0
 python3 desk.py inspect '(* + *) + (1 - 1)'
 ```
 
-第一条会分别列出 G、H、G+C、H+C 的原形、规范形、左先和右先的胜者。第二条会演示：左走“诱招”时右方能回到“堆二”，其中两个左后继都被引入；再化简时，“岔门”与一个原有选项等价，留下一份；最后删去受支配的 0。可直接阅读 [运行实录](examples/walkthrough.txt)。
+第一条会分别列出 G、H、G+C、H+C 的原形、规范形、左先和右先的胜者。第二条会演示：左走“诱招”时右方能回到“堆二”，其中两个左后继都被引入；再化简时，“岔门”与一个原有选项等价，留下一份；最后删去受支配的 0。可直接阅读 [V3 裁定实录](examples/ruling.txt)。
 
 |结果|左先胜者|右先胜者|相对于 0 的关系|
 |---|---|---|---|
@@ -36,8 +36,8 @@ python3 desk.py inspect '(* + *) + (1 - 1)'
 ```
 
 - `inspect '组件'` 打印规范形和逐步证据；添加 `--book 棋谱路径` 才会读取命名册。
-- `compare G H` 同时给出两个方向的偏序真值。两者均否时不可比，两者均真时等价。直接比较负数可写作 `compare -1 0`，以连字符开头的复合式可包成 `'(-1+*)'`。
-- 单个整数缩写的绝对值上限是 128，输入总长上限 20 万字符。每次启动有独立状态预算，默认 50,000，包含新结构节点和各算法首次计算的新状态。长公式的显示名可能含 `@` 标识，完整左右选项列在共享子局索引。Python 的递归深度也会限制特别深的输入。
+- `compare G H` 同时给出两个方向的偏序真值。两者均否时不可比，两者均真时等价。发现不等价时自动构造 C = −G，以两盘胜负差别给出反例。使用 `--context 红一` 可检查指定子局；使用 `--relation-only` 只请求偏序。直接比较负数可写作 `compare -1 0`，以连字符开头的复合式可包成 `'(-1+*)'`。
+- 单个整数缩写的绝对值上限是 128，输入总长上限 20 万字符。每次启动有独立状态预算，默认 50,000，包含新结构节点和各算法首次计算的新状态。长公式采用可被棋谱解析的 `pd_` 加完整结构摘要作为名称。只索引实际显示的局面、证明和上下文引用的别名及其依赖。棋谱的全部名字均验证引用和环，只有被查询的子图消耗博弈状态。Python 的递归深度也会限制特别深的输入。
 - 全局参数放在子命令之前。退出 0 表示查询成功；2 表示输入或文件错误；3 表示资源限制，未得出棋值。诊断走标准错误。
 
 导出示例新建临时目录，连续运行也保留旧报告。机器可从 `games`、`relation`、`steps`、`dag` 与 `usage` 读取数据。
@@ -49,6 +49,18 @@ python3 -m json.tool --no-ensure-ascii "$report_dir/ruling.json"
 python3 desk.py --book examples/cycle.pzn inspect 东门   # 退出 2，显示引用环
 python3 desk.py --budget 2 inspect '*'                 # 退出 3
 ```
+
+### 把规范形复用到新棋谱
+
+`--export-book` 直接新建 UTF-8 命名册。一个导出同时提供 `original_G` 与 `result_G`，比较还会导出 `original_H`、`result_H`，带共同子局时另外提供 `context_C`、`result_G_plus_C` 和 `result_H_plus_C`。可将这本棋谱单独打开，或把其中的定义复制进另一册；复制时应避开已有同名定义。已有导出文件会保留。
+
+```sh
+report_dir=$(mktemp -d)
+python3 -B desk.py --book examples/nim.pzn --export-book "$report_dir/nine.pzn" inspect h9
+python3 -B desk.py --book "$report_dir/nine.pzn" compare original_G result_G
+```
+
+只查询 h5 时，仅导出 h5 所需的一个长名。查询 h9 时有五个，均在展开结果的传递依赖中。可把显示的长名称原样粘进以导出册为 `--book` 的查询。为保证能重读，新建棋谱也受 20 万字符上限约束。
 
 ## 怎样得出裁定
 
@@ -87,6 +99,20 @@ python3 -B verify.py --raw "$run_dir/day2.csv.gz"
 
 C 依次取 0、−1、1、*，保存使原对结局分歧的第一个见证。对 1 和 2，C = −1 得到 P 与 L。66/66 只描述这个生成范围。原始有序对 CSV 的索引是 `16 × 左掩码 + 右掩码`，低至高位分别代表 0、1、−1、*。可用 `gzip -dc evidence/day2.csv.gz | head` 查看。[逐对原始数据](evidence/day2.csv.gz) · [上下文见证与计数](evidence/v1.json) · [V0 十六对交叉验证](evidence/v0.json)
 
+### 任意不同值的区分见证
+
+对于任意短常规制局面 G、H，选 C = −G，则 G+C = 0，后手必胜；H+C 也为零当且仅当 H = G。程序用规范代表计算见证，避免带入已经证明冗余的走法。如果原值不同，观察第二盘胜负就能复查构造：G < H 时为左恒胜，G > H 时为右恒胜，不可比时为先手胜。若给定的手动上下文恰巧分不开两盘，报告仍保留已算出的偏序，并提示自动构造。
+
+独立双盘树在所有 65,536 个原始有序对上核验 H−G 的两种先手结局，并在 256 个原形上单独核验 G−G，合计访问 4,345,344 个树节点。59,136 对异值均由构造区分，6,400 对等值均得到两个零值。包括等值负例和指定 C = 0 无法区分 1 与 2 的情形。压缩表中 G/H 使用上文的掩码索引；`tree_H_minus_G` 是显式树给出的 H−G 相对零的关系。每对所列树访问数不含共享的 256 次自对核验。
+
+```sh
+python3 -B verify_v2.py
+python3 -B verify_v3.py
+python3 -B demo.py
+```
+
+[V1 长名问题复现](evidence/v2-reproduction.json) · [V2 导出重读及资源验证](evidence/v2.json) · [V3 汇总](evidence/v3.json) · [构造上下文的逐对原始数据](evidence/day2-context.csv.gz) · [阶段记录](STAGES.md)
+
 ## 参照、样本与许可
 
 查阅日期为 2026-12-03。直接观察来自下列公开资料和本项目实际运行。对“规则作者希望在替换前知道上下文是否改变结局”的需求是由示例差异推断，没有用户访谈或现场使用统计。
@@ -99,4 +125,4 @@ C 依次取 0、−1、1、*，保存使原对结局分歧的第一个见证。�
 
 真实规则样本采用 [Red-Blue Hackenbush 规则说明](https://webdocs.cs.ualberta.ca/~hayward/cgt/asn/hackenbush.pdf) 中的砍边/脱地机制。本册的一蓝、双蓝、一红是按规则独立列举合法后继所得。单根绿色允许双方砍除。[公开研究资料中的背景规则](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/5c9e873e-f734-4373-ab7c-ef66bbef1a2f/content#page=167)
 
-代码、原创棋谱、实验集及报告 1.0 采用 [MIT 许可](LICENSE)。外部书籍、软件和讲义仅供查阅，没有分发其文本、代码或图。相邻作品中的无偏 Kayles 使用异或，固定切堆游戏求单局胜着；此处的输入可让两侧具有不同的选项，裁判目标是跨独立和的可替换性。
+代码、原创棋谱、实验集及报告 V3 采用 [MIT 许可](LICENSE)。外部书籍、软件和讲义仅供查阅，没有分发其文本、代码或图。相邻作品中的无偏 Kayles 使用异或，固定切堆游戏求单局胜着；此处的输入可让两侧具有不同的选项，裁判目标是跨独立和的可替换性。

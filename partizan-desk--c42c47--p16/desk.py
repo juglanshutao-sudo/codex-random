@@ -9,56 +9,93 @@ from game import Arena, Budget, CLASS_NAMES, Limit
 from notation import Book, Invalid, MAX_INPUT
 
 
-def description(a, g):
+def description(a, g, show):
     normal = a.canonical(g)
     outcome = a.outcome(g)
-    return dict(form=a.label(g), canonical=a.label(normal), outcome=outcome,
+    return dict(form=show(g), canonical=show(normal), outcome=outcome,
                 left_starts='左' if outcome in ('L','N') else '右',
                 right_starts='右' if outcome in ('R','N') else '左')
 
 
-def readable_step(a, step):
+def readable_step(show, step):
     row = dict(rule=step['rule'], side=step['side'])
     for key in ('before','option','witness','common','after'):
         if key in step:
-            row[key] = a.label(step[key])
+            row[key] = show(step[key])
     if 'inserted' in step:
-        row['inserted'] = [a.label(x) for x in step['inserted']]
+        row['inserted'] = [show(x) for x in step['inserted']]
     return row
 
 
-def collect_dag(a):
-    # Only expand abbreviated labels, recursively. The resulting named definitions
-    # can be copied back to a workbook after removing the display sigil.
-    defs = {}
-    for g, (left, right) in enumerate(a.nodes):
+def collect_dag(a, roots):
+    pending = list(roots)
+    visited = set()
+    definitions = {}
+    while pending:
+        g = pending.pop()
+        if g in visited:
+            continue
+        visited.add(g)
+        left, right = a.nodes[g]
+        pending.extend(left+right)
         key = a.label(g)
-        if key.startswith('@'):
-            defs[key] = '{' + ','.join(a.label(x) for x in left) + '|' + ','.join(a.label(x) for x in right) + '}'
-    return defs
+        if key.startswith('pd_'):
+            options = [','.join(a.label(x) for x in side) for side in (left, right)]
+            definitions[key] = '{'+'|'.join(options)+'}'
+    return dict(sorted(definitions.items()))
+
+
+def workbook(data):
+    lines = ['# 左右棋值册 UTF-8 · 可独立重读的子局册']
+    lines.extend(f'{key} = {form}' for key, form in data['dag'].items())
+    for key, row in data['games'].items():
+        name = key.replace('+', '_plus_')
+        lines.extend([f'original_{name} = {row["form"]}',
+                      f'result_{name} = {row["canonical"]}'])
+    if 'context' in data:
+        lines.append('context_C = '+data['context'])
+    source = '\n'.join(lines)+'\n'
+    if len(source) > MAX_INPUT:
+        raise Limit(f'独立棋谱超过可重读长度上限 {MAX_INPUT} 字符')
+    return source
 
 
 def query(args):
     a = Arena(Budget(args.budget))
+    roots = set()
+
+    def show(g):
+        roots.add(g)
+        return a.label(g)
+
     source = ''
     if args.book:
         with args.book.open(encoding='utf-8') as file:
             source = file.read(MAX_INPUT+1)
     book = Book(source, a)
     g = book.read(args.game)
-    result = {'status':'ok', 'games':{'G':description(a, g)}}
+    result = {'status':'ok', 'games':{'G':description(a, g, show)}}
     if args.action == 'compare':
         h = book.read(args.other)
-        result['games']['H'] = description(a, h)
+        result['games']['H'] = description(a, h, show)
         result['relation'] = a.compare(g, h)
         result['leq'] = {'G ≤ H':a.leq(g, h), 'H ≤ G':a.leq(h, g)}
-        if args.context is not None:
-            c = book.read(args.context)
-            result['context'] = a.label(c)
+        equal = result['relation'] == '='
+        if args.context is not None or (not equal and not args.relation_only):
+            automatic = args.context is None
+            c = a.negative(a.canonical(g)) if automatic else book.read(args.context)
+            result['context'] = show(c)
             for key, board in (('G+C',g),('H+C',h)):
-                result['games'][key] = description(a, a.add(board,c))
-    result['steps'] = [readable_step(a, step) for step in a.trace]
-    result['dag'] = collect_dag(a)
+                component = a.canonical(board) if automatic else board
+                result['games'][key] = description(a, a.add(component,c), show)
+            separates = result['games']['G+C']['outcome'] != result['games']['H+C']['outcome']
+            result['witness'] = {'source':'negative_G' if automatic else 'provided',
+                                 'status':'separated' if separates else
+                                 ('equivalent' if equal else 'inconclusive')}
+        elif equal:
+            result['witness'] = {'source':'order','status':'equivalent'}
+    result['steps'] = [readable_step(show, step) for step in a.trace]
+    result['dag'] = collect_dag(a, roots)
     result['usage'] = {'nodes':len(a.nodes),'states':a.budget.used,'limit':a.budget.limit}
     return result
 
@@ -73,7 +110,16 @@ def report(data):
         out.extend(['',f"比较   G {data['relation']} H    {names[data['relation']]}",
                     '       '+'    '.join(f"{key}：{'是' if val else '否'}" for key,val in data['leq'].items())])
     if 'context' in data:
-        out.append('共同子局 C = '+data['context'])
+        witness = data['witness']
+        label = '自动构造 C = −G = ' if witness['source']=='negative_G' else '指定子局 C = '
+        out.append(label+data['context'])
+        if witness['status']=='separated':
+            first, second = (data['games'][key] for key in ('G+C','H+C'))
+            out.append(f"区分见证   G+C 为 {CLASS_NAMES[first['outcome']]}，H+C 为 {CLASS_NAMES[second['outcome']]}。")
+        elif witness['status']=='inconclusive':
+            out.append('此子局下两盘胜负相同；省略 --context 可自动构造区分见证。')
+    if data.get('witness',{}).get('status')=='equivalent':
+        out.append('双向偏序成立，任意共同子局都将保留相同胜负。')
     out.extend(['','化简记录（共享子局只列一次）'])
     if not data['steps']:
         out.append('  已是规范形，无需化简。')
@@ -105,14 +151,18 @@ def main(argv=None):
     parser.add_argument('--book', type=Path, help='UTF-8 命名棋谱')
     parser.add_argument('--budget', type=int, default=50000, help='每次查询的状态上限')
     parser.add_argument('--json', action='store_true', help='输出结构化报告')
-    parser.add_argument('--output', type=Path, help='写入新报告文件，已有文件会保留')
+    destination = parser.add_mutually_exclusive_group()
+    destination.add_argument('--export-book', type=Path, help='新建可独立复开的规范棋谱')
+    destination.add_argument('--output', type=Path, help='写入新报告文件，已有文件会保留')
     actions = parser.add_subparsers(dest='action', required=True)
     inspect = actions.add_parser('inspect', help='规范化并查看胜负、证据')
     inspect.add_argument('game')
     compare = actions.add_parser('compare', help='比较棋值，可指定共同子局')
     compare.add_argument('game')
     compare.add_argument('other')
-    compare.add_argument('--context', help='共同子局 C，用于对照 G+C 和 H+C')
+    contexts = compare.add_mutually_exclusive_group()
+    contexts.add_argument('--relation-only', action='store_true', help='仅判偏序，节省构造见证的状态')
+    contexts.add_argument('--context', help='共同子局 C，用于对照 G+C 和 H+C')
     args = parser.parse_args(argv)
     try:
         if args.budget <= 0:
@@ -123,6 +173,10 @@ def main(argv=None):
             with args.output.open('x', encoding='utf-8') as f:
                 f.write(payload+'\n')
         else:
+            if args.export_book:
+                content = workbook(data)
+                with args.export_book.open('x', encoding='utf-8') as f:
+                    f.write(content)
             print(payload)
         return 0
     except (OSError, UnicodeError, Invalid, Limit, RecursionError) as err:

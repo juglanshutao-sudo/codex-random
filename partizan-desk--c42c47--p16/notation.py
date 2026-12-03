@@ -1,11 +1,10 @@
 """Small grammar for named game worksheets. Source positions are 1-based."""
 import re
-from game import Limit
+from game import Limit, MAX_INTEGER
 
 NAME = r'[^\W\d]\w*'
 PATTERN = re.compile(rf'\s+|[0-9]+|{NAME}|[{{}}|*,()+\-]')
 MAX_INPUT = 200000
-MAX_INTEGER = 128
 
 
 class Invalid(Exception):
@@ -101,7 +100,7 @@ class Book:
         self.arena = arena
         self.defs = {}
         self.cache = {}
-        self.path = []
+        self.dependencies = {}
         if len(text) > MAX_INPUT:
             raise Limit(f'棋谱总长度上限 {MAX_INPUT} 字符')
         for line, raw in enumerate(text.splitlines(), 1):
@@ -115,23 +114,58 @@ class Book:
             if name in self.defs:
                 raise Invalid(f'棋谱第 {line} 行：重复定义 {name}')
             self.defs[name] = Parser(form, f'第 {line} 行 {name} 定义式').parse()
-        # Validate every definition, including forward references and unused cycles.
-        for name in self.defs:
-            self.lookup(name)
+        # Check the entire workbook, then evaluate only the queried subgraph.
+        for name, tree in self.defs.items():
+            pending, refs = [tree], {}
+            while pending:
+                op, *parts = pending.pop()
+                if op == 'name':
+                    refs[parts[0]] = None
+                elif op == 'game':
+                    pending.extend(reversed(parts[0]+parts[1]))
+                elif op in ('+', '-', 'neg'):
+                    pending.extend(reversed(parts))
+            self.dependencies[name] = tuple(refs)
+        self.validate_graph()
+
+    def validate_graph(self):
+        completed = set()
+        for start in self.defs:
+            if start in completed:
+                continue
+            path = {start: None}
+            frames = [(start, iter(self.dependencies[start]))]
+            while frames:
+                name, children = frames[-1]
+                child = next(children, None)
+                if child is None:
+                    completed.add(name)
+                    path.pop(name)
+                    frames.pop()
+                elif child not in self.defs:
+                    raise Invalid('未知局面：'+' → '.join([*path, child]))
+                elif child in path:
+                    chain = list(path)
+                    raise Invalid('循环定义：'+' → '.join(chain[chain.index(child):]+[child]))
+                elif child not in completed:
+                    path[child] = None
+                    frames.append((child, iter(self.dependencies[child])))
 
     def lookup(self, name):
         if name in self.cache:
             return self.cache[name]
-        if name in self.path:
-            loop = self.path[self.path.index(name):]+[name]
-            raise Invalid('循环定义：'+' → '.join(loop))
         if name not in self.defs:
-            raise Invalid('未知局面：'+' → '.join(self.path+[name]))
-        self.path.append(name)
-        try:
-            self.cache[name] = self.evaluate(self.defs[name])
-        finally:
-            self.path.pop()
+            raise Invalid('未知局面：'+name)
+        pending = [(name, False)]
+        while pending:
+            key, ready = pending.pop()
+            if key in self.cache:
+                continue
+            if ready:
+                self.cache[key] = self.evaluate(self.defs[key])
+            else:
+                pending.append((key, True))
+                pending.extend((ref, False) for ref in reversed(self.dependencies[key]))
         return self.cache[name]
 
     def evaluate(self, ast):

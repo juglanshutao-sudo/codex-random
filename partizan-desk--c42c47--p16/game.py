@@ -29,6 +29,9 @@ def remembered(method):
     return run
 
 
+MAX_INTEGER = 128
+
+
 CLASS_NAMES = {'L': '左恒胜', 'R': '右恒胜', 'N': '先手胜', 'P': '后手胜'}
 
 
@@ -154,10 +157,10 @@ class Arena:
             child = self.label((left or right)[0])
             if child.lstrip('-').isdigit():
                 n = int(child)
-                if left and n >= 0:
+                if left and 0 <= n < MAX_INTEGER:
                     return str(n + 1)
-                if right and n <= 0:
+                if right and -MAX_INTEGER < n <= 0:
                     return str(n - 1)
         sides = [','.join(self.label(x) for x in group) for group in (left, right)]
         form = '{' + '|'.join(sides) + '}'
-        return form if len(form) <= 120 else '@' + self.digests[g].hex()[:16]
+        return form if len(form) <= 120 else 'pd_' + self.digests[g].hex()
