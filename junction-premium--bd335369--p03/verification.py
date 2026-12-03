@@ -1,4 +1,5 @@
 """Small-graph cross-checks, using Prim on every optional-vertex subset."""
+import json
 from itertools import combinations
 from math import inf
 from random import Random
@@ -77,3 +78,27 @@ def validate():
     return {"symmetric_cells": 66, "tie_boundary_cells": 6, "perturbed_oracles": 64,
             "sparse_oracles": 100, "renamed_graphs": 100, "invalid_graphs": 5,
             "shared_path_costs": [32,20], "two_hub_exact": 9, "passed": True}
+
+
+def verify_witness(obj, use_oracle=False):
+    """Replay every solution field, then optionally compare its optimum with subset-Prim."""
+    g = Graph.read(obj)
+    saved = obj.get("solution")
+    if not isinstance(saved, dict):
+        raise ValueError("missing solution to check")
+    rule = obj.get("tie_rule", saved.get("tie_rule"))
+    if rule not in ("first", "few", "many"):
+        raise ValueError("unknown tie_rule")
+    actual = solve(g, rule)
+    if json.dumps(saved, sort_keys=True) != json.dumps(actual, sort_keys=True):
+        raise ValueError("saved solution differs from recomputed trees, paths or prices")
+    result = {"replayed": True, "tie_rule": rule, "ratio": actual["ratio"],
+              "kmb": actual["kmb"]["cost"], "optimum": actual["optimum"]["cost"]}
+    if use_oracle:
+        if len(g.adj) - len(g.terminals) > 12:
+            raise ValueError("subset-Prim checks support up to 12 optional vertices")
+        reference = oracle(g)
+        if reference != result["optimum"]:
+            raise ValueError("stored optimum differs from independent subset-Prim")
+        result["subset_prim_optimum"] = reference
+    return result

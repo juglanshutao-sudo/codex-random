@@ -6,7 +6,8 @@ from pathlib import Path
 
 from experiment import draw_trees, dump, run, write_ledger
 from steiner import Graph, family, solve
-from verification import validate
+from verification import validate, verify_witness
+from supplements import bound_study, sensitivity
 
 
 def main():
@@ -24,11 +25,24 @@ def main():
         cmd.add_argument("--save", type=Path, help="save graph, tie policy and result as JSON")
     scan = sub.add_parser("scan", help="run the 66 symmetric and 64 perturbed cases")
     scan.add_argument("--out", type=Path, required=True)
+    sens = sub.add_parser("sensitivity", help="compare all tie policies on each of the 64 seeded graphs")
+    sens.add_argument("--out", type=Path, required=True)
+    bounds = sub.add_parser("bounds", help="compare measured ratios with the leaf-count guarantee")
+    bounds.add_argument("--out", type=Path, required=True)
+    replay = sub.add_parser("check", help="recompute a saved solution and verify its original-graph certificate")
+    replay.add_argument("graph", type=Path)
+    replay.add_argument("--oracle", action="store_true", help="also enumerate at most 12 optional nodes")
     sub.add_parser("verify", help="run independent small-graph oracles and controls")
     args = p.parse_args()
     try:
         if args.command == "verify":
             answer = validate()
+        elif args.command == "bounds":
+            answer = bound_study(args.out)
+        elif args.command == "check":
+            answer = verify_witness(json.loads(args.graph.read_text(encoding="utf-8")), args.oracle)
+        elif args.command == "sensitivity":
+            answer = sensitivity(args.out)
         elif args.command == "scan":
             summary = run(args.out)
             answer = {k:v for k,v in summary.items() if k != "primary"}

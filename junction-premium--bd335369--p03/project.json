@@ -1,6 +1,6 @@
 {
   "title": "共享接点值多少钱",
-  "project_id": "P03",
+  "project_id": "20261202-bd335369-P03",
   "batch_id": "20261202-bd335369",
   "owner": "/root/p03",
   "path": "junction-premium--bd335369--p03",
@@ -9,11 +9,26 @@
   "purpose": "检验追逐终端两两最短距离时，忽略共同枢纽会为连接所有终端支付多少额外成本。",
   "main_user_action": "修改边价、重跑三种连接方法，查看最短路展开、原图证书、逐边账单和固定种子实验。",
   "core_mechanism": "比较终端最短路闭包树、单接点候选和终端子集动态规划的精确原图树，定位跨过 20% 溢价的价位。",
-  "keywords": ["Steiner tree", "KMB", "Dreyfus–Wagner", "共享接点", "距离闭包", "原图边证书"],
-  "version": "V1",
-  "status": "完整实验已运行，待独立审查",
+  "keywords": [
+    "Steiner tree",
+    "KMB",
+    "Dreyfus–Wagner",
+    "共享接点",
+    "距离闭包",
+    "原图边证书"
+  ],
+  "version": "V3",
+  "status": "待独立终验",
   "run": "python3 -B junction.py family",
   "demo": "evidence/five-terminals.svg",
   "review": "reviews/README.md",
-  "evidence": ["PREREGISTRATION.md", "STAGES.md", "evidence/costs.csv", "evidence/verification.json"]
+  "evidence": [
+    "PREREGISTRATION.md",
+    "STAGES.md",
+    "evidence/costs.csv",
+    "evidence/verification.json",
+    "evidence/ties/paired.csv",
+    "evidence/bounds/bounds.csv",
+    "evidence/release-verification.json"
+  ]
 }

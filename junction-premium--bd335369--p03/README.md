@@ -15,6 +15,7 @@ python3 -B junction.py solve /tmp/junction-case.json --svg /tmp/junction-case.sv
 python3 -B junction.py solve examples/two-junctions.json
 python3 -B junction.py scan --out /tmp/junction-scan
 python3 -B junction.py verify
+python3 -B verify_release.py
 ```
 
 `--k` 是终端数，`--h` 是枢纽边价，`--d` 是直连边价。用 `--delta 1 --seed 7` 给每条边施加独立均匀的整数扰动。JSON 输入用 `terminals` 列出 2–7 个不同的可打印非空字符串，`edges` 给出 `[点名, 点名, 正整数边价]`。图须连通、无向、无重边或自环。可选的 `tie_rule` 与保存的解一起供重放。命令行 `--ties` 可覆盖该文件的规则。
@@ -37,7 +38,7 @@ h=4、k=5 的价格网格中，d=6 和 7 分别达到 20%、40%。d=8 恰好等�
 
 ![终端数和直连价对溢价的影响，实线框标出至少 20% 的格子](evidence/grid.svg)
 
-以 k=5、h=4、d=7 为中心，对所有边加指定整数扰动。每组均用 0–31 的全部固定种子。比值分母取该图自己的精确最优价。
+以 k=5、h=4、d=7 为中心，对所有边加指定整数扰动。每组均用 0–31 的全部固定种子。下表采用预注册的默认等距规则 `first`，比值分母取该图自己的精确最优价。
 
 | 扰动范围 | 达到 20% | 最小比值 | 中位比值 | 最大比值 |
 | --- | ---: | ---: | ---: | ---: |
@@ -45,6 +46,36 @@ h=4、k=5 的价格网格中，d=6 和 7 分别达到 20%、40%。d=8 恰好等�
 | −2 到 +2 | 1/32 | 1 | 647/612 | 22/17 |
 
 高出 20% 的条件在预定扰动样本里仍有实例，且第二组只出现一次。这两组共享相同的种子编号，扰动幅度和离散随机序列随参数变化。样本频率只描述这批合成图。[130 行原始数据](evidence/costs.csv) · [分组统计](evidence/summary.json)
+
+## 平局规则怎样改变扰动结果
+
+这是 V1 评审后追加的配对实验。运行 `python3 -B junction.py sensitivity --out /tmp/junction-ties`，每个种子生成一次原图，再分别用三种规则求解。δ=1 时，`first`、`few`、`many` 各有 **15、15、11** 个样本达到 20%。只有种子 15、18、22、23 改变归类。δ=2 时，三组均为 1/32，逐种子归类也一样。[192 条原始观测](evidence/ties/paired.csv) · [分类变化](evidence/ties/sensitivity.json)
+
+种子 15 的最优价始终是 19。默认规则把 A–B、A–E 都建成直连，整树花 24。多边优先将这两条等距路线改走 H，A–H 只需建设一次，使整树降至 21。费用比从 24/19 降到 21/19，正好跨越 20% 的门槛。用 `solve` 打开任一见证可查看两条完整路线。[默认规则证书](evidence/ties/seed15-first.json) · [多边优先证书](evidence/ties/seed15-many.json)
+
+## 距离 KMB 上界还有多少
+
+文献给出的边价比上界是 2(1−1/ℓ)，其中 ℓ 为最优树叶数。在七终端网格最大例中，七辐条星形是唯一最优树，故 ℓ=7，实测 48/28 **恰好取到 12/7 的界**。d=8 时每对终端的直连和经 H 的路径等价。默认策略选直连，其他等距规则可以返回星形。这个取等见证对应已知理论。[KMB 原文摘要](https://doi.org/10.1007/BF00288961) · [最大见证](evidence/max-ratio.json)
+
+后续实验检验哪些平局是必要的。先令 d=2h−1、k≥3，并取 (k−1)d>kh 和 d>h。每对终端的直连都是唯一最短路，星形是唯一全局最优树。所有闭包 MST 花费相同的 (k−1)d，费用比与上界绝对差为 (k−1)/(kh)。例如 k=7、h=100、d=199，三种策略都是 1194/700，差 3/350。此时闭包中仍有多棵等价的 MST。[唯一最短路证书](evidence/bounds/strict.json)
+
+再令 k=7，按字典序给 21 条直连边编号 j=1…21，边价取 2h−j。h≥100 时每条直连比经 H 的两段短，同时大于单条辐价；两条以上直连也比一条直连贵。所有终端间最短路唯一，闭包边价互异，所以闭包 MST 也唯一。无枢纽树至少花 6(2h−21)>7h；用枢纽的树若含直连边就贵过星形。实测选中六条直连边的编号和是 91，故近似价 12h−91，上界与实测比值绝对差为 13/h。按 h 增大排序，三种策略得到相同的表。
+
+| h | 唯一闭包树价 | 精确价 | 距 12/7 的绝对差 |
+| ---: | ---: | ---: | ---: |
+| 100 | 1,109 | 700 | 13/100 |
+| 1,000 | 11,909 | 7,000 | 13/1,000 |
+| 10,000 | 119,909 | 70,000 | 13/10,000 |
+
+这些是审查后追加的构造性结果。两个选择层次均消除平局后，仍可任意接近已知上界。43 张图、129 次求解的原始数据同时列出近似价、精确价、叶数、上界和差额。[完整数据](evidence/bounds/bounds.csv) · [两层唯一的证书](evidence/bounds/distinct.json)
+
+```sh
+python3 -B junction.py bounds --out /tmp/junction-bounds
+python3 -B junction.py check /tmp/junction-bounds/distinct.json --oracle
+python3 -B junction.py check evidence/ties/seed15-many.json --oracle
+```
+
+`check` 重新计算保存的完整解，核对原图边、费用、展开路径和等距规则；文件中任一结果字段不同都会返回非零退出码。`--oracle` 再用子集枚举与 Prim 核对最优价，支持最多 12 个可选点。常规 `solve` 和 `check` 依然支持有更多可选点的图。[最终作者复核](evidence/release-verification.json)
 
 ## 反例与复核
 
