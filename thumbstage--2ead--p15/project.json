@@ -5,7 +5,7 @@
   "directory": "thumbstage--2ead--p15",
   "category": "A",
   "version": "V3",
-  "status": "completed with digital verification",
+  "status": "完成并通过独立复验",
   "purpose": "可以在屏幕或八开裁切纸上演出的原创三轨无字书。",
   "user_action": "选择书口上中下握点并松页，逐幕核对或打印装订。",
   "mechanism": "一枚凸台对应下一叶正面；三条交错八幕轨道由几何截取恢复。",
@@ -48,5 +48,13 @@
     "尚未实体裁制；纸张摩擦、回弹和实际连翻稳定性待测"
   ],
   "practice": "practice.html",
-  "sample": "thumbstage-sample-a4.pdf"
+  "sample": "thumbstage-sample-a4.pdf",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P15",
+  "owner": "/root/p15",
+  "run": "python -m http.server 8015 --bind 127.0.0.1",
+  "demo": "thumbstage-sample-a4.pdf",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "一枚凸台对应下一叶正面；三条交错八幕轨道由几何截取恢复。"
 }

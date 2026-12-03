@@ -15,7 +15,7 @@
     "PACE",
     "精确动态规划"
   ],
-  "status": "V3 frozen; independent recheck requested",
+  "status": "完成并通过独立复验",
   "version": "V3",
   "entrypoint": "python3 bags.py solve examples/bridges.gr --order '1 2 3 4'",
   "references": [
@@ -42,5 +42,12 @@
     "V3": "evidence/v3/notes.md"
   },
   "verification": "evidence/v3/SHA256SUMS",
-  "independent_review": "reviews/"
+  "independent_review": "reviews/",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P12",
+  "owner": "/root/p12",
+  "run": "python bags.py explain examples/min-fill-gap.gr",
+  "demo": "evidence/v3/after-8.txt",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552"
 }

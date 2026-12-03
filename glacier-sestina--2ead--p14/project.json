@@ -23,7 +23,7 @@
   ],
   "entry": "index.html",
   "version": "V3",
-  "status": "implemented_awaiting_final_independent_recheck",
+  "status": "完成并通过独立复验",
   "evidence": {
     "V0": [
       "evidence/v0/probe.cjs",
@@ -50,5 +50,12 @@
       "evidence/v3/readings",
       "evidence/v3/river-sheet.png"
     ]
-  }
+  },
+  "project_id": "20261202-2ead8e54c8-P14",
+  "owner": "/root/p14",
+  "run": "python -m http.server 8014 --bind 127.0.0.1",
+  "demo": "evidence/v3/dual-score-000.pdf",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "词位按固定置换递进；三笔决定后续的声音和事件；八路独立尾声。"
 }

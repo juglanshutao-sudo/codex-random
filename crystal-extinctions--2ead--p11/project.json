@@ -5,7 +5,7 @@
   "directory": "crystal-extinctions--2ead--p11",
   "category": "G",
   "version": "V3",
-  "status": "ready_for_independent_recheck",
+  "status": "完成并通过独立复验",
   "purpose": "对单个有符号 hkl 解释理想反射的消光来源，改变基元后重算。",
   "user_action": "选择 P/I/F、输入指数、编辑有理权重与四分之一网格坐标，点查截面与导出。",
   "mechanism": "把中心化与基元分别求精确有理复数和，给出两因子及逐项相位。",
@@ -30,5 +30,14 @@
     "V3": "evidence/V3.sha256",
     "contrast": "evidence/v3-110.json",
     "external_reference": "evidence/v3-gemmi.json"
-  }
+  },
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "run": "python serve.py",
+  "demo": "evidence/v3-desktop-contrast.png",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "把中心化与基元分别求精确有理复数和，给出两因子及逐项相位。"
 }

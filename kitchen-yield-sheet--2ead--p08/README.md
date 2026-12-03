@@ -68,3 +68,9 @@ sha256sum -c evidence/v3-source.sha256
 [设计取舍](docs/design.md) · [阶段与证据](STAGES.md) · [元数据](project.json)
 
 项目 P08，批次 20261202-2ead8e54c8；负责人 /root/p08，目录 kitchen-yield-sheet--2ead--p08。
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](examples/school-order.csv) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P08.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

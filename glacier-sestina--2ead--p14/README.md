@@ -41,3 +41,11 @@ Node 测试覆盖八条路的 39 行、六节词序、三组尾声中词/终词�
 ### 冻结版本
 
 最终源码在项目根目录。V1 的四份页面源文件及测试副本保存在 `evidence/v1/source/`，V2 的改动文件保存在 `evidence/v2/source/`，插画及 V1/V2 的八份文本共用。可在项目复制件中先覆盖 V1 副本，再按需叠加 V2 副本，最后对相应阶段运行 `sha256sum -c evidence/v1/SHA256SUMS` 或 `sha256sum -c evidence/v2/SHA256SUMS`。最终版直接运行 `sha256sum -c evidence/v3/SHA256SUMS`。
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](evidence/v3/dual-score-000.pdf) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P14.json)
+
+PDF 使用系统 Noto CJK 字形子集，字体采用 SIL Open Font License 1.1，允许嵌入文档。[Noto CJK](https://github.com/notofonts/noto-cjk)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

@@ -62,3 +62,9 @@ python3 -B ledger.py examples/one-hole.json --nonnegative
 单缺点模式把缺失尾和记作 t，每格质量都是 a+bt。逐格求 a+bt≥0 与 [0,S] 的交集，就得到全部可行 t。对各格和路径在两端回代即得精确范围。多个自由尾和会返回多缺点状态，超出一维区间法的范围。完整但出现负质量的噪声样本标记为非负约束不可行。默认输出仍保留原始负质量。
 
 V2 修复了空权重表的零和类型，验证见 [回归输出](evidence/v2/tests.txt)。V3 加入单缺点非负界并重现了评审反例。[输入](examples/one-hole.json) · [界与逐步数据](evidence/v3/one-hole.json)
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/README.md) · [可直接查看的成果](evidence/v3/one-hole.json) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P01.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

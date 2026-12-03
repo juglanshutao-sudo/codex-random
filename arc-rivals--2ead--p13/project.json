@@ -36,7 +36,7 @@
   "validation": "用独立纸面端点分类复核四孔的三种终局，并用全量配对枚举验证八孔恰有 105 个不同终局，所有六个针对均被归入交错、包套或分离。空局用完整极大极小值复核为 0（过线分减套线分）。教学局甲先缝 1–2、乙缝 3–4 后，甲接 5–6 可和、5–7 赢一分、5–8 输一分，余下一针强制。教学局乙在甲开 1–3 后走 2–8 当下送甲一分，但可保和；走 4–5 当下双方零分，却至少输一分。上述任一结果不符即判失败。核对重复用孔、同孔、自终局续走均拒绝且比分不变。",
   "batch": "20261202-2ead8e54c8",
   "version": "V3",
-  "status": "ready-for-independent-retest",
+  "status": "完成并通过独立复验",
   "technical_form": "本地静态 HTML / SVG / CSS、JavaScript 极大极小引擎",
   "keywords": [
     "八孔匹配",
@@ -47,7 +47,7 @@
     "棋谱复盘"
   ],
   "entry": "index.html",
-  "run": "python3 -m http.server 8013 --bind 127.0.0.1",
+  "run": "python -m http.server 8013 --bind 127.0.0.1",
   "tests": [
     "node tests/engine.cjs",
     "python tests/browser.py",
@@ -102,5 +102,12 @@
     }
   ],
   "stage_log": "STAGES.md",
-  "sample": "examples/sacrifice.json"
+  "sample": "examples/sacrifice.json",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P13",
+  "owner": "/root/p13",
+  "demo": "evidence/v3/mobile-comparison.png",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "每针是一对整数端点。两针对端点升序写为 a<b、c<d，设 a<c。a<c<b<d 给过线手一分，a<c<d<b 给套线手一分，b<c 零分。所有针属于公共棋面，分数由相对位置分配，任一方的一针都可能给两人同时得分。四针构成完美匹配，每一对针只结算一次。双方高分者胜，同分和棋。电脑可在八孔局枚举到终局并回放对手最佳应答。"
 }

@@ -50,3 +50,9 @@ sha256sum -c evidence/v3.sha256
 ```
 
 [数学约定](METHOD.md) · [阶段与原始记录](STAGES.md) · [状态向量独立校验](tests/test_oracle.py)
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](evidence/v3-four-one.json) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P09.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

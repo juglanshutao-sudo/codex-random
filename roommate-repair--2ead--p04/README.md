@@ -57,3 +57,9 @@ python repair.py solve examples/two-cycles.json
 ```
 
 上界来自可重放的两步修订。下界检查器枚举互不重叠、成员全部优先组内且组内无稳定解的偶数组。若完全未动某组，组内全配就有阻挡对；若有人外配，外配人数为正偶数，其中两位都更愿意彼此配对。每个这样的组至少需要一次组员偏好改动。检查器求能同时使用的最大不相交组数，在此返回 2。一般输入该界可能为零；它是能独立解释的下界。[下界](evidence/two-cycles-bound.json) · [上界证书](evidence/two-cycles-repair.json)
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/README.md) · [可直接查看的成果](evidence/two-cycles-bound.json) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P04.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

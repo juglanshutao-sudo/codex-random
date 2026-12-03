@@ -16,7 +16,7 @@
     "条件测量",
     "态矢量"
   ],
-  "status": "completed",
+  "status": "完成并通过独立复验",
   "version": "V3",
   "entrypoint": "python3 notebook.py examples/bell.circuit",
   "source": [
@@ -33,5 +33,14 @@
     "evidence/v3-tests.txt",
     "evidence/v3-replay.txt",
     "evidence/v3-four-one.json"
-  ]
+  ],
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "run": "python notebook.py examples/four-qubit.circuit --choose 1",
+  "demo": "evidence/v3-four-one.json",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "带相位二元辛生成元、反对易测量更新、有符号消元、精确分支概率"
 }

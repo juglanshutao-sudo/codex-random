@@ -7,7 +7,7 @@
   "directory": "interval-order-studio--2ead--p16",
   "category": "G",
   "owner": "/root/p16",
-  "status": "V3 冻结待独立重验",
+  "status": "完成并通过独立复验",
   "stage": "V3",
   "version": "V3",
   "purpose": "给并发模型与偏序课程作者交付可核验的一维精确区间表示或不可能证书",
@@ -22,7 +22,7 @@
     "证书"
   ],
   "entry": "python -B studio.py compile examples/recorded/model.json",
-  "run": "python -B studio.py compile examples/recorded/model.json",
+  "run": "python studio.py compile examples/recorded/model.json",
   "verify": "python -B check.py examples/recorded/model.json evidence/v1-recorded.cert.json",
   "test": "python -B -m unittest discover -s tests -v",
   "demo": "evidence/v3-obstruction.explain.json",
@@ -38,5 +38,6 @@
     "evidence/v3.sha256"
   ],
   "stages": "STAGES.md",
-  "review": "reviews/independent.md"
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552"
 }

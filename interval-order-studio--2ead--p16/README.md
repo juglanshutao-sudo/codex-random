@@ -77,3 +77,9 @@ python -B check.py examples/cycle.json evidence/v0-cycle.json
 五点固定拓扑序可产生 1,024 个原始边集。测试用 Warshall 闭包和逐四点枚举判定，逐一核对编译结果，并逐对重建全部成功例的关系。另枚举含自环的全部 512 个三点有向图。测试涵盖外来证书篡改、非法名称、边、重端点、文件交换和编辑。另对三点图中的 4,608 种单边翻转比对精确可达差集，并测试最短解释路径和自行选择的外来障碍。见 [最终 12 组测试原始输出](evidence/v3-tests.txt)、[独立评审](reviews/independent.md) 与 [阶段记录](STAGES.md)。
 
 在 Linux 上运行 `python -B tests/bench_edit.py`，可复测 200 至 1,200 点链的重复加边、加冗余边和删除首边的 CLI 峰值常驻内存。大规模真正发生变化的差集仍需逐项输出。[V1 原始基准](evidence/v1-edit-benchmark.jsonl) · [V2 原始基准](evidence/v2-edit-benchmark.jsonl)
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](evidence/v3-obstruction.explain.json) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P16.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

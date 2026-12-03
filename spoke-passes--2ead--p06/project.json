@@ -49,7 +49,7 @@
   "slot": "P06",
   "directory": "spoke-passes--2ead--p06",
   "version": "V3",
-  "status": "completed",
+  "status": "完成并通过独立复验",
   "batch": "20261202-2ead8e54c8",
   "technology": [
     "offline HTML",
@@ -84,5 +84,12 @@
     "V1": "docs/V1.md",
     "V2": "docs/V2.md",
     "V3": "docs/V3.md"
-  }
+  },
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P06",
+  "owner": "/root/p06",
+  "run": "python -m http.server 8006 --bind 127.0.0.1",
+  "demo": "evidence/v3-paired.png",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "按仪器、材料和线径匹配单调标定表，范围内分段插值，把每根辐条归到所属侧；按条件对齐各轮观测，分开报告同侧均值偏离与指定目标偏离。"
 }

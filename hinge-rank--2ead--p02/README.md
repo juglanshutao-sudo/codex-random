@@ -104,3 +104,9 @@ python brace_study.py > braces-replay.json
 ## 文件
 
 `rigidity.py` 实现组合秩、坐标矩阵与运动提取，`hinge.py` 提供 CLI 和模型读写。`study.py` 复现反例、穷举比较及证书复核。`test_hinge.py` 包含端到端保存重开、输入边界和九点稠密图检查。[阶段与验收记录](iterations.md) · [独立审查与复验](review.md)
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/README.md) · [可直接查看的成果](evidence/brace-comparison.png) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P02.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

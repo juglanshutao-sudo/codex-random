@@ -56,3 +56,9 @@ python -c "import gzip,itertools; print(''.join(itertools.islice(gzip.open('repr
 与 `reverse-rule-atlas--c7a91--p11` 相比，本项目从一次观测追查一般规则的歧义；与 `life-orbit--a27f--p16` 相比，本项目逐目标反求一维前像。验收依据覆盖闭合拼接、证人中心位对齐和重复图样计数三个技术难点。项目的运行入口为 [ring.py](ring.py)，演进和待审事项见 [阶段记录](STAGES.md)。
 
 要核对同一个目标的不同前像，可按闭合路径序号逐一取回。示例为 `python ring.py count 90 000000 --index 2`。从零编号，先按起始相邻格对，再按后继格对排序。每个证人独立正向回放。索引模式保留每个后缀的精确分支数，支持最多 4096 格。[独立枚举对照](evidence/index-check.txt)
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/README.md) · [可直接查看的成果](evidence/summary.json) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P03.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

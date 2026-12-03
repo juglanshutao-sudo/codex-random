@@ -42,7 +42,7 @@
   "batch_id": "20261202-2ead8e54c8",
   "project_id": "20261202-2ead8e54c8-P07",
   "version": "V3",
-  "status": "V3 frozen after V1 independent review; independent retest pending",
+  "status": "完成并通过独立复验",
   "owner": "/root/p07",
   "technical_form": "Offline browser application, classic JavaScript and CSS",
   "keywords": [
@@ -78,7 +78,7 @@
     "report": "reviews/independent.md",
     "reviewed_stage": "V1",
     "resolution": "V2 exact ranked selection and V3 pre-confirmation risk comparison",
-    "retest": "pending independent reviewer"
+    "retest": "V3 passed; see reviews/independent.md"
   },
   "limits": {
     "people": 40,
@@ -87,5 +87,10 @@
     "max_fastest_lineups": 2193360,
     "max_reserve_sets_per_lineup": 667,
     "risk_scope": "all candidate reserve sets for each visible lineup; no global risk rank among off-page fastest lineups"
-  }
+  },
+  "run": "python -m http.server 8007 --bind 127.0.0.1",
+  "demo": "evidence/v3/tied-selected.pdf",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "首发按仰、蛙、蝶、自四棒加总百分秒求最快的四名不同队员。固定同分首发中的一组后，枚举能登记的候补集合；每一集合逐一移除四名首发中的一人，限用其余三人及该集合重排四棒。依次最大化能完赛的缺席情形数、最小化已覆盖情形的最大增时和总增时。对同秒条件保留并列数并按队员编号稳定出单。给定同一缺席者可换动多棒。"
 }

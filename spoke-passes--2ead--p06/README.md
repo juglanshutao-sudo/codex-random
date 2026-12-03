@@ -49,3 +49,9 @@ python tests/workbench.py
 立项资料引用的车间案例描述，一只已横向校正的轮圈仍可在从气嘴起数的右侧辐条出现张力异常。演练由此选择了“复核某一根是否改善”的情境，没有重建案例的实体轮组或测量数据。[Park Tool 工作台案例](https://www.parktool.com/en-us/blog/calvins-corner/wheel-tension-balance-web-app)
 
 上述对照来自立项时的官方文档阅读，未运行参考软件或实测实体辐条。
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](evidence/v3-paired.png) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P06.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

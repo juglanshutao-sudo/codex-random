@@ -68,3 +68,11 @@ sha256sum -c evidence/v3.sha256
 算法与数据测试仅依赖 Node。浏览器测试使用 Python Playwright、系统 Chromium，默认选择 `/usr/bin/chromium`，可用 `CHROMIUM` 指向另一路径；测试在随机回环端口运行。可用 `python tests/browser.py /tmp/p07-recheck` 将新证据写到别处。原始[核心测试](evidence/v3/core.txt)、[数据测试](evidence/v3/data.txt)、[浏览器记录](evidence/v3/browser.json)、[桌面](evidence/v3/desktop.png)、[手机](evidence/v3/mobile.png)与[手机编辑](evidence/v3/mobile-settings.png)均可核对。阶段状态见 [STAGES.md](STAGES.md) 与 [project.json](project.json)。
 
 V1 与 V2 的可运行源码及各自的校验清单保存在 [V1 归档](evidence/v1-source.zip) 和 [V2 归档](evidence/v2-source.zip)。解包后可在独立目录执行对应阶段的测试。
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](evidence/v3/tied-selected.pdf) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P07.json)
+
+PDF 使用系统 Noto CJK 字形子集，字体采用 SIL Open Font License 1.1，允许嵌入文档。[Noto CJK](https://github.com/notofonts/noto-cjk)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

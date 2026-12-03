@@ -52,3 +52,9 @@ python3 -B crossing.py replay examples/empty.json evidence/v2/omitted.json
 最后一条命令用于故意提交遗漏分量的报告，预期退出码为 2。compare.py 在固定的 756 对模型上，同时检查冻结的 V1、当前实现和独立阶段位判定。它逐边检查 83 份正例证书，对 673 份负例执行分量证明核验。13 份证书缩短了前缀，总共减少 15 步。轮转样例中，周期三步经过双方的接受态并返回 start；前缀从一步减到零。原始对照输出在 evidence/v3/before.txt 与 after.txt。
 
 独立评审原文见 reviews/independent.md。阶段与修复结果见 STAGES.md。
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](evidence/v3/explained.txt) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P10.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

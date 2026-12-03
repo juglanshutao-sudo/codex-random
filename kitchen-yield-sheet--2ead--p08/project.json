@@ -1,12 +1,12 @@
 {
-  "project_id": "P08",
+  "project_id": "20261202-2ead8e54c8-P08",
   "batch_id": "20261202-2ead8e54c8",
   "owner": "/root/p08",
   "directory": "kitchen-yield-sheet--2ead--p08",
   "title": "净料采购单",
   "category": "C",
   "version": "V3",
-  "status": "V3 候选冻结，待独立终验",
+  "status": "完成并通过独立复验",
   "purpose": "学校食堂按多道菜净料需求订购供应品",
   "actions": "新建食谱与供货食材、登记出处、选择人数与包装、核对换算、备份恢复及导出数量单",
   "core_mechanism": "有向的食品专属出成记录与有理数分餐换算，跨菜按料号合并后一次进位并反算采购余量",
@@ -19,8 +19,8 @@
     "有理数",
     "USDA Food Buying Guide"
   ],
-  "demo": "index.html",
-  "run": "python3 -m http.server 8028 --bind 127.0.0.1",
+  "demo": "examples/school-order.csv",
+  "run": "python -m http.server 8008 --bind 127.0.0.1",
   "evidence": [
     "evidence/v0-oracle.txt",
     "evidence/frozen/v1-source.zip",
@@ -34,5 +34,7 @@
     "evidence/v3-mobile-stock.png"
   ],
   "stages": "STAGES.md",
-  "review": "reviews/independent.md"
+  "review": "reviews/independent.md",
+  "slot": "P08",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552"
 }

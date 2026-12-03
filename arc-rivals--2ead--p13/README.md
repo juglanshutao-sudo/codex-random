@@ -41,3 +41,9 @@
 3. Dots & Boxes 的十二步例局解释一手同时完成两个格子的计分，且可从中段接手。本作列出一针与每一根旧针的即时收益，通过从空局重放、任意前缀接手和终局六行账本追踪分数；完整搜索只覆盖八孔，未处理联网或更大棋盘。[完整例局与规则](https://playdotsandboxes.org/rules)
 
 需求依据是上述公开教学样例与可检验的战术差异。未招募玩家，也未测量教学收益。原创实现的弧形、标志与纹理均随端点或 CSS 绘制，无外部图片与字体文件，使用操作系统中文字体。2026-12-03 阅读指定 Codex Designer 原生版、design-methodology、wish-toolkit、craft-patterns 与纸面工具示例，执行四方向比较与实际截图检查，采用原生 JavaScript、CSS、SVG 与本机 Playwright。
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](evidence/v3/mobile-comparison.png) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P13.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

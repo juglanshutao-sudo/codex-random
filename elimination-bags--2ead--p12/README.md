@@ -77,3 +77,9 @@ sha256sum -c evidence/v3/SHA256SUMS
 50 点断开样本可用 `python3 bags.py solve examples/separate-cycles.gr --format json` 运行，精确分量宽度为 2、2、2、2、0、0。完整分解由 50 个袋组成。
 
 V0 至 V3 的过程和原始证据在 evidence/ 下各阶段目录。V1 和 V2 的源码快照分别位于对应阶段的 frozen-source.tar.gz。在单独目录解开历史快照即可运行相应阶段代码。
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](evidence/v3/after-8.txt) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P12.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

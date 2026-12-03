@@ -70,3 +70,11 @@ python verify_lut.py evidence/v3-example
 ```
 
 [生成样本](examples/make_samples.py) 使用独立设定的分段印刷响应、变化的纸白和实地、复印漂移与样张波动。运行 `python examples/make_samples.py` 可重新生成原始 CSV。独立核验器只回读导出的数字，逐段正向计算平台两端及选定制版节点。它验证数学一致性，不能代替复印或核实机台曲线。[工艺参照与范围](docs/references.md) · [阶段证据](docs/stages.md)
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](evidence/v3-cli.txt) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P05.json)
+
+公开印刷特性值的来源、技术报告署名与派生数据条件见[数据说明](examples/gracol/README.md)。
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

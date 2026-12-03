@@ -69,3 +69,9 @@ I = Re(F)² + Im(F)²
 查看 [V0](stages/V0.md)、[V1](stages/V1.md)、[V2](stages/V2.md)、[V3](stages/V3.md)、[四种设计方向](stages/DESIGN.md)、[桌面实拍](evidence/v3-desktop.png)、[手机实拍](evidence/v3-mobile-selection.png) 和 [浏览器原始结果](evidence/v3-browser.json)。2026-12-03 读取 Codex Designer 的 Wish 原生设计方法与工具说明，用四种界面方向比较收敛设计，独立评审另行记录。界面和几何符号由项目代码绘制，无第三方图像或打包字体。
 
 [手机权重对照实拍](evidence/v3-mobile-contrast.png) · [桌面对照实拍](evidence/v3-desktop-contrast.png) · [110 扰动证书](evidence/v3-110.json)。历史源文件归档在 evidence/baselines/，可解包到独立目录并按当期清单校验。
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](evidence/v3-desktop-contrast.png) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P11.json)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

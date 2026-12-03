@@ -42,3 +42,11 @@
 - `python tests/practice.py` 操作进阶试握、错装及复位，在两种屏幕输出每轮记录和实图。运行 `python tests/browser.py` 后，再用 `python tests/sampleproof.py` 校验一页 PDF 的七张裁形、标尺、灰阶、正确及错装露页。两项浏览器测试都仅需本地回环端口。
 - [独立评审](reviews/independent.md)、[试片印张](evidence/sample-sheet.png)、[小屏动作放大](evidence/bird-detail-mobile.png)、[错装排查实屏](evidence/wrong-binding-mobile.png)。
 - [设计与四个原型方向](DESIGN.md)、[阶段记录](STAGES.md)。使用 Codex Designer 原生版和其设计方法、wish-toolkit 及纸面布局示例，读取于 2026-12-03；实际验证用本机 Playwright 和 Chromium。源码及图形均随本项目提供，未引入有第三方再分发条款的素材。
+
+## 发布与独立复验
+
+[独立审查与修正记录](reviews/independent.md) · [可直接查看的成果](thumbstage-sample-a4.pdf) · [三项参照及选题依据](../_lab/batches/20261202-2ead8e54c8/briefs/P15.json)
+
+PDF 使用系统 Noto CJK 字形子集，字体采用 SIL Open Font License 1.1，允许嵌入文档。[Noto CJK](https://github.com/notofonts/noto-cjk)
+
+本项目的最终源码、数据和实测记录与提交 `c132e2481504` 对应。各阶段清单保留当时版本的指纹，发布后的归档文件可用[整包校验](../_lab/batches/20261202-2ead8e54c8/verification/)核对。

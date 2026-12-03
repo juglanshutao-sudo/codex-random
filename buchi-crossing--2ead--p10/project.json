@@ -17,7 +17,7 @@
     "examples",
     "evidence"
   ],
-  "review": "Independent review completed on V1; findings implemented in V2 and V3",
+  "review": "reviews/independent.md",
   "review_record": "reviews/independent.md",
   "verification": {
     "test_methods": 20,
@@ -25,5 +25,15 @@
     "positive": 83,
     "negative": 673,
     "shortened_prefixes": 13
-  }
+  },
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P10",
+  "directory": "buchi-crossing--2ead--p10",
+  "owner": "/root/p10",
+  "version": "V3",
+  "status": "完成并通过独立复验",
+  "run": "python crossing.py solve examples/empty.json --text",
+  "demo": "evidence/v3/explained.txt",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "按相同字母同步生成可达乘积，对含非空回路且分别访问两侧接受集的强连通分量构造前缀与闭合游走，输出两条投影路径。"
 }
