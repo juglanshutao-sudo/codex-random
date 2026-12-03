@@ -18,3 +18,7 @@ dialog{background:var(--surface);color:var(--paper);border:1px solid #72836a;bor
 @media(prefers-reduced-motion:no-preference){.node{transition:background .14s,box-shadow .14s}button{transition:filter .12s}}
 .hero strong{font-weight:400}.shorttitle{display:none}#maptotal{margin-left:auto;color:var(--paper)}#logorder{margin-left:4px;font:10px "Courier New","Noto Sans CJK SC",monospace;color:var(--muted)}
 @media(max-width:680px){.longtitle{display:none}.shorttitle{display:inline}.boardfoot{gap:10px;padding-inline:11px}#logorder{font-size:9px}}
+.coach{border-left:3px solid var(--mint);padding:9px 12px;background:#31483b;border-radius:3px;line-height:1.5}
+.coach strong,.coach b{color:#e5edcf;font-size:16px}.coach span{margin-left:10px;color:#c1d2be;font-size:12px}
+#panel .coach p{margin:4px 0;color:#d5e0cb;font-size:12px}.coach button{padding:4px 8px;color:var(--paper);font-size:12px;border-color:#81947a}
+.coach.blocked{border-color:var(--orange);background:#433e30}.coach.blocked b,.coach.blocked strong{color:#ffd7ae}

@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument("--write-evidence",action="store_true")
+parser.add_argument("--write-v3",action="store_true",help="Write V3 screenshots and journey only")
 args=parser.parse_args()
 steps=[]
 class QuietFileHandler(SimpleHTTPRequestHandler):
@@ -42,7 +43,16 @@ with ThreadingHTTPServer(("127.0.0.1",48113),partial(QuietFileHandler,directory=
     for _ in range(6): op("move 0 -1")
     check_text("本次手数用尽");op("witness");expect(page.locator("#dialogbody")).to_contain_text("3 / 3 种可偿还");page.locator("#close").click()
     snapshot("六步未结清，仅判单次超时")
-    op("retry");op("move 0 1");check_text("本单结清");snapshot("第一关守住")
+    op("retry");op("move 0 -1")
+    before_tab = page.evaluate("localStorage.getItem('debt-district-shift-v1')")
+    before_balances = page.locator(".node .amount").all_text_contents()
+    op("level 0")
+    assert page.evaluate("localStorage.getItem('debt-district-shift-v1')") == before_tab
+    assert page.locator(".node .amount").all_text_contents() == before_balances
+    page.reload();phase("正在调度")
+    assert page.locator(".node .amount").all_text_contents() == before_balances
+    snapshot("再点本章和刷新均保留第二次挑战的已用手数与余额")
+    op("undo");op("move 0 1");check_text("本单结清");snapshot("第一关守住")
     op("level 1");op("dispatch");op("prove");check_text("预报失守");snapshot("第二关错误拨款被反例攻破")
     op("witness");expect(page.locator("#dialogbody")).to_contain_text("根余额 -1");page.locator("#close").click()
     op("retry");op("grant 3");op("dispatch");phase("正在调度")
@@ -76,8 +86,47 @@ with ThreadingHTTPServer(("127.0.0.1",48113),partial(QuietFileHandler,directory=
     assert phone.evaluate("document.documentElement.scrollWidth===innerWidth")
     phone.locator('[data-op="move 0 1"]').click()
     expect(phone.locator("#panel")).to_contain_text("本单结清")
+    v3 = root/"evidence"/"v3" if args.write_v3 else Path(temp)
+    results = []
+    def observed(name):
+        results.append({"name":name,"level":page.locator("#levelname").inner_text(),
+                        "balances":page.locator(".node .amount").all_text_contents(),
+                        "panel":page.locator("#panel").inner_text()})
+    # Induce a soluble position whose shortest route exceeds the clock.
+    op("level 0")
+    for _ in range(4):op("move 0 -1")
+    op("hint");check_text("最短 5 手");check_text("本轮剩 2 手");check_text("还差 3 手")
+    observed("可还但本轮剩余手数不足")
+    op("undo");check_text("最短 4 手");check_text("本轮剩 3 手")
+    op("undo");check_text("最短 3 手");check_text("本轮剩 4 手")
+    observed("连续撤销后，手数预算恢复可行")
+    op("level 2");op("grant 3");op("dispatch");op("node 1");op("move 1 1")
+    op("hint");check_text("最短 1 手");check_text("本轮剩 11 手");check_text("盐栈贷出")
+    observed("旧参考需要三步，当前一手可清债")
+    page.screenshot(path=str(v3/"strategy-desktop.png"),full_page=True)
+    with page.expect_download() as saved_counter:
+        page.locator("#archive").click();op("download")
+    counter_file=v3/"one-move-shift.json"
+    saved_counter.value.save_as(counter_file);page.locator("#close").click()
+    page.locator(".coach").get_by_role("button",name="选中盐栈").click()
+    op("move 4 -1");check_text("本单结清");check_text("本次 2 手，最短 2 手")
+    observed("按提示清债并核对整单最短手数")
+    page.set_viewport_size({"width":390,"height":844});op("level 1");op("dispatch");op("hint")
+    check_text("此单无法清债");assert page.locator(".coach").get_by_text("最短",exact=False).count()==0
+    observed("破产单打开证据前不显示虚构距离")
+    page.screenshot(path=str(v3/"bankrupt-mobile.png"),full_page=True)
+    assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
+    page.locator(".coach").get_by_role("button",name="查看破产证据").click()
+    expect(page.locator("#dialogbody")).to_contain_text("根余额 -1");page.locator("#close").click()
+    phase("正在调度");op("prove");check_text("预报失守")
+    page.locator("#archive").click();page.locator("#upload").set_input_files(str(counter_file))
+    expect(page.locator("#modal")).not_to_be_visible();op("hint");check_text("最短 1 手")
+    expect(page.locator("#toast")).not_to_be_visible(timeout=6000)
+    page.screenshot(path=str(v3/"strategy-mobile.png"),full_page=True)
+    assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
+    (v3/"journey.json").write_text(json.dumps(results,ensure_ascii=False,indent=2)+"\n")
     assert not errors,errors
     report={"desktop":[1360,930],"mobile":[390,844],"pageErrors":errors,"steps":steps}
     (out/"play-session.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
-    print(json.dumps({"observations":len(steps),"four_cleared":True,"export_import_restored":True,"mobile_tutorial":True,"page_errors":len(errors)}))
+    print(json.dumps({"observations":len(steps),"four_cleared":True,"export_import_restored":True,"mobile_tutorial":True,"page_errors":len(errors),"v3_observations":len(results)}))
     browser.close()

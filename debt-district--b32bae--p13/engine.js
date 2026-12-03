@@ -38,14 +38,57 @@ const DistrictMath = (() => {
       if (order.length === n) break;
       for (let i = 1; i < n; i++) if (!burned.has(i)) step(i, -1);
     }
-    // Constant vectors are in the kernel; a median minimizes the L1 cost.
-    const median = [...potential].sort((a,b) => a-b)[Math.floor(n/2)];
-    const moves = [];
-    for (let i=0; i<n; i++) {
-      const count = potential[i] - median;
-      for (let k=0; k<Math.abs(count); k++) moves.push([i,Math.sign(count)]);
-    }
+    const moves = movesFromCounts(center(potential));
     return {ok:reduced[0]>=0,reduced,potential,order,moves};
+  }
+
+  // Adding a constant to every potential does not change any balance.
+  function center(potential) {
+    const sorted = [...potential].sort((a,b) => a-b);
+    const median = sorted[Math.floor(sorted.length / 2)];
+    return potential.map(v => v - median);
+  }
+  function movesFromCounts(counts) {
+    const moves = [];
+    for (const [i,count] of counts.entries()) {
+      for (let j = 0; j < Math.abs(count); j++) moves.push([i,Math.sign(count)]);
+    }
+    return moves;
+  }
+
+  // The four boards have total assets at most five. Index effective targets once
+  // per board and total, grouped by their unique q-reduced representative.
+  const targetCache = new WeakMap();
+  function targetClasses(graph, degree) {
+    if (!targetCache.has(graph)) targetCache.set(graph,new Map());
+    const byDegree = targetCache.get(graph);
+    if (byDegree.has(degree)) return byDegree.get(degree);
+    const classes = new Map();
+    for (const target of layouts(graph.length,degree)) {
+      const {reduced,potential} = solve(graph,target);
+      const key = reduced.join(",");
+      if (!classes.has(key)) classes.set(key,[]);
+      classes.get(key).push(potential);
+    }
+    byDegree.set(degree,classes);
+    return classes;
+  }
+
+  function shortestRoute(graph, balance, proof) {
+    if (balance.every(v => v >= 0)) return [];
+    const source = proof ?? solve(graph,balance);
+    if (!source.ok) return null;
+    const targets = targetClasses(graph,total(balance)).get(source.reduced.join(","));
+    let bestCounts, bestLength = Infinity;
+    for (const target of targets) {
+      const counts = center(source.potential.map((v,i) => v-target[i]));
+      const steps = counts.reduce((sum,v) => sum+Math.abs(v),0);
+      if (steps < bestLength) {
+        bestLength = steps;
+        bestCounts = counts;
+      }
+    }
+    return movesFromCounts(bestCounts);
   }
 
   function route(graph, balance, proof = solve(graph, balance)) {
@@ -87,6 +130,6 @@ const DistrictMath = (() => {
     for (const [i,j] of edges) {g[i].push(j); g[j].push(i);}
     return g;
   }
-  return {move,solve,route,layouts,coverage,rank,adjacency,total};
+  return {move,solve,route,shortestRoute,layouts,coverage,rank,adjacency,total};
 })();
 if (typeof module !== "undefined") module.exports = DistrictMath;
