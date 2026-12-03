@@ -1,0 +1,13 @@
+{
+  "title": "袖山走缝台 · Sleevewalk",
+  "category": "D",
+  "core_mechanism": "三次贝塞尔、直线与圆弧按刀口分段求弧长，逆弧长同步走缝并对比各段目标吃势，导出毫米图纸。",
+  "keywords": ["袖山", "袖窿", "刀口", "吃势", "stitching lines", "seam walking"],
+  "project_id": "20261202-b92052a88a-P13",
+  "batch_id": "20261202-b92052a88a",
+  "status": "V1 ready for independent review",
+  "version": "V1",
+  "run": "python3 -m http.server 8130 --bind 127.0.0.1",
+  "demo": "evidence/desktop.png",
+  "review": null
+}
