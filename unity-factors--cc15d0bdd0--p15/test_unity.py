@@ -5,7 +5,7 @@ import unittest
 from math import comb, gcd
 from protocol import read
 from unity import factor, order_bound
-from verify import admissible_orders, validate
+from verify import admissible_orders, audit, validate
 
 
 class UnityTests(unittest.TestCase):
@@ -38,6 +38,43 @@ class UnityTests(unittest.TestCase):
         huge = 10**5000 + 9
         self.assertEqual(self.checked([-huge, 0, huge], [1,1]), ([(1,1)], [str(huge),str(huge)]))
         self.assertEqual(self.checked([-huge-1, huge], [1,10**25])[0], [])
+
+    def test_shift_large_and_tamper(self):
+        for k in (0, 64, 384, 10_000):
+            self.assertEqual(self.checked([0]*k + [-7], [1, 10**30]),
+                             ([], ["0"]*k + ["-7"]))
+            # -7 x^k Phi_2 Phi_3; keep order 2 in the cofactor.
+            spec = {"coefficients": [0]*k+[-7,-14,-14,-7], "orders": [3,10**30]}
+            cert = factor(spec)
+            self.assertEqual(cert["cofactor"], ["0"]*k + ["-7","-7"])
+            self.assertEqual(validate(spec, cert), (2,2))
+            if k:
+                cert["cofactor"].pop(0)
+                with self.assertRaisesRegex(ValueError,"zero-root multiplicity mismatch"):
+                    validate(spec,cert)
+
+    def test_effective_degree_explanation(self):
+        values = [0]*384+[1,0,1]
+        for bounds,counts in (([3,6], (3,6,0)), ([10**5,10**20], (0,0,0)),
+                              ([3,3], (1,3,1))):
+            spec = {"coefficients":values,"orders":bounds}
+            report = audit(spec, factor(spec))
+            self.assertEqual((report.zero_roots,report.effective_degree), (384,2))
+            self.assertEqual((report.candidates,report.largest,report.remainder_checks),counts)
+
+    def test_sparse_radical_lift_and_magnitude_boundary(self):
+        for n in (9, 16, 45, 360, 576, 2304):
+            values = [-1] + [0]*(n-1) + [1]
+            spec = {"coefficients":values, "orders":[n,n]}
+            checked = audit(spec, factor(spec))
+            self.assertEqual(checked.distinct, sum(gcd(k,n)==1 for k in range(1,n+1)))
+        # Strict inequality is required. Equality can have roots on |z|=1.
+        self.assertEqual(self.checked([1,2,1],[1,8])[0], [(2,2)])
+        spec = {"coefficients": [3,0,-9,2], "orders": [1,100]}
+        checked = audit(spec,factor(spec))
+        self.assertEqual(checked.magnitude_witness, (2,9,5))
+        self.assertEqual(checked.remainder_checks, 0)
+        self.assertGreater(checked.candidates, 0)
 
     def test_multiplicity_80(self):
         self.assertEqual(self.checked([comb(80,i) for i in range(81)], [1,10**24]),

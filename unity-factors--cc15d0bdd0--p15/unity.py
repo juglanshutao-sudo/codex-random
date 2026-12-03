@@ -23,6 +23,18 @@ def monic_quotient(dividend, divisor):
     return None if any(rem[:degree]) else quotient
 
 
+def radical(n):
+    """Product of the distinct primes that divide n."""
+    result, p = 1, 2
+    while p * p <= n:
+        if n % p == 0:
+            result *= p
+            while n % p == 0:
+                n //= p
+        p += 1
+    return result * n
+
+
 def divisors_below(n):
     divs = []
     for d in range(1, isqrt(n) + 1):
@@ -57,10 +69,20 @@ def totients(end):
 
 
 def factor(spec):
-    cofactor, (low, high) = request(spec)
+    original, (low, high) = request(spec)
+    shift = next(i for i, c in enumerate(original) if c)
+    cofactor = original[shift:]
 
     @cache
     def cyclotomic(n):
+        base = radical(n)
+        if base != n:
+            # Phi_n(x) = Phi_rad(n)(x^(n/rad(n))).
+            inner = cyclotomic(base)
+            step = n // base
+            spaced = [0] * ((len(inner) - 1) * step + 1)
+            spaced[::step] = inner
+            return spaced
         current = [-1] + [0] * (n - 1) + [1]
         for d in divisors_below(n):
             current = monic_quotient(current, cyclotomic(d))
@@ -70,7 +92,9 @@ def factor(spec):
 
     factors = []
     end = min(high, order_bound(len(cofactor) - 1))
-    if low <= end:
+    # A dominant term cannot be cancelled at any |z|=1.
+    weight = sum(abs(c) for c in cofactor)
+    if low <= end and 2 * max(map(abs, cofactor)) <= weight:
         degrees = totients(end)
         for n in range(low, end + 1):
             if degrees[n] >= len(cofactor):
@@ -86,7 +110,7 @@ def factor(spec):
             if len(cofactor) == 1:
                 break
     return {"format": "unity-factors/1", "orders": [low, high],
-            "factors": factors, "cofactor": list(map(str, cofactor))}
+            "factors": factors, "cofactor": ["0"] * shift + list(map(str, cofactor))}
 
 
 def main():

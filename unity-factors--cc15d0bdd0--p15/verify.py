@@ -1,5 +1,6 @@
 """Verify a certificate against its original input using independent algebra."""
 import argparse
+from dataclasses import dataclass
 from math import isqrt
 from protocol import keys, polynomial, read, request
 
@@ -76,7 +77,20 @@ def multiply(a, b):
     return product
 
 
-def validate(spec, cert):
+@dataclass
+class Audit:
+    zero_roots: int
+    effective_degree: int
+    candidates: int = 0
+    largest: int = 0
+    remainder_checks: int = 0
+    excluded_by_residual_degree: int = 0
+    magnitude_witness: tuple = ()
+    distinct: int = 0
+    counted: int = 0
+
+
+def audit(spec, cert):
     original, (low, high) = request(spec)
     keys(cert, ("format", "orders", "factors", "cofactor"))
     interval = cert["orders"]
@@ -84,11 +98,17 @@ def validate(spec, cert):
             or any(type(n) is not int for n in interval) or interval != [low, high]):
         raise ValueError("certificate format or order range disagrees with request")
     residual = polynomial(cert["cofactor"], canonical=True)
+    zero_roots = next(i for i, c in enumerate(original) if c)
+    residue_shift = next(i for i, c in enumerate(residual) if c)
+    if zero_roots != residue_shift:
+        raise ValueError(f"zero-root multiplicity mismatch: input {zero_roots}, cofactor {residue_shift}")
+    residual = residual[residue_shift:]
+    checked = Audit(zero_roots, len(original) - 1 - zero_roots)
     if type(cert["factors"]) is not list:
         raise ValueError("factors must be an array")
     pending = {}
     previous = 0
-    budget = len(original) - len(residual)
+    budget = checked.effective_degree + 1 - len(residual)
     if budget < 0:
         raise ValueError("cofactor degree exceeds input degree")
     for entry in cert["factors"]:
@@ -109,9 +129,21 @@ def validate(spec, cert):
     if budget:
         raise ValueError("product degree disagrees with input")
     product = residual
-    distinct = roots = 0
-    for n, degree, primes in admissible_orders(len(original) - 1, low, high):
-        if n not in pending and degree >= len(residual):
+    # For any |z|=1, a term of magnitude A exceeds the combined magnitude
+    # of all others when A > B. This verifies nonvanishing in one inequality.
+    pivot = max(range(len(residual)), key=lambda i: abs(residual[i]))
+    magnitude = abs(residual[pivot])
+    others = sum(map(abs, residual)) - magnitude
+    if magnitude > others:
+        checked.magnitude_witness = (pivot + zero_roots, magnitude, others)
+    for n, degree, primes in admissible_orders(checked.effective_degree, low, high):
+        checked.candidates += 1
+        checked.largest = max(checked.largest, n)
+        too_large = degree >= len(residual)
+        if too_large:
+            checked.excluded_by_residual_degree += 1
+        test_remainder = not too_large and not checked.magnitude_witness
+        if n not in pending and not test_remainder:
             continue
         phi = mobius_polynomial(n, degree, primes)
         if n in pending:
@@ -120,15 +152,22 @@ def validate(spec, cert):
                 raise ValueError(f"listed coefficients disagree with Phi_{n}")
             for _ in range(m):
                 product = multiply(product, phi)
-            distinct += degree
-            roots += m * degree
-        if residual_is_divisible(residual, phi):
-            raise ValueError(f"cofactor still contains Phi_{n}")
+            checked.distinct += degree
+            checked.counted += m * degree
+        if test_remainder:
+            checked.remainder_checks += 1
+            if residual_is_divisible(residual, phi):
+                raise ValueError(f"cofactor still contains Phi_{n}")
     if pending:
         raise ValueError("an order is impossible at this input degree")
-    if product != original:
+    if [0] * zero_roots + product != original:
         raise ValueError("reconstructed product disagrees with input coefficients")
-    return distinct, roots
+    return checked
+
+
+def validate(spec, cert):
+    checked = audit(spec, cert)
+    return checked.distinct, checked.counted
 
 
 def expression(coefficients):
@@ -145,9 +184,23 @@ def expression(coefficients):
     return " ".join([first] + terms[2:])
 
 
-def explain(cert):
+def explain(cert, checked):
     low, high = cert["orders"]
     print(f"Orders {low} through {high}, inclusive")
+    print(f"Original degree {checked.effective_degree + checked.zero_roots}; "
+          f"stripped x^{checked.zero_roots}; effective degree {checked.effective_degree}.")
+    largest = str(checked.largest) if checked.candidates else "none"
+    excluded = high - low + 1 - checked.candidates
+    print(f"With phi(n) <= {checked.effective_degree}: {checked.candidates} candidate orders "
+          f"(largest {largest}); {excluded} excluded by degree.")
+    by_magnitude = checked.candidates - checked.remainder_checks - checked.excluded_by_residual_degree
+    print(f"Cofactor: {checked.remainder_checks} remainder checks, "
+          f"{checked.excluded_by_residual_degree} ruled out by cofactor degree, "
+          f"{by_magnitude} by the unit-circle magnitude bound.")
+    if by_magnitude:
+        power, magnitude, others = checked.magnitude_witness
+        print(f"On |x|=1 the x^{power} term has magnitude {magnitude}; "
+              f"all other terms sum to at most {others}.")
     print(" order  distinct  multiplicity  factor")
     for entry in cert["factors"]:
         c = entry["coefficients"]
@@ -155,6 +208,9 @@ def explain(cert):
     if not cert["factors"]:
         print("  (no roots of unity in the requested range)")
     print(f"Cofactor: {expression(cert['cofactor'])}")
+    factors = [f"Phi_{e['order']}^{e['multiplicity']}" for e in cert["factors"]]
+    rhs = " * ".join(["cofactor"] + factors)
+    print(f"Checked input = {rhs} at all {checked.effective_degree + checked.zero_roots + 1} coefficients.")
     print("Outside this interval the cofactor may contain roots of other orders.")
 
 
@@ -166,10 +222,10 @@ def main():
     args = parser.parse_args()
     try:
         spec, cert = read(args.request), read(args.certificate)
-        nt, total = validate(spec, cert)
+        checked = audit(spec, cert)
         if args.explain:
-            explain(cert)
-        print(f"VERIFIED: {nt} distinct roots in range, {total} counted with multiplicity")
+            explain(cert, checked)
+        print(f"VERIFIED: {checked.distinct} distinct roots in range, {checked.counted} counted with multiplicity")
     except (ValueError, OSError) as exc:
         parser.exit(2, f"verification failed: {exc}\n")
 

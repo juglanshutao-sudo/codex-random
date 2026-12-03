@@ -13,8 +13,8 @@
   "distinct_from_related_projects": "root-census是实根隔离和平方自由分解，本作确定单位根的阶与重数",
   "exploration": false,
   "demand_driven": false,
-  "version": "V1",
-  "status": "V1 已实现，独立审查中",
+  "version": "V3",
+  "status": "V3 已实现，待独立终验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P15/",
   "run": "python3 -B unity.py examples/mixed.json | python3 -B verify.py --explain examples/mixed.json -",
   "demo": "examples/mixed.certificate.json"
