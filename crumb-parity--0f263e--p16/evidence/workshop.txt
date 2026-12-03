@@ -1,0 +1,17 @@
+ 1. A divides main ['0', '1'] at 1/3, 2/3; each of M1, M2, M3 is worth 1/3 to A.
+ 2. B trims M1 at 1/6, retaining value 1 in the main piece.
+ 3. C takes M1 (favorite). Values {'M1': '1', 'M2': '1/3', 'M3': '1/3'}; highest M1.
+ 4. B takes M2 (favorite). Values {'M2': '1', 'M3': '1/3'}; highest M2.
+ 5. A takes M3 (remainder). Values {'M3': '1/3'}; highest M3.
+ 6. B divides tail ['1/6', '1/3'] at 2/9, 5/18; each of T1, T2, T3 is worth 1/3 to B.
+ 7. C takes T3 (favorite). Values {'T1': '1/3', 'T2': '1/3', 'T3': '1/3'}; highest T1, T2, T3.
+ 8. A takes T2 (favorite). Values {'T1': '1/18', 'T2': '1/18'}; highest T1, T2.
+ 9. B takes T1 (remainder). Values {'T1': '1/3'}; highest T1.
+
+Observer  A owns   B owns   C owns
+  A          7/18     7/18      2/9
+  B           2/3      4/3      4/3
+  C           2/3      2/3      4/3
+A holds M3 [2/3, 1], T2 [2/9, 5/18]
+B holds M2 [1/3, 2/3], T1 [1/6, 2/9]
+C holds M1 [0, 1/6], T3 [5/18, 1/3]
