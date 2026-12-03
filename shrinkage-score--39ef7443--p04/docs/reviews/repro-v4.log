@@ -1,0 +1,88 @@
+P04 original independent reproduction reviewer /root/reproduction
+Frozen V4 commit dc6941be67e5214c8c8f5b69c61b91ec987548b2
+Project subtree a82cf3d6e6e09cc2cc603c6efeadfec930072e8e
+All 70 files verified against their git blob ids, before copying into a new temporary directory.
+Compared 4 frozen V3 inputs with the earlier reviewed commit 006ea998755442fbf19cf1ad8219c34e1734f888:
+grid_cost.csv 89a4d625fff89769d6e9a8953f72b30d36ece3d2
+pair_cost.csv 50de94b671f3a5ae6d22fb42220dcb1e8078370f
+grid_cost.npz c0847dfd2c1adbc4c55c75bd62dc1ba433c27d79
+decision_cost.png aada8833cc2dc963f8df5e78626b94b843dfc9f8
+V4 archived source SHA-256: c5760d144251fae2f1877db2dd217bb5b564e181243ce6f480b5791b260a23f1
+$ tar xzf frozen/evidence/v4/source.tar.gz -C source
+$ cd source
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/ind-rep-39ef-v4/mpl XDG_CACHE_HOME=/tmp/ind-rep-39ef-v4/cache
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MPLCONFIGDIR=/tmp/ind-rep-39ef-v4/mpl
++ XDG_CACHE_HOME=/tmp/ind-rep-39ef-v4/cache
++ python -m unittest -v
+test_exact_ties_strict_reversal_and_infinite_prediction (test_decisions.DecisionChecks.test_exact_ties_strict_reversal_and_infinite_prediction) ... ok
+test_grid_oracle_and_direct_case (test_decisions.DecisionChecks.test_grid_oracle_and_direct_case) ... ok
+test_grid_preserves_infinite_cost (test_decisions.DecisionChecks.test_grid_preserves_infinite_cost) ... ok
+test_t6_matrix_interval_omitted_in_all_exports (test_decisions.DecisionChecks.test_t6_matrix_interval_omitted_in_all_exports) ... ok
+test_fold_ranks (test_review.ReviewChecks.test_fold_ranks) ... ok
+test_manifest_key_order_and_legacy_raw (test_review.ReviewChecks.test_manifest_key_order_and_legacy_raw) ... ok
+test_bad_inputs_and_rank_ties (test_study.StudyChecks.test_bad_inputs_and_rank_ties) ... ok
+test_baselines (test_study.StudyChecks.test_baselines) ... ok
+test_diagonal_and_exact_truth (test_study.StudyChecks.test_diagonal_and_exact_truth) ... ok
+test_fold_weighting_and_leakage (test_study.StudyChecks.test_fold_weighting_and_leakage) ... ok
+test_invariant_coordinates_and_units (test_study.StudyChecks.test_invariant_coordinates_and_units) ... ok
+test_singular (test_study.StudyChecks.test_singular) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.162s
+
+OK
++ python study.py run --profile full --datasets 100 --out ../raw
+84 conditions × 100 paired datasets → ../raw
++ python decisions.py report --archive ../raw --out ../rebuilt
++ python verify_archive.py ../frozen/evidence/v1 ../raw ../baseline
+alpha (84, 100, 5) exact
+fro (84, 100, 5) exact
+score (84, 100, 5) exact
+grid_fro (84, 100, 21) exact
+grid_score (84, 100, 21) exact
+cv (84, 100, 21) exact
+rank (84, 100) exact
+grid (21,) exact
+conditions.csv byte-identical
+method_risks.csv byte-identical
+pair_ranks.csv byte-identical
+comparison.png byte-identical
++ python verify_v4.py ../frozen/evidence/v3 ../rebuilt
+grid_cost.csv verified rows 168 t6 matrix rows without interval 24 previously nonempty intervals removed 24
+pair_cost.csv verified rows 3360 t6 matrix rows without interval 480 previously nonempty intervals removed 344
+matrix_cost (84, 100) exact
+score_cost (84, 100) exact
+matrix_choice (84, 100) exact
+score_choice (84, 100) exact
+grid (21,) exact
++ python ../frozen/docs/reviews/repro-compare.py ../frozen/evidence/v4 ../rebuilt
+decision_cost.png byte identical
+grid_cost.csv 168 rows identical excluding timing
+grid_cost.npz matrix_cost (84, 100) exact equality
+grid_cost.npz score_cost (84, 100) exact equality
+grid_cost.npz matrix_choice (84, 100) exact equality
+grid_cost.npz score_choice (84, 100) exact equality
+grid_cost.npz grid (21,) exact equality
+pair_cost.csv 3360 rows identical excluding timing
++ python study.py cell --law t6 --spectrum sphere --p 16 --n 8 --datasets 100 --out ../t6-raw
+1 conditions × 100 paired datasets → ../t6-raw
++ python decisions.py report --archive ../t6-raw --out ../t6-report
++ cmp ../frozen/evidence/v4/t6-decision.png ../t6-report/decision_cost.png
+
+$ cd ..
+$ OPENBLAS_NUM_THREADS=1 python repro-v4-check.py frozen/evidence/v3 rebuilt raw
+grid_cost.csv (rows, t6 matrix empty, formerly present, previously empty, Gaussian rows unchanged) 168 24 24 0 120
+pair_cost.csv (rows, t6 matrix empty, formerly present, previously empty, Gaussian rows unchanged) 3360 480 344 136 2400
+exact V3/V4: matrix_cost (84, 100)
+exact V3/V4: score_cost (84, 100)
+exact V3/V4: matrix_choice (84, 100)
+exact V3/V4: score_choice (84, 100)
+exact V3/V4: grid (21,)
+Gaussian p16 n21 matrix_at_score_winner flips_only 71 mean and 95% CI [np.float64(0.098973952954318), np.float64(0.08985546411613549), np.float64(0.10809244179250052)]
+Gaussian p16 n21 matrix_at_score_winner all_resolved 100 mean and 95% CI [np.float64(0.07027150659756579), np.float64(0.05924757556489314), np.float64(0.08129543763023843)]
+Gaussian p16 n21 score_at_matrix_winner flips_only 71 mean and 95% CI [np.float64(0.023836510176573955), np.float64(0.019985514706531163), np.float64(0.027687505646616747)]
+Gaussian p16 n21 score_at_matrix_winner all_resolved 100 mean and 95% CI [np.float64(0.01692392222536751), np.float64(0.013456730298502915), np.float64(0.020391114152232104)]
+
+All commands exited 0.

@@ -2,7 +2,7 @@
 
 按类别浏览，或在本页搜索机制、用途和名称。历史条目从各自 README 提取，保留原作的运行与展示入口。源码和证据以对应项目目录为准。
 
-## 视觉与交互作品（138）
+## 视觉与交互作品（139）
 
 - [退格以后](../../after-backspace--52f415bb--p14/) · 已交付。击键和回车合成声演化为取自首段的再录声部 [体验](../../after-backspace--52f415bb--p14/listening/after-backspace.opus) [审查](../../after-backspace--52f415bb--p14/reviews/acceptance.md)
 - [候潮杯](../../ambiguous-rim--aab35e--p09/) · V3 独立复验通过。将两岸不同的轮廓配成同一个三维口缘，展开侧壁和底舌，做出三件可以换岸观看的纸雕。 · 双视纸雕、正交投影、可展开曲面、底舌 [体验](../../ambiguous-rim--aab35e--p09/patterns/ebbing.pdf) [审查](../../ambiguous-rim--aab35e--p09/docs/delivery.md)
@@ -68,6 +68,7 @@
 - [河口守望 · The Estuary](../../mirror-chamber--7e91ac--p10/) · 研发验收通过。追踪射线在三角镜室的逐次反射直至命中有色物体，生成反射阶数分层印样 · 几何光学、镜面反射、印样 [体验](../../mirror-chamber--7e91ac--p10/evidence/estuary/edition.png) [审查](../../mirror-chamber--7e91ac--p10/reviews/README.md)
 - [Mirror Disk](../../mirror-disk--423832--p09/) · 研发与独立复验通过。在测地线反射中传播不对称母题，按双曲群层数剪裁 [体验](../../mirror-disk--423832--p09/index.html) [审查](../../mirror-disk--423832--p09/REVIEW.md)
 - [Mirror Folio](../../mirror-folio--55f5--p12/) · 已完成。冻结一张反射轨迹版画，改变另一张的发射角，将双联画导出并重开 [体验](../../mirror-folio--55f5--p12/index.html) [审查](../../mirror-folio--55f5--p12/../_lab/batches/20261201-55f5acddbf/reviews/P12-visualqa.md)
+- [镜鼓放映所](../../mirror-reel--39ef7443--p16/) · 已通过独立终审。按面镜法线把观察射线反射到同节距的转鼓带，比较镜面中帧相接和印刷方向，呈现镜鼓循环 · mirror-reel、镜鼓放映所 [体验](../../mirror-reel--39ef7443--p16/evidence/registration-demo.png) [审查](../../mirror-reel--39ef7443--p16/docs/reviews/visual-v4.md)
 - [Missing Strand · 缺掉的线](../../missing-strand--0c9c--p10/) · 研发及独立复验通过。原创分层乐句与掩蔽片段构成听觉连续错觉，随谱指示实际发声区间 · 听觉连续、原创音乐、时频谱、物理剪切、遮蔽、对照干声 [体验](../../missing-strand--0c9c--p10/release/moving-score.mp4) [审查](../../missing-strand--0c9c--p10/reviews/acceptance.md)
 - [摩尔纹对版](../../moire-folio--ef739a--p11/) · 研发验收通过。双层相位场产生可保存与重演的运动摩尔纹 [体验](../../moire-folio--ef739a--p11/index.html) [审查](../../moire-folio--ef739a--p11/../_lab/batches/20261202-ef739a/reviews/P11/README.md)
 - [Morphotype](../../morphotype--e9485e--p10/) · 研发与独立评审通过。双场 Gray–Scott 数值演进、确定性原创构图、可编辑局部无通量屏障与墨色映射。 [体验](../../morphotype--e9485e--p10/evidence/ui/desktop.png) [审查](../../morphotype--e9485e--p10/docs/reviews/)
@@ -1055,7 +1056,7 @@
 - [轨迹校对台](../../trail-likelihood--8fd9--p12/) · completed。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练 [体验](../../trail-likelihood--8fd9--p12/evidence/trail-review.png) [审查](../../trail-likelihood--8fd9--p12/../_lab/batches/20261202-8fd9f3ac07/reviews/P12/formats_review.md)
 - [Word Pair Atelier · 双语词对齐工作台](../../word-pair-atelier--bcb7c28963--p11/) · 已完成。含空对齐的 IBM Model 1 EM、双向估计及词边交集，逐词输出不确定性 [体验](../../word-pair-atelier--bcb7c28963--p11/evidence/heldout-score.json) [审查](../../word-pair-atelier--bcb7c28963--p11/docs/reviews/README.md)
 
-## 工程与科研（435）
+## 工程与科研（436）
 
 - [Abel Rim](../../abel-rim--5fb1bc7f--p02/) · 研发及独立终验通过。壳层弦长投影、正则化逆解与未正则基线分辨率/误差比较 · Abel inversion、轴对称投影、正则化、双峰分辨率 [体验](../../abel-rim--5fb1bc7f--p02/evidence/v3/seed1-diagnosis.json) [审查](../../abel-rim--5fb1bc7f--p02/reviews/README.md)
 - [同意率相同的两组标注](../../agreement-margins--b2cf--p04/) · 完成 · 独立复验通过。固定二元双评分者的同意数，精确枚举整数列联表与机会校正系数，用等价类分组查找严格反序及其最小证据。 · inter-rater agreement、Cohen kappa、Gwet AC1、contingency tables、边际敏感性 [体验](../../agreement-margins--b2cf--p04/evidence/findings.md) [审查](../../agreement-margins--b2cf--p04/REVIEW.md)
@@ -1414,6 +1415,7 @@
 - [货架余量](../../shelf-pressure--ef739a--p04/) · 研发验收通过。降序首次与最佳适应同精确分支界限解比较 [体验](../../shelf-pressure--ef739a--p04/examples/ffd_wins.json) [审查](../../shelf-pressure--ef739a--p04/../_lab/batches/20261202-ef739a/reviews/P04/README.md)
 - [Shockband](../../shockband--13021313--p03/) · 已完成并通过独立复验。Paired Gaussian demand paths, causal rolling order statistics and finite-rank benchmarks · conformal prediction、variance shifts、interval score、simulation [体验](../../shockband--13021313--p03/findings.md) [审查](../../shockband--13021313--p03/reviews/final.md)
 - [Shocklane](../../shocklane--003c--p01/) · 已完成。在观测事件处分裂步长，对照 Godunov 与经典 LF 在静止及移动交通激波上的额外扩散 [体验](../../shocklane--003c--p01/evidence/front.png) [审查](../../shocklane--003c--p01/../_lab/batches/20261201-003cd6c1/reviews/P01-final.md)
+- [收缩矩阵的两把尺](../../shrinkage-score--39ef7443--p04/) · 已通过独立终审。在同一球形目标收缩路径上比较LW、OAS和训练内交叉验证，同时计算已知总体的Frobenius风险与高斯预测损失 · shrinkage-score、探索实验 [体验](../../shrinkage-score--39ef7443--p04/evidence/v4/decision_cost.png) [审查](../../shrinkage-score--39ef7443--p04/docs/reviews/README.md)
 - [包络线何时偏离原调制波](../../sideband-fold--aab35e--p04/) · V3 独立复验通过。并列计算 FFT 包络、带符号谱线和已知频率拟合，测量载波交界附近的有限窗误差。 · Hilbert transform、amplitude modulation、finite window、Bedrosian theorem、Hilbert 包络、侧带折叠、有限窗、调幅 [体验](../../sideband-fold--aab35e--p04/evidence/v3/boundary.svg) [审查](../../sideband-fold--aab35e--p04/docs/delivery.md)
 - [Sidelobe Ledger](../../sidelobe-ledger--0c9c--p02/) · 研发及独立复验通过。基于合成可见度的脏波束与 Högbom CLEAN 盲源恢复对照 [体验](../../sidelobe-ledger--0c9c--p02/results/example.png) [审查](../../sidelobe-ledger--0c9c--p02/reviews/)
 - [双桩视距台](../../sightline-balance--1b487f9b--p01/) · 研发与独立复验通过。前后视距差传播视准轴误差，利用独立双桩原始读数估计斜率，对照局部平衡、全程平衡与恒偏布站 · 测量学、水准仪、双桩法、视距平衡、热漂移、配对模拟 [体验](../../sightline-balance--1b487f9b--p01/results/study/calibration.svg) [审查](../../sightline-balance--1b487f9b--p01/reviews/README.md)

@@ -1,0 +1,121 @@
+Frozen batch tree 006ea998755442fbf19cf1ad8219c34e1734f888
+Project subtree 76d0e922bb3615a3d6bf998b1429d7b17a4ad081
+Verified every input against its Git blob before copying into separate directory.
+
+$ tar xzf evidence/v2/source.tar.gz -C ../v2p04
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache4 XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg4
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache4
++ XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg4
++ python -m unittest -v
+test_fold_ranks (test_review.ReviewChecks.test_fold_ranks) ... ok
+test_manifest_key_order_and_legacy_raw (test_review.ReviewChecks.test_manifest_key_order_and_legacy_raw) ... ok
+test_bad_inputs_and_rank_ties (test_study.StudyChecks.test_bad_inputs_and_rank_ties) ... ok
+test_baselines (test_study.StudyChecks.test_baselines) ... ok
+test_diagonal_and_exact_truth (test_study.StudyChecks.test_diagonal_and_exact_truth) ... ok
+test_fold_weighting_and_leakage (test_study.StudyChecks.test_fold_weighting_and_leakage) ... ok
+test_invariant_coordinates_and_units (test_study.StudyChecks.test_invariant_coordinates_and_units) ... ok
+test_singular (test_study.StudyChecks.test_singular) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.070s
+
+OK
++ python audit_v2.py --out ../out4/archived-v2
++ cmp ../p04/evidence/v2/gaussian_sphere.csv ../out4/archived-v2/gaussian_sphere.csv
++ cmp ../p04/evidence/v2/fine_grid.csv ../out4/archived-v2/fine_grid.csv
++ cmp ../p04/evidence/v2/t6_sphere_exceptions.csv ../out4/archived-v2/t6_sphere_exceptions.csv
+
+V3 project root
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache4 XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg4
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache4
++ XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg4
++ python -m unittest -v
+test_exact_ties_strict_reversal_and_infinite_prediction (test_decisions.DecisionChecks.test_exact_ties_strict_reversal_and_infinite_prediction) ... ok
+test_grid_oracle_and_direct_case (test_decisions.DecisionChecks.test_grid_oracle_and_direct_case) ... ok
+test_grid_preserves_infinite_cost (test_decisions.DecisionChecks.test_grid_preserves_infinite_cost) ... ok
+test_fold_ranks (test_review.ReviewChecks.test_fold_ranks) ... ok
+test_manifest_key_order_and_legacy_raw (test_review.ReviewChecks.test_manifest_key_order_and_legacy_raw) ... ok
+test_bad_inputs_and_rank_ties (test_study.StudyChecks.test_bad_inputs_and_rank_ties) ... ok
+test_baselines (test_study.StudyChecks.test_baselines) ... ok
+test_diagonal_and_exact_truth (test_study.StudyChecks.test_diagonal_and_exact_truth) ... ok
+test_fold_weighting_and_leakage (test_study.StudyChecks.test_fold_weighting_and_leakage) ... ok
+test_invariant_coordinates_and_units (test_study.StudyChecks.test_invariant_coordinates_and_units) ... ok
+test_singular (test_study.StudyChecks.test_singular) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.043s
+
+OK
++ python study.py run --profile full --datasets 100 --out ../out4/full
+84 conditions × 100 paired datasets → ../out4/full
++ python verify_archive.py evidence/v1 ../out4/full ../out4/check
+alpha (84, 100, 5) exact
+fro (84, 100, 5) exact
+score (84, 100, 5) exact
+grid_fro (84, 100, 21) exact
+grid_score (84, 100, 21) exact
+cv (84, 100, 21) exact
+rank (84, 100) exact
+grid (21,) exact
+conditions.csv byte-identical
+method_risks.csv byte-identical
+pair_ranks.csv byte-identical
+comparison.png byte-identical
++ python audit_v2.py --out ../out4/check
++ python decisions.py report --archive ../out4/full --out ../out4/decision
++ python docs/reviews/repro-compare.py evidence/v3 ../out4/decision
+decision_cost.png byte identical
+grid_cost.csv 168 rows identical excluding timing
+grid_cost.npz matrix_cost (84, 100) exact equality
+grid_cost.npz score_cost (84, 100) exact equality
+grid_cost.npz matrix_choice (84, 100) exact equality
+grid_cost.npz score_choice (84, 100) exact equality
+grid_cost.npz grid (21,) exact equality
+pair_cost.csv 3360 rows identical excluding timing
++ PYTHONPATH=.
++ python docs/reviews/repro-v1-check.py
+first discordant sphere 2 4 22 1.0 0.9 [0.46456665 3.56324697]
+p/n/spectrum/replicates/minima differ/at least .10/OAS-CV flips 2 4 sphere 1000 34 32 3
+p/n/spectrum/replicates/minima differ/at least .10/OAS-CV flips 16 21 spike 400 390 365 298
+p/n/spectrum/replicates/minima differ/at least .10/OAS-CV flips 16 21 sphere 200 0 0 0
++ python decisions.py case --archive ../out4/full --rep 0
+{
+  "condition": {
+    "law": "gaussian",
+    "spectrum": "spike",
+    "p": 16,
+    "n": 21,
+    "requested_ratio": 0.75
+  },
+  "repeat": 0,
+  "seed": 394404,
+  "methods": {
+    "OAS": {
+      "alpha": 0.24829871230276604,
+      "matrix": 0.1359151364261902,
+      "score_nat_per_dim": 0.08538582693353856
+    },
+    "CV": {
+      "alpha": 0.45,
+      "matrix": 0.15378499010990282,
+      "score_nat_per_dim": 0.04536729511390278
+    }
+  },
+  "both_scores_infinite": false,
+  "strict_reversal": true,
+  "pair_matrix_cost": 0.017869853683712633,
+  "pair_score_cost_nat_per_dim": 0.040018531819635786,
+  "grid_matrix_alpha": 0.30000000000000004,
+  "grid_score_alpha": 0.5,
+  "grid_matrix_cost": 0.04291601271682868,
+  "grid_score_cost_nat_per_dim": 0.02088164757489072
+}
+
+$ OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python docs/reviews/repro-final-check.py ../out4/full
+whole archive cells / datasets with infinite score at matrix minimum 3 13
+focal OAS/CV flips / conditional matrix & score costs / score cost all reps 71 0.09897395295431777 0.02383651017657396 0.016923922225367503
+grid matrix/score cost means, score cost empirical q50/q90 0.09570144010847606 0.5032247072745755 0.09175202309234787 1.7523591194588644

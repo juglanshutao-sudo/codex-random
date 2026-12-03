@@ -15252,6 +15252,25 @@
     "path": "mirror-folio--55f5--p12"
   },
   {
+    "title": "镜鼓放映所",
+    "summary": "按面镜法线把观察射线反射到同节距的转鼓带，比较镜面中帧相接和印刷方向，呈现镜鼓循环",
+    "category": "A",
+    "status": "已通过独立终审",
+    "source": "mirror-reel--39ef7443--p16/project.json",
+    "source_sha256": "3a4a7b8f81e1cbf8bf4e7c1b24d67ba8620fc116ee96c07a6848c2c67081a434",
+    "project_id": "20261202-39ef7443-P16",
+    "version": "V4",
+    "review": "docs/reviews/visual-v4.md",
+    "demo": "evidence/registration-demo.png",
+    "run": "python -m http.server 8016 --bind 127.0.0.1",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "mirror-reel",
+      "镜鼓放映所"
+    ],
+    "path": "mirror-reel--39ef7443--p16"
+  },
+  {
     "title": "共存线与失稳线之间",
     "summary": "对称正规溶液的离散自由能下凸包和杠杆混合，与连续共切端点及局部曲率判据对照",
     "category": "F",
@@ -26302,6 +26321,25 @@
     "run": "python3 -B study.py --out /tmp/shocklane-study",
     "batch_id": "20261201-003cd6c1",
     "path": "shocklane--003c--p01"
+  },
+  {
+    "title": "收缩矩阵的两把尺",
+    "summary": "在同一球形目标收缩路径上比较LW、OAS和训练内交叉验证，同时计算已知总体的Frobenius风险与高斯预测损失",
+    "category": "F",
+    "status": "已通过独立终审",
+    "source": "shrinkage-score--39ef7443--p04/project.json",
+    "source_sha256": "39d780c2622d38e09f355b2ae97da8db82ae2b7565fb120bc4443e4c095eef24",
+    "project_id": "20261202-39ef7443-P04",
+    "version": "V4",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/v4/decision_cost.png",
+    "run": "python decisions.py case --archive evidence/v1 --p 16 --n 21 --spectrum spike --rep 0 --a OAS --b CV",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "shrinkage-score",
+      "探索实验"
+    ],
+    "path": "shrinkage-score--39ef7443--p04"
   },
   {
     "title": "错洗牌局",
