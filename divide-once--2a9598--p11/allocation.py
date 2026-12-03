@@ -129,3 +129,17 @@ def at_step(deed, step):
         part = Fraction(move["part"])
         shares[move["name"]] += part if deed["donor"] == 1 else -part
     return ledger(deed["case"]["items"], shares.values())
+
+
+def shift(case, party, source, dest, count):
+    validate(case)
+    if party not in case["parties"]:
+        raise ValueError(f"找不到参与者 {party}")
+    items = {item["name"]: item["points"] for item in case["items"]}
+    if source not in items or dest not in items or source == dest:
+        raise ValueError("请指定两个已列出且不同的物品名")
+    p = case["parties"].index(party)
+    if not 0 < count <= items[source][p]:
+        raise ValueError(f"移动点数须为正整数且不得超过 {party} 给 {source} 的 {items[source][p]} 点")
+    items[source][p] -= count
+    items[dest][p] += count

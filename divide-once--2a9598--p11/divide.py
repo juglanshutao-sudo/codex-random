@@ -7,7 +7,8 @@ import tempfile
 from fractions import Fraction
 from pathlib import Path
 
-from allocation import allocate, at_step, validate
+from allocation import allocate, at_step, require_keys, shift, validate
+from scenarios import compare, show_compare, scan, show_scan
 
 SAMPLE = Path(__file__).resolve().parent / "examples" / "nyu.json"
 RULES = {"higher": "报价较高", "tie": "同价，初分时优先给当前分低方；再平给第一方",
@@ -103,18 +104,36 @@ def show(deed, step=None):
     print(f"合计份额 {resource} 件 / 共 {len(case['items'])} 件；拆分项 {', '.join(split) if split else '无'}")
 
 
-def shift(case, party, source, dest, count):
-    validate(case)
-    if party not in case["parties"]:
-        raise ValueError(f"找不到参与者 {party}")
-    items = {item["name"]: item["points"] for item in case["items"]}
-    if source not in items or dest not in items or source == dest:
-        raise ValueError("请指定两个已列出且不同的物品名")
-    p = case["parties"].index(party)
-    if not 0 < count <= items[source][p]:
-        raise ValueError(f"移动点数须为正整数且不得超过 {party} 给 {source} 的 {items[source][p]} 点")
-    items[source][p] -= count
-    items[dest][p] += count
+def comparison_record(before, after, external):
+    return {"format": "divide-once/comparison-1", "before_case": before["case"],
+            "after_case": after["case"], "external": external,
+            "result": compare(before, after, external)}
+
+
+def check_comparison(record):
+    require_keys(record, ["format", "before_case", "after_case", "external", "result"], "对照记录")
+    if record["format"] != "divide-once/comparison-1":
+        raise ValueError("不支持此对照记录版本")
+    verified = comparison_record(allocate(record["before_case"]), allocate(record["after_case"]), record["external"])
+    if canonical(record) != canonical(verified):
+        raise ValueError("对照记录与从两套报价重算的结果不一致")
+    return verified
+
+
+def scan_record(case, request, external):
+    require_keys(request, ["party", "source", "dest", "limit", "floor"], "扫描条件")
+    result = scan(case, request["party"], request["source"], request["dest"],
+                  request["limit"], request["floor"], external)
+    return {"format": "divide-once/sensitivity-1", "case": case, "request": request,
+            "external": external, "result": result}
+
+
+def check_scan(record):
+    require_keys(record, ["format", "case", "request", "external", "result"], "敏感度记录")
+    verified = scan_record(record["case"], record["request"], record["external"])
+    if canonical(record) != canonical(verified):
+        raise ValueError("敏感度记录与从初始报价逐点重算的结果不一致")
+    return verified
 
 
 def main(argv=None):
@@ -136,6 +155,25 @@ def main(argv=None):
     review.add_argument("deed", metavar="契据.json")
     review.add_argument("--against", metavar="原始报价.json", help="额外核对双方与原始报价")
     review.add_argument("--step", type=int, metavar="步号", help="0 代表初分")
+    comparison = sub.add_parser("compare", help="按原、新和可选外部估值核对两份契据")
+    comparison.add_argument("before", metavar="原契据.json")
+    comparison.add_argument("after", metavar="新契据.json")
+    comparison.add_argument("--basis", metavar="外部报价.json")
+    comparison.add_argument("--out", metavar="新对照记录.json")
+    comparison.add_argument("--item", metavar="物品名", help="展开此物在两份所得中的价值")
+    saved = sub.add_parser("report", help="重算已导出的两契据对照或敏感度记录")
+    saved.add_argument("record", metavar="记录.json")
+    saved.add_argument("--item", metavar="物品名", help="展开单项对照")
+    saved.add_argument("--point", type=int, metavar="移点数", help="展开敏感度记录中的一个场景")
+    sensitivity = sub.add_parser("scan", help="逐点重分报价，找出达到指定所得底线的所有区间")
+    sensitivity.add_argument("case", metavar="初始报价.json")
+    sensitivity.add_argument("party", metavar="参与者")
+    sensitivity.add_argument("source", metavar="从物品")
+    sensitivity.add_argument("dest", metavar="到物品")
+    sensitivity.add_argument("--limit", type=int, metavar="点数", help="最大移点数，默认取转出物上的全部报价")
+    sensitivity.add_argument("--floor", metavar="分数", help="固定估值下的所得底线，默认取 0 移点时自身所得")
+    sensitivity.add_argument("--basis", metavar="外部报价.json", help="固定的评价依据，默认使用初始报价")
+    sensitivity.add_argument("--out", metavar="新敏感度记录.json")
     args = parser.parse_args(argv)
     try:
         if args.action == "sample":
@@ -153,6 +191,40 @@ def main(argv=None):
             show(deed)
             if args.out:
                 print(f"已导出分割契据 {args.out}")
+        elif args.action == "compare":
+            before = replay(read(args.before))
+            after = replay(read(args.after))
+            external = read(args.basis) if args.basis is not None else None
+            if args.basis is not None:
+                validate(external)
+            record = comparison_record(before, after, external)
+            show_compare(record["result"], args.item)
+            if args.out:
+                save(args.out, record)
+                print(f"已保存可重算的对照记录 {args.out}")
+        elif args.action == "scan":
+            external = read(args.basis) if args.basis is not None else None
+            if args.basis is not None:
+                validate(external)
+            request = {key: getattr(args, key) for key in ("party", "source", "dest", "limit", "floor")}
+            record = scan_record(read(args.case), request, external)
+            show_scan(record["result"])
+            if args.out:
+                save(args.out, record)
+                print(f"已保存可重算的敏感度记录 {args.out}")
+        elif args.action == "report":
+            record = read(args.record)
+            if isinstance(record, dict) and record.get("format") == "divide-once/sensitivity-1":
+                if args.item is not None:
+                    raise ValueError("敏感度记录请用 --point 展开场景")
+                record = check_scan(record)
+                show_scan(record["result"], args.point)
+            else:
+                if args.point is not None:
+                    raise ValueError("两契据对照记录请用 --item 展开物品")
+                record = check_comparison(record)
+                show_compare(record["result"], args.item)
+            print("已从记录中的报价重新核对全部份额和价值。")
         else:
             original = read(args.against) if args.against is not None else None
             if args.against is not None:
