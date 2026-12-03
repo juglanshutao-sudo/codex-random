@@ -6,8 +6,24 @@ Depth  Guaranteed prefix   First failure (width, start)
     8                  8   (9, 0)
    16                 16   (17, 0)
 
-Depth pair   First width with increased bad delivery   Bad / valid starts   Paired witness
- 1 -> 2         6    93/251 -> 176/251    start=0 R->M
- 2 -> 4        12    45/245 -> 168/245    start=0 R->M
- 4 -> 8        24    21/233 -> 164/233    start=0 R->M
- 8 -> 16       48    9/209 -> 162/209    start=0 R->M
+First increase in bad delivery for each adjacent selected depth pair
+1 -> 2 at width 6
+    D=1 recovered=0/251 rejected=158/251 bad=93/251 bad_given_delivered=93/93
+    D=2 recovered=0/251 rejected=75/251 bad=176/251 bad_given_delivered=176/176
+    new bad=128; first witness: start=0 R->M
+    avoided bad=45; first witness: start=11 M->R
+2 -> 4 at width 12
+    D=2 recovered=0/245 rejected=200/245 bad=45/245 bad_given_delivered=45/45
+    D=4 recovered=0/245 rejected=77/245 bad=168/245 bad_given_delivered=168/168
+    new bad=144; first witness: start=0 R->M
+    avoided bad=21; first witness: start=22 M->R
+4 -> 8 at width 24
+    D=4 recovered=0/233 rejected=212/233 bad=21/233 bad_given_delivered=21/21
+    D=8 recovered=0/233 rejected=69/233 bad=164/233 bad_given_delivered=164/164
+    new bad=152; first witness: start=0 R->M
+    avoided bad=9; first witness: start=44 M->R
+8 -> 16 at width 48
+    D=8 recovered=0/209 rejected=200/209 bad=9/209 bad_given_delivered=9/9
+    D=16 recovered=0/209 rejected=47/209 bad=162/209 bad_given_delivered=162/162
+    new bad=156; first witness: start=0 R->M
+    avoided bad=3; first witness: start=88 M->R
