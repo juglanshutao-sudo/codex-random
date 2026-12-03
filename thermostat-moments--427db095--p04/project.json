@@ -4,9 +4,9 @@
   "title": "恒温采样偏向哪一维",
   "category": "F",
   "core_mechanism": "组合谐振 Langevin 分裂的离散仿射映射，比较 Lyapunov 固定点、Gibbs 基线与独立物理子步轨迹二阶矩。",
-  "status": "V3候独立终审",
+  "status": "已通过独立终审",
   "version": "V3",
   "run": "python thermostat.py",
   "demo": "evidence/scan.txt",
-  "review": "reviews/"
+  "review": "reviews/README.md"
 }

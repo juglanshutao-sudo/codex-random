@@ -4,9 +4,9 @@
   "title": "过期队长与二选一",
   "category": "F",
   "core_mechanism": "在共享请求轨迹上推进独立 FIFO 队列，取全局同步旧快照做二选一分派，并以即时队长与随机分派计算配对等待差。",
-  "status": "awaiting_final_review",
+  "status": "已通过独立终审",
   "version": "V3",
   "run": "python -B lab.py replay examples/herd.csv --out out/hand",
   "demo": "evidence/RESULTS.md",
-  "review": "reviews/"
+  "review": "reviews/README.md"
 }

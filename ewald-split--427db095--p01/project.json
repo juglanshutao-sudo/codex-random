@@ -4,9 +4,9 @@
   "title": "晶格和的截断账",
   "category": "F",
   "core_mechanism": "周期 NaCl 的双空间 Ewald 球壳求和、截断分项误差与有限项数预算比较",
-  "status": "候独立终审",
+  "status": "已通过独立终审",
   "version": "V3",
   "run": "python3 -B budget.py --budget 300 --tolerance 1e-8",
   "demo": "evidence/audit.txt",
-  "review": "reviews/"
+  "review": "reviews/README.md"
 }
