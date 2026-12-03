@@ -1,0 +1,141 @@
+{
+  "source": {
+    "title": "复诵后的钟声",
+    "agents": [
+      "听证员"
+    ],
+    "facts": [
+      "东线正常",
+      "西线正常",
+      "钟可响"
+    ],
+    "worlds": [
+      {
+        "id": "东线断",
+        "true": [
+          "西线正常"
+        ],
+        "see": {
+          "听证员": "台后"
+        }
+      },
+      {
+        "id": "西线断",
+        "true": [
+          "东线正常"
+        ],
+        "see": {
+          "听证员": "台后"
+        }
+      },
+      {
+        "id": "双线通",
+        "true": [
+          "东线正常",
+          "西线正常",
+          "钟可响"
+        ],
+        "see": {
+          "听证员": "台后"
+        }
+      }
+    ],
+    "actual": "双线通",
+    "rounds": [
+      {
+        "name": "电工报检",
+        "lines": [
+          {
+            "id": "east",
+            "text": "东线电流正常。",
+            "says": "东线正常"
+          },
+          {
+            "id": "west",
+            "text": "西线电流正常。",
+            "says": "西线正常"
+          }
+        ]
+      },
+      {
+        "name": "双岗复诵",
+        "lines": [
+          {
+            "id": "repeat-east",
+            "text": "东岗复诵：东线正常。",
+            "says": "东线正常"
+          },
+          {
+            "id": "repeat-west",
+            "text": "西岗复诵：西线正常。",
+            "says": "西线正常"
+          }
+        ]
+      },
+      {
+        "name": "听证员签字",
+        "lines": [
+          {
+            "id": "sign",
+            "text": "听证员说：我知道钟能响。",
+            "says": [
+              "K",
+              "听证员",
+              "钟可响"
+            ]
+          }
+        ]
+      }
+    ],
+    "goal": [
+      "K",
+      "听证员",
+      "钟可响"
+    ]
+  },
+  "protected": [
+    "sign"
+  ],
+  "budget": 10000,
+  "checked": 15,
+  "levels": [
+    {
+      "cost": 1,
+      "dishonest": 0,
+      "revealed": 4,
+      "hidden": 0
+    },
+    {
+      "cost": 2,
+      "dishonest": 2,
+      "revealed": 4,
+      "hidden": 0
+    },
+    {
+      "cost": 3,
+      "dishonest": 4,
+      "revealed": 0,
+      "hidden": 0
+    },
+    {
+      "cost": 4,
+      "dishonest": 1,
+      "revealed": 0,
+      "hidden": 0
+    }
+  ],
+  "original_goal": {
+    "at": "双线通",
+    "formula": [
+      "K",
+      "听证员",
+      "钟可响"
+    ],
+    "value": true,
+    "observation": "台后",
+    "accessible": [
+      "双线通"
+    ]
+  },
+  "status": "impossible"
+}

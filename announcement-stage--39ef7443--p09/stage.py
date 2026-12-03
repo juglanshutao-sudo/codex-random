@@ -1,6 +1,8 @@
 """Finite S5 public-announcement rehearsal. Standard library only."""
 from collections import deque
+from copy import deepcopy
 from functools import lru_cache
+from itertools import combinations
 import argparse
 import json
 from pathlib import Path
@@ -104,6 +106,7 @@ class Stage:
                 self.lines.append((r, key, label(line["text"], "台词"), self.formula(line["says"])))
             self.rounds.append((label(rnd["name"], "轮名"), group))
         require(len(self.lines) <= 80, "排练最多 80 句")
+        self.source = deepcopy(obj)
         self.truth = lru_cache(maxsize=8192)(self._truth)
 
     def formula(self, f, depth=0):
@@ -183,6 +186,7 @@ class Stage:
         require(not omitted.difference(line[1] for line in self.lines), "删句列表中有未知 ID")
         model = self.full
         out = {"title": self.title, "actual": self.ids[self.actual],
+               "source": deepcopy(self.source), "omitted": [row[1] for row in self.lines if row[1] in omitted],
                "initial": self.scene(model), "rounds": [], "status": "complete"}
         first = 0 if out["initial"]["goal"]["value"] else None
         for r, (name, indices) in enumerate(self.rounds, 1):
@@ -194,7 +198,7 @@ class Stage:
                     continue
                 allowed = self.truth(formula, model)
                 after &= allowed
-                cues.append({"id": key, "text": words, "honest": bool(allowed & (1 << self.actual)),
+                cues.append({"id": key, "text": words, "says": formula, "honest": bool(allowed & (1 << self.actual)),
                              "permits": self.names(allowed)})
                 if not cues[-1]["honest"]:
                     cues[-1]["evidence"] = self.explain(formula, model, self.actual)
@@ -225,6 +229,9 @@ class Stage:
             explored += 1
             if self.truth(self.goal, model) & (1 << self.actual):
                 return {"status": "shortest", "lines": [self.lines[j][1] for j in chosen],
+                        "selected": [{"id": self.lines[j][1], "round": self.lines[j][0] + 1,
+                                      "says": self.lines[j][3]} for j in chosen],
+                        "omitted": [line[1] for j, line in enumerate(self.lines) if j not in chosen],
                         "worlds": self.names(model), "explored": explored, "budget": budget}
             for j in range(i+1, len(self.lines)):
                 group, _, _, formula = self.lines[j]
@@ -236,6 +243,59 @@ class Stage:
                     seen.add(key)
                     queue.append((*key, (*chosen, j)))
         return {"status": "budget" if queue else "impossible", "budget": budget, "explored": explored}
+
+
+    def _cut_outcome(self, removed):
+        model = self.full
+        for _, indices in self.rounds:
+            after = model
+            for j in indices:
+                if j not in removed:
+                    after &= self.truth(self.lines[j][3], model)
+            if not after & (1 << self.actual):
+                return "dishonest"
+            model = after
+        return "revealed" if self.truth(self.goal, model) & (1 << self.actual) else "hidden"
+
+    def min_cut(self, protected=(), budget=10000):
+        """Fewest deleted cues that permit an honest ending with the goal false."""
+        require(type(budget) is int and 1 <= budget <= 100000, "预算须为 1–100000")
+        keep = set(protected)
+        require(not keep.difference(l[1] for l in self.lines), "保留列表有未知 ID")
+        eligible = [j for j,l in enumerate(self.lines) if l[1] not in keep]
+        require(len(eligible) <= 16, "反事实删改最多 16 句可删，可用 --keep 固定其余台词")
+        baseline = self.rehearse()
+        result = {"source": baseline["source"], "protected": [l[1] for l in self.lines if l[1] in keep],
+                  "budget": budget, "checked": 0, "levels": []}
+        if baseline["status"] == "dishonest":
+            last = baseline["rounds"][-1]
+            return {**result, "status": "baseline_dishonest", "round": last["round"],
+                    "rejected": last["rejected"]}
+        scenes = [baseline["initial"], *[r["after"] for r in baseline["rounds"]]]
+        result["original_goal"] = scenes[-1]["goal"]
+        if not scenes[-1]["goal"]["value"]:
+            return {**result, "status": "baseline_hidden"}
+        for cost in range(1, len(eligible)+1):
+            level = {"cost": cost, "dishonest": 0, "revealed": 0, "hidden": 0}
+            result["levels"].append(level)
+            for choice in combinations(eligible, cost):
+                if result["checked"] == budget:
+                    return {**result, "status": "budget"}
+                outcome = self._cut_outcome(set(choice))
+                result["checked"] += 1
+                level[outcome] += 1
+                if outcome != "hidden":
+                    continue
+                omitted = [self.lines[j][1] for j in choice]
+                edited = self.rehearse(omitted)
+                after = [edited["initial"], *[r["after"] for r in edited["rounds"]]]
+                change = [{"round": i, "name": "开场" if i == 0 else self.rounds[i-1][0],
+                           "original_worlds": base["worlds"], "edited_worlds": edit["worlds"],
+                           "original_goal": base["goal"]["value"], "edited_goal": edit["goal"]["value"]}
+                          for i, (base,edit) in enumerate(zip(scenes, after))]
+                return {**result, "status": "minimum_cut", "omitted": omitted,
+                        "edited_goal": after[-1]["goal"], "timeline": change}
+        return {**result, "status": "impossible"}
 
 
 def formula_text(f):
@@ -253,7 +313,14 @@ def render_evidence(e, indent="    "):
         w = e["witness"]
         print(f"{indent}{e['at']} → {w['at']}  {e['formula'][1]} 所见同为「{e['observation']}」，"
               f"在 {w['at']}，{formula_text(w['formula'])} 为假")
-        render_evidence(w, indent + "  ")
+        if not isinstance(w["formula"], str):
+            render_evidence(w, indent + "  ")
+    elif "accessible" in e:
+        worlds = "、".join(e["accessible"])
+        print(f"{indent}{e['formula'][1]} 看见「{e['observation']}」，可能世界为 {worlds}；"
+              f"每个世界中 {formula_text(e['formula'][2])} 都为真。")
+    elif isinstance(e["formula"], str):
+        print(f"{indent}在 {e['at']}，{e['formula']} 为" + ("真" if e["value"] else "假"))
     for sub in e.get("reasons", []):
         render_evidence(sub, indent)
     if "reason" in e:
@@ -272,18 +339,27 @@ def render_scene(scene):
 def main(argv=None):
     p = argparse.ArgumentParser(description="公共宣告剧场 · 在有限世界中排练对白")
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name, desc in [("run", "排练一遍，按轮查看角色卡与反例"), ("shortest", "从原剧本找最短诚实子序列")]:
+    for name, desc in [("run", "排练一遍，按轮查看角色卡与反例"), ("shortest", "从原剧本找最短诚实子序列"),
+                       ("cut", "最少删几句能让目标在诚实演出的结尾为假")]:
         parser = sub.add_parser(name, help=desc)
         parser.add_argument("script", help="UTF-8 JSON 剧本路径")
         parser.add_argument("--json", action="store_true", help="完整机器可读记录")
         if name == "run":
             parser.add_argument("--omit", action="append", default=[], metavar="ID", help="略去一句，可重复")
         else:
-            parser.add_argument("--budget", type=int, default=10000, help="最多出队的状态数")
+            if name == "cut":
+                parser.add_argument("--keep", action="append", default=[], metavar="ID", help="指定必须演出的原句，可重复")
+            parser.add_argument("--budget", type=int, default=10000,
+                                help="最多检查的候选删法数" if name == "cut" else "最多出队的状态数")
     args = p.parse_args(argv)
     try:
         stage = load(args.script)
-        out = stage.rehearse(args.omit) if args.cmd == "run" else stage.shortest(args.budget)
+        if args.cmd == "run":
+            out = stage.rehearse(args.omit)
+        elif args.cmd == "cut":
+            out = stage.min_cut(args.keep, args.budget)
+        else:
+            out = stage.shortest(args.budget)
     except (OSError, ValueError, RecursionError) as e:
         p.exit(2, f"剧本错误  {e}\n")
     if args.json:
@@ -304,6 +380,29 @@ def main(argv=None):
                 render_scene(rnd["after"])
         first = out["first_reveal"]
         print("\n首次达成目标  " + ("尚未达成" if first is None else "开场" if first == 0 else f"第 {first} 轮"))
+    elif args.cmd == "cut":
+        print(f"《{stage.title}》  目标 {formula_text(stage.goal)}")
+        if out["protected"]:
+            print("必须保留  " + " · ".join(out["protected"]))
+        for row in out["levels"]:
+            if sum(row[k] for k in ("dishonest","revealed","hidden")):
+                print(f"删 {row['cost']} 句  停演 {row['dishonest']} / 仍揭晓 {row['revealed']} / 目标为假 {row['hidden']}")
+        if out["status"] == "minimum_cut":
+            print(f"最少删 {len(out['omitted'])} 句  " + " · ".join(out["omitted"]))
+            flags = {True: "成立", False: "未成立"}
+            for row in out["timeline"]:
+                print(f"  {row['name']}  原稿 {len(row['original_worlds'])} 世界，目标{flags[row['original_goal']]}"
+                      f" / 删改 {len(row['edited_worlds'])} 世界，目标{flags[row['edited_goal']]}")
+            print("结尾反证")
+            render_evidence(out["edited_goal"])
+        elif out["status"] == "baseline_dishonest":
+            print(f"原稿在第 {out['round']} 轮因 {', '.join(out['rejected'])} 停演。")
+        elif out["status"] == "baseline_hidden":
+            print("原稿结尾目标已为假。")
+            render_evidence(out["original_goal"])
+        else:
+            print(("预算耗尽，结论未决" if out["status"] == "budget" else "所有允许的删法均无法得到诚实且目标为假的结尾")
+                  + f"（检查 {out['checked']} 个删法）")
     elif out["status"] == "shortest":
         print(f"最短 {len(out['lines'])} 句  " + (" → ".join(out["lines"]) or "（无需台词）"))
         print("最后在场  " + " · ".join(out["worlds"]))
@@ -311,7 +410,7 @@ def main(argv=None):
     else:
         print(("预算耗尽，结论未决" if out["status"] == "budget" else "穷尽原句库，无解")
               + f"（检查 {out['explored']} 个状态）")
-    return int(out["status"] == "dishonest")
+    return int(out["status"] in ("dishonest", "baseline_dishonest"))
 
 
 if __name__ == "__main__":

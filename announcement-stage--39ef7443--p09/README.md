@@ -20,6 +20,20 @@ python3 stage.py shortest examples/night-watch.json
 python3 stage.py run examples/night-watch.json --omit s1-2 --omit s1-3 --omit s2-1 --omit s2-3
 ```
 
+## 想让听证员在结尾仍然拿不准，最少删哪几句？
+
+在《复诵后的钟声》中，电工先报东、西线均正常，双岗再复诵一次。听证员最后签字说「我知道钟能响」。作者希望保留诚实的对白，又想让观众看到一个仍有疑问的结尾。
+
+```sh
+python3 stage.py cut examples/bell-signoff.json
+python3 stage.py run examples/bell-signoff.json --omit east --omit repeat-east --omit sign
+python3 stage.py cut examples/bell-signoff.json --keep sign
+```
+
+删单句的五种演法都仍然揭晓。删两句的十种演法里，八种仍然揭晓，两种让最后的签字失实。最少要删三句：东线报检、东岗复诵、最后签字。听证员在「双线通」与「东线断」都只能看到台后，后者的钟不能响。坚持保留签字时，15 种非空删法全部试过，无法同时满足诚实与目标为假。西线还有另一个同样大小的解，命令按原句索引选出最早的一个。[删三句时的逐轮对照](results/bell-cut.txt) · [保留签字后的逐层计数](results/bell-protected.txt)
+
+`cut` 要求原稿诚实演完且目标在结尾为真。它按删句数从小到大检查所有允许的删法，逐轮重算剩余各句在实际世界的真假。目标只约束结尾；它可以在较早的轮次曾经成立。可用 `--keep ID` 固定必须演出的句子，最多 16 句可删。默认至多检查 10000 种非空删法，`--budget 65535` 足以穷举 16 句。同层可在第一个解处停止，因此最后一层的计数仅含已测试项。预算未够时返回 `budget`，已穷尽返回 `impossible`，原稿已隐藏或失实分别返回 `baseline_hidden`、`baseline_dishonest`。在 JSON 中，`timeline` 保存每轮两版各自的实际幸存世界，`edited_goal` 给出结尾反证，`source` 和 `omitted` 可用于复演。
+
 ## 改动时间，改动真值
 
 ```sh
@@ -72,7 +86,7 @@ python3 stage.py run examples/curtain-apart.json
 ```sh
 python3 stage.py shortest examples/night-watch.json --budget 1 --json
 python3 stage.py run examples/night-watch.json --json
-python3 -m unittest -v test_stage
+python3 -m unittest discover -v
 python3 audit.py
 python3 versions/V0/probe.py
 ```
@@ -84,3 +98,9 @@ python3 versions/V0/probe.py
 - V0 先固定两世界的通过条件，再独立运行集合交探针。[预设与原始记录](versions/V0/README.md)
 - V1 加入完整剧本、同步轮、逐层知识反证、删句、最短搜索和输入边界。逐项比对独立关系解释器，并用每个剧本的全部子序列检查最短结果。[验证方法](VALIDATION.md) · [V1 冻结清单](versions/V1/README.md)
 - 三份参照的具体借鉴、使用场景及差距见[调研记录](SOURCES.md)。
+
+## 保存和复演读稿
+
+`run --json` 的 `source` 保留完整输入剧本（含未演或删去的台词），`omitted` 按原稿顺序列出删句，已演台词也各自携带原公式 `says`。要复演同一次删改，在 Python 中读取导出对象 `out`，调用 `Stage(out["source"]).rehearse(out["omitted"])`。成功的 `shortest --json` 同时给出每句的原轮次、公式和需要略去的原句。V2 亦在默认读稿中展开失实台词的轮前观察类和真假证据。[独立评审](docs/reviews/arts-v1.md) · [修复记录](versions/V2/README.md)
+
+V3 增加结尾反事实搜索、必须保留的台词、原稿与改稿的每轮世界对照，并用独立删法枚举核验。[V3 冻结说明](versions/V3/README.md)
