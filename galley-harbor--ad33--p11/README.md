@@ -14,7 +14,15 @@ python3 -B src/serve.py
 
 戴上耳机，选“独听左场”并按播放。想知道两边如何借用同一个声音，可按“抽”从 00:15 起听，再按“独听右场”，时间线会继续向前。要精确比较，切换后再按同一个手势。独听版本会把所选场景居中播放。立体合演把左场送入左耳、右场送入右耳。单声道播放左右声道的算术平均。两轨图是每轨 500 个时间窗的均方根包络；纵向做了平方根压缩，以显示安静处的变化。浏览器键盘可用 Tab 选中控件，方向键调时间。
 
-[桌面监听台](evidence/v1/desktop.png) · [手机暂停画面](evidence/v1/mobile.png) · [播放器入口](index.html)
+[桌面监听台](evidence/v3/main/desktop.png) · [手机暂停画面](evidence/v3/main/mobile.png) · [播放器入口](index.html)
+
+## 匿名对听
+
+要比较同一瞬间，可直接打开“六段声音”，选 01–06 并依次播放 A、B。每次按键都会从同一个起点重放；锚点前后各有四秒环境。桌面与手机均可填写每处的自由描述、导出本地 JSON。揭晓后可播放等时的共享干声，核对两边到底听到了哪一处相同声音。第一次揭晓时，会为所有六段保存一份当时原话。用作盲听时，主持人直接分享匿名地址，在回答中保留实际听取顺序。[正序](listen.html?order=ab) · [反序](listen.html?order=ba) · [主持人操作单](evidence/v3/listening.md) · [真实手机界面](evidence/v3/blind-mobile.png)
+
+18 个片段由成品截取并施加常量增益。每组三个候选按 BS.1770 综合响度匹配，目标通常为 −24 LUFS，第 4 段为真峰值余量下调至 −24.68 LUFS。实际解码复测最大组内差 0.06 LU，最高真峰值 −1.50 dBTP。听觉上的响度仍取决于频谱与听者。完整母带和三声部分解保留可逐样本核对的干声；仅对听片段使用上述匹配增益。[逐段响度及增益](audio/windows/levels.json) · [最终 FLAC 读回](evidence/v3/windows.json)
+
+厨房版的点火、刀落案板、近锅气泡、勺沿碗缘和叉碰盘面组成了 19 个新事件。固定 CLAP q8 对 17 段各十秒的二选一分类中，厨房版判为厨房从 V1 的 5/17 降为 V3 的 4/17，平均厨房分数从 0.362 降为 0.276；两版海港均有 17/17 判为海港。这项模型测量没有显示厨房辨识改善。六人自由描述与认出动作的比例仍待真人测量。
 
 ## 演出谱
 
@@ -43,15 +51,15 @@ python3 -B tests/verify.py --project rebuilt
 python3 -B src/serve.py --root rebuilt
 ```
 
-第二个命令重制六个 48 kHz、16 位的单声道源样本，第三个命令按调度输出完整监听目录。也可以跳过第二个命令，将第三个命令的输入改为随附的 audio/source。选择新的输出目录可保留现成制品。源码用固定种子做带通噪声、短促接触、衰减模态和缓变音高等合成；没有采样外部录音。经实测，此环境从空目录复建的 16 个发布文件 SHA-256 均与成品一致。不同 FFmpeg 版本可能产生不同的 FLAC 容器字节，可用 PCM 验证命令核对内容。[复建指纹](evidence/v1/rebuild.json)
+第二个命令重制六个 48 kHz、16 位的单声道源样本，第三个命令按调度输出完整监听目录。也可以跳过第二个命令，将第三个命令的输入改为随附的 audio/source。选择新的输出目录可保留现成制品。源码用固定种子做带通噪声、短促接触、衰减模态和缓变音高等合成；没有采样外部录音。经实测，此环境从空目录复建的 37 个发布文件 SHA-256 均与成品一致。不同 FFmpeg 版本可能产生不同的 FLAC 容器字节，可用 PCM 验证命令核对内容。[复建指纹](evidence/v3/rebuild.json)
 
 ## 验收与局限
 
 |问题|本次实际验证|
 |---|---|
-|两处是否真的用了同一份声音？|FFmpeg 解码 FLAC 后，两个独听 WAV 各减对应环境轨，全段 8,352,000 帧的残差分别与共享干声逐样本相等，最大误差 0。再将六个片段与各自源 WAV 核对，指纹与起点吻合。[数值](evidence/v1/audio.json)|
-|合演与单声道能否还原？|合演左右各自等于相应独听 WAV。单声道每帧等于左右均值四舍六入五成双取整。两轨整段相关系数 0.0972，综合响度 −22.7 LUFS，真峰值 −5.4 dBTP。[测量](evidence/v1/loudness.txt)|
-|播放、切换、跳转是否工作？|Chromium 156 经本地 HTTP 实际播放、暂停、切场、键盘跳转、折叠演出谱和缺失媒体错误提示；375 像素屏无横向溢出。另以 ffplay 播放两段完整 V0 和 V1 的 163–172 秒，经 SDL 虚拟输出设备回采，对齐后与源 PCM 完全相同。[播放器](evidence/v1/player.json) · [回采](evidence/v1/playback.json)|
+|两处是否真的用了同一份声音？|FFmpeg 解码 FLAC 后，两个独听 WAV 各减对应环境轨，全段 8,352,000 帧的残差分别与共享干声逐样本相等，最大误差 0。再将六个片段与各自源 WAV 核对，指纹与起点吻合。[数值](evidence/v3/audio.json)|
+|合演与单声道能否还原？|合演左右各自等于相应独听 WAV。单声道每帧等于左右均值四舍六入五成双取整。两轨整段相关系数 0.07923，综合响度 −21.6 LUFS，真峰值 −5.1 dBTP。[测量](evidence/v3/loudness.txt)|
+|播放、切换、跳转是否工作？|Chromium 156 经本地 HTTP 实际播放、暂停、切场、键盘跳转、折叠演出谱和缺失媒体错误提示；375 像素屏无横向溢出。另以 ffplay 播放两段完整 V0 和 V1 的 163–172 秒，经 SDL 虚拟输出设备回采，对齐后与源 PCM 完全相同。[播放器](evidence/v3/main/player.json) · [回采](evidence/v3/playback.json)|
 |声音能否让听众稳定认出两个场所？|本环境不提供扬声器或可供作者听辨的音频回传。六人反序盲听未实施，场所辨认和第二遍认出共享声音的门槛均未测得。技术回采检验播放链路。匿名样段和主持人提问已附。[A 段](evidence/v0/A.wav) · [B 段](evidence/v0/B.wav) · [盲听方案](evidence/v0/protocol.md)|
 
 复验命令如下。播放器自动化额外使用 Python 的 playwright 包与 PATH 中的 chromium。回采用 ffplay，写入临时虚拟音频设备；输出测试后自动清理。下列命令的输出放在新的 check 目录。
@@ -63,6 +71,8 @@ python3 -B tests/verify.py --out check/audio.json
 python3 -B tests/rebuild.py --out check/rebuild.json
 python3 -B tests/capture.py --out check/playback.json
 python3 -B tests/player.py --out check/browser
+python3 -B tests/windows.py --out check/windows.json
+python3 -B tests/blind_player.py --out check/blind
 ```
 
 ## 三个参照

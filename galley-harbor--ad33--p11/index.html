@@ -20,6 +20,7 @@
 <div class="modebar" role="group" aria-label="监听声场">
 <button type="button" data-mode="harbor" aria-pressed="false">独听左场</button><button type="button" data-mode="galley" aria-pressed="false">独听右场</button><button type="button" data-mode="duet" aria-pressed="true">立体合演</button><button type="button" data-mode="mono" aria-pressed="false">单声道</button></div></section>
 <section><div class="score-head"><h2>六个手势</h2><p>从锚点前三秒重听</p></div><div class="cues" id="cues"></div></section>
+<p class="sources"><a href="listen.html" id="openBlind">匿名对听六个手势 →</a> 同一段前后文，原位重听 A、B 与共享干声。</p>
 <details class="notes"><summary>展开演出谱与声部分解</summary><div class="tablewrap"><table><thead><tr><th>时间</th><th>左场 · 码头</th><th>右场 · 厨房</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="sources"><a href="audio/stems/shared.flac">共享干声 FLAC</a><a href="audio/stems/harbor-context.flac">左场环境 FLAC</a><a href="audio/stems/galley-context.flac">右场环境 FLAC</a><a href="audio/duet.wav">合演 WAV</a></div></details>
 <noscript><p>浏览器未运行脚本，可直接播放合演。</p><audio controls src="audio/duet.wav"></audio></noscript>
@@ -93,6 +94,11 @@
   }));
   $("toggle").onclick=()=>{const a=players[mode];if(intent){const t=a.paused?position:a.currentTime;a.pause();refresh(t,false);}else refresh(position>=score.seconds-.01?0:position,true);};
   seek.oninput=()=>refresh(Number(seek.value),intent);
+  $("openBlind").onclick=()=>{
+    let nearest=0;
+    score.anchors.forEach((item,i)=>{if(Math.abs(item.at-position)<Math.abs(score.anchors[nearest].at-position))nearest=i;});
+    $("openBlind").href="listen.html?cue="+(nearest+1);
+  };
   for(const data of score.anchors){
     const b=document.createElement("button"),s=document.createElement("span"),t=document.createElement("span");
     b.type="button";s.className="mark";t.className="number";s.textContent=data.mark;t.textContent=stamp(data.at);

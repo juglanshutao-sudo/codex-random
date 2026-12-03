@@ -12,9 +12,14 @@ import numpy as np
 
 from foley import RATE, add, integer, make_anchors, read_wav, sound, write_wav
 
+from kitchen import gesture as kitchen_gesture
+from windows import make_windows
+
+KITCHEN = {"board","place","rim","ignite","simmer"}
+
 PROJECT = Path(__file__).resolve().parent.parent
 SCENES = ("harbor","galley")
-GESTURES = set("surf horn gull timber chop chain spoon steps kettle fry pour burner engine room".split())
+GESTURES = set("surf horn gull timber chop chain spoon steps kettle fry pour burner engine room".split()) | KITCHEN
 
 
 def load_inputs(score_file, source_dir):
@@ -49,7 +54,8 @@ def bed_for(score,scene,samples):
     size=round(score["seconds"]*RATE)
     bed=np.zeros(size,dtype="float32")
     for i,(at,kind,secs,gain) in enumerate(score[scene]):
-        direct=sound(kind,secs,f"{scene}/{i}/{kind}")
+        synth=kitchen_gesture if kind in KITCHEN else sound
+        direct=synth(kind,secs,f"{scene}/{i}/{kind}")
         add(bed,at,direct,gain)
         # A wide quay wall returns two detached reflections. Tile gives one short slap.
         echoes=[(.137,.13),(.283,.067)] if scene=="harbor" else [(.023,.087)]
@@ -120,8 +126,10 @@ def build(score_file,source_dir,out):
     (media/"anchors.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
     data={"seconds":score["seconds"],"anchors":manifest,"acts":score["acts"],"wave":views}
     (out/"score.js").write_text("window.performanceScore="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
+    make_windows(out,manifest,mixes,dry,flac)
     if out.resolve()!=PROJECT:
-        shutil.copyfile(PROJECT/"index.html",out/"index.html")
+        for name in ("index.html","listen.html"):
+            shutil.copyfile(PROJECT/name,out/name)
 
 
 def main():
