@@ -4,13 +4,32 @@
   "batch_id": "20261202-0f263ef70aef",
   "category": "B",
   "status": "in_review",
-  "version": "V1",
+  "version": "V2",
   "summary": "八班原创单人逻辑谜题，设置梯档、依序放行具名旅客，再回卷核对每次改向。",
   "core_mechanism": "乘客从箭尾跨至相邻轨并翻转该档，下一人继承状态。穷举所有开局验证完整有序出口与最少改档。",
-  "keywords": ["逻辑谜题", "记忆梯档", "阿弥陀签", "逐层回放", "离线"],
+  "keywords": [
+    "逻辑谜题",
+    "记忆梯档",
+    "阿弥陀签",
+    "逐层回放",
+    "离线"
+  ],
   "run": "python3 -m http.server 8122 --bind 127.0.0.1",
   "demo": "evidence/desktop.png",
   "review": "reviews/",
   "author": "/root/p12",
-  "evidence": ["commitments.md", "evidence/v0.txt", "evidence/exhaustive.json", "evidence/v1-browser.txt", "demo/first-service.json", "evidence/mobile.png", "evidence/all-eight.png", "evidence/blind.md", "evidence/v1-sha256.txt"]
+  "evidence": [
+    "commitments.md",
+    "evidence/v0.txt",
+    "evidence/exhaustive.json",
+    "evidence/v1-browser.txt",
+    "demo/first-service.json",
+    "evidence/mobile.png",
+    "evidence/all-eight.png",
+    "evidence/blind.md",
+    "evidence/v1-sha256.txt",
+    "evidence/v2-recovery.txt",
+    "evidence/v2-browser.txt",
+    "evidence/v2-sha256.txt"
+  ]
 }

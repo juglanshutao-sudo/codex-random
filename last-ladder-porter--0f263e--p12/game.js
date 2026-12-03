@@ -2,33 +2,79 @@
 const $ = id => document.getElementById(id);
 const names = ['Ada', 'Kit', 'Noor', 'Otto', 'Bea', 'Finn'];
 const shapes = ['◆', '●', '▲', '■', '✦', '⬟'];
-const key = 'last-ladder-porter.1';
+const legacyKey = 'last-ladder-porter.1';
+const prefix = 'last-ladder-porter.2.';
+const key = (i, field) => prefix + i + '.' + field;
 const lane = n => String.fromCharCode(65 + n);
 const serial = n => String(n + 1).padStart(2, '0');
 const empty = board => ({plan: [...board.default], history: [], tick: 0, done: false});
 const validPlan = (plan, board) => Array.isArray(plan) && plan.length === board.rungs.length && plan.every(v => v === 0 || v === 1);
-let index = 0, timer = null, storageOK = true;
+let index = 0, timer = null, storageOK = true, legacy = null;
 let saves = CASES.map(empty);
-try {
-  const saved = JSON.parse(localStorage.getItem(key));
-  if (saved && saved.version === 1 && Array.isArray(saved.saves)) {
-    saves = CASES.map((board, i) => {
-      const v = saved.saves[i];
-      if (!v || !validPlan(v.plan, board)) return empty(board);
-      const limit = board.rungs.length * board.entries.length;
-      return {plan: v.plan, history: Array.isArray(v.history) ? v.history.filter(p => validPlan(p, board)).slice(-64) : [],
-        tick: Number.isInteger(v.tick) && v.tick >= 0 && v.tick <= limit ? v.tick : 0, done: v.done === true};
-    });
-    if (Number.isInteger(saved.index) && saved.index >= 0 && saved.index < CASES.length) index = saved.index;
-  }
-} catch (error) { storageOK = error.name !== 'SecurityError'; }
-function store() {
-  try {
-    localStorage.setItem(key, JSON.stringify({version: 1, index, saves}));
-    storageOK = true;
-  } catch { storageOK = false; }
-  $('saveState').textContent = storageOK ? 'Saved on this device' : 'Storage unavailable';
+const revisions = CASES.map(() => null);
+function readItem(storage, name) {
+  try { return window[storage].getItem(name); }
+  catch { storageOK = false; return null; }
 }
+function writeItem(storage, name, value) {
+  try { window[storage].setItem(name, value); return true; }
+  catch { storageOK = false; return false; }
+}
+function unpack(value) {
+  try { return JSON.parse(value); } catch { return null; }
+}
+function restore(i) {
+  const raw = readItem('localStorage',key(i,'plan'));
+  if (!storageOK) return;
+  const v = unpack(raw) || legacy?.saves?.[i];
+  const b = CASES[i], s = empty(b);
+  if (v && validPlan(v.plan,b)) {
+    s.plan = v.plan;
+    s.history = Array.isArray(v.history) ? v.history.filter(p => validPlan(p,b)).slice(-64) : [];
+    const limit = b.entries.length*b.rungs.length;
+    if (Number.isInteger(v.tick) && v.tick>=0 && v.tick<=limit) s.tick=v.tick;
+  }
+  s.done = saves[i].done || legacy?.saves?.[i]?.done === true || readItem('localStorage',key(i,'completed')) === '1';
+  saves[i] = s;
+  revisions[i] = raw;
+}
+legacy = unpack(readItem('localStorage',legacyKey));
+const initialIndex = readItem('sessionStorage',prefix+'index') ?? readItem('localStorage',prefix+'index') ?? legacy?.index;
+if (Number.isInteger(Number(initialIndex)) && Number(initialIndex)>=0 && Number(initialIndex)<CASES.length) index=Number(initialIndex);
+CASES.forEach((_,i) => restore(i));
+writeItem('sessionStorage',prefix+'index',String(index));
+function rememberPage() {
+  writeItem('sessionStorage',prefix+'index',String(index));
+  writeItem('localStorage',prefix+'index',String(index));
+}
+function persist(i) {
+  const s = saves[i], b = CASES[i];
+  if (s.tick === b.entries.length*b.rungs.length && traceRoute(b,s.plan).success) s.done = true;
+  if (s.done) writeItem('localStorage',key(i,'completed'),'1');
+  const raw = JSON.stringify({plan:s.plan,history:s.history,tick:s.tick});
+  if (writeItem('localStorage',key(i,'plan'),raw)) revisions[i] = raw;
+}
+function editState(action) {
+  const i = index, expectedRevision = revisions[i];
+  function commit() {
+    if (index !== i) return;
+    if (storageOK && readItem('localStorage',key(i,'plan')) !== expectedRevision) {
+      stop(); restore(i); announce('Another tab updated this service. Latest plan loaded; repeat your move.'); render(); return;
+    }
+    action();
+    persist(i);
+    render();
+  }
+  if (navigator.locks) return navigator.locks.request(key(i,'writer'),commit);
+  commit();
+}
+window.addEventListener('storage', event => {
+  if (!event.key?.startsWith(prefix) || event.key === prefix+'index') return;
+  const i = Number(event.key.slice(prefix.length).split('.')[0]);
+  if (!Number.isInteger(i) || !CASES[i]) return;
+  if (i === index) { stop(); announce('Service updated in another tab.'); }
+  restore(i); render();
+});
 function stop() { clearInterval(timer); timer = null; }
 function announce(msg) { $('notice').textContent = msg; }
 function arrow(n) { return n ? '←' : '→'; }
@@ -84,7 +130,7 @@ function render() {
   const arrived = Math.floor(state.tick / board.rungs.length);
   const bits = [...state.plan];
   for (const e of recent) bits[e.rung] = e.after;
-  if (finished && success) state.done = true;
+
   $('boardTitle').textContent = board.name;
   $('service').textContent = 'Nº ' + serial(index) + ' / ' + serial(CASES.length-1);
   $('phase').textContent = finished ? 'ARRIVED' : state.tick ? 'IN TRANSIT' : 'SETUP';
@@ -93,11 +139,14 @@ function render() {
   $('cost').textContent = state.plan.filter((v,r) => v !== board.default[r]).length;
   $('par').textContent = board.par;
   diagram(board, state, recent, bits);
-  $('readout').textContent = recent.length ? lineText(recent.at(-1)) :
+  const last = recent.at(-1);
+  const current = last?.traveller ?? 0;
+  const destination = names[current] + '’s ticket: ' + lane(board.entries[current]) + ' → ' + lane(board.goals[current]) + '.';
+  $('readout').textContent = last ? lineText(last) + ' ' + destination :
     'First up: ' + names[0] + ', platform ' + lane(board.entries[0]) + ' to exit ' + lane(board.goals[0]) + '. Flip a rung to plan.';
   $('passengers').innerHTML = board.entries.map((a,i) => {
     const settled = i < arrived;
-    const status = settled ? 'At ' + lane(arrivals[i]) + (arrivals[i] === board.goals[i] ? ' · matched' : ' · missed') : i === arrived ? 'Next to arrive' : 'Waiting';
+    const status = settled ? 'At ' + lane(arrivals[i]) + (arrivals[i] === board.goals[i] ? ' · matched' : ' · missed') : i === arrived ? state.tick % board.rungs.length ? 'In transit' : 'Next to depart' : 'Waiting';
     return '<div class="person ' + (i === arrived ? 'current' : '') + '"><span class="stamp" aria-hidden="true">' + shapes[i] +
       '</span><div><b>' + names[i] + '</b><small>' + status + '</small></div><div class="trip"><small>FROM → TO</small>' + lane(a) + ' → ' + lane(board.goals[i]) + '</div></div>';
   }).join('');
@@ -121,22 +170,27 @@ function render() {
       '</p>' + (success && next >= 0 ? '<button id="next" class="primary">Next service →</button>' : '');
     if ($('next')) $('next').onclick = () => changeBoard(next);
   }
-  store();
+  $('saveState').textContent = storageOK ? 'Local progress enabled' : 'Storage unavailable';
 }
-function changeBoard(to) { stop(); index = to; announce(''); render(); }
+function changeBoard(to) { stop(); index = to; restore(index); rememberPage(); announce(''); render(); }
 function advance() {
+  return editState(() => {
   const s = saves[index], b = CASES[index], limit = b.rungs.length*b.entries.length;
   s.tick = Math.min(limit, s.tick+1);
   if (s.tick >= limit) stop();
-  announce(''); render();
+  announce('');
+  });
 }
 $('switches').onclick = event => {
   const btn = event.target.closest('button');
   if (!btn || btn.disabled) return;
-  const s = saves[index], r = Number(btn.dataset.r);
+  const r = Number(btn.dataset.r);
+  Promise.resolve(editState(() => {
+  const s = saves[index];
+  if (s.tick) return;
   s.history.push([...s.plan]); if (s.history.length > 64) s.history.shift();
-  s.plan[r] = 1-s.plan[r]; announce('Rung ' + (r+1) + ' flipped.'); render();
-  $('switches').querySelector('[data-r="' + r + '"]').focus({preventScroll:true});
+  s.plan[r] = 1-s.plan[r]; announce('Rung ' + (r+1) + ' flipped.');
+  })).then(() => $('switches').querySelector('[data-r="' + r + '"]')?.focus({preventScroll:true}));
 };
 $('switches').onkeydown = e => {
   if (!['ArrowDown','ArrowUp'].includes(e.key)) return;
@@ -149,10 +203,10 @@ $('run').onclick = () => {
   if (timer) {stop(); render(); return;}
   timer = setInterval(advance, 620); advance();
 };
-$('back').onclick = () => {stop(); saves[index].tick = Math.max(0, saves[index].tick-1); announce(''); render();};
-$('edit').onclick = () => {stop(); saves[index].tick = 0; announce('Departure plan restored.'); render();};
-$('undo').onclick = () => {const s=saves[index]; s.plan=s.history.pop(); announce('Last flip undone.'); render();};
-$('reset').onclick = () => {stop(); const done=saves[index].done; saves[index]=empty(CASES[index]); saves[index].done=done; announce('Original departure plan restored.'); render();};
+$('back').onclick = () => editState(() => {stop(); saves[index].tick = Math.max(0, saves[index].tick-1); announce('');});
+$('edit').onclick = () => editState(() => {stop(); saves[index].tick = 0; announce('Departure plan restored.');});
+$('undo').onclick = () => editState(() => {const s=saves[index]; if (!s.tick && s.history.length) s.plan=s.history.pop(); announce('Last flip undone.');});
+$('reset').onclick = () => editState(() => {stop(); const done=saves[index].done; saves[index]=empty(CASES[index]); saves[index].done=done; announce('Original departure plan restored.');});
 $('hint').onclick = () => {
   const b = CASES[index], p = saves[index].plan, best = nearestPlan(b,p);
   const r = best.findIndex((v,i)=>v!==p[i]); announce(r < 0 ? 'The arrows are ready. Run this service.' : 'Flip rung ' + (r+1) + ' to move one change closer.');
