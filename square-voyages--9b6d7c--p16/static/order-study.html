@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN" class="study-mode"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>先穿哪条边？ · 方格航线</title><style>:root{--ink:#172e38;--muted:#4c6267;--paper:#f8f6ed;--rule:#acb8ae;--red:#a83c28;--sea:#e5ebe4;--mono:"Courier New",monospace}*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Source Sans 3","Noto Sans CJK SC",sans-serif;font-size:15px}header,main{max-width:1424px;margin:auto;padding:0 clamp(18px,4.2vw,78px)}header{display:flex;align-items:center;justify-content:space-between;height:67px;border-bottom:1px solid var(--rule);font-size:13px}header a{color:var(--ink);text-decoration:none}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em}.intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0 26px}.intro h1,h2,legend,summary{font-family:"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(44px,5.3vw,80px);line-height:1.12;letter-spacing:-.055em;margin:0}.intro p{margin:12px 0 0;font-size:16px;line-height:1.6}.sample{min-width:185px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,.32fr);gap:clamp(20px,3vw,48px);align-items:start}.chart{border:1px solid #82978c;background:var(--sea)}.chart-head,.lower-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.chart-head{padding:20px 24px 0}h2{font-size:25px;margin:0}.chart-head span,.lower-title span,.chart-note,.help,.current small{color:var(--muted);font-size:13px}.chart-note{margin:4px 24px 8px}#tiles{padding:16px clamp(8px,2vw,28px) 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));column-gap:14px;row-gap:20px;align-items:center}.tile{min-width:0;max-width:245px;width:100%;margin:auto}.tile svg{display:block;width:100%;height:auto}.tile-label{text-align:center;color:var(--muted);font:600 13px var(--mono);letter-spacing:.08em}.tile-label.hot{color:var(--red)}.strip{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #a4b5ab;padding:14px 22px;gap:10px}.current{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:3px 12px}.current span{color:var(--red);font:700 14px var(--mono)}.current strong{font-size:16px}.current small{grid-column:2;font-family:var(--mono)}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{background:transparent;border:1px solid #8d9d92;border-radius:3px}button:hover,select:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}button:disabled{opacity:.35;cursor:default}.step-buttons{display:flex;gap:6px}.step-buttons button{width:40px;height:38px;font-size:20px}.certificate{margin:20px 0 0;display:grid;grid-template-columns:minmax(95px,.36fr) 1fr;align-items:center;gap:20px;background:#213b44;color:#f5f3df;padding:17px 25px}.certificate>div{display:flex;flex-direction:column}.certificate span{font-size:13px}.certificate strong{font:500 clamp(38px,4vw,60px)/1 var(--mono);margin-top:6px}.certificate p{font-size:15px;line-height:1.7;margin:0}.certificate b{display:block;font-size:16px}.certificate code{overflow-wrap:anywhere}.sample,label{display:flex;flex-direction:column;gap:5px;font-size:13px}select,input{width:100%;border:1px solid #98a59b;border-radius:2px;background:#fcfbf4;padding:7px 9px;min-height:35px}input{font:16px var(--mono)}aside{border-top:3px solid var(--ink);padding-top:14px}aside h2{font-size:24px}fieldset{margin:14px 0 0;padding:0;border:0;min-width:0}legend{font-weight:700;font-size:15px;padding:0}.help{margin:3px 0 6px;line-height:1.5}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}fieldset label{margin:5px 0}.launch{width:100%;display:flex;justify-content:space-between;align-items:center;margin:13px 0 8px;color:white;border:0;background:var(--red);padding:10px 14px}.launch:hover{background:#842e20}.launch b{font-size:19px}.files{display:flex;gap:12px}.files button{padding:5px 0;border:0;border-bottom:1px solid var(--rule);border-radius:0;font-size:13px}#error{margin:0;font-size:13px;color:#8d2d1d}#log{margin:30px 0 24px}.lower-title{margin-bottom:12px}.table-wrap{overflow:auto;max-height:330px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th{font-weight:500;color:var(--muted);position:sticky;top:0;background:var(--paper)}td,th{border-bottom:1px solid var(--rule);padding:8px 12px;white-space:nowrap}td:nth-child(3),td:nth-child(4){font-family:var(--mono)}td button{padding:3px 10px;color:var(--ink)}tr.active td{background:#e9ebde}tr.active td button{background:var(--ink);color:white}summary{cursor:pointer;font-weight:700;font-size:20px}details{border-top:1px solid var(--rule);padding:17px 0;margin-bottom:40px}#proof{line-height:1.75;overflow-wrap:anywhere}#proof p{margin:6px 0}#proof .vertices{color:var(--muted)}@media(max-width:740px){header{height:53px}.intro{align-items:flex-start;padding:22px 0 18px;flex-direction:column;gap:12px}.intro p{font-size:14px;margin-top:8px}.sample{display:grid;grid-template-columns:auto auto;align-items:center;gap:10px}.layout{grid-template-columns:1fr}.chart-head{padding:14px 15px 0}.chart-note{margin:4px 15px}.tile-label{font-size:12px}#tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 8px}.strip{padding:10px;align-items:center}.current{display:flex;flex-wrap:wrap;gap:1px 8px}.current small{width:100%;font-size:12px}.current strong{font-size:14px}.step-buttons button{width:34px}.certificate{margin-top:11px;padding:12px 14px;gap:12px;grid-template-columns:76px 1fr}.certificate p,.certificate b{font-size:13px}.layout aside{margin-top:3px}.intro h1{font-size:47px}aside form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}fieldset:nth-child(3){grid-column:1/-1}#error,.launch{grid-column:1/-1}.lower-title span{font-size:12px}td,th{padding:6px}.table-wrap{max-height:300px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:740px){.step-buttons button{width:40px;height:44px}.tile svg text{font-size:14px}td:last-child{white-space:normal;min-width:5em}th,td{padding:6px 4px}}
+.experiment-choices{display:flex;gap:18px;align-items:flex-end}.study-link{display:inline-block;color:var(--ink);text-underline-offset:4px;font-size:14px;padding-bottom:7px}@media(max-width:740px){.experiment-choices{align-items:center;flex-wrap:wrap;gap:9px 14px}.study-link{padding:0}}
+.study-mode .experiment-choices,.study-mode aside{display:none}.study-mode .layout{grid-template-columns:minmax(0,1fr)}.study-mode .intro{padding-bottom:20px}.study-mode .workspace{display:grid;grid-template-columns:minmax(0,3fr) minmax(190px,1fr);align-items:stretch;gap:18px}.study-mode .certificate{margin:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:24px;gap:20px}.study-mode .certificate strong{font-size:56px}.study-panel{border-top:3px solid var(--ink);margin:0 0 22px}.study-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}.study-head p{margin:2px 0 0;font-size:14px}.velocity{display:flex;flex-shrink:0}.velocity button,.study-table button{padding:6px 10px;min-height:34px}.velocity button[aria-pressed=true]{background:var(--ink);color:white}.study-table td{white-space:normal}.study-table td button{font-family:var(--mono)}.study-table th,.study-table td{padding:5px 10px}.study-table td:last-child{font-family:inherit}.reading{display:flex;gap:14px;align-items:baseline;padding:12px 10px;background:var(--sea);font-size:14px}.reading b{color:var(--red);white-space:nowrap}.study-save{font-size:13px;color:var(--ink);padding:5px 10px}.study-mode .intro h1{font-size:clamp(38px,5vw,64px)}@media(max-width:740px){.study-mode .workspace{display:block}.study-mode .certificate{display:grid;grid-template-columns:80px 1fr;margin-top:10px;padding:12px 14px}.study-mode .certificate strong{font-size:36px}.study-head{display:block}.velocity{margin-top:8px}.study-table{font-size:12px}.study-table th,.study-table td{padding:5px 3px;white-space:normal}.study-table td:last-child{min-width:0}.study-table td button{font-size:11px;min-height:36px;padding:4px}.reading{display:block}.reading b{margin-right:8px}.study-panel{margin-bottom:14px}}
+@media(min-width:741px){.study-mode .tile{max-width:174px}.study-mode .certificate{justify-content:center;gap:26px}}
+</style>
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 33V3h30v30H3Zm0-15h30M18 3v30" fill="none" stroke="currentColor"/><path d="m6 28 8-8m5-4L29 6m-8 0h8v8" fill="none" stroke="#ba492e" stroke-width="2.6"/></svg><span>平移曲面实验</span></div><a href="#log">穿边日志 ↓</a></header>
+<main>
+<section class="intro"><div><h1>先穿哪条边？</h1><p>左右互换起点坐标，再将速度加倍。比较边词、回合数与首返时间。</p></div><div class="experiment-choices"><a class="study-link" href="order-study.html">比较穿边次序 ↗</a><label class="sample">选预设即发射<select id="preset"><option value="diagonal">三格斜航</option><option value="horizontal">水平长环 · 方格 1</option><option value="short">水平短环 · 方格 3</option><option value="corner">同时触及两条边</option><option value="torus">单格环面</option><option value="custom" hidden>自定义实验</option></select></label></div></section>
+<section class="study-panel" aria-label="受控实验">
+<div class="study-head"><div><h2>起点对照</h2><p>固定右边像列 [1, 3, 2]、上边像列 [2, 3, 1]，从方格 2 出发。</p></div>
+<div class="velocity" role="group" aria-label="选择速度"><button type="button" data-speed="1" aria-pressed="true">速度 (1, 1)</button><button type="button" data-speed="2" aria-pressed="false">速度 (2, 2)</button></div></div>
+<table class="study-table"><thead><tr><th>选择局部起点</th><th>首回合穿边</th><th>同位方格序列</th><th>终止时刻</th></tr></thead><tbody id="study-rows"></tbody></table>
+<div class="reading"><b id="order-name"></b><span id="order-reading"></span></div></section>
+<div class="layout">
+<div class="workspace">
+<section class="chart" aria-labelledby="chart-title"><div class="chart-head"><h2 id="chart-title">航线图</h2><span id="chart-count"></span></div><p class="chart-note">每格各有单位坐标。红箭头是当前航段，蓝色空圈是穿边后的入口。</p><div id="tiles" aria-label="逐格轨迹"></div><div class="strip"><div class="current"><span id="step-count" tabindex="-1"></span><strong id="step-line"></strong><small id="step-coord"></small></div><div class="step-buttons"><button type="button" id="prev" aria-label="上一段">←</button><button type="button" id="next" aria-label="下一段">→</button></div></div></section>
+<section class="certificate" aria-label="终点证书" aria-live="polite"><div><span id="kind">首返时间</span><strong id="time">—</strong></div><p id="why"></p></section>
+</div>
+<aside><h2>航行设定</h2><form id="form"><fieldset><legend>边粘合</legend><p class="help">从第 1 格起，依次填写穿边后的方格号。</p><label>右边 h<input id="h" value="2 1 3" required></label><label>上边 v<input id="v" value="3 2 1" required></label></fieldset>
+<fieldset><legend>发射位置</legend><label>起始方格<input id="sheet" type="number" min="1" max="24" value="1" required></label><div class="pair"><label>x 坐标<input id="x" value="1/2" required></label><label>y 坐标<input id="y" value="1/3" required></label></div></fieldset>
+<fieldset><legend>整数速度</legend><div class="pair"><label>水平方向 dx<input id="dx" type="number" min="-32" max="32" value="1" required></label><label>垂直方向 dy<input id="dy" type="number" min="-32" max="32" value="1" required></label></div></fieldset>
+<p id="error" role="alert"></p><button class="launch" type="submit">发射航线 <b>↗</b></button></form>
+<div class="files"><button id="save" type="button">下载证书</button><button id="open" type="button">打开 JSON</button><input id="upload" type="file" accept=".json,application/json" hidden></div></aside>
+</div>
+<section id="log"><div class="lower-title"><h2>穿边日志</h2><button class="study-save" id="study-save">下载本例证书</button></div><div class="table-wrap"><table><thead><tr><th>航段</th><th>出发格</th><th>到达时刻</th><th>终点坐标</th><th>事件</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details id="topology"><summary>粘合与拓扑证书</summary><div id="proof"></div></details>
+</main><script id="study-data" type="application/json">[[{"input":{"h":[1,3,2],"v":[2,3,1],"sheet":2,"x":"1/2","y":"1/3","dx":1,"dy":1},"kind":"return","time":"2","primitive":[1,1],"base_period":"1","word":["R","U"],"unit_permutation":[2,1,3],"orbit":[2,1],"vertex":null,"components":[{"sheets":[1,2,3],"vertices":[1],"chi":-2,"genus":2,"commutator_cycles":[[1,3,2]]}],"vertices":[{"id":1,"corners":["1:SW","1:SE","1:NE","1:NW","2:SW","2:SE","2:NE","2:NW","3:SW","3:SE","3:NE","3:NW"],"angle_turns":3}],"segments":[{"t0":"0","t1":"1/2","sheet":2,"from":["1/2","1/3"],"to":["1","5/6"],"edge":"R","next_sheet":3},{"t0":"1/2","t1":"2/3","sheet":3,"from":["0","5/6"],"to":["1/6","1"],"edge":"U","next_sheet":1},{"t0":"2/3","t1":"3/2","sheet":1,"from":["1/6","0"],"to":["1","5/6"],"edge":"R","next_sheet":1},{"t0":"3/2","t1":"5/3","sheet":1,"from":["0","5/6"],"to":["1/6","1"],"edge":"U","next_sheet":2},{"t0":"5/3","t1":"2","sheet":2,"from":["1/6","0"],"to":["1/2","1/3"],"edge":"return","next_sheet":2}]},{"input":{"h":[1,3,2],"v":[2,3,1],"sheet":2,"x":"1/2","y":"1/2","dx":1,"dy":1},"kind":"vertex","time":"1/2","primitive":[1,1],"base_period":"1","word":[],"unit_permutation":null,"orbit":null,"vertex":{"sheet":2,"corner":"NE","class":1},"components":[{"sheets":[1,2,3],"vertices":[1],"chi":-2,"genus":2,"commutator_cycles":[[1,3,2]]}],"vertices":[{"id":1,"corners":["1:SW","1:SE","1:NE","1:NW","2:SW","2:SE","2:NE","2:NW","3:SW","3:SE","3:NE","3:NW"],"angle_turns":3}],"segments":[{"t0":"0","t1":"1/2","sheet":2,"from":["1/2","1/2"],"to":["1","1"],"edge":"vertex","next_sheet":null}]},{"input":{"h":[1,3,2],"v":[2,3,1],"sheet":2,"x":"1/3","y":"1/2","dx":1,"dy":1},"kind":"return","time":"1","primitive":[1,1],"base_period":"1","word":["U","R"],"unit_permutation":[3,2,1],"orbit":[2],"vertex":null,"components":[{"sheets":[1,2,3],"vertices":[1],"chi":-2,"genus":2,"commutator_cycles":[[1,3,2]]}],"vertices":[{"id":1,"corners":["1:SW","1:SE","1:NE","1:NW","2:SW","2:SE","2:NE","2:NW","3:SW","3:SE","3:NE","3:NW"],"angle_turns":3}],"segments":[{"t0":"0","t1":"1/2","sheet":2,"from":["1/3","1/2"],"to":["5/6","1"],"edge":"U","next_sheet":3},{"t0":"1/2","t1":"2/3","sheet":3,"from":["5/6","0"],"to":["1","1/6"],"edge":"R","next_sheet":2},{"t0":"2/3","t1":"1","sheet":2,"from":["0","1/6"],"to":["1/3","1/2"],"edge":"return","next_sheet":2}]}],[{"input":{"h":[1,3,2],"v":[2,3,1],"sheet":2,"x":"1/2","y":"1/3","dx":2,"dy":2},"kind":"return","time":"1","primitive":[1,1],"base_period":"1/2","word":["R","U"],"unit_permutation":[2,1,3],"orbit":[2,1],"vertex":null,"components":[{"sheets":[1,2,3],"vertices":[1],"chi":-2,"genus":2,"commutator_cycles":[[1,3,2]]}],"vertices":[{"id":1,"corners":["1:SW","1:SE","1:NE","1:NW","2:SW","2:SE","2:NE","2:NW","3:SW","3:SE","3:NE","3:NW"],"angle_turns":3}],"segments":[{"t0":"0","t1":"1/4","sheet":2,"from":["1/2","1/3"],"to":["1","5/6"],"edge":"R","next_sheet":3},{"t0":"1/4","t1":"1/3","sheet":3,"from":["0","5/6"],"to":["1/6","1"],"edge":"U","next_sheet":1},{"t0":"1/3","t1":"3/4","sheet":1,"from":["1/6","0"],"to":["1","5/6"],"edge":"R","next_sheet":1},{"t0":"3/4","t1":"5/6","sheet":1,"from":["0","5/6"],"to":["1/6","1"],"edge":"U","next_sheet":2},{"t0":"5/6","t1":"1","sheet":2,"from":["1/6","0"],"to":["1/2","1/3"],"edge":"return","next_sheet":2}]},{"input":{"h":[1,3,2],"v":[2,3,1],"sheet":2,"x":"1/2","y":"1/2","dx":2,"dy":2},"kind":"vertex","time":"1/4","primitive":[1,1],"base_period":"1/2","word":[],"unit_permutation":null,"orbit":null,"vertex":{"sheet":2,"corner":"NE","class":1},"components":[{"sheets":[1,2,3],"vertices":[1],"chi":-2,"genus":2,"commutator_cycles":[[1,3,2]]}],"vertices":[{"id":1,"corners":["1:SW","1:SE","1:NE","1:NW","2:SW","2:SE","2:NE","2:NW","3:SW","3:SE","3:NE","3:NW"],"angle_turns":3}],"segments":[{"t0":"0","t1":"1/4","sheet":2,"from":["1/2","1/2"],"to":["1","1"],"edge":"vertex","next_sheet":null}]},{"input":{"h":[1,3,2],"v":[2,3,1],"sheet":2,"x":"1/3","y":"1/2","dx":2,"dy":2},"kind":"return","time":"1/2","primitive":[1,1],"base_period":"1/2","word":["U","R"],"unit_permutation":[3,2,1],"orbit":[2],"vertex":null,"components":[{"sheets":[1,2,3],"vertices":[1],"chi":-2,"genus":2,"commutator_cycles":[[1,3,2]]}],"vertices":[{"id":1,"corners":["1:SW","1:SE","1:NE","1:NW","2:SW","2:SE","2:NE","2:NW","3:SW","3:SE","3:NE","3:NW"],"angle_turns":3}],"segments":[{"t0":"0","t1":"1/4","sheet":2,"from":["1/3","1/2"],"to":["5/6","1"],"edge":"U","next_sheet":3},{"t0":"1/4","t1":"1/3","sheet":3,"from":["5/6","0"],"to":["1","1/6"],"edge":"R","next_sheet":2},{"t0":"1/3","t1":"1/2","sheet":2,"from":["0","1/6"],"to":["1/3","1/2"],"edge":"return","next_sheet":2}]}]]</script><script>'use strict';
+const $ = id => document.getElementById(id);
+const original = {h:[2,1,3], v:[3,2,1], sheet:1, x:'1/2', y:'1/3', dx:1, dy:1};
+const presets = {
+  diagonal: original, horizontal: {...original, dy:0}, short: {...original, dy:0,sheet:3},
+  corner: {...original,y:'1/2'}, torus: {...original,h:[1],v:[1],dx:2}
+};
+const edgeName = {R:'向右', L:'向左', U:'向上', D:'向下', vertex:'首触顶点', return:'回到起点'};
+let result, selected = 0, sequence = 0;
+const rational = s => {
+  const [p,q=1] = s.split('/').map(Number);
+  return p/q;
+};
+const at = ([x,y]) => [18+144*rational(x),165-144*rational(y)];
+function readInputs() {
+  const perm = id => $(id).value.trim().split(/[\s,，]+/).map(Number);
+  return {h:perm('h'), v:perm('v'), sheet:Number($('sheet').value), x:$('x').value.trim(),
+          y:$('y').value.trim(), dx:Number($('dx').value), dy:Number($('dy').value)};
+}
+function fill(d) {
+  for (const k of Object.keys(original)) $(k).value = Array.isArray(d[k]) ? d[k].join(' ') : d[k];
+}
+function eventName(s) {
+  if (s.edge === 'vertex') return '首触顶点 ' + result.vertex.corner;
+  if (s.edge === 'return') return '回到方格 ' + s.sheet + ' 的起点';
+  return edgeName[s.edge] + '穿边 → 方格 ' + s.next_sheet;
+}
+function tile(sheet) {
+  const grid = [1,2,3,4,5].map(i => {
+    const offset = i*24;
+    return '<path d="M'+(18+offset)+' 21v144M18 '+(21+offset)+'h144"/>';
+  }).join('');
+  const line = (seg, current) => {
+    const [x,y]=at(seg.from),[u,v]=at(seg.to);
+    let decoration = '';
+    const length=Math.hypot(u-x,v-y);
+    if (current && length > 1e-8) {
+      const ux=(u-x)/length, uy=(v-y)/length;
+      const size=Math.min(7,length*.36), wide=size*.55;
+      const tx=x+(u-x)*.72, ty=y+(v-y)*.72;
+      const points=[[tx,ty],[tx-size*ux-wide*uy,ty-size*uy+wide*ux],
+                    [tx-size*ux+wide*uy,ty-size*uy-wide*ux]];
+      decoration='<polygon points="'+points.map(p=>p.join(',')).join(' ')+'" fill="#a83c28"/>'+
+        '<circle cx="'+x+'" cy="'+y+'" r="3.1" fill="#fcfbf4" stroke="#a83c28" stroke-width="1.7"/>'+
+        '<circle cx="'+u+'" cy="'+v+'" r="2.7" fill="#a83c28"/>';
+    }
+    return '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+(current?'#a83c28':'#73979a')+
+      '" stroke-width="'+(current?3:1.5)+'" fill="none"/>'+decoration;
+  };
+  const s=result.segments[selected];
+  const active=s.sheet===sheet;
+  const lines=result.segments.filter(r=>r.sheet===sheet).map(r=>line(r,false)).join('');
+  const next=result.segments[selected+1];
+  let arrival='';
+  if(next && next.sheet===sheet) {
+    const [x,y]=at(next.from);
+    arrival='<circle class="arrival" cx="'+x+'" cy="'+y+'" r="4.7" fill="#f6f7ed" stroke="#126d75" stroke-width="2.1"/>';
+  }
+  const label = '方格 '+String(sheet).padStart(2,'0');
+  return '<div class="tile"><svg role="img" aria-label="'+label+(active?' 当前航段':' 全程轨迹')+
+    '" viewBox="0 0 180 180"><rect x="18" y="21" width="144" height="144" fill="#f6f7ed"/>'+
+    '<g fill="none" stroke="#d4dfd4" stroke-width=".85">'+grid+'</g>'+
+    '<path d="M18 21h144v144H18z" fill="none" stroke="'+(active?'#233f44':'#97aaa1')+
+    '" stroke-width="'+(active?'1.9':'1.1')+'"/>' +lines+(active?line(s,true):'')+arrival+
+    '<g fill="#536c66" font-family="monospace" font-size="10"><text x="10" y="176">0</text>'+
+    '<text x="159" y="176">1</text><text x="6" y="26">1</text></g></svg>'+
+    '<div class="tile-label '+(active?'hot':'')+'">'+label+'</div></div>';
+}
+function go(index) {
+  if (!result) return;
+  const segments=result.segments;
+  selected=Math.max(0,Math.min(index,segments.length-1));
+  const s=segments[selected];
+  $('tiles').innerHTML=result.input.h.map((_,i)=>tile(i+1)).join('');
+  $('step-count').textContent=(selected+1)+' / '+segments.length;
+  $('step-line').textContent='方格 '+s.sheet+' · '+eventName(s);
+  $('step-coord').textContent='t = '+s.t0+' → '+s.t1+'   ('+s.to.join(', ')+')';
+  $('prev').disabled=selected===0;
+  $('next').disabled=selected===segments.length-1;
+  $('rows').querySelector('.active')?.classList.remove('active');
+  $('rows').children[selected].classList.add('active');
+}
+function present(d) {
+  result=d;
+  $('chart-count').textContent=d.input.h.length+' 张方格 · '+d.components.length+' 个分量';
+  $('time').textContent=d.time;
+  $('kind').textContent=d.kind==='return'?'首返时间':'顶点首触时间';
+  if (d.kind==='return') {
+    $('why').innerHTML='<b>t = '+d.time+'，回到方格 '+d.input.sheet+' 的 ('+d.input.x+', '+d.input.y+')</b>'+[...d.orbit,d.orbit[0]].join(' → ')+
+      '。每过 '+d.base_period+' 时间单位，基环面坐标重复一次。';
+  } else {
+    $('why').innerHTML='<b>方格 '+d.vertex.sheet+' 的 '+d.vertex.corner+' 角</b>横、纵两边同时到达。归入顶点类 V'+d.vertex.class+'，航线在这里结束。';
+  }
+  $('rows').innerHTML=d.segments.map((s,i)=>'<tr><td><button type="button" data-index="'+i+
+    '" aria-label="回看第 '+(i+1)+' 段">'+(i+1)+'</button></td><td>'+s.sheet+'</td><td>'+s.t1+
+    '</td><td>('+s.to.join(', ')+')</td><td>'+eventName(s)+'</td></tr>').join('');
+  $('proof').innerHTML='<p>本原方向 ('+d.primitive.join(', ')+')；'+
+    (d.kind==='return'?'单回合穿边词':'首触前已穿的边')+' <code>'+ (d.word.join(' ')||'∅')+'</code>。</p>'+
+    (d.unit_permutation?'<p>将该词依次作用于各方格，得到像列 ['+d.unit_permutation.join(', ')+']。</p>':'')+
+    d.components.map((c,i)=>'<p><b>分量 '+(i+1)+'</b>　方格 '+c.sheets.join('、')+'；顶点数 '+
+      c.vertices.length+'，χ = '+c.chi+'，亏格 '+c.genus+'。交换子循环 '+
+      c.commutator_cycles.map(s=>'('+s.join(' ')+')').join(' ')+'。</p>').join('')+
+    d.vertices.map(v=>'<p class="vertices">V'+v.id+' · 锥角 '+(2*v.angle_turns)+'π　'+v.corners.join('，')+'</p>').join('');
+  go(0);
+}
+async function launch(d, loadForm=false) {
+  const thisRun=++sequence;
+  try {
+    const response=await fetch('flight',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    const payload=await response.json();
+    if (thisRun!==sequence) return;
+    if (!response.ok) throw new Error(payload.error);
+    if (loadForm) fill(d);
+    $('error').textContent='';
+    present(payload);
+  } catch(err) {
+    if (thisRun===sequence) $('error').textContent='发射失败。'+err.message;
+  }
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();launch(readInputs());});
+$('form').addEventListener('input',()=>{sequence++;$('preset').value='custom';$('error').textContent='设定已修改，发射后更新航线图。';});
+$('preset').addEventListener('change',()=>{const d=presets[$('preset').value];if(d){fill(d);launch(d);}});
+$('prev').addEventListener('click',()=>go(selected-1));
+$('next').addEventListener('click',()=>go(selected+1));
+$('rows').addEventListener('click',e=>{
+  const row=e.target.closest('tr');
+  if(!row) return;
+  go(Number(row.querySelector('button').dataset.index));
+  const chart=document.querySelector('.chart');
+  const bounds=chart.getBoundingClientRect();
+  if(bounds.top<0 || bounds.bottom>innerHeight) {
+    chart.scrollIntoView({behavior:'instant',block:'center'});
+  }
+  $('step-count').focus({preventScroll:true});
+});
+$('save').addEventListener('click',()=>{
+  if(!result) return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='voyage-certificate.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('open').addEventListener('click',()=>$('upload').click());
+$('upload').addEventListener('change',async()=>{
+  const file=$('upload').files[0];
+  if(!file) return;
+  try {
+    if(file.size>2_000_000) throw new Error('文件超过 2 MB。');
+    const d=JSON.parse(await file.text());
+    $('preset').value='custom';
+    await launch(d?.input??d,true);
+  } catch(err) { $('error').textContent='无法打开文件。'+err.message; }
+  $('upload').value='';
+});
+if (!document.getElementById('study-data')) launch(original);
+</script><script>'use strict';
+const groups=JSON.parse(document.getElementById('study-data').textContent);
+const studyNames=['先越右边','同时触边','先越上边'];
+let speedIndex=0, pointIndex=0;
+
+function wordText(cert) {
+  return cert.kind==='vertex'?'R、U 同时':cert.word.join(' → ');
+}
+function orbitText(cert) {
+  return cert.orbit?[...cert.orbit,cert.orbit[0]].join(' → '):'首触 '+cert.vertex.corner;
+}
+function showStudy(focusRow=false) {
+  const trials=groups[speedIndex], cert=trials[pointIndex];
+  $('study-rows').innerHTML=trials.map((c,i)=>'<tr class="'+(i===pointIndex?'active':'')+'">'+
+    '<td><button type="button" aria-pressed="'+(i===pointIndex)+'" data-point="'+i+'">('+
+    c.input.x+', '+c.input.y+')</button></td><td>'+wordText(c)+'</td><td>'+orbitText(c)+
+    '</td><td>'+(c.kind==='vertex'?'首触 ':'首返 ')+c.time+'</td></tr>').join('');
+  if(focusRow) $('study-rows').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  const labels={R:'右',U:'上'};
+  const steps=cert.segments;
+  const explanation=cert.kind==='vertex'?
+    '在 t = '+cert.time+' 同时到达两条边，落在 V'+cert.vertex.class+'。这里没有完整的单回合穿边词。':
+    '首回合先在 t = '+steps[0].t1+' 越'+labels[steps[0].edge]+'边，再在 t = '+steps[1].t1+
+    ' 越'+labels[steps[1].edge]+'边。回合末位于方格 '+cert.unit_permutation[cert.input.sheet-1]+
+    '，共需 '+cert.orbit.length+' 回合 × '+cert.base_period+' 时间单位。';
+  $('order-name').textContent=studyNames[pointIndex];
+  $('order-reading').textContent=explanation;
+  document.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.speed)===speedIndex+1));
+  present(cert);
+}
+$('study-rows').addEventListener('click',event=>{
+  const button=event.target.closest('[data-point]');
+  if(button) {pointIndex=Number(button.dataset.point);showStudy(true);}
+});
+document.querySelector('.velocity').addEventListener('click',event=>{
+  const button=event.target.closest('[data-speed]');
+  if(button) {speedIndex=Number(button.dataset.speed)-1;showStudy();}
+});
+$('study-save').addEventListener('click',()=>$('save').click());
+showStudy();
+</script></html>
+

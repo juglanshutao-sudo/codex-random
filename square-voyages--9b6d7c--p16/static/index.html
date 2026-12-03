@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>方格航线 · 平移曲面实验</title><link rel="stylesheet" href="style.css">
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 33V3h30v30H3Zm0-15h30M18 3v30" fill="none" stroke="currentColor"/><path d="m6 28 8-8m5-4L29 6m-8 0h8v8" fill="none" stroke="#ba492e" stroke-width="2.6"/></svg><span>平移曲面实验</span></div><a href="#log">穿边日志 ↓</a></header>
+<main>
+<section class="intro"><div><h1>方格航线</h1><p>一条直线穿过粘合边，何时能回到同一张方格的原位？</p></div><div class="experiment-choices"><a class="study-link" href="order-study.html">比较穿边次序 ↗</a><label class="sample">选预设即发射<select id="preset"><option value="diagonal">三格斜航</option><option value="horizontal">水平长环 · 方格 1</option><option value="short">水平短环 · 方格 3</option><option value="corner">同时触及两条边</option><option value="torus">单格环面</option><option value="custom" hidden>自定义实验</option></select></label></div></section>
+<div class="layout">
+<div class="workspace">
+<section class="chart" aria-labelledby="chart-title"><div class="chart-head"><h2 id="chart-title">航线图</h2><span id="chart-count"></span></div><p class="chart-note">每格各有单位坐标。红箭头是当前航段，蓝色空圈是穿边后的入口。</p><div id="tiles" aria-label="逐格轨迹"></div><div class="strip"><div class="current"><span id="step-count" tabindex="-1"></span><strong id="step-line"></strong><small id="step-coord"></small></div><div class="step-buttons"><button type="button" id="prev" aria-label="上一段">←</button><button type="button" id="next" aria-label="下一段">→</button></div></div></section>
+<section class="certificate" aria-label="终点证书" aria-live="polite"><div><span id="kind">首返时间</span><strong id="time">—</strong></div><p id="why"></p></section>
+</div>
+<aside><h2>航行设定</h2><form id="form"><fieldset><legend>边粘合</legend><p class="help">从第 1 格起，依次填写穿边后的方格号。</p><label>右边 h<input id="h" value="2 1 3" required></label><label>上边 v<input id="v" value="3 2 1" required></label></fieldset>
+<fieldset><legend>发射位置</legend><label>起始方格<input id="sheet" type="number" min="1" max="24" value="1" required></label><div class="pair"><label>x 坐标<input id="x" value="1/2" required></label><label>y 坐标<input id="y" value="1/3" required></label></div></fieldset>
+<fieldset><legend>整数速度</legend><div class="pair"><label>水平方向 dx<input id="dx" type="number" min="-32" max="32" value="1" required></label><label>垂直方向 dy<input id="dy" type="number" min="-32" max="32" value="1" required></label></div></fieldset>
+<p id="error" role="alert"></p><button class="launch" type="submit">发射航线 <b>↗</b></button></form>
+<div class="files"><button id="save" type="button">下载证书</button><button id="open" type="button">打开 JSON</button><input id="upload" type="file" accept=".json,application/json" hidden></div></aside>
+</div>
+<section id="log"><div class="lower-title"><h2>穿边日志</h2><span>选择一行可回看该段</span></div><div class="table-wrap"><table><thead><tr><th>航段</th><th>出发格</th><th>到达时刻</th><th>终点坐标</th><th>事件</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details id="topology"><summary>粘合与拓扑证书</summary><div id="proof"></div></details>
+</main><script src="app.js"></script></html>

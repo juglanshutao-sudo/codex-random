@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "call",
+    "step": 1,
+    "call": 1,
+    "parent": 0,
+    "goal": "pick(X)",
+    "boundary": 0,
+    "selected": "C1/K6 pick(X)@6:1",
+    "pending": [
+      "C1/K7 pick(gold)@7:1"
+    ]
+  },
+  {
+    "kind": "call",
+    "step": 2,
+    "call": 2,
+    "parent": 1,
+    "goal": "first(X)",
+    "boundary": 1,
+    "selected": "C2/K4 first(X)@4:1",
+    "pending": [
+      "C2/K5 first(other)@5:1"
+    ]
+  },
+  {
+    "kind": "call",
+    "step": 3,
+    "call": 3,
+    "parent": 2,
+    "goal": "color(X)",
+    "boundary": 2,
+    "selected": "C3/K1 color(red)@1:1",
+    "pending": [
+      "C3/K2 color(blue)@2:1"
+    ]
+  },
+  {
+    "kind": "cut",
+    "step": 4,
+    "owner": 2,
+    "boundary": 1,
+    "line": 4,
+    "column": 23,
+    "removed": [
+      "C3/K2 color(blue)@2:1",
+      "C2/K5 first(other)@5:1"
+    ],
+    "kept": [
+      "C1/K7 pick(gold)@7:1"
+    ]
+  },
+  {
+    "kind": "call",
+    "step": 5,
+    "call": 4,
+    "parent": 2,
+    "goal": "allowed(red)",
+    "boundary": 1,
+    "selected": null,
+    "pending": []
+  },
+  {
+    "kind": "redo",
+    "step": 6,
+    "candidate": "C1/K7 pick(gold)@7:1"
+  },
+  {
+    "kind": "answer",
+    "step": 7,
+    "index": 1,
+    "binding": {
+      "X": "gold"
+    }
+  },
+  {
+    "kind": "end",
+    "status": "exhausted",
+    "steps": 7,
+    "answers": 1
+  }
+]

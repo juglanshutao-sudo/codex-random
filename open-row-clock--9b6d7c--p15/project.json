@@ -1,0 +1,45 @@
+{
+  "project_id": "20261202-9b6d7c-P15",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P15",
+  "title": "开行时钟",
+  "category": "F",
+  "core_mechanism": "初始关闭的单个只读银行串行执行 PRE、ACT、RD。依据队首与开行命中优先两种规则，重放相同到达流，逐拍核对命令、排队与忙闲差，再改变一个到达时刻寻找完工次序的翻转点。",
+  "version": "V3",
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "DRAM",
+    "单银行",
+    "行缓冲",
+    "行命中",
+    "FIFO",
+    "有限负载",
+    "时间守恒"
+  ],
+  "run": "python3 -B clock.py examples/late.json --budget --focus A3",
+  "demo": "evidence/late-demo.txt",
+  "review": "reviews/theory-final.md",
+  "code_evidence": {
+    "clock.py": [
+      "examples/hot.json",
+      "evidence/demo.txt",
+      "examples/late.json",
+      "evidence/late-budget.json"
+    ],
+    "tickcheck.py": [
+      "test_budget.py",
+      "evidence/late-budget.json",
+      "evidence/hot-trace.json"
+    ],
+    "arrival_scan.py": [
+      "test_scan.py",
+      "evidence/reversal.csv",
+      "evidence/reversal.txt",
+      "evidence/revisions.md"
+    ],
+    "verify.py": [
+      "evidence/tests.txt",
+      "evidence/verification-v3.txt"
+    ]
+  }
+}

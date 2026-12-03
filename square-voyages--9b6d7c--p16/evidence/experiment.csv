@@ -1,0 +1,451 @@
+surface,h,v,sheet,x,y,dx,dy,kind,base_period,word_time,walked_time,segments,base_only_correct
+torus,1,1,1,1/2,1/3,1,0,return,1,1,1,2,yes
+torus,1,1,1,1/2,1/3,0,-1,return,1,1,1,2,yes
+torus,1,1,1,1/2,1/3,1,1,return,1,1,1,3,yes
+torus,1,1,1,1/2,1/3,-1,1,return,1,1,1,3,yes
+torus,1,1,1,1/2,1/3,-1,-1,return,1,1,1,3,yes
+torus,1,1,1,1/2,1/3,2,1,return,1,1,1,4,yes
+torus,1,1,1,1/2,1/3,1,-2,return,1,1,1,4,yes
+torus,1,1,1,1/2,1/3,4,2,return,1/2,1/2,1/2,4,yes
+torus,1,1,1,1/2,1/3,-2,4,return,1/2,1/2,1/2,4,yes
+torus,1,1,1,1/2,1/3,3,5,return,1,1,1,9,yes
+torus,1,1,1,1/2,1/2,1,0,return,1,1,1,2,yes
+torus,1,1,1,1/2,1/2,0,-1,return,1,1,1,2,yes
+torus,1,1,1,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+torus,1,1,1,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+torus,1,1,1,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+torus,1,1,1,1/2,1/2,2,1,return,1,1,1,4,yes
+torus,1,1,1,1/2,1/2,1,-2,return,1,1,1,4,yes
+torus,1,1,1,1/2,1/2,4,2,return,1/2,1/2,1/2,4,yes
+torus,1,1,1,1/2,1/2,-2,4,return,1/2,1/2,1/2,4,yes
+torus,1,1,1,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+torus,1,1,1,1/7,2/5,1,0,return,1,1,1,2,yes
+torus,1,1,1,1/7,2/5,0,-1,return,1,1,1,2,yes
+torus,1,1,1,1/7,2/5,1,1,return,1,1,1,3,yes
+torus,1,1,1,1/7,2/5,-1,1,return,1,1,1,3,yes
+torus,1,1,1,1/7,2/5,-1,-1,return,1,1,1,3,yes
+torus,1,1,1,1/7,2/5,2,1,return,1,1,1,4,yes
+torus,1,1,1,1/7,2/5,1,-2,return,1,1,1,4,yes
+torus,1,1,1,1/7,2/5,4,2,return,1/2,1/2,1/2,4,yes
+torus,1,1,1,1/7,2/5,-2,4,return,1/2,1/2,1/2,4,yes
+torus,1,1,1,1/7,2/5,3,5,return,1,1,1,9,yes
+three-square,2 1 3,3 2 1,1,1/2,1/3,1,0,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,1,1/2,1/3,0,-1,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,1,1/2,1/3,1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,1,1/2,1/3,-1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,1,1/2,1/3,-1,-1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,1,1/2,1/3,2,1,return,1,1,1,4,yes
+three-square,2 1 3,3 2 1,1,1/2,1/3,1,-2,return,1,1,1,4,yes
+three-square,2 1 3,3 2 1,1,1/2,1/3,4,2,return,1/2,1/2,1/2,4,yes
+three-square,2 1 3,3 2 1,1,1/2,1/3,-2,4,return,1/2,1/2,1/2,4,yes
+three-square,2 1 3,3 2 1,1,1/2,1/3,3,5,return,1,3,3,25,no
+three-square,2 1 3,3 2 1,1,1/2,1/2,1,0,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,1,1/2,1/2,0,-1,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,1,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+three-square,2 1 3,3 2 1,1,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+three-square,2 1 3,3 2 1,1,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+three-square,2 1 3,3 2 1,1,1/2,1/2,2,1,return,1,1,1,4,yes
+three-square,2 1 3,3 2 1,1,1/2,1/2,1,-2,return,1,1,1,4,yes
+three-square,2 1 3,3 2 1,1,1/2,1/2,4,2,return,1/2,1/2,1/2,4,yes
+three-square,2 1 3,3 2 1,1,1/2,1/2,-2,4,return,1/2,1/2,1/2,4,yes
+three-square,2 1 3,3 2 1,1,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+three-square,2 1 3,3 2 1,1,1/7,2/5,1,0,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,1,1/7,2/5,0,-1,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,1,1/7,2/5,1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,1,1/7,2/5,-1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,1,1/7,2/5,-1,-1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,1,1/7,2/5,2,1,return,1,1,1,4,yes
+three-square,2 1 3,3 2 1,1,1/7,2/5,1,-2,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,1,1/7,2/5,4,2,return,1/2,1/2,1/2,4,yes
+three-square,2 1 3,3 2 1,1,1/7,2/5,-2,4,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,1,1/7,2/5,3,5,return,1,3,3,25,no
+three-square,2 1 3,3 2 1,2,1/2,1/3,1,0,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,2,1/2,1/3,0,-1,return,1,1,1,2,yes
+three-square,2 1 3,3 2 1,2,1/2,1/3,1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/3,-1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/3,-1,-1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/3,2,1,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/3,1,-2,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/3,4,2,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/3,-2,4,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/3,3,5,return,1,3,3,25,no
+three-square,2 1 3,3 2 1,2,1/2,1/2,1,0,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,2,1/2,1/2,0,-1,return,1,1,1,2,yes
+three-square,2 1 3,3 2 1,2,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+three-square,2 1 3,3 2 1,2,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+three-square,2 1 3,3 2 1,2,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+three-square,2 1 3,3 2 1,2,1/2,1/2,2,1,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/2,1,-2,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/2,4,2,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/2,-2,4,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,2,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+three-square,2 1 3,3 2 1,2,1/7,2/5,1,0,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,2,1/7,2/5,0,-1,return,1,1,1,2,yes
+three-square,2 1 3,3 2 1,2,1/7,2/5,1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,2,1/7,2/5,-1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,2,1/7,2/5,-1,-1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,2,1/7,2/5,2,1,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,2,1/7,2/5,1,-2,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,2,1/7,2/5,4,2,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,2,1/7,2/5,-2,4,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,2,1/7,2/5,3,5,return,1,3,3,25,no
+three-square,2 1 3,3 2 1,3,1/2,1/3,1,0,return,1,1,1,2,yes
+three-square,2 1 3,3 2 1,3,1/2,1/3,0,-1,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,3,1/2,1/3,1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/3,-1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/3,-1,-1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/3,2,1,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/3,1,-2,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/3,4,2,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/3,-2,4,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/3,3,5,return,1,3,3,25,no
+three-square,2 1 3,3 2 1,3,1/2,1/2,1,0,return,1,1,1,2,yes
+three-square,2 1 3,3 2 1,3,1/2,1/2,0,-1,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,3,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+three-square,2 1 3,3 2 1,3,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+three-square,2 1 3,3 2 1,3,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+three-square,2 1 3,3 2 1,3,1/2,1/2,2,1,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/2,1,-2,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/2,4,2,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/2,-2,4,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,3,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+three-square,2 1 3,3 2 1,3,1/7,2/5,1,0,return,1,1,1,2,yes
+three-square,2 1 3,3 2 1,3,1/7,2/5,0,-1,return,1,2,2,3,no
+three-square,2 1 3,3 2 1,3,1/7,2/5,1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,3,1/7,2/5,-1,1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,3,1/7,2/5,-1,-1,return,1,3,3,7,no
+three-square,2 1 3,3 2 1,3,1/7,2/5,2,1,return,1,2,2,7,no
+three-square,2 1 3,3 2 1,3,1/7,2/5,1,-2,return,1,1,1,4,yes
+three-square,2 1 3,3 2 1,3,1/7,2/5,4,2,return,1/2,1,1,7,no
+three-square,2 1 3,3 2 1,3,1/7,2/5,-2,4,return,1/2,1/2,1/2,4,yes
+three-square,2 1 3,3 2 1,3,1/7,2/5,3,5,return,1,3,3,25,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/3,1,0,return,1,3,3,4,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/3,0,-1,return,1,1,1,2,yes
+directed-cycle,2 3 1,1 2 3,1,1/2,1/3,1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/3,-1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/3,-1,-1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/3,2,1,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/3,1,-2,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/3,4,2,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/3,-2,4,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/3,3,5,return,1,1,1,9,yes
+directed-cycle,2 3 1,1 2 3,1,1/2,1/2,1,0,return,1,3,3,4,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/2,0,-1,return,1,1,1,2,yes
+directed-cycle,2 3 1,1 2 3,1,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+directed-cycle,2 3 1,1 2 3,1,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+directed-cycle,2 3 1,1 2 3,1,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+directed-cycle,2 3 1,1 2 3,1,1/2,1/2,2,1,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/2,1,-2,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/2,4,2,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/2,-2,4,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,1,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+directed-cycle,2 3 1,1 2 3,1,1/7,2/5,1,0,return,1,3,3,4,no
+directed-cycle,2 3 1,1 2 3,1,1/7,2/5,0,-1,return,1,1,1,2,yes
+directed-cycle,2 3 1,1 2 3,1,1/7,2/5,1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,1,1/7,2/5,-1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,1,1/7,2/5,-1,-1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,1,1/7,2/5,2,1,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,1,1/7,2/5,1,-2,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,1,1/7,2/5,4,2,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,1,1/7,2/5,-2,4,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,1,1/7,2/5,3,5,return,1,1,1,9,yes
+directed-cycle,2 3 1,1 2 3,2,1/2,1/3,1,0,return,1,3,3,4,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/3,0,-1,return,1,1,1,2,yes
+directed-cycle,2 3 1,1 2 3,2,1/2,1/3,1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/3,-1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/3,-1,-1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/3,2,1,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/3,1,-2,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/3,4,2,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/3,-2,4,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/3,3,5,return,1,1,1,9,yes
+directed-cycle,2 3 1,1 2 3,2,1/2,1/2,1,0,return,1,3,3,4,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/2,0,-1,return,1,1,1,2,yes
+directed-cycle,2 3 1,1 2 3,2,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+directed-cycle,2 3 1,1 2 3,2,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+directed-cycle,2 3 1,1 2 3,2,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+directed-cycle,2 3 1,1 2 3,2,1/2,1/2,2,1,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/2,1,-2,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/2,4,2,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/2,-2,4,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,2,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+directed-cycle,2 3 1,1 2 3,2,1/7,2/5,1,0,return,1,3,3,4,no
+directed-cycle,2 3 1,1 2 3,2,1/7,2/5,0,-1,return,1,1,1,2,yes
+directed-cycle,2 3 1,1 2 3,2,1/7,2/5,1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,2,1/7,2/5,-1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,2,1/7,2/5,-1,-1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,2,1/7,2/5,2,1,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,2,1/7,2/5,1,-2,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,2,1/7,2/5,4,2,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,2,1/7,2/5,-2,4,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,2,1/7,2/5,3,5,return,1,1,1,9,yes
+directed-cycle,2 3 1,1 2 3,3,1/2,1/3,1,0,return,1,3,3,4,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/3,0,-1,return,1,1,1,2,yes
+directed-cycle,2 3 1,1 2 3,3,1/2,1/3,1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/3,-1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/3,-1,-1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/3,2,1,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/3,1,-2,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/3,4,2,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/3,-2,4,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/3,3,5,return,1,1,1,9,yes
+directed-cycle,2 3 1,1 2 3,3,1/2,1/2,1,0,return,1,3,3,4,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/2,0,-1,return,1,1,1,2,yes
+directed-cycle,2 3 1,1 2 3,3,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+directed-cycle,2 3 1,1 2 3,3,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+directed-cycle,2 3 1,1 2 3,3,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+directed-cycle,2 3 1,1 2 3,3,1/2,1/2,2,1,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/2,1,-2,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/2,4,2,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/2,-2,4,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,3,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+directed-cycle,2 3 1,1 2 3,3,1/7,2/5,1,0,return,1,3,3,4,no
+directed-cycle,2 3 1,1 2 3,3,1/7,2/5,0,-1,return,1,1,1,2,yes
+directed-cycle,2 3 1,1 2 3,3,1/7,2/5,1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,3,1/7,2/5,-1,1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,3,1/7,2/5,-1,-1,return,1,3,3,7,no
+directed-cycle,2 3 1,1 2 3,3,1/7,2/5,2,1,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,3,1/7,2/5,1,-2,return,1,3,3,10,no
+directed-cycle,2 3 1,1 2 3,3,1/7,2/5,4,2,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,3,1/7,2/5,-2,4,return,1/2,3/2,3/2,10,no
+directed-cycle,2 3 1,1 2 3,3,1/7,2/5,3,5,return,1,1,1,9,yes
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/3,1,0,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/3,0,-1,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/3,1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/3,-1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/3,-1,-1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/3,2,1,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/3,1,-2,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/3,4,2,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/3,-2,4,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/3,3,5,return,1,3,3,25,no
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/2,1,0,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/2,0,-1,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/2,2,1,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/2,1,-2,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/2,4,2,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/2,-2,4,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,1,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+two-components,2 1 3 4,3 2 1 4,1,1/7,2/5,1,0,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,1,1/7,2/5,0,-1,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,1,1/7,2/5,1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,1,1/7,2/5,-1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,1,1/7,2/5,-1,-1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,1,1/7,2/5,2,1,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,1,1/7,2/5,1,-2,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,1,1/7,2/5,4,2,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,1,1/7,2/5,-2,4,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,1,1/7,2/5,3,5,return,1,3,3,25,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/3,1,0,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/3,0,-1,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/3,1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/3,-1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/3,-1,-1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/3,2,1,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/3,1,-2,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/3,4,2,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/3,-2,4,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/3,3,5,return,1,3,3,25,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/2,1,0,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/2,0,-1,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/2,2,1,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/2,1,-2,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/2,4,2,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/2,-2,4,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+two-components,2 1 3 4,3 2 1 4,2,1/7,2/5,1,0,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,2,1/7,2/5,0,-1,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,2,1/7,2/5,1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/7,2/5,-1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/7,2/5,-1,-1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/7,2/5,2,1,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/7,2/5,1,-2,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/7,2/5,4,2,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/7,2/5,-2,4,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,2,1/7,2/5,3,5,return,1,3,3,25,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/3,1,0,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/3,0,-1,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/3,1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/3,-1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/3,-1,-1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/3,2,1,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/3,1,-2,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/3,4,2,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/3,-2,4,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/3,3,5,return,1,3,3,25,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/2,1,0,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/2,0,-1,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/2,2,1,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/2,1,-2,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/2,4,2,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/2,-2,4,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+two-components,2 1 3 4,3 2 1 4,3,1/7,2/5,1,0,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,3,1/7,2/5,0,-1,return,1,2,2,3,no
+two-components,2 1 3 4,3 2 1 4,3,1/7,2/5,1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/7,2/5,-1,1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/7,2/5,-1,-1,return,1,3,3,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/7,2/5,2,1,return,1,2,2,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/7,2/5,1,-2,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,3,1/7,2/5,4,2,return,1/2,1,1,7,no
+two-components,2 1 3 4,3 2 1 4,3,1/7,2/5,-2,4,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,3,1/7,2/5,3,5,return,1,3,3,25,no
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/3,1,0,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/3,0,-1,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/3,1,1,return,1,1,1,3,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/3,-1,1,return,1,1,1,3,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/3,-1,-1,return,1,1,1,3,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/3,2,1,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/3,1,-2,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/3,4,2,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/3,-2,4,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/3,3,5,return,1,1,1,9,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/2,1,0,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/2,0,-1,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/2,2,1,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/2,1,-2,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/2,4,2,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/2,-2,4,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+two-components,2 1 3 4,3 2 1 4,4,1/7,2/5,1,0,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,4,1/7,2/5,0,-1,return,1,1,1,2,yes
+two-components,2 1 3 4,3 2 1 4,4,1/7,2/5,1,1,return,1,1,1,3,yes
+two-components,2 1 3 4,3 2 1 4,4,1/7,2/5,-1,1,return,1,1,1,3,yes
+two-components,2 1 3 4,3 2 1 4,4,1/7,2/5,-1,-1,return,1,1,1,3,yes
+two-components,2 1 3 4,3 2 1 4,4,1/7,2/5,2,1,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/7,2/5,1,-2,return,1,1,1,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/7,2/5,4,2,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/7,2/5,-2,4,return,1/2,1/2,1/2,4,yes
+two-components,2 1 3 4,3 2 1 4,4,1/7,2/5,3,5,return,1,1,1,9,yes
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/3,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/3,0,-1,return,1,1,1,2,yes
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/3,1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/3,-1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/3,-1,-1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/3,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/3,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/3,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/3,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/3,3,5,return,1,1,1,9,yes
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/2,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/2,0,-1,return,1,1,1,2,yes
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/2,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/2,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/2,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/2,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/7,2/5,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/7,2/5,0,-1,return,1,1,1,2,yes
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/7,2/5,1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/7,2/5,-1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/7,2/5,-1,-1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/7,2/5,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/7,2/5,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/7,2/5,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/7,2/5,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,1,1/7,2/5,3,5,return,1,3,3,25,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/3,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/3,0,-1,return,1,2,2,3,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/3,1,1,return,1,1,1,3,yes
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/3,-1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/3,-1,-1,return,1,1,1,3,yes
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/3,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/3,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/3,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/3,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/3,3,5,return,1,3,3,25,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/2,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/2,0,-1,return,1,2,2,3,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/2,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/2,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/2,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/2,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/7,2/5,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/7,2/5,0,-1,return,1,2,2,3,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/7,2/5,1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/7,2/5,-1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/7,2/5,-1,-1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/7,2/5,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/7,2/5,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/7,2/5,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/7,2/5,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,2,1/7,2/5,3,5,return,1,1,1,9,yes
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/3,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/3,0,-1,return,1,2,2,3,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/3,1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/3,-1,1,return,1,1,1,3,yes
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/3,-1,-1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/3,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/3,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/3,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/3,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/3,3,5,return,1,3,3,25,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/2,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/2,0,-1,return,1,2,2,3,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/2,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/2,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/2,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/2,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/7,2/5,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/7,2/5,0,-1,return,1,2,2,3,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/7,2/5,1,1,return,1,1,1,3,yes
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/7,2/5,-1,1,return,1,1,1,3,yes
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/7,2/5,-1,-1,return,1,1,1,3,yes
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/7,2/5,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/7,2/5,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/7,2/5,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/7,2/5,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,3,1/7,2/5,3,5,return,1,3,3,25,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/3,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/3,0,-1,return,1,1,1,2,yes
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/3,1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/3,-1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/3,-1,-1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/3,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/3,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/3,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/3,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/3,3,5,return,1,3,3,25,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/2,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/2,0,-1,return,1,1,1,2,yes
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/2,1,1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/2,-1,1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/2,-1,-1,vertex,1,1/2,1/2,1,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/2,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/2,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/2,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/2,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/2,1/2,3,5,vertex,1,1/2,1/2,4,inapplicable
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/7,2/5,1,0,return,1,4,4,5,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/7,2/5,0,-1,return,1,1,1,2,yes
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/7,2/5,1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/7,2/5,-1,1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/7,2/5,-1,-1,return,1,3,3,7,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/7,2/5,2,1,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/7,2/5,1,-2,return,1,4,4,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/7,2/5,4,2,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/7,2/5,-2,4,return,1/2,2,2,13,no
+four-noncommuting,2 3 4 1,1 3 2 4,4,1/7,2/5,3,5,return,1,3,3,25,no

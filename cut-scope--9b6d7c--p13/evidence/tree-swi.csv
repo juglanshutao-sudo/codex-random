@@ -1,0 +1,9 @@
+query,project_answers,swi_occurs_true,swi_occurs_false,matches_finite
+pick(T),"[box(red),tag(gold)]","[box(red),tag(gold)]","[box(red),tag(gold)]",True
+"pick(box(X)),same(T,X)",[red],[red],[red],True
+item(bag(T)),[blue],[blue],[blue],True
+"link(a,T)",[node(a)],[node(a)],[node(a)],True
+"same(pair(a,b),pair(T,b))",[a],[a],[a],True
+"same(A,node(A)),same(T,ok)",[],[],[ok],True
+"link(X,Y),link(Y,X),same(T,ok)",[],[],[ok],True
+"route(V,V,T)",[escape],[escape],[loop],True

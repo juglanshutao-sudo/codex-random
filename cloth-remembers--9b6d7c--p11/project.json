@@ -1,0 +1,42 @@
+{
+  "project_id": "20261202-9b6d7c-P11",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P11",
+  "title": "桌布上的空位",
+  "category": "A",
+  "core_mechanism": "同源有符号曲线生成带纸厚留隙的双面纸模，并以坡面侧光呈现三个晚上的餐桌。从裁模终件回测套准，另以可调偏位的碗底曲线试条记录连续显形与回弹。",
+  "version": "V3",
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "盲压",
+    "素压",
+    "拱花",
+    "桌布",
+    "阴阳版",
+    "侧光",
+    "套准",
+    "纸模",
+    "dry emboss",
+    "raking light"
+  ],
+  "run": "python -m pip install -r requirements.txt && python src/edition.py && python src/check.py && python src/registration.py && python src/press_trial.py",
+  "demo": "art/triptych.jpg",
+  "review": "reviews/arts-final.md",
+  "code_evidence": {
+    "src/geometry.py": "evidence/geometry.csv",
+    "src/plates.py": "evidence/printed-widths.csv",
+    "src/light.py": "evidence/opposite-light.csv",
+    "src/check.py": "evidence/pdf-fit.csv",
+    "src/registration.py": [
+      "evidence/registration-limits.csv",
+      "evidence/registration-compound.csv",
+      "evidence/registration-region.svg"
+    ],
+    "src/press_trial.py": [
+      "trial/05-contact-faces.pdf",
+      "trial/press-record.pdf",
+      "trial/digital-bias.csv",
+      "trial/empty-readings.csv"
+    ]
+  }
+}

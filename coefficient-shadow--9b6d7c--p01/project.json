@@ -1,0 +1,49 @@
+{
+  "project_id": "20261202-9b6d7c-P01",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P01",
+  "title": "换一个系数域会少见几条环？",
+  "category": "F",
+  "core_mechanism": "整边界矩阵的行列式因子、模素数独立消元与环系数商群计数，并在固定阶模型中搜索观测相同的异构群。",
+  "version": "V3",
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "同调",
+    "挠群",
+    "Smith 不变因子",
+    "泛系数定理",
+    "Moore 空间",
+    "素数域",
+    "模四系数"
+  ],
+  "run": "python -B shadow.py examples/order16-2x8.json --compare examples/order16-4x4.json --primes 2 3 5 7 --modulus 4",
+  "demo": "evidence/observations.png",
+  "review": "reviews/method-final.md",
+  "code_evidence": {
+    "homology.py": [
+      "evidence/klein.json",
+      "test_shadow.py"
+    ],
+    "experiment.py": [
+      "evidence/observations.csv",
+      "evidence/groups.csv",
+      "evidence/panels.csv",
+      "test_v2.py"
+    ],
+    "same_order.py": [
+      "evidence/order-groups.csv",
+      "evidence/order-collisions.csv"
+    ],
+    "oracle.py": [
+      "evidence/v0.csv",
+      "evidence/order16-ring.json"
+    ],
+    "shadow.py": [
+      "evidence/order16-ring.json",
+      "test_v3.py"
+    ],
+    "figure.py": [
+      "evidence/observations.png"
+    ]
+  }
+}

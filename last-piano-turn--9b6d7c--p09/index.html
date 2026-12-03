@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#251d27">
+<title>散场后搬琴 · After the Encore</title><link rel="stylesheet" href="src/style.css">
+<body><main>
+<header><div class="brand"><b class="logo" aria-hidden="true">♜</b> 剧场夜班 <small>THE NIGHT CREW</small></div><div class="track" aria-label="场次进度" id="track"></div></header>
+<div class="mast"><h1>散场后搬琴</h1><i>After the Encore</i><span>单人棋盘剧 · 五幕</span></div>
+<div class="spread" id="spread">
+<article class="program"><div class="act"><span id="act"></span><span>节目单</span></div><div class="plate" id="plate"></div><h2 id="title"></h2><div class="english" id="english"></div><p id="story"></p><div class="rule"></div><div class="tiphead">场工叮嘱</div><p class="advice" id="advice"></p></article>
+<section class="stage"><div class="stagehead"><h2>舞台平面</h2><span id="step"></span></div><div class="boardwrap"><svg id="board" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="legend"><span><i class="doticon"></i> 琴尾</span><span><i class="keyicon"></i> 琴键</span><span><i class="goalicon"></i> 落位印记</span></div>
+<div class="inspection"><strong id="pin"></strong><label>扫角预览 <select id="scan"><option value="">关闭</option><option value="+">顺时针 ↷</option><option value="-">逆时针 ↶</option></select></label></div><div id="scanNote" aria-live="polite"></div>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="console"><div class="unit"><label>平移一格</label><div class="buttons" id="translations"></div></div><div class="unit pivot"><label>固定支点</label><div class="buttons"><button id="T">琴尾</button><button id="K">琴键</button></div></div><div class="unit"><label>转动琴身</label><div class="buttons"><button id="ccw" aria-label="逆时针转动" title="逆时针 Q">↶</button><button id="cw" aria-label="顺时针转动" title="顺时针 E">↷</button></div></div></div>
+<div class="minor"><button id="undo">↶ 撤销</button><button id="hint">提示一步</button><button id="next" hidden></button></div></section>
+</div><section id="ending" hidden><div id="endart"></div><div><small>CURTAIN CALL</small><h2>灯还亮着。</h2><p>琴键一端正好朝着灯。小陈放下琴凳，老余把那枝花搁在谱架上。两个人轻轻带上了门。</p><p id="finalcount"></p><button id="again">从第一幕再演</button></div></section>
+<details id="study"><summary>走法复盘 <span>比较下一步 · 回看本局</span></summary>
+<div class="study-controls"><label>场次 <select id="studyAct"></select></label><button id="studyLive">回到最新棋位</button></div>
+<div class="timeline"><button id="studyPrev" aria-label="回看上一步">←</button><input id="studyCursor" type="range" min="0" step="1" value="0" aria-label="回看步数"><button id="studyNext" aria-label="回看下一步">→</button><output id="studyStep"></output></div>
+<div class="study-spread"><div><p id="studyCost"></p><div class="study-board"><svg id="studyBoard" role="img"></svg></div><p id="studyNote" aria-live="polite"></p></div><div><p class="study-caption">试放一步，查看落位所需的最少步数。</p><div id="choices"></div><p id="studyActual"></p></div></div></details>
+<footer><details id="help"><summary>操作说明</summary><p>方向键平移，1 选琴尾，2 选琴键。Q 逆时针，E 顺时针，Z 撤销。选好支点后，另一端转 90°，整个 2×2 区域都要留空。「扫角预览」可以在搬动之前分别查看两个旋向，查看不计步。带「轴」字的圆环标明固定端。两端分别对准虚线内的圆印与键纹即可落位。界面按钮支持触屏。</p><p id="extraAdvice"></p></details><div><button id="save">导出步法</button><button id="load">导入步法</button><input id="file" type="file" accept=".json,application/json" hidden></div></footer><div id="filemsg" aria-live="polite"></div>
+</main><script src="src/levels.js"></script><script src="src/engine.js"></script><script src="src/art.js"></script><script src="src/board.js"></script><script src="src/study.js"></script><script src="src/game.js"></script></body></html>

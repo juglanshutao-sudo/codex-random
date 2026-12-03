@@ -85,6 +85,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[散场后搬琴、夜班的圆、方格航线与同批 16 项作品 · 运行与独立终验](_lab/batches/20261202-9b6d7c/README.md)
+
 [芽在圈里、最后一筐床单等 16 项作品与实验](_lab/batches/20261202-cee797083aff/report.md)
 
 [20261202-713f199d · 16 项作品、复现实验与独立评审](_lab/batches/20261202-713f199d/gallery.md)

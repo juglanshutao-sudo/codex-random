@@ -1,0 +1,157 @@
+{
+  "format": "prism-tally/1",
+  "boundary_policy": "half",
+  "sources": {
+    "points": {
+      "file": "clemson_points.csv",
+      "sha256": "b1d69d85a72d9f623179de8f77c4d4a82ffd51e3d024ad1a71e86ae3d5309365"
+    },
+    "trees": {
+      "file": "clemson_trees.csv",
+      "sha256": "95962cb2f29606ee1b0adf999fb6117781fdf56075f279a64f36eb6587335301"
+    }
+  },
+  "stand": {
+    "points": 1,
+    "records": 5,
+    "no_records_points": 0,
+    "zero_tally_points": 0,
+    "boundary_records": 0,
+    "ba_ft2_ac": 50.0,
+    "tpa": 102.89433932451686
+  },
+  "points": [
+    {
+      "point": "1",
+      "baf_ft2_ac": 10.0,
+      "records": 5,
+      "weighted_tally": 5.0,
+      "ba_ft2_ac": 50.0,
+      "tpa": 102.89433932451686
+    }
+  ],
+  "species": [
+    {
+      "species": "Loblolly Pine",
+      "ba_ft2_ac": 40.0,
+      "tpa": 92.83417502043656
+    },
+    {
+      "species": "Slash Pine",
+      "ba_ft2_ac": 10.0,
+      "tpa": 10.060164304080299
+    }
+  ],
+  "trees": [
+    {
+      "point": "1",
+      "tree": "1",
+      "species": "Loblolly Pine",
+      "dbh_in": "8.1",
+      "basis": "prism-in",
+      "distance_ft": "",
+      "slope_pct": "",
+      "baf_ft2_ac": 10.0,
+      "horizontal_ft": null,
+      "limit_ft": 22.275000000000002,
+      "margin_ft": null,
+      "decision": "in",
+      "weight": 1.0,
+      "stem_area_ft2": 0.35784703819796226,
+      "full_expansion_tpa": 27.944900844667504,
+      "point_ba_ft2_ac": 10.0,
+      "point_tpa": 27.944900844667504,
+      "source_line": 2,
+      "stand_ba_ft2_ac": 10.0,
+      "stand_tpa": 27.944900844667504
+    },
+    {
+      "point": "1",
+      "tree": "2",
+      "species": "Loblolly Pine",
+      "dbh_in": "10.7",
+      "basis": "prism-in",
+      "distance_ft": "",
+      "slope_pct": "",
+      "baf_ft2_ac": 10.0,
+      "horizontal_ft": null,
+      "limit_ft": 29.425,
+      "margin_ft": null,
+      "decision": "in",
+      "weight": 1.0,
+      "stem_area_ft2": 0.6244460814400962,
+      "full_expansion_tpa": 16.014192893865268,
+      "point_ba_ft2_ac": 10.0,
+      "point_tpa": 16.014192893865268,
+      "source_line": 3,
+      "stand_ba_ft2_ac": 10.0,
+      "stand_tpa": 16.014192893865268
+    },
+    {
+      "point": "1",
+      "tree": "3",
+      "species": "Loblolly Pine",
+      "dbh_in": "6.9",
+      "basis": "prism-in",
+      "distance_ft": "",
+      "slope_pct": "",
+      "baf_ft2_ac": 10.0,
+      "horizontal_ft": null,
+      "limit_ft": 18.975,
+      "margin_ft": null,
+      "decision": "in",
+      "weight": 1.0,
+      "stem_area_ft2": 0.2596722677732814,
+      "full_expansion_tpa": 38.51008074813346,
+      "point_ba_ft2_ac": 10.0,
+      "point_tpa": 38.51008074813346,
+      "source_line": 4,
+      "stand_ba_ft2_ac": 10.0,
+      "stand_tpa": 38.51008074813346
+    },
+    {
+      "point": "1",
+      "tree": "4",
+      "species": "Loblolly Pine",
+      "dbh_in": "13.3",
+      "basis": "prism-in",
+      "distance_ft": "",
+      "slope_pct": "",
+      "baf_ft2_ac": 10.0,
+      "horizontal_ft": null,
+      "limit_ft": 36.574999999999996,
+      "margin_ft": null,
+      "decision": "in",
+      "weight": 1.0,
+      "stem_area_ft2": 0.9647852855789906,
+      "full_expansion_tpa": 10.365000533770333,
+      "point_ba_ft2_ac": 10.0,
+      "point_tpa": 10.365000533770333,
+      "source_line": 5,
+      "stand_ba_ft2_ac": 10.0,
+      "stand_tpa": 10.365000533770333
+    },
+    {
+      "point": "1",
+      "tree": "5",
+      "species": "Slash Pine",
+      "dbh_in": "13.5",
+      "basis": "prism-in",
+      "distance_ft": "",
+      "slope_pct": "",
+      "baf_ft2_ac": 10.0,
+      "horizontal_ft": null,
+      "limit_ft": 37.125,
+      "margin_ft": null,
+      "decision": "in",
+      "weight": 1.0,
+      "stem_area_ft2": 0.9940195505498954,
+      "full_expansion_tpa": 10.060164304080299,
+      "point_ba_ft2_ac": 10.0,
+      "point_tpa": 10.060164304080299,
+      "source_line": 6,
+      "stand_ba_ft2_ac": 10.0,
+      "stand_tpa": 10.060164304080299
+    }
+  ]
+}

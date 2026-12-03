@@ -1,0 +1,56 @@
+{
+  "project_id": "20261202-9b6d7c-P06",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P06",
+  "title": "角规样地测树汇算",
+  "category": "C",
+  "core_mechanism": "按样点 BAF 与胸径推导临界半径，精确比较水平距、按树干断面积展开并在含零株点的林分求均值，根据水平距误差对边界木量化复测影响。",
+  "version": "V3",
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "森林调查",
+    "角规",
+    "测树",
+    "胸径",
+    "basal area factor",
+    "variable radius plot",
+    "boundary tree",
+    "remeasurement"
+  ],
+  "run": "python3 -B tally.py run examples/points.csv examples/trees.csv --boundary half --output my-stand.json",
+  "demo": "evidence/v3-distance.txt",
+  "review": "reviews/practice-final.md",
+  "evidence_map": [
+    {
+      "source": "inventory.py",
+      "evidence": [
+        "evidence/v0.txt",
+        "evidence/clemson.json",
+        "evidence/scenarios.csv"
+      ]
+    },
+    {
+      "source": "archive.py",
+      "evidence": [
+        "evidence/v2-before.txt",
+        "evidence/v2-after.txt",
+        "evidence/v2-tests.txt"
+      ]
+    },
+    {
+      "source": "sensitivity.py",
+      "evidence": [
+        "evidence/v3-distance.txt",
+        "evidence/distance-01.json",
+        "evidence/v3-tests.txt"
+      ]
+    },
+    {
+      "source": "tally.py",
+      "evidence": [
+        "evidence/final-tests.txt",
+        "evidence/demo.txt"
+      ]
+    }
+  ]
+}

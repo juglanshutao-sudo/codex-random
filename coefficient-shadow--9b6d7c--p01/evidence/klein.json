@@ -1,0 +1,106 @@
+{
+  "primes": [
+    2,
+    3
+  ],
+  "results": [
+    {
+      "cells": [
+        1,
+        2,
+        1
+      ],
+      "integral": [
+        {
+          "free_rank": 1,
+          "torsion_orders": []
+        },
+        {
+          "free_rank": 1,
+          "torsion_orders": [
+            2
+          ]
+        },
+        {
+          "free_rank": 0,
+          "torsion_orders": []
+        }
+      ],
+      "fields": {
+        "2": {
+          "boundary_ranks": [
+            0,
+            0
+          ],
+          "homology": [
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 2,
+              "free": 1,
+              "tensor_torsion": 1,
+              "tor_below": 0
+            },
+            {
+              "dimension": 1,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 1
+            }
+          ]
+        },
+        "3": {
+          "boundary_ranks": [
+            0,
+            1
+          ],
+          "homology": [
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            }
+          ]
+        }
+      },
+      "boundaries": [
+        {
+          "degree": 1,
+          "rank_over_Q": 0,
+          "determinantal_divisors": [
+            1
+          ],
+          "smith_factors": []
+        },
+        {
+          "degree": 2,
+          "rank_over_Q": 1,
+          "determinantal_divisors": [
+            1,
+            2
+          ],
+          "smith_factors": [
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

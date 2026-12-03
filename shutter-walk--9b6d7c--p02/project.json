@@ -1,0 +1,28 @@
+{
+  "project_id": "20261202-9b6d7c-P02",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P02",
+  "title": "曝光期间的布朗步长",
+  "category": "F",
+  "core_mechanism": "矩形曝光中联合生成布朗帧内积分和末端位移，以成对蒙特卡洛、有限长二次型风险及高斯增量 Fisher 信息比较扩散系数估计。",
+  "version": "V3",
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "布朗运动",
+    "单粒子追踪",
+    "运动模糊",
+    "扩散系数",
+    "有限样本",
+    "Cramér–Rao"
+  ],
+  "run": "python -B shutter_walk.py study --plan examples/full-exposure.csv --out my-full-exposure",
+  "demo": "evidence/v1/precision.png",
+  "review": "reviews/method-final.md",
+  "evidence": {
+    "check_shutter.py": "evidence/v0/midpoint.csv",
+    "shutter_walk.py": "evidence/v3/full-exposure/summary.csv",
+    "model.py": "evidence/v3/full-exposure/precision.csv",
+    "check_revisions.py": "evidence/v2/review-cases.csv",
+    "test_precision.py": "evidence/v3/tests.txt"
+  }
+}

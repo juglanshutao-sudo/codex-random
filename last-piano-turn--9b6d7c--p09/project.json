@@ -1,0 +1,57 @@
+{
+  "project_id": "20261202-9b6d7c-P09",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P09",
+  "title": "散场后搬琴",
+  "category": "B",
+  "core_mechanism": "通过整体平移与端点枢转，在完整 2×2 净空内将有向双格钢琴搬到指定朝向；复盘可逐步比较几何障碍与最短剩余步数。",
+  "version": "V3",
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "有向棋位",
+    "钢琴",
+    "端点枢转",
+    "扫角",
+    "舞台道具",
+    "最短路径",
+    "离线解谜",
+    "步法复盘"
+  ],
+  "run": "python3 -m http.server 7409 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/arts-final.md",
+  "entry": "index.html",
+  "code_evidence": [
+    {
+      "source": "src/levels.js",
+      "check": "tests/enumerate.py",
+      "evidence": "evidence/v0-search.json"
+    },
+    {
+      "source": "src/engine.js",
+      "check": "tests/check.py",
+      "evidence": "evidence/transitions.txt"
+    },
+    {
+      "source": "src/board.js",
+      "check": "tests/v2_browser.py",
+      "evidence": "evidence/v2-first-sweep.png"
+    },
+    {
+      "source": "src/engine.js",
+      "check": "tests/v3_compare.py",
+      "evidence": "evidence/v3-oracle.txt"
+    },
+    {
+      "source": "src/study.js",
+      "check": "tests/v3_browser.py",
+      "evidence": "evidence/v3-study.png"
+    },
+    {
+      "source": "src/game.js",
+      "check": "tests/browser.py",
+      "evidence": "evidence/browser.txt"
+    }
+  ],
+  "sample_replay": "demo/study-detour.json"
+}

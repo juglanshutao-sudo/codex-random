@@ -1,0 +1,195 @@
+{
+  "format": "prism-tally/1",
+  "boundary_policy": "half",
+  "sources": {
+    "points": {
+      "file": "points.csv",
+      "sha256": "702448558075ea41562d70c078be5aa685af97ee6d7090b7763c88692ad69b75"
+    },
+    "trees": {
+      "file": "trees.csv",
+      "sha256": "a68b07f5ea753ad1ba8c12fc840f78bc57bc7ae7bb2abc05287ad8a66e4ba2d4"
+    }
+  },
+  "stand": {
+    "points": 3,
+    "records": 6,
+    "no_records_points": 1,
+    "zero_tally_points": 1,
+    "boundary_records": 1,
+    "ba_ft2_ac": 18.333333333333332,
+    "tpa": 33.04056618587747
+  },
+  "points": [
+    {
+      "point": "R01",
+      "baf_ft2_ac": 10.0,
+      "records": 3,
+      "weighted_tally": 1.5,
+      "ba_ft2_ac": 15.0,
+      "tpa": 27.501974166279517
+    },
+    {
+      "point": "R02",
+      "baf_ft2_ac": 20.0,
+      "records": 3,
+      "weighted_tally": 2.0,
+      "ba_ft2_ac": 40.0,
+      "tpa": 71.6197243913529
+    },
+    {
+      "point": "R03",
+      "baf_ft2_ac": 10.0,
+      "records": 0,
+      "weighted_tally": 0,
+      "ba_ft2_ac": 0.0,
+      "tpa": 0.0
+    }
+  ],
+  "species": [
+    {
+      "species": "shortleaf pine",
+      "ba_ft2_ac": 10.0,
+      "tpa": 25.21014298575622
+    },
+    {
+      "species": "white oak",
+      "ba_ft2_ac": 8.333333333333334,
+      "tpa": 7.83042320012125
+    }
+  ],
+  "trees": [
+    {
+      "point": "R01",
+      "tree": "01",
+      "species": "shortleaf pine",
+      "dbh_in": "10",
+      "basis": "horizontal",
+      "distance_ft": "27.4",
+      "slope_pct": "",
+      "baf_ft2_ac": 10.0,
+      "horizontal_ft": 27.4,
+      "limit_ft": 27.5,
+      "margin_ft": 0.1,
+      "decision": "in",
+      "weight": 1.0,
+      "stem_area_ft2": 0.545415391248228,
+      "full_expansion_tpa": 18.334649444186343,
+      "point_ba_ft2_ac": 10.0,
+      "point_tpa": 18.334649444186343,
+      "source_line": 2,
+      "stand_ba_ft2_ac": 3.3333333333333335,
+      "stand_tpa": 6.1115498147287814
+    },
+    {
+      "point": "R01",
+      "tree": "02",
+      "species": "white oak",
+      "dbh_in": "10",
+      "basis": "slope",
+      "distance_ft": "34.375",
+      "slope_pct": "75",
+      "baf_ft2_ac": 10.0,
+      "horizontal_ft": 27.5,
+      "limit_ft": 27.5,
+      "margin_ft": 0.0,
+      "decision": "boundary",
+      "weight": 0.5,
+      "stem_area_ft2": 0.545415391248228,
+      "full_expansion_tpa": 18.334649444186343,
+      "point_ba_ft2_ac": 5.0,
+      "point_tpa": 9.167324722093172,
+      "source_line": 3,
+      "stand_ba_ft2_ac": 1.6666666666666667,
+      "stand_tpa": 3.0557749073643907
+    },
+    {
+      "point": "R01",
+      "tree": "03",
+      "species": "white oak",
+      "dbh_in": "10",
+      "basis": "horizontal",
+      "distance_ft": "28",
+      "slope_pct": "",
+      "baf_ft2_ac": 10.0,
+      "horizontal_ft": 28.0,
+      "limit_ft": 27.5,
+      "margin_ft": -0.5,
+      "decision": "out",
+      "weight": 0.0,
+      "stem_area_ft2": 0.545415391248228,
+      "full_expansion_tpa": 18.334649444186343,
+      "point_ba_ft2_ac": 0.0,
+      "point_tpa": 0.0,
+      "source_line": 4,
+      "stand_ba_ft2_ac": 0.0,
+      "stand_tpa": 0.0
+    },
+    {
+      "point": "R02",
+      "tree": "01",
+      "species": "white oak",
+      "dbh_in": "16",
+      "basis": "horizontal",
+      "distance_ft": "22",
+      "slope_pct": "",
+      "baf_ft2_ac": 20.0,
+      "horizontal_ft": 22.0,
+      "limit_ft": 31.11269837220809,
+      "margin_ft": 9.112698372208092,
+      "decision": "in",
+      "weight": 1.0,
+      "stem_area_ft2": 1.3962634015954636,
+      "full_expansion_tpa": 14.32394487827058,
+      "point_ba_ft2_ac": 20.0,
+      "point_tpa": 14.32394487827058,
+      "source_line": 5,
+      "stand_ba_ft2_ac": 6.666666666666667,
+      "stand_tpa": 4.7746482927568605
+    },
+    {
+      "point": "R02",
+      "tree": "02",
+      "species": "shortleaf pine",
+      "dbh_in": "8",
+      "basis": "prism-in",
+      "distance_ft": "",
+      "slope_pct": "",
+      "baf_ft2_ac": 20.0,
+      "horizontal_ft": null,
+      "limit_ft": 15.556349186104045,
+      "margin_ft": null,
+      "decision": "in",
+      "weight": 1.0,
+      "stem_area_ft2": 0.3490658503988659,
+      "full_expansion_tpa": 57.29577951308232,
+      "point_ba_ft2_ac": 20.0,
+      "point_tpa": 57.29577951308232,
+      "source_line": 6,
+      "stand_ba_ft2_ac": 6.666666666666667,
+      "stand_tpa": 19.098593171027442
+    },
+    {
+      "point": "R02",
+      "tree": "03",
+      "species": "white oak",
+      "dbh_in": "12",
+      "basis": "prism-out",
+      "distance_ft": "",
+      "slope_pct": "",
+      "baf_ft2_ac": 20.0,
+      "horizontal_ft": null,
+      "limit_ft": 23.33452377915607,
+      "margin_ft": null,
+      "decision": "out",
+      "weight": 0.0,
+      "stem_area_ft2": 0.7853981633974483,
+      "full_expansion_tpa": 25.464790894703256,
+      "point_ba_ft2_ac": 0.0,
+      "point_tpa": 0.0,
+      "source_line": 7,
+      "stand_ba_ft2_ac": 0.0,
+      "stand_tpa": 0.0
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "project_id": "20261202-9b6d7c-P08",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P08",
+  "title": "水文站率定换版复算簿",
+  "category": "C",
+  "core_mechanism": "分别按半开生效期匹配两套历史率定安排，以相邻展开格点复算有理数流量差，按交接边界对账观测、缺行和最大有符号变化。",
+  "version": "V3",
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "水文站",
+    "水位推流",
+    "率定曲线换版",
+    "生效期",
+    "采样对账",
+    "水文资料整编"
+  ],
+  "run": "python3 -B gauge.py --station 001 --timeline examples/handoff/timeline.csv --observations examples/handoff/observations.csv --cadence-minutes 60 --start 2000-01-01T00:00:00Z --until 2000-01-01T10:00:00Z --case-id T-001 --out handoff-result",
+  "demo": "evidence/v3-handoff/impact.md",
+  "review": "reviews/practice-final.md",
+  "code_evidence": [
+    {
+      "code": "v0/probe.py",
+      "evidence": "v0/result.csv"
+    },
+    {
+      "code": "gauge.py",
+      "evidence": "evidence/V2.md"
+    },
+    {
+      "code": "handoff.py",
+      "evidence": "evidence/V3.md"
+    },
+    {
+      "code": "tests/test_coverage.py",
+      "evidence": "evidence/v3-tests.txt"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "project_id": "20261202-9b6d7c-P04",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P04",
+  "title": "洪峰演算中先出现的负流量",
+  "category": "F",
+  "core_mechanism": "固定参数 Muskingum 梯形递推、精确分数脉冲判据、分段线性解析参考与 HEC-1 多子河段观测窗复算",
+  "version": "V3",
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "水文",
+    "Muskingum",
+    "河道演算",
+    "保正",
+    "负出流",
+    "脉冲响应",
+    "HEC-1"
+  ],
+  "run": "python -B pulse.py examples/pulse-8h.csv --k 4 --x 0.25 --out pulse-output.csv",
+  "demo": "evidence/pulse.png",
+  "review": "reviews/method-final.md",
+  "code_evidence": [
+    {
+      "code": "v0.py",
+      "evidence": "evidence/v0.csv"
+    },
+    {
+      "code": "routing.py",
+      "evidence": "evidence/samples.csv"
+    },
+    {
+      "code": "experiment.py",
+      "evidence": "evidence/sign_sweep.csv"
+    },
+    {
+      "code": "boundary.py",
+      "evidence": "evidence/v2-boundary.csv"
+    },
+    {
+      "code": "benchmark.py",
+      "input": "examples/hec1-example5.csv",
+      "evidence": "evidence/hec1-traces.csv",
+      "summary": "evidence/hec1-scores.csv"
+    },
+    {
+      "code": "benchmark_figure.py",
+      "evidence": "evidence/hec1-event.png"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "diagonal-reserve",
+  "title": "赔款发展三角回测台",
+  "goal": "财险准备金复核员导入累计赔款三角，分别查看指定评估日的已知赔款、预测发展与下一年回测误差。",
+  "mechanism": "按事故年加发展期确定可见单元，仅用同一对发展期均有观测的事故年求加权链梯因子。逐行从最新累计额滚推，按日历对角线封存下一期后再比较预测与实际。",
+  "io": "事故年×发展期 CSV、评估年与显式尾因子 → 配对分子分母、补全三角、各年未决金额和独立留出误差 CSV。",
+  "difference": [
+    "现有项目没有按事故年/发展年三角处理准备金。随机粒子滤波与时序预测均不处理对角截断、成对风险暴露与损失发展。"
+  ],
+  "difficulties": "赔款冲回可形成合理的负增量，内部空洞与尚未发生的结尾空白应分开；回测不得偷看保留的日历年。",
+  "uncertainty": "回测截面有些最末发展因子缺乏配对样本，该格应报告证据不足；允许试算但不能猜测参数。",
+  "verify": "RAA 十年公开样本在尾因子 1 下对照最新累计 160987、累计最终值 213122.23、两者差 52135.23。验证一笔 -103 冲回、零分母、内部空洞和篡改留出值不改变训练因子。",
+  "needs": "ChainLadder 项目展示 RAA 逐年评估与未决损失分解，CAS 专著 https://www.casact.org/sites/default/files/2021-02/03-Taylor.pdf 列出确定性算法。",
+  "value": "每个发展因子可追溯到其入选赔款行，每个事故年的差额可用实付金额和推算结果独立复核。",
+  "terms": "精算|赔付三角|赔款|保险准备金|chain.ladder|claims.develop|loss.triangle|loss.reserv|run.off.triangle",
+  "category": "C",
+  "source": "https://mages.github.io/ChainLadder/articles/ChainLadder.html",
+  "project_path": "diagonal-reserve--9b6d7c--p05",
+  "slot": "P05",
+  "project_id": "20261202-9b6d7c-P05",
+  "owner": "/root/p05"
+}

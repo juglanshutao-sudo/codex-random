@@ -1,0 +1,8 @@
+engine,fixture,query,swi_answers,interpreter_answers,agree
+SWI-Prolog version 9.2.9 for x86_64-linux,after,pick(X),"[""red"", ""gold""]","[""red"", ""gold""]",True
+SWI-Prolog version 9.2.9 for x86_64-linux,before,pick(X),"[""red"", ""blue"", ""gold""]","[""red"", ""blue"", ""gold""]",True
+SWI-Prolog version 9.2.9 for x86_64-linux,none,pick(X),"[""red"", ""blue"", ""other"", ""gold""]","[""red"", ""blue"", ""other"", ""gold""]",True
+SWI-Prolog version 9.2.9 for x86_64-linux,failure,pick(X),"[""gold""]","[""gold""]",True
+SWI-Prolog version 9.2.9 for x86_64-linux,recursive,"path(a,X)","[""b"", ""c"", ""e"", ""d""]","[""b"", ""c"", ""e"", ""d""]",True
+SWI-Prolog version 9.2.9 for x86_64-linux,none,"pick(X),!","[""red""]","[""red""]",True
+SWI-Prolog version 9.2.9 for x86_64-linux,after,"pick(X),color(X)","[""red""]","[""red""]",True

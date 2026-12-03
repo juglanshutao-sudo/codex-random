@@ -1,0 +1,28 @@
+{
+  "station": "001",
+  "start_utc": null,
+  "until_utc": null,
+  "cadence_minutes": 60,
+  "samples": 7,
+  "changed": 3,
+  "same": 2,
+  "unavailable": 2,
+  "affected_runs": 2,
+  "method": "expanded_adjacent_linear",
+  "stage_unit": "m",
+  "flow_unit": "m3/s",
+  "datum": "local",
+  "peak_change": {
+    "time_utc": "2000-01-01T02:00:00Z",
+    "delta_q": "-2",
+    "magnitude_q": "2"
+  },
+  "sha256": {
+    "timeline": "005eb39f06ad63d9fe90adc3c0a3210db8618c6a4a4b5d5c31e146ea37bdc00d",
+    "observations": "fd99a3ba75f84abaf6878484e365bfe5ae7c08ec2356d5683dc42d62b1ee43eb",
+    "tables": {
+      "a.csv": "698dc611827e25733bdadc82f867c9ab1fe4c4d502dffd2d54e23471a530ce7a",
+      "b.csv": "00219020a659c076130f887243031efe1c01c87b31008df02a85f06bff19f38f"
+    }
+  }
+}
