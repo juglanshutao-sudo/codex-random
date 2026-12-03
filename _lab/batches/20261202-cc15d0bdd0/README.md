@@ -14,7 +14,7 @@ python3 -B _lab/batches/20261202-cc15d0bdd0/preview.py
 
 | 槽位与类别 | 说明与运行 | 实际结果或体验 | 演示与审查 |
 |---|---|---|---|
-| P01 · F | [顺序留下多少分](../../../crossover-ledger--cc15d0bdd0--p01/README.md) | 在 48+48 人的加性模型里，两种估计器的理论均方误差在携带效应差 |δ|≈1.354 处分界。近交点的有限模拟无法分辨，改变逐期误差相关也会翻转排序。 | [V3 演示](../../../crossover-ledger--cc15d0bdd0--p01/results/comparison.png) · [独立复验](reviews/P01/) |
+| P01 · F | [顺序留下多少分](../../../crossover-ledger--cc15d0bdd0--p01/README.md) | 在 48+48 人的加性模型里，两种估计器的理论均方误差在携带效应差的绝对值≈1.354 处分界。近交点的有限模拟无法分辨，改变逐期误差相关也会翻转排序。 | [V3 演示](../../../crossover-ledger--cc15d0bdd0--p01/results/comparison.png) · [独立复验](reviews/P01/) |
 | P02 · F | [突发织边](../../../burst-selvedge--cc15d0bdd0--p02/README.md) | 同样六位连续翻转，错误交付从 93/251 增至 176/251；两种深度下已交付帧的条件错误率均为 100%。可以逐位追踪拒收如何变为误纠。 | [V3 演示](../../../burst-selvedge--cc15d0bdd0--p02/evidence/risk.png) · [独立复验](reviews/P02/) |
 | P03 · F | [重项逆流](../../../counter-current--cc15d0bdd0--p03/README.md) | 同一组 2,000 个键事件先后到达可把重项召回从 1/4 改为 4/4。另在 12,600 个小排列中，1,080 个会仅因改名改变误报或漏报数。 | [V3 演示](../../../counter-current--cc15d0bdd0--p03/evidence/order-effects.png) · [独立复验](reviews/P03/) |
 | P04 · F | [叠窗自由度](../../../overlap-degrees--cc15d0bdd0--p04/README.md) | 同一批 4,096 条白噪声中，19 Hz 逐点覆盖从 85.57% 提到 95.51%。有色噪声直流处另以加权卡方计算双尾误差和窗平滑偏差。 | [V3 演示](../../../overlap-degrees--cc15d0bdd0--p04/evidence/default/coverage.png) · [独立复验](reviews/P04/) |
@@ -42,3 +42,7 @@ python3 -B _lab/batches/20261202-cc15d0bdd0/preview.py
 主智能体为本批独立负责人；P01–P16 各有同号项目负责人。inventory 和 designstudy 分别核查共享登记与指定设计分支。宿主上限为主智能体与最多六个同时活跃的子智能体，按波次复用槽位。研究每项三位独立评审，其他每项一位，作者不签自己的通过结论。评审文件记录真实角色、冻结提交、输入、复验问题与范围。
 
 中途发生过额度中断。恢复时从同一工作区和批次补存成果，没有另开新批。纸样和版画做了数字几何及导出复核，未作实体套印或装配。声音通过媒体播放器和采样检查，当前容器没有物理音频输出；调律验证使用软件接收器。各研究的统计结论只覆盖所列模型、参数与实验。
+
+## 远端交付凭据
+
+默认分支合入后，已逐项比对 16 棵项目目录树、批次目录和公共索引中的项目元数据摘要。共同登记的 16 个槽位均已回读为 `completed_verified`。[交付回执](delivery.json) · [展册独立复验](evidence/exhibit-review.md) · [默认分支整合提交](https://github.com/juglanshutao-sudo/codex-random/commit/635f50a5b10292a04b3afd49f680fce7f4c0621f) · [共享登记完成记录](https://github.com/juglanshutao-sudo/codex-random/tree/fe267f88a7af6b49c90afa8cf41c1a3dd864e192/registry/20261202-cc15d0bdd0)
