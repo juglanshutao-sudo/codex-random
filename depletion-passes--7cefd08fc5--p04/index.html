@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Depletion passes · Survey notebook</title><link rel="stylesheet" href="style.css">
+<header class="mast"><span class="strokes" aria-hidden="true">≋</span> Survey notebook<span class="discipline">Population ecology</span></header>
+<main><h1>Depletion passes</h1>
+<p class="intro">How many individuals were present before the first pass? Fit a closed-population survey and inspect which abundances the catches support.</p>
+<div class="workspace">
+<form id="survey"><h2>Survey record</h2>
+<label for="sample">Example survey</label>
+<select id="sample"><option value="12,5,3">Declining catch</option><option value="3,5,12">Reversed catch</option><option value="77,50,37">FSA reference</option><option value="0,0,0">Empty passes</option><option value="7,0,0">First-pass clearance</option><option value="">Custom survey</option></select>
+<label for="counts">Catch by pass</label><input id="counts" value="12, 5, 3" required aria-describedby="hint" autocomplete="off"><small id="hint">Individuals removed in order, separated by commas.</small>
+<label for="cap">Population search cap</label><input id="cap" type="number" min="0" max="50000" step="1" value="100" required>
+<button type="submit">Fit survey </button><p id="message" role="status"></p>
+</form>
+<section id="results" aria-label="Fitted survey">
+<div class="result-title"><h2>Likelihood profile</h2><span id="total"></span></div>
+<div class="metrics"><div><small>Initial abundance</small><strong id="estimate"></strong></div><div><small>Per-pass detection</small><strong id="prob"></strong></div></div>
+<small class="axis-caption">Relative likelihood · dashed cutoff 0.147</small>
+<svg id="chart" role="img" viewBox="0 0 600 206" aria-labelledby="chart-title chart-desc"></svg>
+<p class="support"><b>Scanned support</b> <span id="bounds"></span></p>
+<p id="meaning"></p>
+<div class="tail-note"><b>Beyond the search cap</b><p id="tail"></p></div>
+</section></div>
+<details><summary>Model and reading the profile</summary>
+<p>Each pass independently detects remaining individuals with the same probability. Assume equal effort, permanent removal and a closed population. Extra immigration, missed removals or changing catchability can alter the fitted abundance.</p>
+<p>For each integer abundance N, divide total catch by all individual exposures to obtain the fitted detection probability. Plot the likelihood relative to the best scanned abundance. The dashed line marks exp(−3.84146 / 2) ≈ 0.147, a descriptive likelihood-ratio cutoff. Small or boundary samples can have different statistical coverage. Different sequences with the same total and the same sum of catch × pass index (starting at zero) give identical relative profiles for the same number of passes. A finite peak alone cannot establish constant detection.</p>
+<p>The tail test compares the limiting likelihood as N grows to the unknown global best. Analytic bounds bracket the limiting deviance. When the bracket lies wholly below 3.84146, all sufficiently large abundances remain supported. Above it, sufficiently large abundances are excluded. A bracket spanning the cutoff leaves the tail unresolved.</p>
+<p id="tail-numbers"></p><p id="fitted"></p></details></main>
+<script src="model.js"></script><script src="app.js"></script></html>

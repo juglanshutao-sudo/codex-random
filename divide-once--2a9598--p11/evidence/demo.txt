@@ -1,0 +1,83 @@
+$ python3 divide.py sample quote.json
+已保存可编辑报价 quote.json
+
+$ python3 divide.py solve quote.json --out deed.json
+NYU 三件物品  ·  Bob / Carol
+初分  |  报价按 Bob / Carol 排列
+  A  6 / 5 → Bob （报价较高）
+  B  67 / 34 → Bob （报价较高）
+  C  27 / 61 → Carol （报价较高）
+第 0 步  各自所得 73 / 61
+候选顺序  Bob → Carol  |  A（6/5） → B（67/34）
+第 1 步  移交 A 的整件  |  各自所得 67 / 66
+第 2 步  移交 B 的1/101  |  各自所得 6700/101 / 6700/101
+
+终账  |  份额和价值各列均按 Bob / Carol 排列
+  A  份额 0 : 1  |  Bob 看 0 : 6  |  Carol 看 0 : 5
+  B  份额 100/101 : 1/101  |  Bob 看 6700/101 : 67/101  |  Carol 看 3400/101 : 34/101
+  C  份额 0 : 1  |  Bob 看 0 : 27  |  Carol 看 0 : 61
+  Bob 估 Bob 所得 6700/101，估 Carol 所得 3400/101，合计 100 点
+  Carol 估 Bob 所得 3400/101，估 Carol 所得 6700/101，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 B
+已导出分割契据 deed.json
+
+$ python3 divide.py replay deed.json --against quote.json --step 1
+NYU 三件物品  ·  Bob / Carol
+初分  |  报价按 Bob / Carol 排列
+  A  6 / 5 → Bob （报价较高）
+  B  67 / 34 → Bob （报价较高）
+  C  27 / 61 → Carol （报价较高）
+第 0 步  各自所得 73 / 61
+候选顺序  Bob → Carol  |  A（6/5） → B（67/34）
+第 1 步  移交 A 的整件  |  各自所得 67 / 66
+
+第 1 步账面  |  份额和价值各列均按 Bob / Carol 排列
+  A  份额 0 : 1  |  Bob 看 0 : 6  |  Carol 看 0 : 5
+  B  份额 1 : 0  |  Bob 看 67 : 0  |  Carol 看 34 : 0
+  C  份额 0 : 1  |  Bob 看 0 : 27  |  Carol 看 0 : 61
+  Bob 估 Bob 所得 67，估 Carol 所得 33，合计 100 点
+  Carol 估 Bob 所得 34，估 Carol 所得 66，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 无
+已通过整份契据重算及原始报价对照。
+
+$ python3 divide.py shift quote.json Bob B A 5 --out revised.json
+已保存报价 revised.json，Bob 从 B 移 5 点至 A
+
+$ python3 divide.py solve revised.json --out revised-deed.json
+NYU 三件物品  ·  Bob / Carol
+初分  |  报价按 Bob / Carol 排列
+  A  11 / 5 → Bob （报价较高）
+  B  62 / 34 → Bob （报价较高）
+  C  27 / 61 → Carol （报价较高）
+第 0 步  各自所得 73 / 61
+候选顺序  Bob → Carol  |  B（31/17） → A（11/5）
+第 1 步  移交 B 的1/8  |  各自所得 261/4 / 261/4
+
+终账  |  份额和价值各列均按 Bob / Carol 排列
+  A  份额 1 : 0  |  Bob 看 11 : 0  |  Carol 看 5 : 0
+  B  份额 7/8 : 1/8  |  Bob 看 217/4 : 31/4  |  Carol 看 119/4 : 17/4
+  C  份额 0 : 1  |  Bob 看 0 : 27  |  Carol 看 0 : 61
+  Bob 估 Bob 所得 261/4，估 Carol 所得 139/4，合计 100 点
+  Carol 估 Bob 所得 139/4，估 Carol 所得 261/4，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 B
+已导出分割契据 revised-deed.json
+
+$ python3 divide.py replay revised-deed.json --against revised.json
+NYU 三件物品  ·  Bob / Carol
+初分  |  报价按 Bob / Carol 排列
+  A  11 / 5 → Bob （报价较高）
+  B  62 / 34 → Bob （报价较高）
+  C  27 / 61 → Carol （报价较高）
+第 0 步  各自所得 73 / 61
+候选顺序  Bob → Carol  |  B（31/17） → A（11/5）
+第 1 步  移交 B 的1/8  |  各自所得 261/4 / 261/4
+
+终账  |  份额和价值各列均按 Bob / Carol 排列
+  A  份额 1 : 0  |  Bob 看 11 : 0  |  Carol 看 5 : 0
+  B  份额 7/8 : 1/8  |  Bob 看 217/4 : 31/4  |  Carol 看 119/4 : 17/4
+  C  份额 0 : 1  |  Bob 看 0 : 27  |  Carol 看 0 : 61
+  Bob 估 Bob 所得 261/4，估 Carol 所得 139/4，合计 100 点
+  Carol 估 Bob 所得 139/4，估 Carol 所得 261/4，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 B
+已通过整份契据重算及原始报价对照。
+

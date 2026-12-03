@@ -1,0 +1,465 @@
+{
+  "batch_id": "20261202-4870ed28",
+  "mode": "create_batch",
+  "spec_revision": "4.1",
+  "spec_blob": "dcbebc77acdb76aee25c3ddecd55c4c16fb619ad",
+  "claim_commit": "84b8f01a70ef8dcc94e3d4f5362eac2be8eccaf9",
+  "initial_baseline": "5781478bd8069e9e9443bf4ad22f028f373effce",
+  "project_count": 16,
+  "exploratory": 4,
+  "demand_driven": 4,
+  "projects": [
+    {
+      "slot": "P01",
+      "project_id": "20261202-4870ed28-P01",
+      "title": "停表计数",
+      "category": "F",
+      "owner": "/root/p01",
+      "path": "stop-count--4870ed28--p01",
+      "run": "python run.py case capped --r 1 --cap 2 --p .5 --states",
+      "demo": "docs/analysis.md",
+      "mechanism": "逐终止路径枚举逆二项停止时的偏差、覆盖和删失质量，比较固定次数分析",
+      "result": "54 组等期望成本对照，分别核对固定样本和按成功数停表的比例风险。",
+      "review_index": "reviews/P01.md",
+      "reviewed_commit": "3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_literature",
+          "role": "问题及文献",
+          "initial": [
+            "reviews/literature/P01.md"
+          ],
+          "final": "reviews/literature/final.md"
+        },
+        {
+          "reviewer": "/root/review_method",
+          "role": "方法及实现",
+          "initial": [
+            "reviews/method/P01/review.md"
+          ],
+          "final": "reviews/method/final.md"
+        },
+        {
+          "reviewer": "/root/review_reproduce",
+          "role": "复现及反例",
+          "initial": [
+            "reviews/reproduction/P01.log"
+          ],
+          "final": "reviews/reproduction/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "project_id": "20261202-4870ed28-P02",
+      "title": "配对投签簿",
+      "category": "F",
+      "owner": "/root/p02",
+      "path": "pairflip-ledger--4870ed28--p02",
+      "run": "python3 -B run.py inspect examples/observation.json --alpha 1/20",
+      "demo": "evidence/demo.json",
+      "mechanism": "配对投签与全平衡投签的精确零分布对照，在保留边际值的配对改变下一类错误大小",
+      "result": "七对样例的同一份读数，两种投签机制给出 1/8 与 25/858 两个双侧 p 值。",
+      "review_index": "reviews/P02.md",
+      "reviewed_commit": "3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_literature",
+          "role": "问题及文献",
+          "initial": [
+            "reviews/literature/P02.md"
+          ],
+          "final": "reviews/literature/final.md"
+        },
+        {
+          "reviewer": "/root/review_method",
+          "role": "方法及实现",
+          "initial": [
+            "reviews/method/P02/review.md"
+          ],
+          "final": "reviews/method/final.md"
+        },
+        {
+          "reviewer": "/root/review_reproduce",
+          "role": "复现及反例",
+          "initial": [
+            "reviews/reproduction/P02.log"
+          ],
+          "final": "reviews/reproduction/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "project_id": "20261202-4870ed28-P03",
+      "title": "等努力计数林",
+      "category": "F",
+      "owner": "/root/p03",
+      "path": "count-canopy--4870ed28--p03",
+      "run": "python run.py demo",
+      "demo": "examples/DEMO.md",
+      "mechanism": "精确无放回稀释曲线，用同等努力检测丰富度排序翻转",
+      "result": "在 17 个等努力深度找到两次排序翻转，并分别算出单次抽样少、平、多的概率。",
+      "review_index": "reviews/P03.md",
+      "reviewed_commit": "3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_literature",
+          "role": "问题及文献",
+          "initial": [
+            "reviews/literature/P03.md"
+          ],
+          "final": "reviews/literature/final.md"
+        },
+        {
+          "reviewer": "/root/review_method",
+          "role": "方法及实现",
+          "initial": [
+            "reviews/method/P03/review.md"
+          ],
+          "final": "reviews/method/final.md"
+        },
+        {
+          "reviewer": "/root/review_reproduce",
+          "role": "复现及反例",
+          "initial": [
+            "reviews/reproduction/P03.log"
+          ],
+          "final": "reviews/reproduction/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "project_id": "20261202-4870ed28-P04",
+      "title": "周期交织",
+      "category": "F",
+      "owner": "/root/p04",
+      "path": "period-braid--4870ed28--p04",
+      "run": "python -B run.py schedule --treatments 5 --design williams",
+      "demo": "evidence/study/summary.csv",
+      "mechanism": "Williams 序列与循环拉丁方在一阶前序作用及退出下的可估性与偏差比较",
+      "result": "逐项复算 4,096 条估计；四处理保留前三期时，两种排程分别有 6/6 与 0/6 个直接对比可估。",
+      "review_index": "reviews/P04.md",
+      "reviewed_commit": "3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_literature",
+          "role": "问题及文献",
+          "initial": [
+            "reviews/literature/P04.md"
+          ],
+          "final": "reviews/literature/final.md"
+        },
+        {
+          "reviewer": "/root/review_method",
+          "role": "方法及实现",
+          "initial": [
+            "reviews/method/P04/review.md"
+          ],
+          "final": "reviews/method/final.md"
+        },
+        {
+          "reviewer": "/root/review_reproduce",
+          "role": "复现及反例",
+          "initial": [
+            "reviews/reproduction/P04.log"
+          ],
+          "final": "reviews/reproduction/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "project_id": "20261202-4870ed28-P05",
+      "title": "署名迁移簿",
+      "category": "C",
+      "owner": "/root/p05",
+      "path": "byline-roll--4870ed28--p05",
+      "run": "python -B demo.py",
+      "demo": "evidence/demo.txt",
+      "mechanism": "按同一原始作者集合构造前后规范身份的分裂合并流及见证提交",
+      "result": "用四万枚真实 Git 提交复核身份迁移。计数及见证相同，Python 分配峰值从 10.4 MB 降至约 0.10 MB。",
+      "review_index": "reviews/P05.md",
+      "reviewed_commit": "5773dd3e5752bd992ac1401cca7a350446c2a535",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_tools",
+          "role": "真实工作流及原生对照",
+          "initial": [
+            "reviews/tools/P05/review.md"
+          ],
+          "final": "reviews/tools/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "project_id": "20261202-4870ed28-P06",
+      "title": "测试余迹",
+      "category": "C",
+      "owner": "/root/p06",
+      "path": "context-remnant--4870ed28--p06",
+      "run": "python -B run.py impact examples/reports/west.json examples/reports/east.json --drop-test 'test_tariff.py::test_rate[night]' --drop-test 'test_tariff.py::test_rate[storm]'",
+      "demo": "evidence/impact.json",
+      "mechanism": "从 coverage.py JSON 反演行到上下文集合，判断失去最后执行见证与仍有替代测试的行",
+      "result": "用 coverage.py 7.12.0 重采删除测试后的覆盖。独立案例预报和实际均只失去第 10 行。",
+      "review_index": "reviews/P06.md",
+      "reviewed_commit": "5773dd3e5752bd992ac1401cca7a350446c2a535",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_tools",
+          "role": "真实工作流及原生对照",
+          "initial": [
+            "reviews/tools/P06/review.md"
+          ],
+          "final": "reviews/tools/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "project_id": "20261202-4870ed28-P07",
+      "title": "上传三联单",
+      "category": "C",
+      "owner": "/root/p07",
+      "path": "upload-triptych--4870ed28--p07",
+      "run": "python3 triptych.py examples/clean/paper-folio_1.0-1_all.changes",
+      "demo": "evidence/v3-mixed.txt",
+      "mechanism": "按 Debian 多个校验段的文件键连接声明尺寸、散列和真实字节，追溯声明互相矛盾及本地缺件",
+      "result": "同时核对 Debian 工件、清单和签名。只改包字节与修改签名正文会给出不同诊断。",
+      "review_index": "reviews/P07.md",
+      "reviewed_commit": "5773dd3e5752bd992ac1401cca7a350446c2a535",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_tools",
+          "role": "真实工作流及原生对照",
+          "initial": [
+            "reviews/tools/P07/review.md"
+          ],
+          "final": "reviews/tools/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "project_id": "20261202-4870ed28-P08",
+      "title": "终端能力谱",
+      "category": "C",
+      "owner": "/root/p08",
+      "path": "cap-inheritance--4870ed28--p08",
+      "run": "python3 run.py examples/dec/before.ti examples/dec/after.ti --term ci-desk --term ci-locked --cap dch1 --explain",
+      "demo": "evidence/trace-dec.txt",
+      "mechanism": "解析并比较 tic 在隔离数据库编译前后各终端别名的最终能力及继承扩散",
+      "result": "64 个终端条目中只选一个，原生查询从 128 次降至 2 次；可解释别名、覆盖和共享祖先。",
+      "review_index": "reviews/P08.md",
+      "reviewed_commit": "5773dd3e5752bd992ac1401cca7a350446c2a535",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_tools",
+          "role": "真实工作流及原生对照",
+          "initial": [
+            "reviews/tools/P08/review.md"
+          ],
+          "final": "reviews/tools/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "project_id": "20261202-4870ed28-P09",
+      "title": "四向书历",
+      "category": "A",
+      "owner": "/root/p09",
+      "path": "cloister-almanac--4870ed28--p09",
+      "run": "python almanac.py publish",
+      "demo": "edition/book.pdf",
+      "mechanism": "将日期记为共用主干四象限的熙笃数字，生成可逆解码的原创节奏年历版画",
+      "result": "读一份以四象限数字编码的渡口年历。闰年 366 天可从 PDF 图元解码，并附可折的读数钥匙。",
+      "review_index": "reviews/P09.md",
+      "reviewed_commit": "1ebadce16c30a42eeca2342f8bbb02a706778b1b",
+      "reviewers": [
+        {
+          "reviewer": "/root/design_recon",
+          "role": "独立盲审与实际体验",
+          "initial": [
+            "reviews/art/P09/blind.md",
+            "reviews/art/P09/review.md"
+          ],
+          "final": "reviews/art/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "project_id": "20261202-4870ed28-P10",
+      "title": "逗音潮",
+      "category": "A",
+      "owner": "/root/p10",
+      "path": "comma-tide--4870ed28--p10",
+      "run": "python -B verify.py",
+      "demo": "audio/comma-tide.flac",
+      "mechanism": "原创循环在五限纯律音程格闭合音名但累计 syntonic comma，用参考声部和分段回归编排对听",
+      "result": "聆听纯律循环的三次音高漂移，可在 43.96 秒录音的对应落点对听主轨、参考轨与分轨。",
+      "review_index": "reviews/P10.md",
+      "reviewed_commit": "1ebadce16c30a42eeca2342f8bbb02a706778b1b",
+      "reviewers": [
+        {
+          "reviewer": "/root/design_recon",
+          "role": "独立盲审与实际体验",
+          "initial": [
+            "reviews/art/P10/blind.md",
+            "reviews/art/P10/review.md"
+          ],
+          "final": "reviews/art/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "project_id": "20261202-4870ed28-P11",
+      "title": "书口三景",
+      "category": "A",
+      "owner": "/root/p11",
+      "path": "fan-edge-triptych--4870ed28--p11",
+      "run": "python run.py verify",
+      "demo": "edition/fan.gif",
+      "mechanism": "用书页边缘与两侧窄带分配三套原创连续图形，可输出逐页印版和多角度数字翻展预演",
+      "result": "从 36 个纸叶构成的书口观察三景；以 48 个数字视图和原尺寸试折片检验印版错位。",
+      "review_index": "reviews/P11.md",
+      "reviewed_commit": "1ebadce16c30a42eeca2342f8bbb02a706778b1b",
+      "reviewers": [
+        {
+          "reviewer": "/root/design_recon",
+          "role": "独立盲审与实际体验",
+          "initial": [
+            "reviews/art/P11/blind.md",
+            "reviews/art/P11/review.md"
+          ],
+          "final": "reviews/art/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "project_id": "20261202-4870ed28-P12",
+      "title": "卒徒",
+      "category": "B",
+      "owner": "/root/p12",
+      "path": "pawn-apprentice--4870ed28--p12",
+      "run": "node examples/demo.mjs",
+      "demo": "evidence/v3/desktop-audit.png",
+      "mechanism": "失败回溯消除 matchbox 着法，持久训练记录与精确博弈 oracle 并列，支持重玩",
+      "result": "亲手训练六卒棋盒。种子 1962 的同一开局在惩罚前后，模型胜算从 1/8 变为 1/6。",
+      "review_index": "reviews/P12.md",
+      "reviewed_commit": "1ebadce16c30a42eeca2342f8bbb02a706778b1b",
+      "reviewers": [
+        {
+          "reviewer": "/root/design_recon",
+          "role": "独立盲审与实际体验",
+          "initial": [
+            "reviews/art/P12/blind.md",
+            "reviews/art/P12/review.md"
+          ],
+          "final": "reviews/art/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "project_id": "20261202-4870ed28-P13",
+      "title": "双槽迁居",
+      "category": "G",
+      "owner": "/root/p13",
+      "path": "eviction-atlas--4870ed28--p13",
+      "run": "python3 -B run.py replay examples/yard.json examples/yard.trace.json",
+      "demo": "evidence/replay.txt",
+      "mechanism": "寻找增广搬迁路并在无解时提取超容量局部连通分量的可验见证",
+      "result": "重放任意最短或固定择路的搬迁，并逐键验证局部放置失败的极小证书。",
+      "review_index": "reviews/P13.md",
+      "reviewed_commit": "7075e4e1a63580c107a7b04fc90189214947ee5a",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_systems",
+          "role": "系统语义及独立基线",
+          "initial": [
+            "reviews/systems/P13/review.md"
+          ],
+          "final": "reviews/systems/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "project_id": "20261202-4870ed28-P14",
+      "title": "楔积演算本",
+      "category": "G",
+      "owner": "/root/p14",
+      "path": "wedge-notebook--4870ed28--p14",
+      "run": "python3 -B run.py run examples/surface.json",
+      "demo": "evidence/demo.txt",
+      "mechanism": "位掩码基片与逆序符号用于稀疏楔积、分次和拉回，显式项取消证书",
+      "result": "用精确有理数演算微分形式，展开各基片的行列式贡献并追踪符号抵消。",
+      "review_index": "reviews/P14.md",
+      "reviewed_commit": "7075e4e1a63580c107a7b04fc90189214947ee5a",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_systems",
+          "role": "系统语义及独立基线",
+          "initial": [
+            "reviews/systems/P14/review.md"
+          ],
+          "final": "reviews/systems/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "project_id": "20261202-4870ed28-P15",
+      "title": "有限幂级数工坊",
+      "category": "G",
+      "owner": "/root/p15",
+      "path": "series-foundry--4870ed28--p15",
+      "run": "python3 series.py run examples/catalan.json",
+      "demo": "evidence/v3-demo.txt",
+      "mechanism": "显式截断精度的有理幂级数运算与复合逆函数逐阶解、回代证书",
+      "result": "复算乘法逆与复合逆证书；构造共享已知系数的两个合法延拓，给出精度边界的见证。",
+      "review_index": "reviews/P15.md",
+      "reviewed_commit": "7075e4e1a63580c107a7b04fc90189214947ee5a",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_systems",
+          "role": "系统语义及独立基线",
+          "initial": [
+            "reviews/systems/P15/review.md"
+          ],
+          "final": "reviews/systems/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "project_id": "20261202-4870ed28-P16",
+      "title": "逆栈频码",
+      "category": "G",
+      "owner": "/root/p16",
+      "path": "stack-frequency--4870ed28--p16",
+      "run": "python3 run.py demo",
+      "demo": "evidence/demo.txt",
+      "mechanism": "静态整频模型与字节归一化 rANS 状态栈，含可交换二进制帧与复算轨迹",
+      "result": "逐字节查看 rANS 状态栈的编码与逆解，将整帧存储成本与样本熵、量化模型理想码长逐项对照。",
+      "review_index": "reviews/P16.md",
+      "reviewed_commit": "7075e4e1a63580c107a7b04fc90189214947ee5a",
+      "reviewers": [
+        {
+          "reviewer": "/root/review_systems",
+          "role": "系统语义及独立基线",
+          "initial": [
+            "reviews/systems/P16/review.md"
+          ],
+          "final": "reviews/systems/final.md"
+        }
+      ]
+    }
+  ]
+}

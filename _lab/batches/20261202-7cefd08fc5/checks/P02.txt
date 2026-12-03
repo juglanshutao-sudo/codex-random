@@ -1,0 +1,297 @@
+$ node tests/boundaries.js
+Validation, degenerate ratios and budget statuses passed.
+Partial row-split and omitted-column failures isolated; unaffected scenarios match full refits.
+Exact decimal domain, length and exponent bounds passed.
+$ python3 tests/reproduce.py /tmp/p02-check-gidq17zx/output-1
+{
+  "fixtures": 19,
+  "panel_rows": 228,
+  "published_G_at_4": 0.9093155423770695,
+  "published_Phi_at_4": 0.620050547598989,
+  "absolute_baseline_overestimate": 0.28926499477808043,
+  "crossings_at_0.8": {
+    "relative": {
+      "status": "reached",
+      "k": 2
+    },
+    "absolute": {
+      "status": "reached",
+      "k": 10
+    }
+  }
+}
+$ node tests/degeneracy.js
+{
+  "repeated7": {
+    "raw": {
+      "subject": 0,
+      "rater": 0.01,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 0.01,
+      "relative": null,
+      "absolute": 0
+    },
+    "crossings": {
+      "relative": {
+        "status": "undefined",
+        "k": null
+      },
+      "absolute": {
+        "status": "unreachable",
+        "k": null
+      }
+    }
+  },
+  "repeated3": {
+    "raw": {
+      "subject": 0,
+      "rater": 0.005000000000000001,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 0.005000000000000001,
+      "relative": null,
+      "absolute": 0
+    },
+    "crossings": {
+      "relative": {
+        "status": "undefined",
+        "k": null
+      },
+      "absolute": {
+        "status": "unreachable",
+        "k": null
+      }
+    }
+  },
+  "repeated15": {
+    "raw": {
+      "subject": 0,
+      "rater": 4.333333333333333,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 4.333333333333333,
+      "relative": null,
+      "absolute": 0
+    },
+    "crossings": {
+      "relative": {
+        "status": "undefined",
+        "k": null
+      },
+      "absolute": {
+        "status": "unreachable",
+        "k": null
+      }
+    }
+  },
+  "columns": {
+    "raw": {
+      "subject": 0.01,
+      "rater": 0,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 0,
+      "relative": 1,
+      "absolute": 1
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 1
+      },
+      "absolute": {
+        "status": "reached",
+        "k": 1
+      }
+    }
+  },
+  "tiny": {
+    "raw": {
+      "subject": 3.2311742677852644e-27,
+      "rater": 1,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 1,
+      "relative": 1,
+      "absolute": 3.2311742677852644e-27
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 1
+      },
+      "absolute": {
+        "status": "above budget",
+        "k": null
+      }
+    }
+  },
+  "scaledTiny": {
+    "raw": {
+      "subject": 1.512731216738015e-123,
+      "rater": 4.6816763546921983e-97,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 4.6816763546921983e-97,
+      "relative": 1,
+      "absolute": 3.2311742677852644e-27
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 1
+      },
+      "absolute": {
+        "status": "above budget",
+        "k": null
+      }
+    }
+  }
+}
+$ python3 tests/sensitivity.py /tmp/p02-check-gidq17zx/output-3
+{
+  "fixtures": 17,
+  "diagnostic_rows_verified": 232,
+  "budgets": [
+    2,
+    200
+  ],
+  "published_G_Phi": [
+    2,
+    10
+  ],
+  "minus_rater_4": [
+    2,
+    14
+  ],
+  "even_subject_rows": [
+    25,
+    80
+  ],
+  "column_1_plus_4": [
+    2,
+    26
+  ],
+  "basis": "separate exact Fraction full refits"
+}
+$ python3 tests/target_literals.py
+[
+  {
+    "input": "0.8",
+    "targetDecimal": "0.8",
+    "Phi_2": 0.8,
+    "minimum_panel": 2
+  },
+  {
+    "input": "8E-1",
+    "targetDecimal": "0.8",
+    "Phi_2": 0.8,
+    "minimum_panel": 2
+  },
+  {
+    "input": "0.80000000000000001",
+    "targetDecimal": "0.80000000000000001",
+    "Phi_2": 0.8,
+    "minimum_panel": 3
+  },
+  {
+    "input": "0.79999999999999999",
+    "targetDecimal": "0.79999999999999999",
+    "Phi_2": 0.8,
+    "minimum_panel": 2
+  },
+  {
+    "input": ".8000",
+    "targetDecimal": "0.8",
+    "Phi_2": 0.8,
+    "minimum_panel": 2
+  }
+]
+$ python3 tests/target_roundtrip.py
+[
+  {
+    "input": "1e-254",
+    "exported": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+    "length": 256,
+    "same_decisions": true
+  },
+  {
+    "input": "1e-255",
+    "exported": "1e-255",
+    "length": 6,
+    "same_decisions": true
+  },
+  {
+    "input": "1e-400",
+    "exported": "1e-400",
+    "length": 6,
+    "same_decisions": true
+  },
+  {
+    "input": "10e-400",
+    "exported": "10e-400",
+    "length": 7,
+    "same_decisions": true
+  },
+  {
+    "input": "1.00E-399",
+    "exported": "1.00E-399",
+    "length": 9,
+    "same_decisions": true
+  },
+  {
+    "input": "0.1e-399",
+    "exported": "0.1e-399",
+    "length": 8,
+    "same_decisions": true
+  },
+  {
+    "input": "+1.0e-400",
+    "exported": "+1.0e-400",
+    "length": 9,
+    "same_decisions": true
+  },
+  {
+    "input": ".0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e-400",
+    "exported": ".0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e-400",
+    "length": 256,
+    "same_decisions": true
+  },
+  {
+    "input": ".999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+    "exported": ".999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+    "length": 256,
+    "same_decisions": true
+  },
+  {
+    "input": "0.99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+    "exported": "0.99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+    "length": 256,
+    "same_decisions": true
+  },
+  {
+    "input": "0.80000000000000001",
+    "exported": "0.80000000000000001",
+    "length": 19,
+    "same_decisions": true
+  }
+]

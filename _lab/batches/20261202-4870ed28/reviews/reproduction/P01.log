@@ -1,0 +1,36 @@
+P01 | source 1365eab24d3d32966e9dfce4c48ca516eeae61ca | project stop-count--4870ed28--p01
+CPython 3.12.14 | x86_64
+$ git ls-tree -rz 1365eab24d3d32966e9dfce4c48ca516eeae61ca -- stop-count--4870ed28--p01 | tree listing sha256 1c025c90d0bf2580c4591f0f1736f386ddaaa2cee0dbb76488feda292fd66b64
+All 16 frozen blobs materialized by git cat-file and independently checked against their Git blob IDs.
+$ python3 -B -m unittest discover -s tests -v
+test_capped_against_ordered_paths (test_stop.PathOracle.test_capped_against_ordered_paths) ... ok
+test_two_tosses (test_stop.PathOracle.test_two_tosses) ... ok
+test_closed_endpoint (test_stop.StudyChecks.test_closed_endpoint) ... ok
+test_coverage_and_boundaries (test_stop.StudyChecks.test_coverage_and_boundaries) ... ok
+test_intervals (test_stop.StudyChecks.test_intervals) ... ok
+test_inverse_tail_and_geometric_mean (test_stop.StudyChecks.test_inverse_tail_and_geometric_mean) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.012s
+
+OK
+exit 0
+$ python3 -B run.py case capped --r 1 --cap 2 --p .5 --states
+exit 0
+data/example.json: generated_sha256=7e9e58994404e718089abdee4e8a43f458dd8d99ddcfe53baf1795d0700370d1 baseline_sha256=7e9e58994404e718089abdee4e8a43f458dd8d99ddcfe53baf1795d0700370d1 bytes=1698
+$ python3 -B run.py study --out reproduced
+66 scenarios, 11814 terminal states -> reproduced
+exit 0
+data/summary.csv: generated_sha256=0a30ea442e8cc7fc4625ffa589ea9b212e17c6cdca5d04b2ef0e740c0e4d1403 baseline_sha256=0a30ea442e8cc7fc4625ffa589ea9b212e17c6cdca5d04b2ef0e740c0e4d1403 bytes=13587
+data/states.csv.gz: generated_sha256=329dcae63779f61e9707bd518d666085559a5756d5b52871afa1268a8152c185 baseline_sha256=329dcae63779f61e9707bd518d666085559a5756d5b52871afa1268a8152c185 bytes=680617
+$ python3 -B docs/plot_results.py
+exit 0
+docs/coverage-risk.png: generated_sha256=ccf26a3f152e85b7eeac279c2878e3a62233d827111533b6344aca2b05304039 baseline_sha256=ccf26a3f152e85b7eeac279c2878e3a62233d827111533b6344aca2b05304039 bytes=65437
+$ python3 -B <review>/P01_oracle.py
+Labelled Bernoulli sequences: 588 capped scenarios; 3528 per-state exact mass/tail checks.
+Short cutoff r=L=1,p=.5: mass=.5 tail=.5; exact geometric bias log(2)-.5 inside published bracket.
+Boundary command: python3 -B run.py case inverse --r 1 --limit 1 --p 1e-309
+exit=2, response=error: Out of range float values are not JSON compliant: inf
+Fixed C=300,p=.01,k=170: state mass=0.0, exact rational rounded to float=1.7656441932530808e-253.
+Fixed CSV/README scope: this is an allowed individual state outside the preregistered grid.
+exit 0

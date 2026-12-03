@@ -1,0 +1,142 @@
+P13 reviewer=/root/review_systems batch=20261202-4870ed28 python=3.12.14
+source=5781478bd8069e9e9443bf4ad22f028f373effce tree=580772ae52e4c3559ea17cabeda2ab35bee6d534
+$ python -B run.py place input.json → 0
+reviewer case {"slots": 9, "keys": [{"id": "键0", "at": [2, 4]}, {"id": "键1", "at": [1, 2]}, {"id": "键2", "at": [0, 1]}, {"id": "键3", "at": [0, 0]}, {"id": "键4", "at": [7, 8]}, {"id": "键5", "at": [4, 4]}, {"id": "键6", "at": [2, 7]}]}
+{
+  "format": "eviction-atlas/1",
+  "input_sha256": "aa5078c1c28ce5f066e7e73bfc849da6093bd94c631dffa1a3672af034337de7",
+  "steps": [
+    {
+      "key": "\u952e0",
+      "moves": [],
+      "to": 2
+    },
+    {
+      "key": "\u952e1",
+      "moves": [],
+      "to": 1
+    },
+    {
+      "key": "\u952e2",
+      "moves": [],
+      "to": 0
+    },
+    {
+      "key": "\u952e3",
+      "moves": [
+        {
+          "key": "\u952e0",
+          "from": 2,
+          "to": 4
+        },
+        {
+          "key": "\u952e1",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "key": "\u952e2",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "to": 0
+    },
+    {
+      "key": "\u952e4",
+      "moves": [],
+      "to": 7
+    }
+  ],
+  "failure": {
+    "key": "\u952e5",
+    "component": {
+      "slots": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "keys": [
+        "\u952e0",
+        "\u952e1",
+        "\u952e2",
+        "\u952e3",
+        "\u952e5"
+      ],
+      "deficit": 1
+    }
+  },
+  "table": [
+    {
+      "slot": 0,
+      "key": "\u952e3"
+    },
+    {
+      "slot": 1,
+      "key": "\u952e2"
+    },
+    {
+      "slot": 2,
+      "key": "\u952e1"
+    },
+    {
+      "slot": 4,
+      "key": "\u952e0"
+    },
+    {
+      "slot": 7,
+      "key": "\u952e4"
+    }
+  ],
+  "unattempted": [
+    "\u952e6"
+  ]
+}
+
+$ python -B run.py replay input.json report.json → 0
+#1 申请 "\u952e0" · 搬迁 0 次
+  "\u952e0" 入槽 2
+#2 申请 "\u952e1" · 搬迁 0 次
+  "\u952e1" 入槽 1
+#3 申请 "\u952e2" · 搬迁 0 次
+  "\u952e2" 入槽 0
+#4 申请 "\u952e3" · 搬迁 3 次
+  "\u952e0"  2 → 4
+  "\u952e1"  1 → 2
+  "\u952e2"  0 → 1
+  "\u952e3" 入槽 0
+#5 申请 "\u952e4" · 搬迁 0 次
+  "\u952e4" 入槽 7
+拒收 "\u952e5" · 5 个键只能使用 4 个槽，缺 1 槽
+  键 ["\u952e0", "\u952e1", "\u952e2", "\u952e3", "\u952e5"]  地址 [0, 1, 2, 4]
+终表 [{"slot": 0, "key": "\u952e3"}, {"slot": 1, "key": "\u952e2"}, {"slot": 2, "key": "\u952e1"}, {"slot": 4, "key": "\u952e0"}, {"slot": 7, "key": "\u952e4"}]
+未尝试 ["\u952e6"]
+重放通过 · 已放 5/9 · 搬迁 3 次
+
+deficit
+$ python -B run.py check input.json report.json → 2
+错误：局部需求须大于容量
+omitted-branch
+$ python -B run.py check input.json report.json → 2
+错误：见证必须包含失败键且限于本次前缀
+moved-key
+$ python -B run.py check input.json report.json → 2
+错误：'键3' 的搬迁不合法
+bool-slot
+$ python -B run.py check input.json report.json → 2
+错误：'键0' 最终落点不合法
+suffix
+$ python -B run.py check input.json report.json → 2
+错误：未尝试键不符
+$ python -B run.py place input.json → 0
+tie producer [{'key': '键0', 'moves': [], 'to': 1}]
+$ python -B run.py check input.json report.json → 0
+equal-length alternative acceptance 0 {
+  "verified": true,
+  "inserted": 1,
+  "slots": 2,
+  "relocations": 0,
+  "failure": null
+}
+independent endpoint enumeration: seed 31329, 73 successful cases, 47 with Hall witness

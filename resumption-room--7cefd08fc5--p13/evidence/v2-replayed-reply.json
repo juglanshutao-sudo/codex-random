@@ -1,0 +1,115 @@
+{
+  "ok": true,
+  "value": 23,
+  "steps": 52,
+  "events": [
+    {
+      "event": "capture",
+      "source": "/handle/handle/add/0",
+      "handler": "/handle",
+      "capture": 1,
+      "op": "a",
+      "value": 10,
+      "frames": [
+        {
+          "tag": "add-right",
+          "source": "/handle/handle"
+        },
+        {
+          "tag": "handler",
+          "source": "/handle"
+        }
+      ]
+    },
+    {
+      "event": "resume",
+      "source": "/handle/ops/a/2",
+      "handler": "/handle",
+      "capture": 1,
+      "call": 1,
+      "value": 10
+    },
+    {
+      "event": "capture",
+      "source": "/handle/handle/add/1",
+      "handler": "",
+      "capture": 2,
+      "op": "b",
+      "value": 3,
+      "frames": [
+        {
+          "tag": "sum",
+          "source": "/handle/handle"
+        },
+        {
+          "tag": "handler",
+          "source": "/handle"
+        },
+        {
+          "tag": "reply",
+          "source": "/handle/ops/a/2"
+        },
+        {
+          "tag": "handler",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "event": "resume",
+      "source": "/ops/b/2/add/0",
+      "handler": "",
+      "capture": 2,
+      "call": 2,
+      "value": 1
+    },
+    {
+      "event": "reply",
+      "source": "/handle/ops/a/2",
+      "handler": "/handle",
+      "capture": 1,
+      "call": 1,
+      "value": 11,
+      "enclosing_calls": [
+        2
+      ]
+    },
+    {
+      "event": "reply",
+      "source": "/ops/b/2/add/0",
+      "handler": "",
+      "capture": 2,
+      "call": 2,
+      "value": 11,
+      "enclosing_calls": []
+    },
+    {
+      "event": "resume",
+      "source": "/ops/b/2/add/1",
+      "handler": "",
+      "capture": 2,
+      "call": 3,
+      "value": 2
+    },
+    {
+      "event": "reply",
+      "source": "/handle/ops/a/2",
+      "handler": "/handle",
+      "capture": 1,
+      "call": 1,
+      "value": 12,
+      "enclosing_calls": [
+        3
+      ]
+    },
+    {
+      "event": "reply",
+      "source": "/ops/b/2/add/1",
+      "handler": "",
+      "capture": 2,
+      "call": 3,
+      "value": 12,
+      "enclosing_calls": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+slot	source	original_url	consulted_location	short_original_fragment_or_symbol
+P01	Mendo & Hernando, Bernoulli 16 (2010)	https://arxiv.org/pdf/0809.2402	p.493, equation (1.1)	(r−1)/(N−1)
+P01	Chen, A Theory of Truncated Inverse Sampling (v2)	https://arxiv.org/html/0810.5551v2	§3 Theorem 6	binomial lower tail at (n,k) for the upper confidence limit
+P01	Clopper & Pearson, Biometrika 26 (1934)	https://www.barestatistics.nl/uploads/1/1/7/9/11797954/clopper__pearson_1934.pdf	pp.405–410, central confidence belts	“the probability must be associated with the whole belt”
+P02	Rosenbaum, JASA 105 (2010)	https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Design.pdf	§2.2	“with independent assignments in distinct pairs”
+P02	Imai, Statistics in Medicine 27 (2008)	https://imai.fas.harvard.edu/research/files/matched-pair.pdf	introduction, p.4857	“sharp null hypothesis of zero unit treatment effect”
+P02	SciPy stats.permutation_test	https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html	alternative; notes on samples and independent	“twice the smaller of the p-values above”
+P03	vegan rarefy	https://vegandevs.github.io/vegan/reference/rarefy.html	Details, rarefy versus rrarefy	“based on Hurlbert's (1971) formulation”
+P03	scikit-bio subsample_counts	https://scikit.bio/docs/latest/generated/skbio.stats.subsample_counts.html	Parameters and Notes	“If False (the default), subsample without replacement”
+P03	Chao & Jost, Ecology 93 (2012)	https://esajournals.onlinelibrary.wiley.com/doi/10.1890/11-1952.1	Sample Coverage; coverage-based rarefaction	“proportion of the total number of individuals in a community that belong to the species represented in the sample”
+P03	Hurlbert, Ecology 52 (1971)	https://esajournals.onlinelibrary.wiley.com/doi/10.2307/1934145	abstract, collection-based expectation	E(Sn)=sum_i[1−C(N−Ni,n)/C(N,n)]
+P04	Williams, Australian Journal of Scientific Research A 2 (1949)	https://doi.org/10.1071/CH9490149	publisher abstract available through index, full text paywalled	“when n is odd, 2n replications are required”
+P04	crossdes v1.1-2	https://cran.r-project.org/web/packages/crossdes/refman/crossdes.html	williams; isCbalanced	“otherwise it consists of two latin squares”
+P04	Godolphin & Godolphin, Statistical Methods in Medical Research 28 (2019)	https://discovery.ucl.ac.uk/id/eprint/10083383/1/robustness-crossover-trials_FINAL.pdf	accepted manuscript pp.1–4	“Provided that all subjects have completed the first two periods of study”

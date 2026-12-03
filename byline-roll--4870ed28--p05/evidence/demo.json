@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "revision": "HEAD",
+  "resolved_revisions": [
+    "c2812f118b49d7c1374ec781b6f41e5b62273f95"
+  ],
+  "walk_sha256": "29b03d8eeba09675a6c3bb51c480ba4e8351a26c2e96445407697f8b9b895839",
+  "maps_sha256": {
+    "before": "54e306d57271785a1cd844ea45ad4f7d773a5a5fc74ace8321dd83c30bf501d3",
+    "after": "5632b8cac2ad7f4f6a8c9ab2b611473b1e3d52024ce8ece38d9fafe7e057eb9b"
+  },
+  "commits": 7,
+  "raw_authors": 5,
+  "before_authors": 4,
+  "after_authors": 4,
+  "moved_commits": 6,
+  "splits": {
+    "Field Team <team@example.org>": [
+      "Mira <mira@example.org>",
+      "Sol <sol@example.org>"
+    ]
+  },
+  "merges": {
+    "Rin <rin@example.org>": [
+      "Rin (work) <rin@office.invalid>",
+      "Rin L. <rin@laptop.invalid>"
+    ]
+  },
+  "counts": [
+    {
+      "identity": "Casey <casey@example.org>",
+      "before": 1,
+      "after": 1,
+      "net": 0
+    },
+    {
+      "identity": "Field Team <team@example.org>",
+      "before": 3,
+      "after": 0,
+      "net": -3
+    },
+    {
+      "identity": "Mira <mira@example.org>",
+      "before": 0,
+      "after": 2,
+      "net": 2
+    },
+    {
+      "identity": "Rin (work) <rin@office.invalid>",
+      "before": 1,
+      "after": 0,
+      "net": -1
+    },
+    {
+      "identity": "Rin <rin@example.org>",
+      "before": 0,
+      "after": 3,
+      "net": 3
+    },
+    {
+      "identity": "Rin L. <rin@laptop.invalid>",
+      "before": 2,
+      "after": 0,
+      "net": -2
+    },
+    {
+      "identity": "Sol <sol@example.org>",
+      "before": 0,
+      "after": 1,
+      "net": 1
+    }
+  ],
+  "flows": [
+    {
+      "before": "Casey <casey@example.org>",
+      "after": "Casey <casey@example.org>",
+      "commits": 1,
+      "witness": "8398cc6e6dad35cadfad60fe1683364f55e68773"
+    },
+    {
+      "before": "Field Team <team@example.org>",
+      "after": "Mira <mira@example.org>",
+      "commits": 2,
+      "witness": "c2812f118b49d7c1374ec781b6f41e5b62273f95"
+    },
+    {
+      "before": "Field Team <team@example.org>",
+      "after": "Sol <sol@example.org>",
+      "commits": 1,
+      "witness": "531bea4756e48994169664b037c6de32ca36fd09"
+    },
+    {
+      "before": "Rin (work) <rin@office.invalid>",
+      "after": "Rin <rin@example.org>",
+      "commits": 1,
+      "witness": "fa178301719a1ba5545eea20703a551694b3439d"
+    },
+    {
+      "before": "Rin L. <rin@laptop.invalid>",
+      "after": "Rin <rin@example.org>",
+      "commits": 2,
+      "witness": "152c64efe5c6a71e9c1f66b891b7cb962f58a059"
+    }
+  ]
+}

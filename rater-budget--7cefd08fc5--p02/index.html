@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Rater Budget · Panel design study</title><link rel="stylesheet" href="style.css">
+<main><header><div class="title"><span class="mark" aria-hidden="true">≋</span><strong>Rater Budget</strong></div><span class="context">Measurement methods / Decision study</span></header>
+<div class="intro"><h1>How many raters?</h1><p>Compare the panel needed to rank subjects with the panel needed to agree on their scores.</p></div>
+<div class="layout"><aside><h2>Study inputs</h2>
+<form id="form"><label for="preset">Starting matrix</label><select id="preset"><option value="published">Published · 6 × 4</option><option value="additive">Additive severity · 3 × 2</option><option value="checker">Crossed disagreement · 2 × 2</option></select>
+<label for="scores">Subject × rater scores</label><textarea id="scores" rows="7" spellcheck="false" aria-describedby="hint"></textarea><small id="hint">One row per subject. Keep raters in the same column. Paste CSV, TSV or space-separated scores.</small>
+<div class="pair"><div><label for="limit">Panel limit</label><input id="limit" type="number" value="12" min="1" max="200" required></div><div><label for="target">Target</label><input id="target" type="text" inputmode="decimal" value="0.80" required></div></div>
+<button>Run study <span aria-hidden="true">→</span></button><p id="state" role="status"></p></form></aside>
+<section id="results" aria-label="Study results"><div class="rule-heading"><h2>Panel requirements</h2><span id="meta"></span></div><div class="stats"><div><span class="legend green">Relative · ranking</span><strong id="rel">—</strong><small id="relDetail"></small></div><div><span class="legend orange">Absolute · agreement</span><strong id="abs">—</strong><small id="absDetail"></small></div></div>
+<div class="plate"><h3>Reliability by panel size</h3><div id="chart"></div></div>
+<details id="sensitivity"><summary>Sample sensitivity</summary><p>Refit after omitting each observed rater or retaining alternate subject rows. Each number is the minimum future panel for the same target and budget. Row splits depend on the input order.</p><p id="sensInfo"></p><div class="scroller"><table><thead><tr><th>Observed sample</th><th>Ranking</th><th>Agreement</th></tr></thead><tbody id="sensitivityRows"></tbody></table></div><button type="button" id="download">Download all scenarios (CSV)</button></details>
+<details open><summary>Variance audit</summary><p>Negative moment estimates are visible below. Projections use the nonnegative column. The residual pools subject–rater interaction and within-cell error.</p><div class="scroller"><table><thead><tr><th>Source</th><th>df</th><th>SS</th><th>MS</th><th>Raw</th><th>Nonnegative</th></tr></thead><tbody id="terms"></tbody></table></div></details>
+<details><summary>Panel estimates</summary><div class="scroller"><table><thead><tr><th>Raters</th><th>Relative</th><th>Absolute</th><th>Rel. error variance</th><th>Abs. error variance</th></tr></thead><tbody id="panels"></tbody></table></div></details>
+<footer>Projections assume the same independently sampled raters score all subjects. Each point is a model estimate for a future panel.</footer></section></div></main>
+<script src="model.js"></script><script src="app.js"></script></html>

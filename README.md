@@ -83,6 +83,12 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[相位折返线、试牌者与同批 16 项作品的体验和独立复验](_lab/batches/20261202-2a9598eba2c8/report.md)
+
+[20261202-7cefd08fc5 批次展览、运行入口与独立评审](_lab/batches/20261202-7cefd08fc5/report.md)
+
+[批次 20261202-4870ed28 · 16 项作品、运行与独立复验](_lab/batches/20261202-4870ed28/report.md)
+
 [20261202-55ca865826 批次的 16 个项目、运行方法与独立复验](_lab/batches/20261202-55ca865826/README.md)
 
 [本批 16 项作品、演示与独立复验 · 20261202-7f16ad890e](_lab/batches/20261202-7f16ad890e/report.md)

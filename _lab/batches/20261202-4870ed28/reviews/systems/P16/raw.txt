@@ -1,0 +1,38 @@
+P16 reviewer=/root/review_systems batch=20261202-4870ed28 python=3.12.14
+source=5781478bd8069e9e9443bf4ad22f028f373effce tree=c3bf1442f3766885fd0e2657d7abc183461decbd
+reviewer binary generated: seed=6416; last four bytes ff02ff02
+$ python -B run.py pack sample.bin frame.rns --bits 3 → 0
+$ python -B run.py trace frame.rns --start 133 --steps 56 → 0
+bits 3 frame 210 model [(0, 2), (1, 2), (2, 1), (126, 1), (254, 1), (255, 1)] side 164 ideal model bits 1315.0 independent encoder byte-identical, 56 reference transitions exact
+$ python -B run.py pack sample.bin frame.rns --bits 5 → 0
+$ python -B run.py trace frame.rns --start 133 --steps 56 → 0
+bits 5 frame 177 model [(0, 14), (1, 8), (2, 1), (126, 6), (254, 2), (255, 1)] side 131 ideal model bits 1052.1046 independent encoder byte-identical, 56 reference transitions exact
+$ python -B run.py pack sample.bin frame.rns --bits 9 → 0
+$ python -B run.py trace frame.rns --start 133 --steps 56 → 0
+bits 9 frame 172 model [(0, 257), (1, 137), (2, 3), (126, 86), (254, 26), (255, 3)] side 126 ideal model bits 1011.4521 independent encoder byte-identical, 56 reference transitions exact
+$ python -B run.py pack sample.bin frame.rns --bits 15 → 0
+$ python -B run.py trace frame.rns --start 133 --steps 56 → 0
+bits 15 frame 172 model [(0, 16576), (1, 8815), (2, 112), (126, 5544), (254, 1609), (255, 112)] side 126 ideal model bits 1010.3538 independent encoder byte-identical, 56 reference transitions exact
+$ python -B run.py unpack frame.rns restored.bin → 0
+foreign frame 524e53310f0004002f0000004c0000000080d8000001000b01002f1300ffeb7f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001440000000031b8000800be5f7000008d83b00000a40e80000002a6d77e04733101e raw 0000000000000000000000000000000000000000000000000000002fff0b002fff0b002fff0b002fff0b002fff0b00 2-byte refills 34
+$ python -B run.py trace frame.rns --start 48 --steps 1 → 0
+past EOF: return 0 raw count 47 transitions [] metadata fields ['format', 'frame_bytes', 'decoded_bytes', 'bits', 'initial_state', 'terminal_state', 'side_bytes', 'raw_crc32', 'model', 'transitions']
+model-order
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: model symbols must ascend and frequencies must be positive
+raw-crc
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: decoded content CRC32 mismatch
+truncated
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: declared lengths disagree with frame extent
+added
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: declared lengths disagree with frame extent
+seed
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: initial decoder state outside normalized interval
+side-byte
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: unused side bytes at end of stream
+all six corrupted streams preserved existing output

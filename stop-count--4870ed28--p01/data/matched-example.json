@@ -1,0 +1,39 @@
+{
+  "design": "capped",
+  "p": 0.5,
+  "confidence": 0.95,
+  "r": 3,
+  "cap": 12,
+  "limit": null,
+  "summary": {
+    "states": 13,
+    "mass": 1.0,
+    "tail_mass": 0.0,
+    "cap_mass": 0.019287109375,
+    "mean_trials": 5.95458984375,
+    "bias_proportion": 0.07829013840976728,
+    "mse_proportion": 0.0539829416043223,
+    "bias_conditional": 0.0,
+    "mse_conditional": 0.05687040959257756,
+    "cover_stop": 0.980712890625,
+    "length_stop": 0.7069024652751864,
+    "cover_fixed_cp": 0.980712890625,
+    "length_fixed_cp": 0.7292809363466872,
+    "cover_wald": 0.84228515625,
+    "length_wald": 0.6265239830665489
+  },
+  "matched_fixed": {
+    "n_low": 5,
+    "n_high": 6,
+    "prob_high": 0.95458984375,
+    "target_cost": 5.95458984375,
+    "mean_trials": 5.95458984375,
+    "mass": 1.0,
+    "bias_proportion": 0.0,
+    "mse_proportion": 0.04204508463541667,
+    "cover_fixed_cp": 0.9701690673828125,
+    "length_fixed_cp": 0.7182712962924186,
+    "cover_wald": 0.7883453369140625,
+    "length_wald": 0.6711861922892634
+  }
+}

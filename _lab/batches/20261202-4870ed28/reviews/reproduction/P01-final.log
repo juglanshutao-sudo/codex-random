@@ -1,0 +1,46 @@
+P01 | source 3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364 | project stop-count--4870ed28--p01
+CPython 3.12.14 | x86_64
+$ git ls-tree -rz 3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364 -- stop-count--4870ed28--p01 | tree listing sha256 b821ce584f1395905b6fa9ee98c120ee162ee764f719ee95d624f4a8923b4856
+All 25 frozen blobs materialized by git cat-file and independently checked against their Git blob IDs.
+$ python3 -B -m unittest discover -s tests -v
+test_every_matched_design (test_published.PublishedControls.test_every_matched_design) ... ok
+test_budget_and_conditional_risks (test_stop.MatchedCost.test_budget_and_conditional_risks) ... ok
+test_integer_design_and_unavailable_cost (test_stop.MatchedCost.test_integer_design_and_unavailable_cost) ... ok
+test_large_inverse_mean_serializes (test_stop.NumericalRegressions.test_large_inverse_mean_serializes) ... ok
+test_nearly_certain_success_has_nonzero_tail (test_stop.NumericalRegressions.test_nearly_certain_success_has_nonzero_tail) ... ok
+test_representable_rare_states (test_stop.NumericalRegressions.test_representable_rare_states) ... ok
+test_capped_against_ordered_paths (test_stop.PathOracle.test_capped_against_ordered_paths) ... ok
+test_two_tosses (test_stop.PathOracle.test_two_tosses) ... ok
+test_closed_endpoint (test_stop.StudyChecks.test_closed_endpoint) ... ok
+test_coverage_and_boundaries (test_stop.StudyChecks.test_coverage_and_boundaries) ... ok
+test_intervals (test_stop.StudyChecks.test_intervals) ... ok
+test_inverse_tail_and_geometric_mean (test_stop.StudyChecks.test_inverse_tail_and_geometric_mean) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.799s
+
+OK
+exit 0
+$ python3 -B run.py case capped --r 1 --cap 2 --p .5 --states
+exit 0
+data/example.json: generated_sha256=7e9e58994404e718089abdee4e8a43f458dd8d99ddcfe53baf1795d0700370d1 baseline_sha256=7e9e58994404e718089abdee4e8a43f458dd8d99ddcfe53baf1795d0700370d1 bytes=1698
+$ python3 -B run.py study --out reproduced
+66 scenarios, 11814 terminal states; 54 matched controls, 1194 control states -> reproduced
+exit 0
+data/summary.csv: generated_sha256=0a30ea442e8cc7fc4625ffa589ea9b212e17c6cdca5d04b2ef0e740c0e4d1403 baseline_sha256=0a30ea442e8cc7fc4625ffa589ea9b212e17c6cdca5d04b2ef0e740c0e4d1403 bytes=13587
+data/states.csv.gz: generated_sha256=329dcae63779f61e9707bd518d666085559a5756d5b52871afa1268a8152c185 baseline_sha256=329dcae63779f61e9707bd518d666085559a5756d5b52871afa1268a8152c185 bytes=680617
+data/matched.csv: generated_sha256=337765a2b0472cef45be5fd7c0fd0ab1d3a78d9c4e33a4e96c617a8d653cdf0a baseline_sha256=337765a2b0472cef45be5fd7c0fd0ab1d3a78d9c4e33a4e96c617a8d653cdf0a bytes=8368
+data/matched-states.csv.gz: generated_sha256=2beb9df0c46f0804995379d4ef42dff39bb732caa63c615d00d6b59d7e8667e4 baseline_sha256=2beb9df0c46f0804995379d4ef42dff39bb732caa63c615d00d6b59d7e8667e4 bytes=51580
+$ python3 -B run.py case capped --r 3 --cap 12 --p .5 --match-cost
+exit 0
+data/matched-example.json: generated_sha256=21f15af3bd390e96b06198e74f99b2ce9f126714ffc07c10231867aaa1a0b961 baseline_sha256=21f15af3bd390e96b06198e74f99b2ce9f126714ffc07c10231867aaa1a0b961 bytes=1034
+$ python3 -B docs/plot_results.py
+Coverage: closest x labels separated by 8.7 px
+Mean squared error: closest x labels separated by 8.7 px
+exit 0
+docs/coverage-risk.png: generated_sha256=878d94d02efe170fe90a9d5eb27725eeebebc7aa729e813caef1673415b6af07 baseline_sha256=878d94d02efe170fe90a9d5eb27725eeebebc7aa729e813caef1673415b6af07 bytes=65950
+$ python3 -B <review>/final_checks.py P01
+Former boundaries: mean r=L=1,p=1e-309 -> 1E+309 (string); fixed (300,.01,170) mass=1.765644193253085e-253 vs rational 1.7656441932530808e-253; inverse (60,80,.999) omitted mass=9.547535060850368e-45 vs rational 9.54753506085017e-45.
+All 54 matched designs: exact finite live-state recursion (or r/p), adjacent sizes, weight and fixed-sample mixture MSE agree. Largest absolute table-rounding discrepancy 3.85e-13.
+True cost 1000 with --match-cost: exit 2 and explicit [1,512] bound.
+exit 0

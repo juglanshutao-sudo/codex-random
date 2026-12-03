@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const g=require('./engine.js');
+const path=['pick:1','roll','pick:0','roll','pick:0'];
+const at=g.replay('024',path);
+assert.equal(at.phase,'gate');
+assert.deepEqual(at.pos,[4,1]);
+const branches=[0,1].map(r=>g.replay('024',[...path,'anchor:'+r,'roll']));
+assert.deepEqual(branches[0].pos,[4,1]);
+assert.deepEqual(branches[1].pos,[1,1]);
+assert.deepEqual(branches[1].trace,[{r:0,from:4,to:1},{r:1,from:1,to:1}]);
+assert.deepEqual(g.slide([7,3],[2,0],0),{end:[2,1],trace:[{r:0,from:7,to:4},{r:1,from:3,to:1},{r:0,from:4,to:2}]});
+console.log(JSON.stringify({sameDice:g.roll('024',3),at:at.pos,branches:branches.map(s=>({anchor:s.anchor,trace:s.trace})),cascade:g.slide([7,3],[2,0],0)},null,2));

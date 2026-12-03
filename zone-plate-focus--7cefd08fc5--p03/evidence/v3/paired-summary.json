@@ -1,0 +1,300 @@
+{
+  "default": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "1010101010101010",
+      "probeMm": 100,
+      "startMm": 75,
+      "endMm": 125,
+      "points": 201
+    },
+    "fresnel_I": 256,
+    "rs1_I": 255.9897631612358,
+    "rs1_real": 15.999679256804109,
+    "rs1_imag": -0.005180794160901022,
+    "quadrature_real": 15.999679256920162,
+    "quadrature_imag": -0.005180794153139547,
+    "component_error": 1.1605294503169716e-10,
+    "reference_edge_rad": 0.0010696039448346978,
+    "fresnel_maxima_mm": [
+      100
+    ],
+    "rs1_first_brightest_mm": 100,
+    "rs1_sample_max": 255.9897631612358
+  },
+  "detuned": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 665,
+      "focalMm": 100,
+      "mask": "1010101010101010",
+      "probeMm": 97,
+      "startMm": 75,
+      "endMm": 125,
+      "points": 201
+    },
+    "fresnel_I": 12.292087015563633,
+    "rs1_I": 12.292606418647164,
+    "rs1_real": 1.9288135308900396,
+    "rs1_imag": -2.927846440936181,
+    "quadrature_real": 1.9288135308812029,
+    "quadrature_imag": -2.927846440945715,
+    "component_error": 9.533707157061144e-12,
+    "reference_edge_rad": 0.001671216157682795,
+    "fresnel_maxima_mm": [
+      80
+    ],
+    "rs1_first_brightest_mm": 80,
+    "rs1_sample_max": 255.98398522166949
+  },
+  "transparent_dark_fresnel": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "1111111111111111",
+      "probeMm": 100,
+      "startMm": 75,
+      "endMm": 125,
+      "points": 201
+    },
+    "fresnel_I": 0,
+    "rs1_I": 1.1458149243015275e-06,
+    "rs1_real": 4.3129285063114864e-05,
+    "rs1_imag": 0.0010695582214500863,
+    "quadrature_real": 4.3129253828103704e-05,
+    "quadrature_imag": 0.0010695582322574834,
+    "component_error": 3.123501115956731e-11,
+    "reference_edge_rad": 0.0010696039448346978,
+    "fresnel_maxima_mm": [
+      123
+    ],
+    "rs1_first_brightest_mm": 123,
+    "rs1_sample_max": 3.9992641983507413
+  },
+  "opaque": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "0000000000000000",
+      "probeMm": 100,
+      "startMm": 75,
+      "endMm": 125,
+      "points": 201
+    },
+    "fresnel_I": 0,
+    "rs1_I": 0,
+    "rs1_real": 0,
+    "rs1_imag": 0,
+    "quadrature_real": 0.0,
+    "quadrature_imag": 0.0,
+    "component_error": 0.0,
+    "reference_edge_rad": 0.0010696039448346978,
+    "fresnel_maxima_mm": [],
+    "rs1_first_brightest_mm": null,
+    "rs1_sample_max": 0
+  },
+  "odd-0.24": {
+    "inputs": {
+      "designNm": 1000,
+      "probeNm": 1500,
+      "focalMm": 0.24,
+      "mask": "10101010101010101010101010101010",
+      "probeMm": 0.16,
+      "startMm": 0.1,
+      "endMm": 0.22,
+      "points": 401
+    },
+    "fresnel_I": 1024,
+    "rs1_I": 87.35102587646881,
+    "rs1_real": 7.886231821530392,
+    "rs1_imag": -5.0158123503127845,
+    "quadrature_real": 7.886231821591659,
+    "quadrature_imag": -5.015812350349486,
+    "component_error": 6.126743556933434e-11,
+    "reference_edge_rad": 6.584493297747371,
+    "fresnel_maxima_mm": [
+      0.16
+    ],
+    "rs1_first_brightest_mm": 0.1486,
+    "rs1_sample_max": 639.2741820093771
+  },
+  "irregular-0.24": {
+    "inputs": {
+      "designNm": 1000,
+      "probeNm": 1500,
+      "focalMm": 0.24,
+      "mask": "11010010001010011101001000101001",
+      "probeMm": 0.16,
+      "startMm": 0.1,
+      "endMm": 0.22,
+      "points": 401
+    },
+    "fresnel_I": 16,
+    "rs1_I": 12.087198372793058,
+    "rs1_real": 1.5241172450859468,
+    "rs1_imag": 3.1247823917874156,
+    "quadrature_real": 1.524117245097063,
+    "quadrature_imag": 3.1247823918005353,
+    "component_error": 1.31197275266004e-11,
+    "reference_edge_rad": 6.584493297747371,
+    "fresnel_maxima_mm": [
+      0.1414
+    ],
+    "rs1_first_brightest_mm": 0.1723,
+    "rs1_sample_max": 124.84010115047866
+  },
+  "odd-0.48": {
+    "inputs": {
+      "designNm": 1000,
+      "probeNm": 1500,
+      "focalMm": 0.48,
+      "mask": "10101010101010101010101010101010",
+      "probeMm": 0.32,
+      "startMm": 0.2,
+      "endMm": 0.44,
+      "points": 401
+    },
+    "fresnel_I": 1024,
+    "rs1_I": 317.8203116143273,
+    "rs1_real": 10.232562981957711,
+    "rs1_imag": -14.598457673144654,
+    "quadrature_real": 10.232562982040589,
+    "quadrature_imag": -14.598457673241278,
+    "component_error": 9.662315392233722e-11,
+    "reference_edge_rad": 3.5111719907668597,
+    "fresnel_maxima_mm": [
+      0.32
+    ],
+    "rs1_first_brightest_mm": 0.3086,
+    "rs1_sample_max": 878.7444751505914
+  },
+  "irregular-0.48": {
+    "inputs": {
+      "designNm": 1000,
+      "probeNm": 1500,
+      "focalMm": 0.48,
+      "mask": "11010010001010011101001000101001",
+      "probeMm": 0.32,
+      "startMm": 0.2,
+      "endMm": 0.44,
+      "points": 401
+    },
+    "fresnel_I": 16,
+    "rs1_I": 7.475968844324042,
+    "rs1_real": 0.12321528908842438,
+    "rs1_imag": -2.731444093672594,
+    "quadrature_real": 0.12321528909091044,
+    "quadrature_imag": -2.7314440936899933,
+    "component_error": 1.7399415241925453e-11,
+    "reference_edge_rad": 3.5111719907668597,
+    "fresnel_maxima_mm": [
+      0.2828
+    ],
+    "rs1_first_brightest_mm": 0.35719999999999996,
+    "rs1_sample_max": 150.86420413779643
+  },
+  "odd-0.96": {
+    "inputs": {
+      "designNm": 1000,
+      "probeNm": 1500,
+      "focalMm": 0.96,
+      "mask": "10101010101010101010101010101010",
+      "probeMm": 0.64,
+      "startMm": 0.4,
+      "endMm": 0.88,
+      "points": 401
+    },
+    "fresnel_I": 1024,
+    "rs1_I": 745.5300121752123,
+    "rs1_real": 23.123481715315084,
+    "rs1_imag": -14.520144818034744,
+    "quadrature_real": 23.12348171548825,
+    "quadrature_imag": -14.520144818137215,
+    "component_error": 1.7316637013209402e-10,
+    "reference_edge_rad": 1.817418443872077,
+    "fresnel_maxima_mm": [
+      0.64
+    ],
+    "rs1_first_brightest_mm": 0.628,
+    "rs1_sample_max": 967.5658767061861
+  },
+  "irregular-0.96": {
+    "inputs": {
+      "designNm": 1000,
+      "probeNm": 1500,
+      "focalMm": 0.96,
+      "mask": "11010010001010011101001000101001",
+      "probeMm": 0.64,
+      "startMm": 0.4,
+      "endMm": 0.88,
+      "points": 401
+    },
+    "fresnel_I": 16,
+    "rs1_I": 14.168499012751974,
+    "rs1_real": 2.9894278944968518,
+    "rs1_imag": -2.2873171787830593,
+    "quadrature_real": 2.9894278945187676,
+    "quadrature_imag": -2.2873171787991913,
+    "component_error": 2.191580250610059e-11,
+    "reference_edge_rad": 1.817418443872077,
+    "fresnel_maxima_mm": [
+      0.5656
+    ],
+    "rs1_first_brightest_mm": 0.7252,
+    "rs1_sample_max": 161.97008439272292
+  },
+  "referee_alignment": {
+    "inputs": {
+      "designNm": 100,
+      "probeNm": 2000,
+      "focalMm": 2,
+      "mask": "10101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010",
+      "probeMm": 0.1,
+      "startMm": 0.1,
+      "endMm": 0.2,
+      "points": 201
+    },
+    "fresnel_I": 16384,
+    "rs1_I": 58.086318879914096,
+    "rs1_real": 5.3973398702885635,
+    "rs1_imag": -5.380988868647428,
+    "quadrature_real": 5.3973398703318525,
+    "quadrature_imag": -5.3809888686769956,
+    "component_error": 4.3288927997764404e-11,
+    "reference_edge_rad": 123.52860864699785,
+    "fresnel_maxima_mm": [
+      0.1
+    ],
+    "rs1_first_brightest_mm": 0.1,
+    "rs1_sample_max": 58.086318879914096
+  },
+  "referee_far_probe": {
+    "inputs": {
+      "designNm": 100,
+      "probeNm": 2000,
+      "focalMm": 2,
+      "mask": "10101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010",
+      "probeMm": 100,
+      "startMm": 100,
+      "endMm": 101,
+      "points": 5
+    },
+    "fresnel_I": 0.039884174727240485,
+    "rs1_I": 0.039884074106370154,
+    "rs1_real": 0.039577231663028366,
+    "rs1_imag": -0.19574911708679849,
+    "quadrature_real": 0.03957723166302162,
+    "quadrature_imag": -0.19574911708679826,
+    "component_error": 6.744604874597826e-15,
+    "reference_edge_rad": 123.52860864699785,
+    "fresnel_maxima_mm": [
+      100
+    ],
+    "rs1_first_brightest_mm": 100,
+    "rs1_sample_max": 0.039884074106370154
+  }
+}

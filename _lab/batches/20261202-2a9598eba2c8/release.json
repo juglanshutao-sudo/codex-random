@@ -1,0 +1,385 @@
+{
+  "batch_id": "20261202-2a9598eba2c8",
+  "projects": [
+    {
+      "slot": "P01",
+      "project_id": "20261202-2a9598eba2c8-P01",
+      "directory": "loadmix-odds--2a9598--p01",
+      "owner": "/root/p01",
+      "demo": "evidence/overview.png",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/method/final/P01.md",
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/literature/final/P01.md",
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/replay/final/P01.md"
+      ],
+      "verified_source": "44e09bf54b64356fb7cbf45fe6a309ec8c31ae79",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        [
+          "{python}",
+          "-B",
+          "verify_precision.py"
+        ]
+      ]
+    },
+    {
+      "slot": "P02",
+      "project_id": "20261202-2a9598eba2c8-P02",
+      "directory": "axis-stripe--2a9598--p02",
+      "owner": "/root/p02",
+      "demo": "evidence/spectrum-and-stripes.png",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/method/final/P02.md",
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/literature/final/P02.md",
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/replay/final/P02.md"
+      ],
+      "verified_source": "44e09bf54b64356fb7cbf45fe6a309ec8c31ae79",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "slot": "P03",
+      "project_id": "20261202-2a9598eba2c8-P03",
+      "directory": "before-the-draw--2a9598--p03",
+      "owner": "/root/p03",
+      "demo": "evidence/demo.txt",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/method/final/P03.md",
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/literature/final/P03.md",
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/replay/final/P03.md"
+      ],
+      "verified_source": "44e09bf54b64356fb7cbf45fe6a309ec8c31ae79",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        [
+          "{python}",
+          "-B",
+          "research/check_cross.py",
+          "evidence/census4/comparison.csv"
+        ]
+      ]
+    },
+    {
+      "slot": "P04",
+      "project_id": "20261202-2a9598eba2c8-P04",
+      "directory": "fringe-ledger--2a9598--p04",
+      "owner": "/root/p04",
+      "demo": "index.html",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/method/final/P04.md",
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/literature/final/P04.md",
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/replay/final/P04.md"
+      ],
+      "verified_source": "44e09bf54b64356fb7cbf45fe6a309ec8c31ae79",
+      "commands": [
+        [
+          "node",
+          "test.js"
+        ]
+      ]
+    },
+    {
+      "slot": "P05",
+      "project_id": "20261202-2a9598eba2c8-P05",
+      "directory": "kin-parcel--2a9598--p05",
+      "owner": "/root/p05",
+      "demo": "evidence/v3-sample/share/tree.ged",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/method/final/P05.md"
+      ],
+      "verified_source": "807ee53a4d3abaa32cdfa70b148f0a4512318caf",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ]
+      ]
+    },
+    {
+      "slot": "P06",
+      "project_id": "20261202-2a9598eba2c8-P06",
+      "directory": "fluent-ripples--2a9598--p06",
+      "owner": "/root/p06",
+      "demo": "evidence/firefox-paths.txt",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/replay/final/P06.md"
+      ],
+      "verified_source": "807ee53a4d3abaa32cdfa70b148f0a4512318caf",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "-IS",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        [
+          "{python}",
+          "-B",
+          "-IS",
+          "evidence/firefox_probe.py"
+        ]
+      ]
+    },
+    {
+      "slot": "P07",
+      "project_id": "20261202-2a9598eba2c8-P07",
+      "directory": "envelope-spool--2a9598--p07",
+      "owner": "/root/p07",
+      "demo": "evidence/reading-room/manifest.json",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/method/final/P07.md"
+      ],
+      "verified_source": "55799dc8d6b9ed1881640fe9edfcb87dbca8d623",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "test_spool.py",
+          "-v"
+        ],
+        [
+          "{python}",
+          "-B",
+          "examples/recovery_demo.py"
+        ]
+      ]
+    },
+    {
+      "slot": "P08",
+      "project_id": "20261202-2a9598eba2c8-P08",
+      "directory": "fan-datum--2a9598--p08",
+      "owner": "/root/p08",
+      "demo": "demo/six-string/a4-tiles.pdf",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/method/final/P08.md"
+      ],
+      "verified_source": "55799dc8d6b9ed1881640fe9edfcb87dbca8d623",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        [
+          "{python}",
+          "-B",
+          "audit_artifacts.py",
+          "demo/six-string"
+        ],
+        [
+          "{python}",
+          "-B",
+          "audit_bench.py",
+          "demo/six-string"
+        ]
+      ]
+    },
+    {
+      "slot": "P09",
+      "project_id": "20261202-2a9598eba2c8-P09",
+      "directory": "loop-head--2a9598--p09",
+      "owner": "/root/p09",
+      "demo": "evidence/comparison.txt",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/method/final/P09.md"
+      ],
+      "verified_source": "03e49f2212e9e6c352a9ebb508d60c084ba45fc7",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ]
+      ]
+    },
+    {
+      "slot": "P10",
+      "project_id": "20261202-2a9598eba2c8-P10",
+      "directory": "cue-ancestry--2a9598--p10",
+      "owner": "/root/p10",
+      "demo": "evidence/studio/index.html",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/product15/final/P10.md"
+      ],
+      "verified_source": "a563d3ec7af9f69fe93e5e8ddcd2c518dd209289",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ]
+      ]
+    },
+    {
+      "slot": "P11",
+      "project_id": "20261202-2a9598eba2c8-P11",
+      "directory": "divide-once--2a9598--p11",
+      "owner": "/root/p11",
+      "demo": "evidence/decision-demo.txt",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/product15/final/P11.md"
+      ],
+      "verified_source": "8ac954201479087bc2bdf34e5477e5ffe736bd11",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        [
+          "{python}",
+          "-B",
+          "evidence/decision-demo.py"
+        ]
+      ]
+    },
+    {
+      "slot": "P12",
+      "project_id": "20261202-2a9598eba2c8-P12",
+      "directory": "induction-line--2a9598--p12",
+      "owner": "/root/p12",
+      "demo": "index.html",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/product15/final/P12.md"
+      ],
+      "verified_source": "1a321849c2b97e13fc777594d93c67908e7db8d7",
+      "commands": [
+        [
+          "node",
+          "tests/engine.test.js"
+        ],
+        [
+          "node",
+          "tests/planner.test.js"
+        ]
+      ]
+    },
+    {
+      "slot": "P13",
+      "project_id": "20261202-2a9598eba2c8-P13",
+      "directory": "crossing-stakes--2a9598--p13",
+      "owner": "/root/p13",
+      "demo": "index.html",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/product15/final/P13.md"
+      ],
+      "verified_source": "4e1e9e36c5025a2b3f9cb9510b50e2c4e41268d9",
+      "commands": [
+        [
+          "node",
+          "verify.cjs"
+        ]
+      ]
+    },
+    {
+      "slot": "P14",
+      "project_id": "20261202-2a9598eba2c8-P14",
+      "directory": "tempo-undertow--2a9598--p14",
+      "owner": "/root/p14",
+      "demo": "media/undertow.opus",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/replay/final/P14.md"
+      ],
+      "verified_source": "364e291004b2cfe82d0344f6973bd81ba41fbb83",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        [
+          "{python}",
+          "-B",
+          "verify.py",
+          "media"
+        ]
+      ]
+    },
+    {
+      "slot": "P15",
+      "project_id": "20261202-2a9598eba2c8-P15",
+      "directory": "fold-allowance--2a9598--p15",
+      "owner": "/root/p15",
+      "demo": "example/output/proof.pdf",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/replay/final/P15.md"
+      ],
+      "verified_source": "55799dc8d6b9ed1881640fe9edfcb87dbca8d623",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "scripts/verify.py"
+        ]
+      ]
+    },
+    {
+      "slot": "P16",
+      "project_id": "20261202-2a9598eba2c8-P16",
+      "directory": "contraction-ledger--2a9598--p16",
+      "owner": "/root/p16",
+      "demo": "evidence/budget-optimal.txt",
+      "independent_reports": [
+        "../_lab/batches/20261202-2a9598eba2c8/reviews/replay/final/P16.md"
+      ],
+      "verified_source": "8a5b12a988ce34ea225bc06db2776fbb7152dc37",
+      "commands": [
+        [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        [
+          "{python}",
+          "-B",
+          "evidence/numpy_check.py"
+        ],
+        [
+          "{python}",
+          "-B",
+          "evidence/path_oracle.py"
+        ]
+      ]
+    }
+  ]
+}

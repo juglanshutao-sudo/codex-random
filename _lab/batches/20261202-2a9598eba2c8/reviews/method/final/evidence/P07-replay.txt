@@ -1,0 +1,45 @@
+test_all_faults_and_source_are_independently_audited (__main__.SpoolTest.test_all_faults_and_source_are_independently_audited) ... ok
+test_audit_good_messages_with_wrong_original (__main__.SpoolTest.test_audit_good_messages_with_wrong_original) ... ok
+test_bad_manifest (__main__.SpoolTest.test_bad_manifest) ... ok
+test_empty (__main__.SpoolTest.test_empty) ... ok
+test_empty_messages_and_envelope_at_eof (__main__.SpoolTest.test_empty_messages_and_envelope_at_eof) ... ok
+test_fixture_files_and_reassembly (__main__.SpoolTest.test_fixture_files_and_reassembly) ... ok
+test_forged_index_does_not_misnumber_an_authentic_message (__main__.SpoolTest.test_forged_index_does_not_misnumber_an_authentic_message) ... ok
+test_independent_random_binary_oracle (__main__.SpoolTest.test_independent_random_binary_oracle) ... ok
+test_modified_missing_or_additional_eml (__main__.SpoolTest.test_modified_missing_or_additional_eml) ... ok
+test_preamble (__main__.SpoolTest.test_preamble) ... ok
+test_recover_empty_payloads (__main__.SpoolTest.test_recover_empty_payloads) ... ok
+test_recover_from_manifest_only (__main__.SpoolTest.test_recover_from_manifest_only) ... ok
+test_recover_refuses_invalid_source_or_destination (__main__.SpoolTest.test_recover_refuses_invalid_source_or_destination) ... ok
+test_recover_verifies_selected_hash_and_line_counts (__main__.SpoolTest.test_recover_verifies_selected_hash_and_line_counts) ... ok
+test_recovery_demo (__main__.SpoolTest.test_recovery_demo) ... ok
+test_refuse_overwrite (__main__.SpoolTest.test_refuse_overwrite) ... ok
+test_reorder_and_corrupt_envelope (__main__.SpoolTest.test_reorder_and_corrupt_envelope) ... ok
+test_source_index_checks_boundaries_crossing_chunk (__main__.SpoolTest.test_source_index_checks_boundaries_crossing_chunk) ... ok
+test_wrong_original (__main__.SpoolTest.test_wrong_original) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 5.154s
+
+OK
+split: 4 messages | 836 bytes | SHA-256 87c5dc2bbce4871aa99e0d9699ef381077dfc982a5ee19b9187cde9d6fe7a8d1
+EML         OFFSET   RECORD  QUOTED   CRLF     LF   TAIL
+000001.eml       0      187       0      5      1      0
+000002.eml     187       23       0      0      0      0
+000003.eml     210      611       3      2      4      0
+000004.eml     821       15       0      0      0      0
+inspect: 4 messages | 836 bytes | SHA-256 87c5dc2bbce4871aa99e0d9699ef381077dfc982a5ee19b9187cde9d6fe7a8d1
+verify: 4 messages | 836 bytes | SHA-256 87c5dc2bbce4871aa99e0d9699ef381077dfc982a5ee19b9187cde9d6fe7a8d1
+pack: 4 messages | 836 bytes | SHA-256 87c5dc2bbce4871aa99e0d9699ef381077dfc982a5ee19b9187cde9d6fe7a8d1
+spool: 000003.eml (archive offset 210): EML bytes or SHA-256 changed, found 585 bytes / b5dd2744f21bba115f06e3e3d9c4484f724d5709d7a996d88601004d37b2a4d2
+split: 4 messages | 836 bytes | SHA-256 87c5dc2bbce4871aa99e0d9699ef381077dfc982a5ee19b9187cde9d6fe7a8d1
+pack: 4 messages | 836 bytes | SHA-256 87c5dc2bbce4871aa99e0d9699ef381077dfc982a5ee19b9187cde9d6fe7a8d1
+4 records; 836 bytes; decoded attachment 26 bytes; original/recovered SHA256 87c5dc2bbce4871aa99e0d9699ef381077dfc982a5ee19b9187cde9d6fe7a8d1
+split: 256 messages | 2119354 bytes | SHA-256 5262d5f805f37984139fa9516e828232d17f9d7e01ca2bafa9c17d7c70750126
+audit: verified 254/256; changed=7; missing=193; extra=notes.eml; original=verified
+--offset 0 -> 000001.eml | offset=0 | bytes=8235 | SHA-256 0a8af970f65b149e57bbf145e192f1f741aeb7b547b54691ac6515544e62b843
+--offset 1589435 -> 000192.eml | offset=1581156 | bytes=8239 | SHA-256 b00593623e11ce02e76bc59a16bbe903f88b34ecc2e3a2a501458bc299f6e9ba
+--offset 1589436 -> 000193.eml | offset=1589436 | bytes=8239 | SHA-256 dc49a165393f2ee3ede7e0899a252ec46228fa2600a7751fbba4bf10efc911f4
+--message 193 -> 000193.eml | offset=1589436 | bytes=8239 | SHA-256 dc49a165393f2ee3ede7e0899a252ec46228fa2600a7751fbba4bf10efc911f4
+--offset 2119353 -> 000256.eml | offset=2111076 | bytes=8237 | SHA-256 a83d15d3105935ed41c459646453b14de2fd08e3c4d51c83c5fe52df864d2bca
+wrong original rejected; existing output preserved; source, manifest and damaged files untouched

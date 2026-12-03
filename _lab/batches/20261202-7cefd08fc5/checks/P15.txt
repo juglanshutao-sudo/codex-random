@@ -1,0 +1,95 @@
+$ python3 verify.py --output /tmp/p15-check-db3zbcyv/output-0
+PASS analytic zero/nonzero and boundary, tied contacts, arithmetic limit, 12 seeded 61x61 grids, translation 10^12, budgets, data regeneration, CLI/error paths
+$ python3 verify_cover.py --output /tmp/p15-check-db3zbcyv/output-1
+{
+  "profile": {
+    "verified": true,
+    "unit": "um",
+    "width_lower": "0.010125426308402391999515",
+    "width_upper": "0.010134909766745155572789",
+    "termination": "tolerance",
+    "splits": 108,
+    "coverage_leaves": 109,
+    "refinable_below_upper": 21,
+    "certificate_bytes": 1159
+  },
+  "zero-budget": {
+    "verified": true,
+    "unit": "um",
+    "width_lower": "0",
+    "width_upper": "0.011684000000158152564361",
+    "termination": "budget",
+    "splits": 0,
+    "coverage_leaves": 1,
+    "refinable_below_upper": 1,
+    "certificate_bytes": 880
+  },
+  "five-full": {
+    "verified": true,
+    "unit": "mm",
+    "width_lower": "0.866584679534",
+    "width_upper": "0.866584679537",
+    "termination": "arithmetic_resolution",
+    "splits": 250,
+    "coverage_leaves": 251,
+    "refinable_below_upper": 0,
+    "certificate_bytes": 1298
+  },
+  "five-budget": {
+    "verified": true,
+    "unit": "mm",
+    "width_lower": "0.866584679534",
+    "width_upper": "0.866584679537",
+    "termination": "budget",
+    "splits": 230,
+    "coverage_leaves": 231,
+    "refinable_below_upper": 10,
+    "certificate_bytes": 1243
+  },
+  "point": {
+    "verified": true,
+    "unit": "mm",
+    "width_lower": "0.866584679535",
+    "width_upper": "0.866584679537",
+    "termination": "arithmetic_resolution",
+    "splits": 0,
+    "coverage_leaves": 1,
+    "refinable_below_upper": 0,
+    "certificate_bytes": 796
+  },
+  "line": {
+    "verified": true,
+    "unit": "mm",
+    "width_lower": "1",
+    "width_upper": "1",
+    "termination": "tolerance",
+    "splits": 1,
+    "coverage_leaves": 2,
+    "refinable_below_upper": 0,
+    "certificate_bytes": 748
+  },
+  "circle": {
+    "verified": true,
+    "unit": "mm",
+    "width_lower": "0",
+    "width_upper": "0",
+    "termination": "tolerance",
+    "splits": 0,
+    "coverage_leaves": 1,
+    "refinable_below_upper": 0,
+    "certificate_bytes": 776
+  },
+  "rejections": {
+    "missing-leaf": "check_cover.py: error: missing leaf in domain partition",
+    "extra-leaf": "check_cover.py: error: extra partition node",
+    "unknown-node": "check_cover.py: error: unknown partition opcode",
+    "false-lower": "check_cover.py: error: global lower bound mismatch",
+    "false-upper": "check_cover.py: error: feasible width mismatch",
+    "wrong-contact": "check_cover.py: error: active contact IDs mismatch",
+    "infeasible": "check_cover.py: error: infeasible center",
+    "coarse-tick": "check_cover.py: error: value is off the certificate grid",
+    "wrong-stop": "check_cover.py: error: termination reason mismatch",
+    "changed-samples": "check_cover.py: error: CSV digest mismatch",
+    "different-box": "check_cover.py: error: center box mismatch"
+  }
+}

@@ -1,0 +1,7 @@
+CPython 3.12.14, x86_64
+All JSON sizes in compact UTF-8 bytes. Median of 7 x 8 calls, microseconds.
+tail_length,full_keys,core_keys,full_log_bytes,core_bytes,full_verify_us,core_verify_us
+32,34,3,3336,179,222,55
+128,130,3,12999,179,814,187
+512,514,3,54087,179,2981,714
+2048,2050,3,227874,179,13057,2908

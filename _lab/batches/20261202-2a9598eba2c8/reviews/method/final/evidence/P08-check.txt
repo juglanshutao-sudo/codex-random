@@ -1,0 +1,21 @@
+/tmp/tmpej042wa4/foundry | 0E43898E-P3 | 3 A4 sheet(s) | 279 measured intersections
+seam 1: prior cross 264.333327, next cross 43.999984, previous window 240.333328, overlap 19.999985, witness span 50.000027 mm
+seam 2: prior cross 264.333327, next cross 43.999984, previous window 240.333328, overlap 19.999985, witness span 50.000027 mm
+3 PDF pages; each has measured 100 mm X and Y; equal measured windows [240.33332773844398, 240.33332773844398, 240.33332773844398]
+{
+  "string": 9,
+  "fret": 24,
+  "scale_mm": 621.0,
+  "from_nut_mm": 465.75,
+  "from_previous_mm": 9.23164539928061,
+  "remaining_mm": 155.25000000000003,
+  "x_mm": -29.125,
+  "y_mm": 137.79933986403535
+}
+279 SVG intersections; maximum fret-to-ideal point distance 7.62425286604072e-07 mm
+/tmp/tmpej042wa4/replay | 0E43898E-P3 | 3 A4 sheet(s) | 279 measured intersections
+Input/output error: neutral must be an integer from 0 to 10
+paper-check 0 within_tolerance missing [] failed []
+paper-check 3 incomplete missing ['P1-X'] failed []
+paper-check 1 outside_tolerance missing ['P1-X'] failed [{'checkpoint': 'P1-Y', 'measured_mm': '99.75', 'error_mm': -0.25}]
+paper-check 2 Input/output error: target was changed at P1-Y; restore it from the generated sheet

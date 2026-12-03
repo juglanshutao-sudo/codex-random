@@ -1,0 +1,24 @@
+desktop 917311 candidate rules: ['同数相引', '星纹逆行', '单项交替'] card: 0 if accepted: ['同数相引'] if rejected: ['星纹逆行', '单项交替']
+actual: 日轮 1 拒绝，前驱仍是 日轮 1。
+desktop 917311 candidate rules: ['星纹逆行', '单项交替'] card: 1 if accepted: ['单项交替'] if rejected: ['星纹逆行']
+actual: 日轮 2 拒绝，前驱仍是 日轮 1。
+desktop completed with 2 trials, rule 星纹逆行
+首次确认： 已有反证 · 开局牌例
+主线第 2 张 辰星 1 → 日轮 1
+这条假说预测拒绝，记录为通过。 
+再次提交： 已有反证 · 裁判反例
+主线第 3 张 日轮 1 → 辰星 1
+这条假说预测拒绝，记录为通过。
+允许自愿连续盖印，取消不扣印，重复盖印两次正确进入败局。
+mobile 832607 candidate rules: ['异数相引', '点数顺行', '双项交替'] card: 0 if accepted: ['异数相引', '双项交替'] if rejected: ['点数顺行']
+actual: 日轮 1 通过，成为新的前驱。
+mobile 832607 candidate rules: ['异数相引', '双项交替'] card: 1 if accepted: ['异数相引'] if rejected: ['双项交替']
+actual: 日轮 2 通过，成为新的前驱。
+mobile completed with 2 trials, rule 异数相引
+首次确认： 已有反证 · 开局牌例
+主线第 2 张 辰星 1 → 日轮 1
+这条假说预测拒绝，记录为通过。 
+再次提交： 已有反证 · 裁判反例
+主线第 3 张 日轮 1 → 辰星 1
+这条假说预测拒绝，记录为通过。
+允许自愿连续盖印，取消不扣印，重复盖印两次正确进入败局。

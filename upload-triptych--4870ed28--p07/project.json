@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "上传三联单",
+  "category": "C",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P07",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1604,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "打包者在 Debian 上传前核对 changes 引用的工件目录",
+  "main_user_action": "打包者在 Debian 上传前核对 changes 引用的工件目录",
+  "core_mechanism": "按 Debian 多个校验段的文件键连接声明尺寸、散列和真实字节，追溯声明互相矛盾及本地缺件",
+  "inputs_outputs": ".changes 与目录→逐工件跨段诊断和状态码",
+  "distinct_from_related_projects": [
+    "通用 BagIt 清单无 Debian Files 的 section/priority 与多校验段一致性"
+  ],
+  "project_path": "upload-triptych--4870ed28--p07",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "V3 完成，独立终验通过",
+  "last_material_progress_at": "2026-12-03T11:11:26.233521+00:00",
+  "challenges": "字段续行、冲突与缺段",
+  "uncertainty": "签名声明与字节核验边界",
+  "validation": "dpkg 生成单与篡改工件",
+  "version": "V3",
+  "discipline": "Debian 发布工程",
+  "is_research": false,
+  "run": "python3 triptych.py examples/clean/paper-folio_1.0-1_all.changes",
+  "demo": "evidence/v3-mixed.txt",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/clean.json",
+    "evidence/conflict.txt",
+    "evidence/v1-replay.txt",
+    "evidence/v2-before.txt",
+    "evidence/v2-suite.txt",
+    "evidence/v2-replay.txt",
+    "evidence/v3-mixed.txt",
+    "evidence/v3-signed.txt",
+    "evidence/v3-dpkg.txt",
+    "evidence/v3-suite.txt"
+  ],
+  "test": "python3 -B -m unittest discover -s tests -v",
+  "demand_source": "Debian FTP Team 的 dak 在归档接收时检查缺件与工件散列，本工具帮助打包者提前定位相关声明。",
+  "references": [
+    "https://www.debian.org/doc/debian-policy/ch-controlfields.html#checksums-sha1-and-checksums-sha256",
+    "https://manpages.debian.org/trixie/dpkg-dev/dpkg-genchanges.1.en.html",
+    "https://manpages.debian.org/bookworm/devscripts/dscverify.1.en.html",
+    "https://salsa.debian.org/ftp-team/dak/blob/master/daklib/checks.py"
+  ],
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P07.md",
+  "v1_review_commit": "9b16c4f6cbf86d12fb0efddf2a4ed4187a4452aa",
+  "reviewers": [
+    "/root/review_tools"
+  ],
+  "reviewed_commit": "5773dd3e5752bd992ac1401cca7a350446c2a535",
+  "title": "上传三联单"
+}

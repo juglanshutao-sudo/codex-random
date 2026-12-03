@@ -1,0 +1,15 @@
+forward: 2225, replies [1112, 1113]
+once: 15, replies [15]
+discard: 7, replies []
+deep: 6, replies [6, 6]
+nearest match, clause scope, lexical shadowing, frame order: pass
+replayed reply: call 1 returns 11 inside call 2, 12 inside call 3; total 23
+invalid operation keys: slash, tilde and empty JSON Pointer tokens verified
+six located faults and exact budget boundary: pass
+256 pure comparisons against recursive evaluator: pass (seed 27631)
+four CLI stdin/JSON/exit assertions: pass
+9 file-boundary cases passed for both public CLIs
+seed=20261203 compared=512 mismatches=0
+{"capture": 1375, "cases_with_replayed_reply": 15, "error": 136, "reply": 1528, "resume": 1438, "value": 376}
+seed=179003 compared=1024 mismatches=0
+{"capture": 2712, "cases_with_replayed_reply": 9, "error": 279, "reply": 2648, "resume": 2716, "value": 745}
