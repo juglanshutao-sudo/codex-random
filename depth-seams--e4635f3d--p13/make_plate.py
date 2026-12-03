@@ -89,7 +89,6 @@ def build():
         label(1170,yy,f"{sample['transmission_out']:.4f}",16,col,False,True)
     im.save("evidence/depth-audition.png")
     write_json(Path("evidence/depth-audition.json"),log)
-    write_json(Path("examples/inserted/trace.json"),middle)
 
 
 if __name__=="__main__":

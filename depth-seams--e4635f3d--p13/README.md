@@ -18,20 +18,36 @@ p=examples/station
 python depth_seams.py compose "$p/plate.deep.json.gz" "$p/mist.deep.json.gz" \
   "$p/plume.deep.json.gz" "$p/sign.deep.json.gz" --holdout "$p/fence.deep.json.gz" \
   --at 64 47 -o work/middle
-python depth_seams.py compose work/middle/merged.deep.json.gz \
-  --move exit 7 --at 64 47 -o work/deep
+python depth_seams.py edit work/middle --move exit 7 --at 64 47 -o work/deep
 ```
 
-打开 `work/middle/flat.png` 和 `work/deep/flat.png` 对照文字。每次使用一个新的输出目录。拼错源名、不同的尺寸、非法 alpha、越界像素或重用目录会给出错误。改正后可重用失败时尚未创建的目录。也可用 `python depth_seams.py demo -o work/sources` 新建原始的五个图层。把栅栏改为普通输入即可看见栅栏自己的材质。命令 `--move ID DZ` 对所有输入里该 ID 的深度增加 DZ，同一次调用支持多项。保留源文件可更改或撤回 holdout，已切除的数据不会出现在导出深图中。
+打开 `work/middle/flat.png` 和 `work/deep/flat.png` 对照文字。每次使用一个新的输出目录。拼错源名、不同的尺寸、非法 alpha、越界像素或重用目录会给出错误。改正后可重用失败时尚未创建的目录。也可用 `python depth_seams.py demo -o work/sources` 新建原始的五个图层。把栅栏改为普通输入即可看见栅栏自己的材质。命令 `--move ID DZ` 对所有输入里该 ID 的深度增加 DZ，同一次调用支持多项。完整的输出目录包含可移交的会话配方及原始层副本。后续深度编辑用整个目录或其中的 session.json；单独交付的裁切深图只能回读保留下来的样本。
+
+## 从栅栏后找回一根立柱
+
+站台像素 (149,86) 同时命中灯牌支柱和 z=3 的栅栏。先预演，不写文件；接着导出移动后的镜头。位移是相对上一次会话状态的增量。再编辑一次，将灯牌放回原处。
+
+```sh
+python depth_seams.py probe examples/inserted 149 86 --move exit -4
+python depth_seams.py edit examples/inserted --move exit -4 --at 149 86 -o work/front
+python depth_seams.py edit work/front --move exit 4 --at 149 86 -o work/restored
+```
+
+![跨越栅栏前后同一个实际像素的遮挡对照](evidence/fence-crossing.png)
+
+牌面位于 z=6 时，这个像素只剩栅栏前的薄雾，alpha 为 0.073415。牌面移至 z=2 时，支柱重新出现，alpha 为 1。编辑的 `trace.json` 同时列出原始层中保留、截短和移除的候选样本、编辑前的同一条光线及 RGBA 差值。其他普通彩色面带来的遮挡通过 `steps[].transmission_in` 判断。`probe ... --json` 可将假设移动与已提交的移动逐项对照。要插入新层，用 `edit SESSION --add 新层.deep.json`；要添加遮罩，用 `--holdout`。两项均可重复，均从原始像素重新评估裁切。
 
 ## 交接文件
 
 | 文件 | 约定 |
 | --- | --- |
-| `merged.deep.json.gz` | 已切好深度区间，可再次插入、移动或平面化。普通不透明面后的样本保留。 |
+| `session.json` 和 `sources/` | 可搬移的编辑会话，包含输入、遮罩角色和追加顺序、累计深移与按 SHA-256 验证的原图副本。使用 `edit` 或 `probe` 重新评估场景遮挡。 |
+| `merged.deep.json.gz` | 已切好区间，普通不透明面后的样本保留。带有 `product.holdout_applied` 状态。已应用 holdout 的结果可用 `trace` 检查，重新调深、叠层或改遮罩用同目录的会话。未使用 holdout 的结果可作为普通深层继续合成。 |
 | `linear.npy` | NumPy float64，形状 (高, 宽, 4)，线性 Rec.709 预乘 RGBA，可保留大于 1 的 RGB。 |
 | `flat.png` | 8 位显示图，将 RGB 解预乘、裁到 [0,1]、转 sRGB 并保留线性 alpha。 |
 | `trace.json` | 指定 `--at X Y` 时输出。按顺序记录命中的源、局部分量、进入和离开透射率、有效预乘贡献与累计结果，以及该次合成实际使用的裁切深度。 |
+
+会话是自包含的 `depth-seams-session/1` JSON；将会话目录整体拷贝到另一机器后可继续操作。原图校验失败会标出源文件名称并取消本次输出。每次导出保留独立副本，存储量随源数量和迭代数增加。V1 的历史深图缺少裁切标记，标准命名的旧 merged 导出会提示从原始输入重建。对已改名的旧文件，裁切历史只能由交付者确认。
 
 坐标从左上 (0,0) 开始。JSON 的 `width`、`height` 是正整数，`rows[y]` 是扫描线的连续段序列，每段为 `[数量, 样本列表]`，整行数量之和必须等于宽度。一个无样本像素可写 `[1, []]`。每个深图使用同一像素网格、深度单位与递增的远向轴。原始输入实例见 [单像素深图](examples/one-ray.deep.json)。
 
@@ -47,10 +63,14 @@ python depth_seams.py compose work/middle/merged.deep.json.gz \
 ```sh
 python -B v0_probe.py
 OPENBLAS_NUM_THREADS=1 python -B verify.py
+python -B verify_edit.py
 python -B make_plate.py
+python -B make_crossing.py
 ```
 
 [V0 实测](evidence/v0.json) 中，长度为 2、alpha=.75 的蓝雾正中插入红面，前段透射率为 .5，最终预乘 RGBA=(.5,0,.5,1)。[完整原始结果](evidence/verification.json) 覆盖重叠有色体、端点、近透明 alpha=1e-18、共深面排序、输入的全部 24 种排列、文件重开后二次插层及单独移雾。复验独立基准从原始体采样，不调用分割器，精确处理面深度，按均匀小格中点累积消光及发射。对于记录中的一条 HDR 光线，400、4,000、40,000 格的四通道最大偏差分别为 8.29e−5、3.60e−5、3.91e−6。重开后插层与从原图直接合成的差为 1.11e−16，两张显示图相同。结果仅覆盖随附案例。示例中的两个雾层及站台图像均由 `demo.py` 生成。
+
+[双向跨栅栏原始验收](evidence/v2-holdout.json) 使用一块红面与一块实心遮罩，前移到后方完全透明，后移到前方重新得到不透明红。两次均与从原图直接合成得到相同浮点 RGBA、PNG 字节值及合成步骤。[站台二次编辑数据](evidence/station-edit.json) 记录了原有 28,672 个像素逆向编辑后的逐像素一致性。[会话复核](evidence/v3-session.json) 还覆盖新插层、移动遮罩、遗失外部原路径、损坏源文件、无覆盖写入与单像素预演。
 
 ## 参照与范围
 
@@ -60,4 +80,4 @@ python -B make_plate.py
 | [OpenImageIO · ImageBufAlgo](https://openimageio.readthedocs.io/en/stable/imagebufalgo.html) | 对照 deep_merge、deep_holdout、flatten 三步，保留中间深图并导出线性 RGBA。OIIO 还具备生产格式和额外通道支持。 |
 | [Foundry Nuke · DeepMerge](https://learn.foundry.com/nuke/content/reference_guide/deep_nodes/deepmerge.html) | 采用实心前景 holdout 和插入深图的工作情境。这里通过命令和光线明细检查遮挡；半透明体积遮罩及节点图属于能力差距。 |
 
-批次协调与立项为 Codex 主智能体，数值内核、CLI、原创输入、成品图和验证由 P13 项目负责人 agent 实作。阶段记录见 [迭代日志](iterations.md)。
+批次协调与立项为 Codex 主智能体，数值内核、CLI、原创输入、成品图和验证由 P13 项目负责人 agent 实作。独立实务评审 /root/bench 提供跨栅栏的单像素反例。阶段记录见 [迭代日志](iterations.md)。

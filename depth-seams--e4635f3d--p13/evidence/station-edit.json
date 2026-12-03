@@ -1,0 +1,227 @@
+{
+  "pixel": [
+    149,
+    86
+  ],
+  "forward": {
+    "before": {
+      "pixel": [
+        149,
+        86
+      ],
+      "linear_premultiplied_rgba": [
+        0.008442778883771557,
+        0.019822176507837228,
+        0.027163723362591756,
+        0.07341546854754528
+      ],
+      "steps": [
+        {
+          "kind": "volume",
+          "z": 2.0,
+          "back": 3.0,
+          "ids": [
+            "mist"
+          ],
+          "extinction_shares": [
+            1.0
+          ],
+          "transmission_in": 1.0,
+          "local_rgba": [
+            0.008442778883771557,
+            0.019822176507837228,
+            0.027163723362591756,
+            0.07341546854754528
+          ],
+          "add_rgba": [
+            0.008442778883771557,
+            0.019822176507837228,
+            0.027163723362591756,
+            0.07341546854754528
+          ],
+          "transmission_out": 0.9265845314524547,
+          "cumulative_rgba": [
+            0.008442778883771557,
+            0.019822176507837228,
+            0.027163723362591756,
+            0.07341546854754528
+          ]
+        }
+      ],
+      "holdout_depth": 3.0,
+      "holdout_surfaces": [
+        {
+          "id": "railing",
+          "z": 3.0
+        }
+      ],
+      "candidates": [
+        {
+          "ids": [
+            "station"
+          ],
+          "kind": "surface",
+          "z": 15.0,
+          "back": 15.0,
+          "holdout_test": "removed"
+        },
+        {
+          "ids": [
+            "mist"
+          ],
+          "kind": "volume",
+          "z": 2.0,
+          "back": 10.0,
+          "holdout_test": "trimmed"
+        },
+        {
+          "ids": [
+            "plume"
+          ],
+          "kind": "volume",
+          "z": 4.0,
+          "back": 12.0,
+          "holdout_test": "removed"
+        },
+        {
+          "ids": [
+            "exit"
+          ],
+          "kind": "surface",
+          "z": 6.0,
+          "back": 6.0,
+          "holdout_test": "removed"
+        }
+      ]
+    },
+    "after": {
+      "pixel": [
+        149,
+        86
+      ],
+      "linear_premultiplied_rgba": [
+        0.1384316,
+        0.1589608,
+        0.1559265,
+        1.0
+      ],
+      "steps": [
+        {
+          "kind": "surface",
+          "z": 2.0,
+          "back": 2.0,
+          "ids": [
+            "exit"
+          ],
+          "extinction_shares": [
+            1.0
+          ],
+          "transmission_in": 1.0,
+          "local_rgba": [
+            0.1384316,
+            0.1589608,
+            0.1559265,
+            1.0
+          ],
+          "add_rgba": [
+            0.1384316,
+            0.1589608,
+            0.1559265,
+            1.0
+          ],
+          "transmission_out": 0.0,
+          "cumulative_rgba": [
+            0.1384316,
+            0.1589608,
+            0.1559265,
+            1.0
+          ]
+        },
+        {
+          "kind": "volume",
+          "z": 2.0,
+          "back": 3.0,
+          "ids": [
+            "mist"
+          ],
+          "extinction_shares": [
+            1.0
+          ],
+          "transmission_in": 0.0,
+          "local_rgba": [
+            0.008442778883771557,
+            0.019822176507837228,
+            0.027163723362591756,
+            0.07341546854754528
+          ],
+          "add_rgba": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "transmission_out": 0.0,
+          "cumulative_rgba": [
+            0.1384316,
+            0.1589608,
+            0.1559265,
+            1.0
+          ]
+        }
+      ],
+      "holdout_depth": 3.0,
+      "holdout_surfaces": [
+        {
+          "id": "railing",
+          "z": 3.0
+        }
+      ],
+      "candidates": [
+        {
+          "ids": [
+            "station"
+          ],
+          "kind": "surface",
+          "z": 15.0,
+          "back": 15.0,
+          "holdout_test": "removed"
+        },
+        {
+          "ids": [
+            "mist"
+          ],
+          "kind": "volume",
+          "z": 2.0,
+          "back": 10.0,
+          "holdout_test": "trimmed"
+        },
+        {
+          "ids": [
+            "plume"
+          ],
+          "kind": "volume",
+          "z": 4.0,
+          "back": 12.0,
+          "holdout_test": "removed"
+        },
+        {
+          "ids": [
+            "exit"
+          ],
+          "kind": "surface",
+          "z": 2.0,
+          "back": 2.0,
+          "holdout_test": "kept"
+        }
+      ]
+    },
+    "delta_linear_rgba": [
+      0.12998882111622842,
+      0.13913862349216277,
+      0.12876277663740823,
+      0.9265845314524547
+    ]
+  },
+  "restored_max_abs_error": 0.0,
+  "identical_png_pixels": 28672
+}

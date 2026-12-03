@@ -201,5 +201,44 @@
       ]
     }
   ],
-  "holdout_depth": null
+  "holdout_depth": null,
+  "holdout_surfaces": [],
+  "candidates": [
+    {
+      "ids": [
+        "station"
+      ],
+      "kind": "surface",
+      "z": 15.0,
+      "back": 15.0,
+      "holdout_test": "kept"
+    },
+    {
+      "ids": [
+        "mist"
+      ],
+      "kind": "volume",
+      "z": 2.0,
+      "back": 10.0,
+      "holdout_test": "kept"
+    },
+    {
+      "ids": [
+        "plume"
+      ],
+      "kind": "volume",
+      "z": 4.0,
+      "back": 12.0,
+      "holdout_test": "kept"
+    },
+    {
+      "ids": [
+        "exit"
+      ],
+      "kind": "surface",
+      "z": 6.0,
+      "back": 6.0,
+      "holdout_test": "kept"
+    }
+  ]
 }

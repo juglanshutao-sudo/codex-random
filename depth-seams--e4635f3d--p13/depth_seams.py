@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image
 
 import deep
+import session
 
 
 @contextmanager
@@ -55,12 +56,31 @@ def shift(ray, moves):
     return result
 
 
-def compose(inputs, holdouts, moves):
-    images = [deep.read(path) for path in inputs]
-    cutters = [deep.read(path) for path in holdouts]
+def scene_images(inputs, holdouts):
+    images = [deep.read(path, for_composition=True) for path in inputs]
+    cutters = [deep.read(path, for_composition=True) for path in holdouts]
     w, h = images[0][:2]
     if any(im[:2] != (w, h) for im in images+cutters):
         raise ValueError("input dimensions differ; all images must share a pixel grid")
+    return images, cutters
+
+
+def cut_ray(samples, mask, moves):
+    if any(s["kind"] != "surface" or s["rgba"][3] != 1 for s in mask):
+        raise ValueError("holdout requires fully opaque surfaces or empty pixels")
+    shifted_mask = shift(mask, moves)
+    cutoff = min((s["z"] for s in shifted_mask), default=None)
+    shifted = shift(samples, moves)
+    return deep.split(shifted, cutoff), cutoff, shifted, shifted_mask
+
+
+def compose(inputs, holdouts, moves):
+    images, cutters = scene_images(inputs, holdouts)
+    return compose_pixels(images, cutters, moves)
+
+
+def compose_pixels(images, cutters, moves):
+    w, h = images[0][:2]
     seen = set()
     result, depths = [], []
     for p in range(w*h):
@@ -70,10 +90,8 @@ def compose(inputs, holdouts, moves):
             if moves:
                 for s in samples + mask:
                     seen.update([s["id"]] if s["kind"] == "surface" else [m["id"] for m in s["media"]])
-            if any(s["kind"] != "surface" or s["rgba"][3] != 1 for s in mask):
-                raise ValueError("holdout requires fully opaque surfaces or empty pixels")
-            cutoff = min((s["z"] for s in shift(mask, moves)), default=None)
-            result.append(deep.split(shift(samples, moves), cutoff))
+            ray, cutoff, _, _ = cut_ray(samples, mask, moves)
+            result.append(ray)
             depths.append(cutoff)
         except (ArithmeticError, ValueError) as e:
             raise ValueError(f"pixel ({p%w},{p//w}): {e}") from e
@@ -107,16 +125,97 @@ def explain(w, h, pixels, xy, depths=None):
     return data
 
 
-def run_compose(args):
-    moves = {}
-    for sid, number in args.move:
-        if sid in moves:
+def offsets(base, edits):
+    moves = base.copy()
+    used = set()
+    for sid, number in edits:
+        if sid in used:
             raise ValueError(f"duplicate move for {sid}")
-        moves[sid] = deep.finite(float(number), "shift")
-    w, h, pixels, depths = compose(args.inputs, args.holdout, moves)
-    trace = explain(w, h, pixels, args.at, depths) if args.at else None
+        used.add(sid)
+        moves[sid] = deep.finite(moves.get(sid, 0.) + float(number), "total shift")
+    return moves
+
+
+def inspect_pixel(images, cutters, moves, xy):
+    x, y = xy
+    w, h = images[0][:2]
+    if not (0 <= x < w and 0 <= y < h):
+        raise ValueError(f"pixel ({x},{y}) outside {w} × {h}")
+    p = y*w+x
+    inputs = [s for _, _, image in images for s in image[p]]
+    masks = [s for _, _, image in cutters for s in image[p]]
+    ray, cutoff, shifted, shifted_masks = cut_ray(inputs, masks, moves)
+    rgba, steps = deep.evaluate(ray, True)
+    candidates = []
+    for sample in shifted:
+        ids = [sample["id"]] if sample["kind"] == "surface" else [m["id"] for m in sample["media"]]
+        z, back = sample["z"], sample.get("back", sample["z"])
+        state = "kept"
+        if cutoff is not None and z >= cutoff:
+            state = "removed"
+        elif cutoff is not None and back > cutoff:
+            state = "trimmed"
+        candidates.append(dict(ids=ids, kind=sample["kind"], z=z, back=back, holdout_test=state))
+    return dict(pixel=[x,y], linear_premultiplied_rgba=rgba, steps=steps, holdout_depth=cutoff,
+                holdout_surfaces=[dict(id=s["id"], z=s["z"]) for s in shifted_masks],
+                candidates=candidates)
+
+
+def comparison(before, after):
+    return dict(before=before, after=after, delta_linear_rgba=[
+        a-b for a,b in zip(after["linear_premultiplied_rgba"], before["linear_premultiplied_rgba"])])
+
+
+def run_probe(args):
+    root, recipe = session.load(args.session)
+    paths = session.verified_paths(root, recipe)
+    images, cutters = scene_images(paths["inputs"], paths["holdouts"])
+    moves = offsets(recipe["moves"], args.move)
+    requested = {sid for sid,_ in args.move}
+    if requested:
+        for _, _, pixels in images+cutters:
+            for ray in pixels:
+                for sample in ray:
+                    requested.difference_update([sample["id"]] if sample["kind"] == "surface"
+                                                else (m["id"] for m in sample["media"]))
+        if requested:
+            raise ValueError(f"no sample with id {', '.join(sorted(requested))}")
+    xy=(args.x,args.y)
+    before=inspect_pixel(images, cutters, recipe["moves"], xy)
+    after=inspect_pixel(images, cutters, moves, xy)
+    report=comparison(before,after)
+    if args.json:
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return
+    print(f"pixel {xy} · source-space audition")
+    for label, state in (("current",before),("proposed",after)):
+        print(f"{label}   holdout z = {state['holdout_depth']}")
+        for item in state["candidates"]:
+            print(f"  {','.join(item['ids']):<20}  {item['z']:g} .. {item['back']:g}    {item['holdout_test']}")
+        print("  RGBA  "+" / ".join(f"{v:.6f}" for v in state["linear_premultiplied_rgba"]))
+    print("change  "+" / ".join(f"{v:+.6f}" for v in report["delta_linear_rgba"]))
+
+
+def run_compose(args):
+    base = session.load(args.session) if args.cmd == "edit" else None
     with new_directory(args.out) as out:
-        deep.write(out/"merged.deep.json.gz", w, h, pixels)
+        recipe, staged = session.stage(out, args.inputs, args.holdout, base)
+        previous = recipe["moves"]
+        recipe["moves"] = offsets(previous, args.move)
+        images, cutters = scene_images(staged["inputs"], staged["holdouts"])
+        w, h, pixels, _ = compose_pixels(images, cutters, recipe["moves"])
+        trace = None
+        if args.at:
+            trace = inspect_pixel(images, cutters, recipe["moves"], args.at)
+            if base:
+                old_recipe = base[1]
+                before = inspect_pixel(images[:len(old_recipe["inputs"])],
+                                       cutters[:len(old_recipe["holdouts"])], previous, args.at)
+                trace["before_edit"] = before
+                trace["delta_linear_rgba"] = comparison(before, trace)["delta_linear_rgba"]
+        marked = dict(holdout_applied=bool(staged["holdouts"]), session="session.json")
+        deep.write(out/"merged.deep.json.gz", w, h, pixels, product=marked)
+        write_json(out/"session.json", recipe)
         flat = np.array([deep.evaluate(p)[0] for p in pixels], dtype=np.float64).reshape(h,w,4)
         np.save(out/"linear.npy", flat, allow_pickle=False)
         display(flat).save(out/"flat.png", srgb=0)
@@ -130,10 +229,21 @@ def main():
     sub = parser.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("compose", help="merge layers, shift sources, cut opaque holdouts, export")
     c.add_argument("inputs", nargs="+", metavar="DEEP")
-    c.add_argument("-o", "--out", required=True, help="new directory for the bundle")
-    c.add_argument("--move", nargs=2, default=[], action="append", metavar=("SOURCE_ID","DZ"))
-    c.add_argument("--holdout", default=[], action="append", metavar="DEEP")
-    c.add_argument("--at", nargs=2, type=int, metavar=("X","Y"), help="include this pixel trace")
+    e = sub.add_parser("edit", help="reopen an editable bundle, restore source layers and recompute cuts")
+    e.add_argument("session", help="bundle directory or its session.json")
+    e.add_argument("--add", dest="inputs", action="append", default=[], metavar="DEEP",
+                   help="insert a new layer into the original scene")
+    for op in (c,e):
+        op.add_argument("-o", "--out", required=True, help="new directory for the bundle")
+        op.add_argument("--move", nargs=2, default=[], action="append", metavar=("SOURCE_ID","DZ"))
+        op.add_argument("--holdout", default=[], action="append", metavar="DEEP")
+        op.add_argument("--at", nargs=2, type=int, metavar=("X","Y"), help="include this pixel trace")
+    q = sub.add_parser("probe", help="audition a depth edit on one ray from the original layers")
+    q.add_argument("session")
+    q.add_argument("x", type=int)
+    q.add_argument("y", type=int)
+    q.add_argument("--move", nargs=2, default=[], action="append", metavar=("SOURCE_ID","DZ"))
+    q.add_argument("--json", action="store_true")
     t = sub.add_parser("trace", help="inspect one ray in a source or reopened deep image")
     t.add_argument("input")
     t.add_argument("x", type=int)
@@ -143,23 +253,30 @@ def main():
     d.add_argument("-o", "--out", required=True, help="new directory for source images")
     args = parser.parse_args()
     try:
-        if args.cmd == "compose":
+        if args.cmd in ("compose", "edit"):
             run_compose(args)
+        elif args.cmd == "probe":
+            run_probe(args)
         elif args.cmd == "demo":
             from demo import create
             with new_directory(args.out) as out:
                 create(out)
             print(f"{args.out}  ·  5 source layers")
         else:
-            w, h, pixels = deep.read(args.input)
+            product = {}
+            w, h, pixels = deep.read(args.input, metadata=product)
             if not (0 <= args.x < w and 0 <= args.y < h):
                 raise ValueError(f"pixel ({args.x},{args.y}) outside {w} × {h}")
             p = args.y*w+args.x
             pixels[p] = deep.split(pixels[p])
             report = explain(w, h, pixels, (args.x,args.y))
+            if product:
+                report["product"] = product
             if args.json:
                 print(json.dumps(report, indent=2, allow_nan=False))
             else:
+                if product.get("holdout_applied"):
+                    print("Holdout baked into this product. Reopen session.json to edit its sources.")
                 print(f"pixel ({args.x},{args.y})     linear premultiplied RGBA")
                 print("      z → back      source(s)             T in → T out      added R / G / B / A")
                 for row in report["steps"]:

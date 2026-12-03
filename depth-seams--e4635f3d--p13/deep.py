@@ -81,12 +81,21 @@ def open_text(path, mode):
     return (gzip.open if str(path).endswith(".gz") else open)(path, mode + "t", encoding="utf8")
 
 
-def read(path):
+def read(path, *, for_composition=False, metadata=None):
     """Expand scanline runs as references; validate at the first affected pixel."""
     with open_text(path, "r") as f:
         data = json.load(f)
     if not isinstance(data, dict) or data.get("format") != FORMAT:
         raise ValueError(f"{path}: expected format {FORMAT}")
+    product = data.get("product")
+    if product is not None:
+        if not isinstance(product, dict) or type(product.get("holdout_applied")) != bool:
+            raise ValueError(f"{path}: invalid deep product metadata")
+        if metadata is not None:
+            metadata.update(product)
+        if for_composition and product["holdout_applied"]:
+            raise ValueError("input is a deep product with baked holdouts; reopen its exported "
+                             "bundle with 'edit SESSION --move ID DZ', or compose the original layers")
     w, h = data.get("width"), data.get("height")
     rows = data.get("rows")
     if any(type(n) != int or n < 1 for n in (w, h)) or not isinstance(rows, list) or len(rows) != h:
@@ -113,7 +122,7 @@ def read(path):
     return w, h, pixels
 
 
-def write(path, w, h, pixels):
+def write(path, w, h, pixels, *, product=None):
     rows = []
     for y in range(h):
         runs = []
@@ -124,8 +133,10 @@ def write(path, w, h, pixels):
                 runs.append([1, pixel])
         rows.append(runs)
     with open_text(path, "w") as f:
-        json.dump(dict(format=FORMAT, width=w, height=h, rows=rows), f,
-                  allow_nan=False, separators=(",", ":"))
+        image = dict(format=FORMAT, width=w, height=h, rows=rows)
+        if product is not None:
+            image["product"] = product
+        json.dump(image, f, allow_nan=False, separators=(",", ":"))
 
 
 def split(samples, cutoff=None):

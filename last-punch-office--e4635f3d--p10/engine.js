@@ -3,6 +3,8 @@
 "use strict";
 const tickets = Array.from({length:64}, (_,i)=>i);
 const edges = tickets.flatMap(a=>[0,1,2,3,4,5].filter(i=>!(a & (1<<i))).map(i=>[a,a^(1<<i)]));
+const reserves=[[18,21,29,49,10,15,52],[9,24,26,34,35,54,58],[17,22,37,40,42,48,55],[8,28,36,44,45,56,59]];
+const fieldEdges=reserves.map(deck=>edges.filter(([a,b])=>!deck.includes(a)&&!deck.includes(b)));
 const marks = "ABCDEF";
 const has = (m,i)=>Boolean(m & (1<<i));
 const patterns = {
@@ -65,27 +67,40 @@ function partition(ids,a,b){
   return groups;
 }
 const cache=new Map();
-function optimal(ids) {
-  const key=ids.join("");
+function optimal(ids,field=-1) {
+  const key=field+":"+ids.join("");
   if(cache.has(key))return cache.get(key);
   let depth=ids.length>1 ? Infinity : 0, pair=null;
-  if(depth)for(const [a,b] of edges) {
+  if(depth)for(const [a,b] of (field===-1?edges:fieldEdges[field])) {
     const groups=partition(ids,a,b).filter(x=>x.length);
     if(groups.length===1)continue;
-    const d=1+Math.max(...groups.map(g=>optimal(g).depth));
+    const d=1+Math.max(...groups.map(g=>optimal(g,field).depth));
     if(d<depth){depth=d;pair=[a,b];}
     if(depth===1)break;
   }
   const result={depth,pair};cache.set(key,result);return result;
 }
-function create(chapter,seed){
+function initial(chapter,seed,legacy=false){
   if(!validInt(chapter,0,chapters.length-1)||!validInt(seed,0,999999))throw Error("班次须为 1–6，种子须为 0–999999 的整数。");
   const groups=classes(chapters[chapter][1]), ids=groups.map(g=>g[0]);
   const deck=shuffled(tickets,seed+37*chapter);
-  const shared=y=>deck.find(m=>ids.every(id=>Number(table[id][m])===y));
+  const field=legacy?-1:(seed+chapter)%reserves.length;
+  const shared=y=>deck.find(m=>(legacy || !reserves[field].includes(m))&&ids.every(id=>Number(table[id][m])===y));
   const open=[shared(0),shared(1)];
   const key=shuffled(ids,Math.imul(seed+1,2654435761)+chapter)[0];
-  return {chapter,seed,open,key,groups,budget:optimal(ids).depth,log:[],choice:null,answers:null};
+  return {chapter,seed,field,open,key,groups,budget:optimal(ids,field).depth,log:[],choice:null,answers:null};
+}
+function create(chapter,seed){return initial(chapter,seed);}
+function available(s,a,b){return s.field===-1 || (!reserves[s.field].includes(a) && !reserves[s.field].includes(b));}
+function strategy(ids,a,b,field){
+  const groups=partition(ids,a,b).filter(g=>g.length);
+  return {groups:groups.length, worst:Math.max(...groups.map(g=>g.length)), depth:Math.max(...groups.map(g=>optimal(g,field).depth))};
+}
+function openingPair(s){
+  const ids=survivors(s), base=s.open[0];
+  const choices=fieldEdges[s.field].map(([a,b])=>b===base?[b,a]:[a,b]);
+  return choices.find(([a,b])=>a===base && partition(ids,a,b).filter(g=>g.length).length>1)
+    || optimal(ids,s.field).pair || choices[0];
 }
 function survivors(s) {
   return s.groups.map(g=>g[0]).filter(id=>s.log.every(q=>code(id,q.a,q.b)===q.actual));
@@ -94,6 +109,7 @@ function query(s,a,b,prediction) {
   if(s.choice!==null || s.log.length>=s.budget)throw Error("查询已结束，请签发规程。");
   if(!validInt(a,0,63)||!validInt(b,0,63)||!validInt(prediction,0,3))throw Error("请补全两张票的预测。");
   const diff=a^b;if(!diff || (diff & (diff-1)))throw Error("两票必须恰好相差一个孔。");
+  if(!available(s,a,b))throw Error("这次改孔会用到末班封存票，请选择另一个孔位。");
   if(s.log.some(q=>(q.a===a&&q.b===b)||(q.b===a&&q.a===b)))throw Error("这一对已验过，试验额度已保留。");
   const before=survivors(s),actual=code(s.key,a,b);
   s.log.push({a,b,prediction,actual,eliminated:before.filter(id=>code(id,a,b)!==actual)});
@@ -105,7 +121,7 @@ function sign(s,id) {
 function passengers(s) {
   if(!s.choice)throw Error("请先签发规程。");
   const used=new Set([...s.open,...s.log.flatMap(q=>[q.a,q.b])]);
-  const pool=shuffled(tickets,s.seed+97*s.chapter+713).filter(m=>!used.has(m));
+  const pool=shuffled(s.field===-1?tickets:reserves[s.field],s.seed+97*s.chapter+713).filter(m=>!used.has(m));
   const trio=[];
   function insert(pred){const m=pool.find(n=>!trio.includes(n)&&pred(n));if(m!==undefined)trio.push(m);}
   if(s.choice!==s.key)insert(m=>table[s.choice][m]!==table[s.key][m]);
@@ -121,15 +137,17 @@ function verdict(s) {
   const people=passengers(s),correct=people.map(m=>Number(table[s.key][m]));
   return {people,correct,win:s.choice===s.key && correct.every((x,i)=>x===s.answers?.[i])};
 }
-function save(s){return {version:1,chapter:s.chapter,seed:s.seed,log:s.log.map(q=>[q.a,q.b,q.prediction]),choice:s.choice,answers:s.answers};}
-function restore(raw){
-  if(!raw||raw.version!==1||!Array.isArray(raw.log)||raw.log.length>10)throw Error("存档版本或结构有误。");
-  const s=create(raw.chapter,raw.seed);
+function save(s){return {version:2,chapter:s.chapter,seed:s.seed,log:s.log.map(q=>[q.a,q.b,q.prediction]),choice:s.choice,answers:s.answers};}
+function replay(raw,version){
+  if(!raw||raw.version!==version||!Array.isArray(raw.log)||raw.log.length>10)throw Error("存档版本或结构有误。");
+  const s=initial(raw.chapter,raw.seed,version===1);
   raw.log.forEach(q=>{if(!Array.isArray(q)||q.length!==3)throw Error("记录损坏。");query(s,...q);});
   if(raw.choice!==null)sign(s,raw.choice);
   if(raw.answers!==null)finish(s,raw.answers);
   return s;
 }
-const api={tickets,edges,marks,patterns,facts,rules,chapters,classes,table,partition,code,optimal,create,survivors,query,sign,passengers,finish,verdict,save,restore};
+function restore(raw){return replay(raw,2);}
+function legacyRecord(raw){return replay(raw,1);}
+const api={tickets,edges,reserves,fieldEdges,available,strategy,openingPair,legacyRecord,marks,patterns,facts,rules,chapters,classes,table,partition,code,optimal,create,survivors,query,sign,passengers,finish,verdict,save,restore};
 if(typeof module!=="undefined")module.exports=api;else root.Office=api;
 })(globalThis);
