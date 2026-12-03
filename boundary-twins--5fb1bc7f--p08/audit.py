@@ -5,6 +5,7 @@ import math
 import xml.etree.ElementTree as ET
 
 from geometry import Face, dot, sub
+from exchange import ExchangeFace, find_reuse
 
 SCALES = dict(Meters=1, Millimeters=.001, Centimeters=.01, Kilometers=1000,
               Feet=.3048, Inches=.0254, Yards=.9144, Miles=1609.344)
@@ -185,7 +186,7 @@ def interior_side(surface, room, tolerance):
     return "?"
 
 
-def analyze_surface(node, rooms, opts, root_unit, overlay):
+def analyze_surface(node, rooms, opts, root_unit, overlay, exchange_candidates):
     sid = node.attrib["id"]
     kind = node.get("surfaceType", "")
     declared = [x.get("spaceIdRef", "") for x in node.findall("AdjacentSpaceId")]
@@ -230,17 +231,19 @@ def analyze_surface(node, rooms, opts, root_unit, overlay):
         flags.append("undeclared_geometry")
     if only_declared:
         flags.append("declaration_without_overlap")
-    if any(record["rooms"][key]["residual_m2"] > opts.area_m2 for key in actual):
-        flags.append("partial_coverage")
+    residuals = [record["rooms"][key]["residual_m2"] for key in actual]
     if len(actual) == 2:
         a, b = sorted(actual)
         shared = overlay.area(overlay.intersect(coverage_geoms[a], coverage_geoms[b]))
         record.update(common_m2=shared, common_residual_m2=max(0, area-shared))
+        residuals.append(record["common_residual_m2"])
         sides = [record["rooms"][k]["side"] for k in (a,b)]
         if "?" in sides:
             flags.append("side_unverified")
         elif sides[0] == sides[1]:
             flags.append("same_side")
+    if any(remainder > opts.area_m2 for remainder in residuals):
+        flags.append("partial_coverage")
     if len(actual) > 2:
         flags.append("multiple_rooms")
     if any(not room.complete for room in rooms.values()) or not rooms:
@@ -269,6 +272,14 @@ def analyze_surface(node, rooms, opts, root_unit, overlay):
         status = "unverified"
     else:
         status = "matched_interior" if len(actual)==2 else "matched_single"
+    if (len(actual) == 2 and kind != "Shade" and record["common_m2"] > opts.area_m2
+            and not {"side_unverified", "same_side", "incomplete_room_evidence"}.intersection(flags)):
+        fragments = []
+        for name in record["geometry_rooms"]:
+            room = rooms[name]
+            chosen = room.boundary if record["rooms"][name]["source"] == "SpaceBoundary" else room.shell
+            fragments.append([part.face for part in chosen if sid in part.matched])
+        exchange_candidates.append(ExchangeFace(surface, record, fragments))
     record["status"] = status
     return record
 
@@ -290,9 +301,11 @@ def audit(data, opts, overlay):
         raise ValueError("Campus 下没有 Surface")
     rooms = {n.attrib["id"]: room_data(n, root_unit, shell_unit, opts, overlay, diagnostics) for n in nodes}
     records = []
+    exchange_candidates = []
     for node in surfaces:
         with overlay.scope():
-            records.append(analyze_surface(node, rooms, opts, root_unit, overlay))
+            records.append(analyze_surface(node, rooms, opts, root_unit, overlay, exchange_candidates))
+    overlaps, exchange_area = find_reuse(exchange_candidates, opts, overlay)
     ids = {r["surface"] for r in records}
     for room in rooms.values():
         if not room.complete:
@@ -311,4 +324,4 @@ def audit(data, opts, overlay):
                 gbxml_version=version, settings=dict(plane_m=opts.plane_m, angle_deg=opts.angle_deg,
                 area_m2=opts.area_m2, shell_default=opts.shell_default), spaces=sorted(rooms),
                 summary=dict(sorted(Counter(x["status"] for x in records).items())),
-                surfaces=records, diagnostics=diagnostics)
+                surfaces=records, diagnostics=diagnostics, exchange_overlaps=overlaps, exchange_area=exchange_area)

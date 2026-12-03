@@ -1,0 +1,60 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+GEOS 3.13.1-CAPI-1.19.2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py scan /tmp/field-audit-5fb/P08/examples/rp1810-02.geometry.gbxml --surface aim0194 --json $TMP/baseline.json --csv $TMP/baseline.csv => 0
+Boundary Twins  |  rp1810-02.geometry.gbxml  |  2 个空间 · 13 个表面
+声明无效 2  双侧一致 1  单侧一致 8  遮阳面 2
+Surface	结果	声明房间	几何房间
+aim0194	双侧一致	aim0030,aim0090	aim0030,aim0090
+  面积 9.290303999999997 m²   标记 —
+  aim0030  室内方向 -  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  aim0090  室内方向 +  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  双侧共同覆盖 9.290304 m²  双侧残余 0.000000 m²
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py show $TMP/baseline.json --surface aim0194 => 0
+Boundary Twins  |  rp1810-02.geometry.gbxml  |  2 个空间 · 13 个表面
+声明无效 2  双侧一致 1  单侧一致 8  遮阳面 2
+Surface	结果	声明房间	几何房间
+aim0194	双侧一致	aim0030,aim0090	aim0030,aim0090
+  面积 9.290303999999997 m²   标记 —
+  aim0030  室内方向 -  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  aim0090  室内方向 +  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  双侧共同覆盖 9.290304 m²  双侧残余 0.000000 m²
+Original physical separator 9.290303999999997 m2, compared with 10 ft by 10 ft.
+Downloaded member: 2a24a460d0b26efb606ee37f07067f5e63fc0bde38a424f38322a6c0b40dccad
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py scan $TMP/original.gbxml --surface aim0194 --json $TMP/original.json => 0
+13 full-model and extraction surface results agree
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B scripts/make_variant.py /tmp/field-audit-5fb/P08/examples/rp1810-02.geometry.gbxml $TMP/both.gbxml --fault both => 0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py scan $TMP/both.gbxml --issues --json $TMP/both.json --fail-on-issues => 1
+Boundary Twins  |  both.gbxml  |  2 个空间 · 13 个表面
+声明无效 2  单侧一致 7  漏邻 1  遮阳面 2  错邻 1
+Surface	结果	声明房间	几何房间
+aim0138	错邻	aim0090	aim0030
+aim0182	声明无效	aim0030,aim0030	aim0030
+aim0194	漏邻	aim0030	aim0030,aim0090
+aim0250	声明无效	aim0090,aim0090	aim0090
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py scan $TMP/unknown.gbxml --surface aim0194 --json $TMP/unknown.json --csv $TMP/unknown.csv => 0
+Boundary Twins  |  unknown.gbxml  |  2 个空间 · 13 个表面
+声明无效 3  单侧一致 8  遮阳面 2
+Surface	结果	声明房间	几何房间
+aim0194	声明无效	aim0030,ROOM-404	aim0030,aim0090
+  面积 9.290303999999997 m²   标记 unknown_space_id, undeclared_geometry, declaration_without_overlap
+  aim0030  室内方向 -  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  aim0090  室内方向 +  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  双侧共同覆盖 9.290304 m²  双侧残余 0.000000 m²
+JSON declared_only: ['ROOM-404'] CSV room cells: ['aim0030', 'aim0090']
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py scan $TMP/two-same.gbxml --surface duplicate-separator --json $TMP/duplicate.json => 0
+Boundary Twins  |  two-same.gbxml  |  2 个空间 · 14 个表面
+声明无效 2  双侧一致 2  单侧一致 8  遮阳面 2
+Surface	结果	声明房间	几何房间
+duplicate-separator	双侧一致	aim0030,aim0090	aim0030,aim0090
+  面积 9.290303999999997 m²   标记 —
+  aim0030  室内方向 -  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  aim0090  室内方向 +  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  双侧共同覆盖 9.290304 m²  双侧残余 0.000000 m²
+aim0194 matched_interior 9.290303999999997 []
+duplicate-separator matched_interior 9.290303999999997 []
+Area across duplicate records 18.580607999999994
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py scan $TMP/missing.xml => 2
+Boundary Twins 输入/处理错误：Campus 下没有 Surface
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py scan $TMP/gaps.gbxml --area-m2 0.01 --surface target --json $TMP/gaps.json => 0
+Opposite strips, tol 0.01 m²: matched_interior single residuals [0.006, 0.006] common residual 0.012 flags []

@@ -1,0 +1,558 @@
+{
+  "format": "boundary-twins/1",
+  "root_length_unit": "Feet",
+  "shell_default_unit": "Feet",
+  "gbxml_version": "0.37",
+  "settings": {
+    "plane_m": 0.001,
+    "angle_deg": 0.1,
+    "area_m2": 1e-06,
+    "shell_default": "auto"
+  },
+  "spaces": [
+    "aim0030",
+    "aim0090"
+  ],
+  "summary": {
+    "invalid_declaration": 2,
+    "matched_single": 8,
+    "reused_exchange": 2,
+    "shade": 2
+  },
+  "surfaces": [
+    {
+      "surface": "aim0138",
+      "surface_type": "ExteriorWall",
+      "declared": [
+        "aim0030"
+      ],
+      "area_m2": 9.290303999999997,
+      "geometry_rooms": [
+        "aim0030"
+      ],
+      "rooms": {
+        "aim0030": {
+          "source": "SpaceBoundary",
+          "covered_m2": 9.290303999999997,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 9.290303999999997,
+          "shell_m2": 0,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[1]",
+              "intersection_m2": 9.290303999999997,
+              "surface_ref": "aim0138",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "matched_single"
+    },
+    {
+      "surface": "aim0149",
+      "surface_type": "ExteriorWall",
+      "declared": [
+        "aim0030"
+      ],
+      "area_m2": 4.645152,
+      "geometry_rooms": [
+        "aim0030"
+      ],
+      "rooms": {
+        "aim0030": {
+          "source": "SpaceBoundary",
+          "covered_m2": 4.645152,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 4.645152,
+          "shell_m2": 0,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[2]",
+              "intersection_m2": 4.645152,
+              "surface_ref": "aim0149",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "matched_single"
+    },
+    {
+      "surface": "aim0160",
+      "surface_type": "ExteriorWall",
+      "declared": [
+        "aim0030"
+      ],
+      "area_m2": 4.645152,
+      "geometry_rooms": [
+        "aim0030"
+      ],
+      "rooms": {
+        "aim0030": {
+          "source": "SpaceBoundary",
+          "covered_m2": 4.645152,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 4.645152,
+          "shell_m2": 0,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[3]",
+              "intersection_m2": 4.645152,
+              "surface_ref": "aim0160",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "matched_single"
+    },
+    {
+      "surface": "aim0171",
+      "surface_type": "Roof",
+      "declared": [
+        "aim0030"
+      ],
+      "area_m2": 4.645151999999999,
+      "geometry_rooms": [
+        "aim0030"
+      ],
+      "rooms": {
+        "aim0030": {
+          "source": "SpaceBoundary",
+          "covered_m2": 4.645151999999999,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 4.645151999999999,
+          "shell_m2": 0,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[4]",
+              "intersection_m2": 4.645151999999999,
+              "surface_ref": "aim0171",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "matched_single"
+    },
+    {
+      "surface": "aim0182",
+      "surface_type": "InteriorFloor",
+      "declared": [
+        "aim0030",
+        "aim0030"
+      ],
+      "area_m2": 4.645151999999999,
+      "geometry_rooms": [
+        "aim0030"
+      ],
+      "rooms": {
+        "aim0030": {
+          "source": "SpaceBoundary",
+          "covered_m2": 4.645151999999999,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 4.645151999999999,
+          "shell_m2": 4.046449300635663,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[5]",
+              "intersection_m2": 4.645151999999999,
+              "surface_ref": "aim0182",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [
+        "duplicate_declaration",
+        "surface_type_conflict"
+      ],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "invalid_declaration"
+    },
+    {
+      "surface": "aim0194",
+      "surface_type": "Air",
+      "declared": [
+        "aim0030",
+        "aim0090"
+      ],
+      "area_m2": 6.967727999999999,
+      "geometry_rooms": [
+        "aim0030",
+        "aim0090"
+      ],
+      "rooms": {
+        "aim0030": {
+          "source": "SpaceBoundary",
+          "covered_m2": 6.967727999999999,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 6.967727999999999,
+          "shell_m2": 5.992248867091202,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[6]",
+              "intersection_m2": 6.967727999999999,
+              "surface_ref": "aim0194",
+              "winding": "parallel"
+            }
+          ]
+        },
+        "aim0090": {
+          "source": "SpaceBoundary",
+          "covered_m2": 6.967727999999999,
+          "residual_m2": 0,
+          "side": "+",
+          "thermal_m2": 6.967727999999999,
+          "shell_m2": 5.992248867091202,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[1]",
+              "intersection_m2": 6.967727999999999,
+              "surface_ref": "aim0194",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [
+        "exchange_overlap"
+      ],
+      "common_m2": 6.967727999999999,
+      "common_residual_m2": 0,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "reused_exchange"
+    },
+    {
+      "surface": "aim0206",
+      "surface_type": "ExteriorWall",
+      "declared": [
+        "aim0090"
+      ],
+      "area_m2": 4.645152000000001,
+      "geometry_rooms": [
+        "aim0090"
+      ],
+      "rooms": {
+        "aim0090": {
+          "source": "SpaceBoundary",
+          "covered_m2": 4.645152000000001,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 4.645152000000001,
+          "shell_m2": 0,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[2]",
+              "intersection_m2": 4.645152000000001,
+              "surface_ref": "aim0206",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "matched_single"
+    },
+    {
+      "surface": "aim0217",
+      "surface_type": "ExteriorWall",
+      "declared": [
+        "aim0090"
+      ],
+      "area_m2": 9.290303999999997,
+      "geometry_rooms": [
+        "aim0090"
+      ],
+      "rooms": {
+        "aim0090": {
+          "source": "SpaceBoundary",
+          "covered_m2": 9.290303999999997,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 9.290303999999997,
+          "shell_m2": 0,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[3]",
+              "intersection_m2": 9.290303999999997,
+              "surface_ref": "aim0217",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "matched_single"
+    },
+    {
+      "surface": "aim0228",
+      "surface_type": "ExteriorWall",
+      "declared": [
+        "aim0090"
+      ],
+      "area_m2": 4.645152000000001,
+      "geometry_rooms": [
+        "aim0090"
+      ],
+      "rooms": {
+        "aim0090": {
+          "source": "SpaceBoundary",
+          "covered_m2": 4.645152000000001,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 4.645152000000001,
+          "shell_m2": 0,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[4]",
+              "intersection_m2": 4.645152000000001,
+              "surface_ref": "aim0228",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "matched_single"
+    },
+    {
+      "surface": "aim0239",
+      "surface_type": "Roof",
+      "declared": [
+        "aim0090"
+      ],
+      "area_m2": 4.645152,
+      "geometry_rooms": [
+        "aim0090"
+      ],
+      "rooms": {
+        "aim0090": {
+          "source": "SpaceBoundary",
+          "covered_m2": 4.645152,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 4.645152,
+          "shell_m2": 0,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[5]",
+              "intersection_m2": 4.645152,
+              "surface_ref": "aim0239",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "matched_single"
+    },
+    {
+      "surface": "aim0250",
+      "surface_type": "InteriorFloor",
+      "declared": [
+        "aim0090",
+        "aim0090"
+      ],
+      "area_m2": 4.645152,
+      "geometry_rooms": [
+        "aim0090"
+      ],
+      "rooms": {
+        "aim0090": {
+          "source": "SpaceBoundary",
+          "covered_m2": 4.645152,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 4.645152,
+          "shell_m2": 4.046440629679073,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[6]",
+              "intersection_m2": 4.645152,
+              "surface_ref": "aim0250",
+              "winding": "parallel"
+            }
+          ]
+        }
+      },
+      "flags": [
+        "duplicate_declaration",
+        "surface_type_conflict"
+      ],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "invalid_declaration"
+    },
+    {
+      "surface": "aim0262",
+      "surface_type": "Shade",
+      "declared": [],
+      "area_m2": 0.24257778581068334,
+      "geometry_rooms": [],
+      "rooms": {},
+      "flags": [],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "shade"
+    },
+    {
+      "surface": "aim0272",
+      "surface_type": "Shade",
+      "declared": [],
+      "area_m2": 1.0374163509680532,
+      "geometry_rooms": [],
+      "rooms": {},
+      "flags": [],
+      "common_m2": null,
+      "common_residual_m2": null,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "shade"
+    },
+    {
+      "surface": "aim0194-copy",
+      "surface_type": "Air",
+      "declared": [
+        "aim0030",
+        "aim0090"
+      ],
+      "area_m2": 6.967728000000002,
+      "geometry_rooms": [
+        "aim0030",
+        "aim0090"
+      ],
+      "rooms": {
+        "aim0030": {
+          "source": "SpaceBoundary",
+          "covered_m2": 6.967728000000002,
+          "residual_m2": 0,
+          "side": "+",
+          "thermal_m2": 6.967728000000002,
+          "shell_m2": 5.992248867091202,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[6]",
+              "intersection_m2": 6.967728000000002,
+              "surface_ref": "aim0194",
+              "winding": "opposed"
+            }
+          ]
+        },
+        "aim0090": {
+          "source": "SpaceBoundary",
+          "covered_m2": 6.967728000000002,
+          "residual_m2": 0,
+          "side": "-",
+          "thermal_m2": 6.967728000000002,
+          "shell_m2": 5.992248867091202,
+          "complete_room": true,
+          "matching_faces": [
+            {
+              "face": "SpaceBoundary[1]",
+              "intersection_m2": 6.967728000000002,
+              "surface_ref": "aim0194",
+              "winding": "opposed"
+            }
+          ]
+        }
+      },
+      "flags": [
+        "exchange_overlap"
+      ],
+      "common_m2": 6.967728000000002,
+      "common_residual_m2": 0,
+      "geometry_only": [],
+      "declared_only": [],
+      "status": "reused_exchange"
+    }
+  ],
+  "diagnostics": [],
+  "exchange_overlaps": [
+    {
+      "surfaces": [
+        "aim0194",
+        "aim0194-copy"
+      ],
+      "rooms": [
+        "aim0030",
+        "aim0090"
+      ],
+      "kind": "partial",
+      "repeated_m2": 4.645152000000003
+    }
+  ],
+  "exchange_area": {
+    "verified_surface_count": 2,
+    "pair_count": 1,
+    "raw_m2": 13.935456000000002,
+    "repeated_m2": 4.645152000000003,
+    "unique_m2": 9.290303999999999
+  },
+  "input_name": "partial.gbxml",
+  "input_sha256": "807d6afbf219d7030e03901a499b0803dcdbd76c05c508d16ec332020000da5b"
+}

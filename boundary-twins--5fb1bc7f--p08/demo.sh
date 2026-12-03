@@ -24,4 +24,25 @@ with (path/"fault.csv").open(newline="") as f:
 assert len(records) == 15
 print("已回读 CSV，15 行。请比较 aim0138 与 aim0194 的 declared、geometry_rooms。")
 PY
+echo "4. 比较整面复制、部分重叠和合法接缝"
+for mode in duplicate partial seam; do
+    python3 scripts/make_variant.py "$sample" "$out/$mode.gbxml" --fault "$mode"
+    python3 twins.py scan "$out/$mode.gbxml" --surface aim0194-copy --json "$out/$mode.json" --csv "$out/$mode.csv"
+    python3 twins.py show "$out/$mode.json" --surface aim0194-copy > "$out/$mode.reopened.txt"
+done
+python3 - "$out" <<'PYEND'
+import csv, json, sys
+from pathlib import Path
+out = Path(sys.argv[1])
+for mode, expected in (("duplicate",9.290304),("partial",4.645152),("seam",0)):
+    report = json.loads((out/f"{mode}.json").read_text())
+    totals = report["exchange_area"]
+    assert abs(totals["repeated_m2"]-expected) < 1e-8
+    assert abs(totals["unique_m2"]-9.290304) < 1e-8
+    with (out/f"{mode}.csv").open(newline="") as f:
+        row = next(r for r in csv.DictReader(f) if r["surface"]=="aim0194-copy")
+    assert json.loads(row["exchange_overlaps"]) == report["exchange_overlaps"]
+    assert "去重后 9.290304" in (out/f"{mode}.reopened.txt").read_text()
+print("三份 JSON、CSV 和重开输出的交换面诊断均已核对。")
+PYEND
 echo "报告目录 $out"

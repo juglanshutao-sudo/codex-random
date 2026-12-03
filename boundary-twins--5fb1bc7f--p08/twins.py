@@ -19,7 +19,7 @@ LABELS = {
     "matched_interior":"双侧一致", "matched_single":"单侧一致", "missing_neighbor":"漏邻",
     "wrong_neighbor":"错邻", "unsupported_neighbor":"声明无覆盖", "partial":"部分覆盖",
     "ambiguous":"多义", "invalid_declaration":"声明无效", "unverified":"无法核实",
-    "invalid_surface":"几何无效", "type_conflict":"面类型冲突", "shade":"遮阳面",
+    "reused_exchange":"热交换面重叠", "invalid_surface":"几何无效", "type_conflict":"面类型冲突", "shade":"遮阳面",
 }
 CLEAN = {"matched_interior", "matched_single", "shade"}
 
@@ -46,13 +46,22 @@ def write_atomic(path, value):
 def csv_report(report):
     out = io.StringIO(newline="")
     fields = ["surface","surface_type","status","declared","geometry_rooms","area_m2","common_residual_m2",
-              "room","source","side","covered_m2","residual_m2","shell_m2","thermal_m2","flags"]
+              "room","source","side","covered_m2","residual_m2","shell_m2","thermal_m2","flags","exchange_overlaps"]
     writer = csv.DictWriter(out, fieldnames=fields, extrasaction="ignore")
     writer.writeheader()
+    pair_index = {}
+    for pair in report.get("exchange_overlaps", []):
+        for sid in pair["surfaces"]:
+            pair_index.setdefault(sid, []).append(pair)
     for result in report["surfaces"]:
         shared = {**result, **{k: json.dumps(result.get(k, []), ensure_ascii=False)
                                for k in ("flags","declared","geometry_rooms")}}
-        for room, extent in result["rooms"].items() or [("", {})]:
+        shared["exchange_overlaps"] = json.dumps(pair_index.get(result["surface"], []), ensure_ascii=False)
+        room_ids = dict.fromkeys([*result["rooms"], *result["declared"]])
+        for room in room_ids or [""]:
+            extent = result["rooms"].get(room, {})
+            if room in result["declared"] and room not in report["spaces"]:
+                extent = {"source": "unknown_space_id"}
             writer.writerow({**shared, "room":room, **extent})
     return out.getvalue()
 
@@ -78,6 +87,16 @@ def display(report, args):
                 print(f"  双侧共同覆盖 {row['common_m2']:.6f} m²  双侧残余 {row['common_residual_m2']:.6f} m²")
             if row.get("error"):
                 print("  " + row["error"])
+    if "exchange_area" in report:
+        info = report["exchange_area"]
+        print(f"可核实双侧热交换面积（全模型）  逐面合计 {info['raw_m2']:.6f} m²  "
+              f"重复计入 {info['repeated_m2']:.6f} m²  去重后 {info['unique_m2']:.6f} m²")
+        for pair in report["exchange_overlaps"]:
+            if args.surface and args.surface not in pair["surfaces"]:
+                continue
+            kind = "整面重复" if pair["kind"] == "full" else "部分重叠"
+            print(f"  ! {kind}  {' / '.join(pair['surfaces'])}  房间 {', '.join(pair['rooms'])}  "
+                  f"重用面积 {pair['repeated_m2']:.6f} m²")
     for owner, kind, msg in report["diagnostics"]:
         print(f"  ! {owner}  {kind}  {msg}")
 

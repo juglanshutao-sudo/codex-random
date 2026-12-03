@@ -9,10 +9,10 @@
 ```sh
 ./demo.sh
 python3 twins.py show evidence/baseline.json --surface aim0194
-python3 -B test_twins.py
+python3 -B -m unittest -v test_twins test_exchange
 ```
 
-演示先查官方双空间模型，再生成一份改变两项邻接声明的 gbXML、一个 JSON 报告和可用表格软件打开的 CSV。最后重读导出结果，打印文件目录。指定 `./demo.sh /tmp/my-boundary-review` 可固定输出位置，该目录下的同名演示文件会更新。
+演示先查官方双空间模型，再生成一份改变两项邻接声明的 gbXML、一个 JSON 报告和可用表格软件打开的 CSV。演示还会比较整面重复、部分重叠及合法分片三个案例，重读各自的 JSON 和 CSV，并打印文件目录。指定 `./demo.sh /tmp/my-boundary-review` 可固定输出位置，该目录下的同名演示文件会更新。
 
 | 检查项 | 已知输入 | 应看到的结果 |
 |---|---|---|
@@ -31,7 +31,7 @@ python3 twins.py show report.json --surface wall-id
 python3 twins.py scan building.gbxml --plane-m 0.002 --angle-deg 0.2 --area-m2 0.00001 --fail-on-issues
 ```
 
-`--surface` 明细列出 Surface 面积、每个房间采用的几何来源、覆盖和残余，以及两房间共同覆盖面积。导出的 JSON 还包含输入文件 SHA-256、参数、各个匹配分片的 XML 路径和原始绕序。CSV 每面每候选或声明空间一行，独立遮阳面也占一行。正常扫描返回 0，开启 `--fail-on-issues` 后有待查项目返回 1，输入、路径和参数等处理错误返回 2。XML 中的局部坏面会保留为可定位的诊断。程序只读输入文件，输出文件名须与输入和其他输出不同。
+`--surface` 明细列出 Surface 面积、每个房间采用的几何来源、覆盖和残余，以及两房间共同覆盖面积。导出的 JSON 还包含输入文件 SHA-256、参数、各个匹配分片的 XML 路径和原始绕序。CSV 每面每候选或声明空间一行，独立遮阳面也占一行。声明中出现了文件内不存在的房间时，该 ID 在 room 列占独立一行，source 为 unknown_space_id，空间几何量留空。正常扫描返回 0，开启 `--fail-on-issues` 后有待查项目返回 1，输入、路径和参数等处理错误返回 2。XML 中的局部坏面会保留为可定位的诊断。程序只读输入文件，输出文件名须与输入和其他输出不同。
 
 只改一项条件可这样复现：
 
@@ -47,7 +47,7 @@ python3 twins.py scan /tmp/only-missing.gbxml --surface aim0194
 1. 读取 Campus/Surface 和 Campus/Building/Space，保留各自 ID。几何统一转成米，支持公里、米、厘米、毫米、英里、码、英尺、英寸。PlanarGeometry 和 ShellGeometry 的显式 `unit` 优先。根元素须有 `lengthUnit`。`--shell-default auto` 对已查证的 6.01 采用其 XSD 指定的米；其余版本沿用根单位，与官方 0.37 案例吻合。遇到其他版本，可根据对应模式与导出器用 `root` 或 `Meters` 明确覆盖。
 2. 每张 Surface 之上建立局部正交坐标轴。以法线绝对点积检验近似平行，并对两组顶点分别检查到对方平面的距离。默认夹角为 0.1°、距离为 1 mm。平面内使用 GEOS 对简单凹或凸多边形求交，再按房间求并集。共享边或顶点贡献零面积，分片相交的区域只计一次。
 3. 有分析边界几何的房间采用 SpaceBoundary 计算热覆盖；完全没有该种几何时采用 ClosedShell。净空间壳面和分析边界各自的覆盖也记录在报告里。ID 引用仅是待校核的声明。即便 SpaceBoundary 的 surfaceIdRef 填错，程序仍从位置、平面和面积寻找对应面。
-4. 每房间残余等于 Surface 面积减该房间覆盖面积。两个候选房间的共同残余等于 Surface 面积减两组覆盖的交集。面积容差默认 0.000001 m²；交集大于该值才计入候选，残余大于该值形成 `partial_coverage`。空间内各面的顶点在 Surface 法向上的正负位置用于确定两房是否位于相反半空间。绕序反转会翻转显示的正负号，保持邻接结论和面积。
+4. 每房间残余等于 Surface 面积减该房间覆盖面积。两个候选房间的共同残余等于 Surface 面积减两组覆盖的交集。面积容差默认 0.000001 m²；交集大于该值才计入候选，任一侧残余或双侧共同残余大于该值都会形成 `partial_coverage`。空间内各面的顶点在 Surface 法向上的正负位置用于确定两房是否位于相反半空间。绕序反转会翻转显示的正负号，保持邻接结论和面积。
 5. 将边在已有共线顶点处分段、检查各无向边正好有两次出现，作为房间边界集完整性的保守条件。出现未知空间、三重候选、同侧壳体、缺失空间几何或无法判断空间侧向时，保留证据和声明供复核。没有匹配、引用不存在、引用与几何冲突的房间边界也会进入 `diagnostics`。本版对缺失房间采取全模型保守判定，因此远处一个开放房间也可能使局部结论降为“无法核实”。
 
 | 结果 | 工程上先查什么 |
@@ -55,11 +55,32 @@ python3 twins.py scan /tmp/only-missing.gbxml --surface aim0194
 | 双侧一致 / 单侧一致 | 两个反向房间或一个房间完整覆盖，声明与几何相符；单侧还需结合地面、屋面、外墙等类型理解 |
 | 漏邻 / 错邻 / 声明无覆盖 | 对照 `geometry_only`、`declared_only` 和源文件中的 Surface、SpaceBoundary 引用 |
 | 部分覆盖 | 哪个房间的残余大、两侧交集有多大、是否存在偏移或只覆盖部分的分片 |
+| 热交换面重叠 | 按两张 Surface 的 ID 和共享空间排查是否重复导出；全模型去重面积见 exchange_area |
 | 多义 / 无法核实 | 查看 `same_side`、`multiple_rooms`、`side_unverified`、`incomplete_room_evidence` |
 | 声明无效 / 几何无效 / 面类型冲突 | 排查空引用、重复引用、未知 ID、退化面、自交环、源类型与几何候选数 |
 | 遮阳面 | 没有房间声明、且与房间无面积重合的 Shade 单列 |
 
 多种问题同时发生时，`status` 只显示优先诊断，所有检查标记在 `flags` 中。单环面之间的平面投影按毛面积计算，开窗、门洞、构造层次、曲面、各热区的模拟参数和正式 XSD 全量校验超出本工具范围。仅含 RectangularGeometry 的参数面和多环面会被标为几何无效。对凹房间的非支撑面，半空间测试可返回未知。检验边配对不能证明复杂壳体无自交。本版逐面扫描各房间的面，较大楼宇的速度尚无规模基准。
+
+## 跨 Surface 的重复热交换面积
+
+```sh
+python3 scripts/make_variant.py examples/rp1810-02.geometry.gbxml /tmp/wall-overlap.gbxml --fault partial
+python3 twins.py scan /tmp/wall-overlap.gbxml --surface aim0194-copy --json /tmp/overlap.json --csv /tmp/overlap.csv
+python3 twins.py show /tmp/overlap.json --surface aim0194
+```
+
+两面都由 aim0030 与 aim0090 支撑。原隔墙跨度为 10 英尺，变体的两面各取 7.5 英尺、居中重合 5 英尺，高度均为 10 英尺。明细会指出具体配对、双方共享房间以及重用面积。CSV 的 `exchange_overlaps` 列保留同一诊断，便于回到 BIM 查找。对单张面已有错邻等首要问题时，继续保留原诊断，并增加 `exchange_overlap` 标记。
+
+| 可生成的 --fault 输入 | 共同热交换面积逐面合计 | 重复计入面积 | 去重面积 |
+|---|---:|---:|---:|
+| duplicate，完整复制并逆转顶点 | 18.580608 m² | 9.290304 m² | 9.290304 m² |
+| partial，中间半面重叠 | 13.935456 m² | 4.645152 m² | 9.290304 m² |
+| seam，两半只沿一条边接触 | 9.290304 m² | 0 m² | 9.290304 m² |
+
+查重仅统计具有明确反侧、两房间都有显著共同覆盖、且模型房间几何能通过完整性检查的双侧非遮阳面，依据几何识别的房间对分组。每张面先与两个房间各自的有效分片并集求交，得到可支持热交换的范围。两张面还要通过同一套双向共面和角度检验。它们在相同局部平面内的有效覆盖交集超过面积容差才列为重用。双方整张面积都被重复覆盖时标为 `full`，其余标为 `partial`。面积汇总按 Surface ID 排序，在当前面的局部平面计算与所有先前面的重复区域并集，对三重复制也只扣除多算的两份面积。
+
+`exchange_area.raw_m2`、`repeated_m2`、`unique_m2` 分别是纳入范围的总量、多算量和去重量。两两配对记录用于定位，遇到三重叠区可在多条记录中看到同一位置，合计请取 `exchange_area`。此检查只覆盖可核实双侧面；相邻房间对不同、缺证据、外表面或低于容差的叠片在该面积汇总范围之外。大容差下近共面几何的投影面积可能受局部平面和 ID 顺序影响。V3 保持 V1 JSON 重开兼容，老报告仍显示原扫描结果；要取得跨面数据需对模型再扫描一次。[同输入 V2/V3 对照](evidence/v3/comparison.txt) · [可重开的部分重叠报告](evidence/v3/partial.json)
 
 ## 依据、差距与来源
 
@@ -80,6 +101,6 @@ unzip -p /tmp/case02.zip '02-040120 room.gbxml' > /tmp/case02.full.gbxml
 python3 twins.py scan /tmp/case02.full.gbxml --surface aim0194
 ```
 
-`scripts/extract_case.py` 校验准确的压缩包成员和 SHA-256。原文件与提取件的面积和状态逐面一致，见 [上游文件运行记录](evidence/official.txt)。可查看[原始 JSON](evidence/baseline.json)、[变体 CSV](evidence/fault.csv)、[演示终端记录](evidence/demo.txt)、[测试运行记录](evidence/tests.txt)和[版本记录](PROGRESS.md)。
+`scripts/extract_case.py` 校验准确的压缩包成员和 SHA-256。原文件与提取件的面积和状态逐面一致，见 [上游文件运行记录](evidence/official.txt)。可查看[原始 JSON](evidence/baseline.json)、[变体 CSV](evidence/fault.csv)、[演示终端记录](evidence/demo.txt)、[V1 测试](evidence/tests.txt)、[V3 的 20 项测试](evidence/v3/tests.txt)、[最终演示](evidence/v3/demo.txt)和[版本记录](PROGRESS.md)。
 
 核心入口为 `twins.py`；`audit.py` 读取模型、汇总房间与邻接证据，`geometry.py` 实现投影及 GEOS 布尔计算，`v0/rect_probe.py` 提供独立矩形区间基线。

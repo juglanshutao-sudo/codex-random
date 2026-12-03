@@ -14,6 +14,7 @@ from xml.etree import ElementTree as ET
 
 from audit import audit, load_xml
 from geometry import Overlay
+from twins import csv_report
 from scripts.make_variant import variant
 
 HERE = Path(__file__).resolve().parent
@@ -174,6 +175,26 @@ class Check(unittest.TestCase):
         first.set("surfaceIdRef","does-not-exist")
         kinds = {d[1] for d in run(root)["diagnostics"]}
         self.assertTrue({"unknown_surface_id","boundary_ref_conflict"} <= kinds)
+
+    def test_common_residual_with_aligned_and_opposite_gaps(self):
+        target = [(1,0,0),(1,1,0),(1,1,1),(1,0,1)]
+        left = ("L",(0,0,0),(1,.994,1),False)
+        for low,high,status,remainder in ((.006,1,"partial",.012),(0,.994,"matched_interior",.006)):
+            with self.subTest(low=low):
+                right = ("R",(1,low,0),(2,high,1),False)
+                result = run(scene([left,right],target,["L","R"]),area_m2=.01)["surfaces"][0]
+                self.assertAlmostEqual(result["common_residual_m2"],remainder)
+                self.assertEqual(result["status"],status)
+
+    def test_csv_unknown_declaration_keeps_empty_measures(self):
+        root = load_xml(EX.read_bytes())
+        wall = root.find(".//Surface[@id='aim0194']")
+        wall.findall("AdjacentSpaceId")[1].set("spaceIdRef","ROOM-404")
+        rows = {r["room"]:r for r in csv.DictReader(io.StringIO(csv_report(run(root))))
+                if r["surface"]=="aim0194"}
+        self.assertEqual(set(rows),{"ROOM-404","aim0030","aim0090"})
+        self.assertEqual(rows["ROOM-404"]["covered_m2"],"")
+        self.assertEqual(rows["ROOM-404"]["source"],"unknown_space_id")
 
     def test_official_variants_and_cli_round_trip(self):
         with tempfile.TemporaryDirectory(prefix="boundary-twins-test-") as tmp:
