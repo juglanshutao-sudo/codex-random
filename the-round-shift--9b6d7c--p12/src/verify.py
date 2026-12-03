@@ -1,12 +1,13 @@
 """Decode the delivered movie, measure colored ink contours, and publish raw observations."""
 import csv, json, math, subprocess, sys
+from itertools import groupby
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from motion import CUTS,FPS,W,H,ROOT,SCORE
 
-OUT=ROOT/'evidence/v1'
-MOVIE=ROOT/'output/the-round-shift.mp4'
+OUT=ROOT/'evidence/v2'
+MOVIE=ROOT/'output/the-round-shift-v2.mp4'
 # Coarse search windows are storyboard regions, not synthetic geometry samples.
 REGIONS=[(492,268,96,150),(388,235,85,138),(568,261,106,169)]
 STILLS=[0,84,176,286,288,410,597,600,750,909,912,1037,1152,1218,1272,1343]
@@ -14,7 +15,10 @@ def command(*args):
     return subprocess.check_output(list(map(str,args)))
 
 def sample(movie,indices):
-    cond='+'.join(f'eq(n,{i})' for i in indices)
+    # Compress contiguous numbers to avoid FFmpeg's expression-depth limit.
+    groups=groupby(enumerate(indices),lambda item:item[1]-item[0])
+    runs=[[frame for _,frame in group] for _,group in groups]
+    cond='+'.join(f'between(n,{run[0]},{run[-1]})' for run in runs)
     raw=command('ffmpeg','-v','error','-threads','2','-i',movie,'-an','-filter_threads','1',
                 '-vf',f"select='{cond}'",'-fps_mode','vfr','-f','rawvideo','-threads','1','-pix_fmt','rgb24','-')
     assert len(raw)==len(indices)*W*H*3,'selected-frame count mismatch'
@@ -82,11 +86,14 @@ def main(movie=MOVIE):
         bridge=dif[3]
         adjacent=(dif[:3].mean(axis=0)+dif[4:].mean(axis=0))/2
         residual=np.abs(bridge-adjacent)
+        side_medians=np.stack((np.median(dif[:3],axis=0),np.median(dif[4:],axis=0)))
+        assert np.max(np.abs(side_medians[:,3]-bridge[3]))<1.0, f'cut {cut}: angular step differs on one side'
         sx,sy,_,hi=zone
         yy,xx=np.mgrid[0:H,0:W]
         exterior=np.hypot(xx-sx,yy-sy)>hi+10
         jump=np.abs(frames[cut].astype(float)-frames[cut-1].astype(float))[exterior].mean()
         stats.append(dict(cut=cut,bridge_step=bridge.tolist(),adjacent_mean_step=adjacent.tolist(),
+                          before_median_step=side_medians[0].tolist(),after_median_step=side_medians[1].tolist(),
                           absolute_residual=residual.tolist(),exterior_rgb_mean_absolute_difference=float(jump)))
         assert max(residual[:3])<.8 and residual[3]<1.0, f'cut {cut}: motion discontinuity {residual}'
         assert jump>12,f'cut {cut}: background jump too small'

@@ -56,4 +56,4 @@ if __name__=='__main__':
     if opt.still is not None:
         if not (0<=opt.still<SCORE['duration']):cli.error('still time falls outside film')
         frame(opt.still).write_to_png(str(opt.output or ROOT/'output/still.png'))
-    else:render(opt.output or ROOT/'output/the-round-shift.mp4')
+    else:render(opt.output or ROOT/'output/the-round-shift-v2.mp4')

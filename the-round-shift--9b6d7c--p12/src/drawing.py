@@ -129,7 +129,7 @@ def bus_plate(dx):
     for i in range(5):
         x=1022+i*42;a+=rect(x,510-i*.9,37,37,'#344c5c',3)+path(f'M{x+2} {514-i*.9}h30l-17 26h-14z','#627a7e')
         a+=line(x+21,512-i*.9,x+21,546-i*.9,'#a6a997',1.8)
-    a+=path('M1241 505h54v40h-54z','#324959')+path('M1299 505q41-3 46 4l13 31l-59 3z','#9ba69a')
+    a+=path('M1241 505h54v40h-54z','#324959')+path('M1286 501q42-4 54 3l19 39l-73 5z','#dccbad')
     a+=rect(1286,505,2,41,'#5b6468')+rect(1211,553,32,49,'#354d59')
     a+=rect(1214,555,12,33,'#879b94')+rect(1229,555,11,33,'#879b94')
     a+=text(1071,567,'首 班',10,'#ead7a4',space=.5)+text(1030,591,'01',17,'#e2cc9a',face='DejaVu Serif')+text(1106,588,'RIVER LINE',5.4,'#e3c597',space=1)
@@ -180,9 +180,9 @@ def worker(role,t,x,y,scale=1):
         head+=path('M-13 -83q-3-15 7-18q11-5 19 6l3 7q-11-5-22 2l-4 8z','#e7cda9',INK,1)
         head+=path('M-11 -86q9-8 25-4','none','#9f8a80',1.2)+path('M-11 -86l-8 4l6 9l4-11z','#ebcba1',INK,.7)
     else:
-        head+=path('M-13 -88q1-11 12-11q12-2 17 8l5 2l-5 2l-17-2l-8 9z','#333e4e',INK,1)
-        head+=path('M-9 -91q10-5 23 0','none','#c1846c',1.5)
-        b+=path('M-5 -67l10 2l-3 8l-7-3l-2-2z','#b65f50')
+        head+=path('M-16 -86q0-14 12-15q15-2 21 8l11 2l-4 5l-21-2l-13 8z','#293749',INK,1)
+        head+=path('M-13 -90q13-6 30-1','none','#d97755',3.2)
+        b+=path('M-10 -68q9 3 20-1l-4 8l-7 3l-10 16l-4-2l4-19z','#d76f46',INK,.7)
     b+=group(head,f'rotate({n(1.8*math.sin(t*.9+k))} 0 -68)')
     beat=math.sin(t*1.4+k)
     if k==0:
@@ -228,7 +228,9 @@ def turning(role,x,y,r,angle):
     elif role=='cook':
         a+=circ(0,0,1.03,'#baa18a')+circ(0,0,.91,'#c4a789')+circ(0,0,.77,'#cdb597')
         relief=path('M-.71 -.24Q-.72 -.56 -.32 -.68M.26 .69Q.54 .63 .67 .40','none','#e8ceb0',.043)
-        relief+=path('M-.53 .16Q-.4 .46 -.06 .5','none','#a48678',.025)
+        relief+=path('M.39 -.62Q.74 -.49 .75 -.12Q.69 -.37 .43 -.42L.34 -.47Z','#78584e')
+        relief+=path('M.39 -.59Q.61 -.48 .66 -.33','none','#f4deb4',.034)
+        relief+=ellipse(.31,-.49,.052,.044,'#775d51')
         relief+=ellipse(.04,.04,.27,.17,'#a58877')+path('M-.21 .04q0-.29 .22-.29q.23 0 .23 .28l-.10 .01q-.01-.15-.13-.15q-.11 0-.11 .15z','#4c474b')
         a+=group(relief,f'rotate({n(deg)})')
     else:
@@ -283,8 +285,8 @@ def picture(shot,t,camera_vals,phase):
         a+=text(731,586,'晨 记',17,'#edc995',space=1)+text(883,587,'03',16,'#eec38b')
     if 3 in active:
         a+=bus_plate(dx)
-        a+=f'<clipPath id="cab"><path d="M{1299+dx} 505q41-3 46 4l13 31l-59 3z"/></clipPath>'
-        a+='<g clip-path="url(#cab)">'+worker('bus',t,1318+dx,561,.50)+path(f'M{1330+dx} 539q6-8 13-2','none',INK,1.5)+'</g>'
+        a+=f'<clipPath id="cab"><path d="M{1286+dx} 501q42-4 54 3l19 39l-73 5z"/></clipPath>'
+        a+='<g clip-path="url(#cab)">'+worker('bus',t,1311+dx,596,.91)+path(f'M{1335+dx} 546q5-13 14-14','none',INK,2.6)+'</g>'
         wheel_angle=phase
         if t>48:
             stop_time=48+2.5*(1-math.exp(-(t-48)/2.5))
