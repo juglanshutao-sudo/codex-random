@@ -88,6 +88,30 @@ def board_data(data):
     return result, labels
 
 
+def button_models(board):
+    models = {}
+    for button in board["buttons"]:
+        key = id_key(button["id"], "button id")
+        effects = [field for field in ("load_board", "action", "actions", "sound_id")
+                   if field in button]
+        if button.get("vocalization") is not None:
+            require(isinstance(button["vocalization"], str), "vocalization must be text")
+        text = button.get("vocalization") or button.get("label")
+        models[key] = {"label": button.get("label"), "vocalization": button.get("vocalization"),
+                       "effect_fields": effects,
+                       "model": "unmodeled" if effects or not text else "ordinary_word"}
+    return models
+
+
+def output_comparison(case, trial, models):
+    key = (case["selection"] or {}).get("button")
+    if key is not None and models[key]["model"] == "unmodeled":
+        return {"status": "unmodeled", "button": key}, None
+    modeled = {"status": "no_word" if key is None else "ordinary_word", "button": key}
+    matches = key == trial["observed"] if "observed" in trial else None
+    return modeled, matches
+
+
 def settings(data):
     keys = ["name", "period_ms", "first_extra_ms", "debounce_ms", "cycles", "initiation", "blanks"]
     fields(data, "configuration", keys)
@@ -128,11 +152,15 @@ def trial_log(data, grid):
     return normalized
 
 
-def replay(grid, trial, cfg, budget):
+def scan_rows(grid, cfg):
     # Keep physical OBF coordinates even when skipping empty cells and rows.
-    rows = [(r, [(c, cell) for c, cell in enumerate(line)
+    return [(r, [(c, cell) for c, cell in enumerate(line)
                  if cell is not None or cfg["blanks"] == "include"])
             for r, line in enumerate(grid) if any(cell is not None for cell in line)]
+
+
+def replay(grid, trial, cfg, budget, *, prepared_rows=None, compact=False):
+    rows = scan_rows(grid, cfg) if prepared_rows is None else prepared_rows
     phase = "idle" if cfg["initiation"] == "press" else "row"
     start, idx, locked, accepted = 0, 0, None, None
     trace, inputs = [], []
@@ -154,8 +182,10 @@ def replay(grid, trial, cfg, budget):
         return start + period + (cfg["first_extra_ms"] if idx == 0 else 0)
 
     def record(t, reason):
-        require(budget[0] > 0, "trace exceeds 250000 intervals; split the log")
+        require(budget[0] > 0, "replay interval limit reached; shorten the log or timing range")
         budget[0] -= 1
+        if compact:
+            return
         interval = {"from_ms": start, "to_ms": t, "phase": phase, **active(), "exit": reason}
         if phase in ("row", "cell"):
             interval["cycle"] = idx // len(items()) + 1
@@ -173,7 +203,8 @@ def replay(grid, trial, cfg, budget):
 
     for p in trial["presses_ms"]:
         advance(p)
-        event = {"at_ms": p, "phase": phase, **active()}
+        if not compact:
+            event = {"at_ms": p, "phase": phase, **active()}
         if phase in ("done", "timeout"):
             action = "after_terminal"
         elif accepted is not None and p - accepted < cfg["debounce_ms"]:
@@ -190,7 +221,8 @@ def replay(grid, trial, cfg, budget):
                 selection, finished = active(), p
             record(p, action)
             phase, start, idx = new_phase, p, 0
-        inputs.append({**event, "action": action})
+        if not compact:
+            inputs.append({**event, "action": action})
     advance(trial["end_ms"])
     if finished is None:
         record(trial["end_ms"], "log_end")
@@ -201,14 +233,13 @@ def replay(grid, trial, cfg, budget):
                    else "hit" if key == target else "wrong")
     else:
         outcome = "timeout" if phase == "timeout" else "unfinished"
-    observed = (None if "observed" not in trial else
-                ((selection or {}).get("button") == trial["observed"]))
     return {"id": trial["id"], "target": target, "outcome": outcome, "selection": selection,
-            "terminal_ms": finished, "matches_logged_output": observed, "events": inputs, "trace": trace}
+            "terminal_ms": finished, "events": inputs, "trace": trace}
 
 
 def compare(board, log, configs):
     grid, labels = board_data(board)
+    models = button_models(board)
     trials = trial_log(log, grid)
     require(id_key(log["board_id"], "log board_id") == id_key(board.get("id"), "OBF id"),
             "board_id mismatch")
@@ -220,6 +251,8 @@ def compare(board, log, configs):
     budget = [250000]
     for cfg in configs:
         cases = [replay(grid, t, cfg, budget) for t in trials]
+        for case, trial in zip(cases, trials):
+            case["modeled_output"], case["matches_logged_output"] = output_comparison(case, trial, models)
         counts = Counter(c["outcome"] for c in cases)
         durations = [c["terminal_ms"] for c in cases if c["selection"] is not None]
         runs.append({"config": cfg, "trials": cases, "outcomes": dict(counts),
@@ -231,8 +264,55 @@ def compare(board, log, configs):
         differences.append({"id": a["id"], "different_selection": a["selection"] != b["selection"],
                             "different_outcome": a["outcome"] != b["outcome"],
                             "selection_time_change_ms": delta})
-    return {"schema": 1, "units": "ms", "board_id": board["id"], "grid": grid, "labels": labels,
+    return {"schema": 2, "button_models": models, "units": "ms", "board_id": board["id"], "grid": grid, "labels": labels,
             "logged_inputs": log, "simulated_runs": runs, "paired_differences": differences}
+
+
+def analyze_timing(report, trial_id, radius):
+    integer(radius, "timing radius", 1, 100)
+    trial = next((t for t in report["logged_inputs"]["trials"] if t["id"] == trial_id), None)
+    require(trial is not None, f"unknown trial: {trial_id}")
+    pp = trial["presses_ms"]
+    require(len(pp) <= 128, "timing analysis supports at most 128 presses per trial")
+    bounds = [(max(t - radius, pp[i - 1] if i else 0),
+               min(t + radius, pp[i + 1] if i + 1 < len(pp) else trial["end_ms"]))
+              for i, t in enumerate(pp)]
+    candidates = sum(hi - lo for lo, hi in bounds)
+    require(candidates * max(1, len(pp)) * 2 <= 2000000,
+            "timing analysis exceeds 2000000 press visits; narrow the timing range")
+    results = []
+    budget = [2000000]
+    for run in report["simulated_runs"]:
+        cfg = run["config"]
+        rows = scan_rows(report["grid"], cfg)
+        baseline = next(case for case in run["trials"] if case["id"] == trial_id)
+        findings = []
+        for i, (lo, hi) in enumerate(bounds):
+            original = pp[i]
+            changed = 0
+            witnesses = {}
+            for candidate in range(lo, hi + 1):
+                if candidate == original:
+                    continue
+                shifted = pp.copy()
+                shifted[i] = candidate
+                result = replay(report["grid"], dict(trial, presses_ms=shifted), cfg, budget,
+                                prepared_rows=rows, compact=True)
+                if result["selection"] == baseline["selection"]:
+                    continue
+                changed += 1
+                side = "earlier" if candidate < original else "later"
+                if side not in witnesses or abs(candidate-original) < abs(witnesses[side]["shift_ms"]):
+                    witnesses[side] = {"at_ms": candidate, "shift_ms": candidate-original,
+                                       "selection": result["selection"], "terminal_ms": result["terminal_ms"],
+                                       "presses_ms": shifted}
+            findings.append({"press_number": i+1, "at_ms": original, "range_ms": [lo, hi],
+                             "alternatives_checked": hi-lo, "different_selection_count": changed,
+                             "nearest_change": witnesses})
+        results.append({"config_name": cfg["name"], "baseline_selection": baseline["selection"],
+                        "presses": findings})
+    return {"trial_id": trial_id, "radius_ms": radius, "method": "one_timestamp_at_a_time",
+            "comparison": "physical_selection", "runs": results}
 
 
 def summary(report):
@@ -244,13 +324,29 @@ def summary(report):
             return case["outcome"]
         pos = case["selection"]
         label = report["labels"].get(pos["button"], "空格")
-        return f"{label}[{pos['row']},{pos['col']}] {case['outcome']} @{case['terminal_ms']}"
+        effect = "（输出未知）" if case["modeled_output"]["status"] == "unmodeled" else ""
+        return f"{label}{effect}[{pos['row']},{pos['col']}] {case['outcome']} @{case['terminal_ms']}"
     for t, x, y in zip(report["logged_inputs"]["trials"], a["trials"], b["trials"]):
         target = report["labels"].get(x["target"], "未标注")
         lines.append(f"{x['id']}  目标 {target}  |  {cell(x)}  →  {cell(y)}")
     for run in (a, b):
         lines.append(f"{run['config']['name']}  {dict(run['outcomes'])}  "
-                     f"已提交 {run['selection_count']} 次，共 {run['total_selection_ms']} ms")
+                     f"已选格 {run['selection_count']} 次，从试次起点合计 {run['total_selection_ms']} ms")
+    if "timing_sensitivity" in report:
+        probe = report["timing_sensitivity"]
+        lines.append(f"时刻敏感性  {probe['trial_id']}  各次独立移动 ±{probe['radius_ms']} ms")
+        for run in probe["runs"]:
+            lines.append(f"  {run['config_name']}")
+            for item in run["presses"]:
+                changes = []
+                for w in item["nearest_change"].values():
+                    pos = w["selection"]
+                    name = (f"{report['labels'].get(pos['button'], '空格')}[{pos['row']},{pos['col']}]"
+                            if pos is not None else "未选格")
+                    changes.append(f"{w['at_ms']} ms → {name}")
+                lines.append(f"    第 {item['press_number']} 下 @{item['at_ms']}  "
+                             f"{item['different_selection_count']}/{item['alternatives_checked']} 个替代时刻改变选格"
+                             + ("；最近变化 " + "，".join(changes) if changes else ""))
     return "\n".join(lines)
 
 
@@ -260,9 +356,16 @@ def main():
     p.add_argument("log", help="timestamped trial JSON")
     p.add_argument("configs", nargs=2, metavar="CONFIG", help="two scan configuration JSON files")
     p.add_argument("--json", action="store_true", help="include raw inputs, every window and every press")
+    p.add_argument("--timing", nargs=2, metavar=("TRIAL", "MS"),
+                   help="vary one timestamp at a time within ±MS (1..100), for the named trial")
     args = p.parse_args()
     try:
         report = compare(read_json(args.board), read_json(args.log), [read_json(c) for c in args.configs])
+        if args.timing:
+            trial, radius_text = args.timing
+            require(radius_text.isascii() and radius_text.isdigit() and len(radius_text) <= 3,
+                    "timing radius must be an integer in [1, 100]")
+            report["timing_sensitivity"] = analyze_timing(report, trial, int(radius_text))
     except InputError as err:
         p.exit(2, f"input error: {err}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else summary(report))

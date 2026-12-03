@@ -1,0 +1,37 @@
+test_text_and_absence_of_observations (test_outputs.OutputTest.test_text_and_absence_of_observations) ... ok
+test_unmodified_upstream_links_page (test_outputs.OutputTest.test_unmodified_upstream_links_page) ... ok
+test_upstream_actions_projection (test_outputs.OutputTest.test_upstream_actions_projection) ... ok
+test_boundaries_exhaustive (test_replay.ReplayTest.test_boundaries_exhaustive) ... ok
+test_cell_timeout (test_replay.ReplayTest.test_cell_timeout) ... ok
+test_empty_row_and_hidden (test_replay.ReplayTest.test_empty_row_and_hidden) ... ok
+test_exact_edges_and_debounce (test_replay.ReplayTest.test_exact_edges_and_debounce) ... ok
+test_idle_first_extra_and_blank (test_replay.ReplayTest.test_idle_first_extra_and_blank) ... ok
+test_invalid_inputs (test_replay.ReplayTest.test_invalid_inputs) ... ok
+test_irrelevant_metadata (test_replay.ReplayTest.test_irrelevant_metadata) ... ok
+test_observed_omission_vs_null (test_replay.ReplayTest.test_observed_omission_vs_null) ... ok
+test_timeout_on_boundary (test_replay.ReplayTest.test_timeout_on_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.020s
+
+OK
+boundary+bounce 600 ms {'row': 2, 'col': 2, 'button': 'help'} t 1200 ms
+boundary+bounce 850 ms {'row': 1, 'col': 1, 'button': 'again'} t 1200 ms
+late press timeout wrong
+upstream byte-identical OBF 2115 bytes
+OBF numeric IDs A physical {'row': 2, 'col': 2, 'button': '2'} outcome hit
+OBF numeric IDs B physical {'row': 1, 'col': 1, 'button': '1'} outcome wrong
+upstream button 2 {'id': 2, 'label': 'cat', 'vocalization': 'feline'} labels in report {'1': 'kids', '2': 'cat'}
+linked cell exit 0
+linked cell physical {'row': 2, 'col': 2, 'button': '2'} target outcome hit matches observed no-word None
+independent replay base [600, 620, 1200] help
+independent replay row -1 ms [599, 620, 1200] water
+independent replay cell -1 ms [600, 620, 1199] stop
+按压来源  Synthetic timings on the upstream action board layout
+固定按压重放  100 ms → 120 ms    时间单位 ms
+nav  目标 feelings  |  feelings（输出未知）[1,1] hit @50  →  feelings（输出未知）[1,1] hit @50
+clear  目标 Clear Text  |  Clear Text（输出未知）[2,1] hit @160  →  Clear Text（输出未知）[2,1] hit @160
+suffix  目标 +less  |  +less（输出未知）[1,2] hit @150  →  +less（输出未知）[1,2] hit @150
+unknown  目标 Clear Text  |  Clear Text（输出未知）[2,1] hit @160  →  Clear Text（输出未知）[2,1] hit @160
+100 ms  {'hit': 4}  已选格 4 次，从试次起点合计 520 ms
+120 ms  {'hit': 4}  已选格 4 次，从试次起点合计 520 ms
