@@ -12,8 +12,13 @@
 <div class="legend"><span><i class="ok"></i>符合门槛</span><span><i class="risk"></i>待复核</span><span><i class="picked"></i>当前开口</span></div></div>
 <aside><h2>钢网厚度</h2><div id="scenarios" class="thickness" aria-label="候选钢网厚度"></div>
 <div class="summary"><div><span id="count" class="big"></span><small id="total"></small></div><b>待复核开口</b></div>
-<div class="detailhead"><h2 id="selected"></h2><div class="navigate"><button id="prev" aria-label="上一个开口">←</button><button id="next" aria-label="下一个开口">→</button></div></div>
+<div class="detailhead"><h2 id="selected" tabindex="-1"></h2><div class="navigate"><button id="prev" aria-label="上一个开口">←</button><button id="next" aria-label="下一个开口">→</button></div></div>
 <div id="detail"></div></aside>
+</section>
+<section class="inverse" aria-labelledby="inverse-title">
+<div><h2 id="inverse-title">全层厚度反算</h2><p id="bound" class="bound"></p><p id="candidate"></p><button id="use-candidate">查看该候选厚度</button></div>
+<div><label id="limit-label" for="limits"></label><div class="limit-controls"><select id="limits"></select><button id="locate">定位开口</button></div><p id="fixed"></p>
+<details id="web-details"><summary>查看固定间隙与源行</summary><ul id="fixed-pairs"></ul></details></div>
 </section>
 <section class="log"><div class="loghead"><div><h2>坐标明细</h2><p id="description"></p></div><div class="actions"><label><input id="only" type="checkbox" checked>只看待复核</label><button id="download">导出 CSV</button></div></div>
 <div class="scroll" tabindex="0" aria-label="开口明细表，可横向滚动"><table><thead><tr><th>开口 / 位号</th><th>坐标 X, Y（mm）</th><th>孔径</th><th>面积比</th><th>宽厚比</th><th>判据</th><th>源行</th></tr></thead><tbody id="rows"></tbody></table></div></section>

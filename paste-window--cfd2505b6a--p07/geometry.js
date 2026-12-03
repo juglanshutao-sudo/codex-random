@@ -109,6 +109,43 @@ const PasteWindow = (() => {
   function below(value,limit) {
     return value < limit - 1e-10*Math.max(1,Math.abs(limit));
   }
+  // Theoretical equalities are inclusive. Only merge numerical ties at machine precision.
+  function sameLimit(a, b) {
+    return a === b || (Number.isFinite(a) && Number.isFinite(b) &&
+      Math.abs(a - b) <= 16 * Number.EPSILON * Math.max(Math.abs(a), Math.abs(b)));
+  }
+  function inverseRelease(flashes, neighbors, {area, aspect, thicknesses}) {
+    const contactIds = [];
+    const byFlash = flashes.map(f => {
+      const result = {n:f.n, line:f.line, areaMaxMm:null, aspectMaxMm:null, maxMm:null, criteria:[]};
+      if (neighbors[f.n-1].some(pair => pair.kind === "contact")) {
+        contactIds.push(f.n);
+        return result;
+      }
+      const areaMax = area === 0 ? Infinity : f.area / f.perimeter / area;
+      const aspectMax = aspect === 0 ? Infinity : Math.min(f.w, f.h) / aspect;
+      const maxMm = Math.min(areaMax, aspectMax);
+      if (Number.isFinite(areaMax)) result.areaMaxMm = areaMax;
+      if (Number.isFinite(aspectMax)) result.aspectMaxMm = aspectMax;
+      if (Number.isFinite(maxMm)) {
+        result.maxMm = maxMm;
+        if (sameLimit(maxMm, areaMax)) result.criteria.push("area");
+        if (sameLimit(maxMm, aspectMax)) result.criteria.push("aspect");
+      }
+      return result;
+    });
+    if (contactIds.length) {
+      return {state:"indeterminate", maxMm:null, limiting:[], contactIds, thickestCandidateMm:null, byFlash};
+    }
+    const bound = Math.min(...byFlash.map(f => f.maxMm ?? Infinity));
+    const limiting = byFlash.filter(f => f.maxMm !== null && sameLimit(f.maxMm, bound));
+    const candidates = thicknesses.filter(t => t <= bound || sameLimit(t, bound));
+    return {
+      state:Number.isFinite(bound) ? "bounded" : area || aspect ? "beyond_numeric_range" : "unbounded",
+      maxMm:Number.isFinite(bound) ? bound : null, limiting, contactIds,
+      thickestCandidateMm:candidates.length ? Math.max(...candidates) : null, byFlash
+    };
+  }
   function inspect(layer, options = DEFAULTS) {
     const {thicknesses,area,aspect,web} = options;
     if (!Array.isArray(thicknesses) || !thicknesses.length || thicknesses.length > 12 || new Set(thicknesses).size !== thicknesses.length || thicknesses.some(t=>!Number.isFinite(t) || t<0.001 || t>10)) throw new Error("请给出 1–12 个不重复的正厚度（0.001–10 mm）");
@@ -131,6 +168,7 @@ const PasteWindow = (() => {
         }
       }
     }
+    const releaseLimit = inverseRelease(layer.flashes, neighbors, options);
     const scenarios=thicknesses.map(t=>{
       const rows=layer.flashes.map(f=>{
         const neighbor=neighbors[f.n-1];
@@ -143,9 +181,10 @@ const PasteWindow = (() => {
         if (neighbor.some(p=>p.kind==="thin")) reasons.push("薄桥");
         return {n:f.n,ar,wr,reasons};
       });
-      return {t, count:rows.filter(r=>r.reasons.length).length, rows};
+      const releaseFailures = rows.filter(r=>r.reasons.includes("面积比") || r.reasons.includes("宽厚比")).length;
+      return {t, count:rows.filter(r=>r.reasons.length).length, releaseFailures, rows};
     });
-    return {unit:layer.unit,layer:layer.layer,thresholds:{area,aspect,web},flashes:layer.flashes,pairs,scenarios};
+    return {unit:layer.unit,layer:layer.layer,thresholds:{area,aspect,web},flashes:layer.flashes,pairs,scenarios,releaseLimit};
   }
   return {parseGerber,clearance,inspect,DEFAULTS};
 })();

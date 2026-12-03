@@ -30,6 +30,22 @@ node check.js examples/coupon-F_Paste.gbr --thickness 0.08,0.10,0.12 --area 0.66
 
 开口 F045 位于 (16.38, −10.55) mm，源文件第 85 行，与 F047 相邻。根据需要在检查参数里替换供应商门槛。厚度改变释放比和宽厚比，Gerber 上的相对位置及桥宽固定。相比对齐钻孔，本项目核算焊膏图形与钢网厚度的组合。
 
+## 从孔反算钢网厚度
+
+在「全层厚度反算」检查当前制程门槛的名义上限。每个可分离的孔给出两项厚度界限。面积比最小值为 α 时，厚度 t ≤ A/(Pα)。宽厚比最小值为 β 时，t ≤ min(w,h)/β。先在每个孔取较小值，再取全层最小值。设为零的门槛跳过。面板列出共同达到上限的孔号、源行和限制判据；「定位开口」把所选项同步到图和明细。
+
+对于示例的 0.26 mm 圆孔，0.26/(4 × 0.66) 给出 0.098484848… mm。15 个 U2 开口同时限制厚度（F029–F043，源行 66–80）。选择「查看该候选厚度」会切至所列候选中满足释放判据的最厚一项，此处为 0.08 mm。展开「查看固定间隙与源行」即可核对仍在的 6 对薄桥。判定使用完整计算精度，页面的近似值供阅读。反算给出几何界限，实际选择还需考虑制造公差及焊膏工艺。
+
+有接触或重叠时，全层上限和候选建议标为待定，界面提供相关孔号供 CAM 复核。分离的开口仍可查看本孔的上限。关闭两项释放门槛时没有有限释放上限，桥宽检查继续工作。CSV 追加单孔两项厚度上限、单孔综合上限以及全层状态和上限。CLI JSON 的 releaseLimit.byFlash、limiting、contactIds、thickestCandidateMm 分别供逐孔计算、定位并列限制项、核实接触孔和选候选厚度使用。scenarios 内的 releaseFailures 仅统计已评估的释放比/宽厚比超限孔。固定结构项见 pairs。
+
+可用第二份 Gerber 在同一图层上切换限制机制。运行下列命令，调高宽厚比门槛会使限制从两个圆孔转为矩形孔。两个案例始终保留 0.10 mm 的固定薄桥。
+
+~~~sh
+node check.js examples/critical-window.gbr --area 1 --aspect 1 --thickness 0.099999,0.10,0.100001
+node check.js examples/critical-window.gbr --area 0.5 --aspect 2 --thickness 0.129999,0.13,0.130001
+python checks/inverse-oracle.py
+~~~
+
 ## 几何判据与边界
 
 - 面积比取 A/(P×t)，宽厚比取短边或直径除以 t。圆与腰圆使用圆弧的解析面积和周长。矩形宽高为 w、h，若为圆或腰圆则 r=min(w,h)/2，若为矩形则 r=0；A=wh−(4−π)r²，P=2(w+h)−(8−2π)r。
@@ -59,7 +75,7 @@ node checks/geometry.test.js
 python checks/browser.py
 ~~~
 
-最后一条需要 Python Playwright 及系统 chromium，会使用临时回环 HTTP 服务。两张操作截图、CLI 原始 JSON 与测试记录均在 [evidence](evidence/) 中。重新从原板生成焊膏层可运行以下命令，时间属性随导出时刻变化。
+另可运行 python checks/inverse-oracle.py，用独立十进制算式按临界值两侧对照原始 CLI 报告。最后一条浏览器命令需要 Python Playwright 及系统 chromium，会使用临时回环 HTTP 服务。两张操作截图、CLI 原始 JSON 与测试记录均在 [evidence](evidence/) 中。重新从原板生成焊膏层可运行以下命令，时间属性随导出时刻变化。
 
 ~~~sh
 kicad-cli pcb export gerber -l F.Paste -o /tmp/coupon-F_Paste.gbr examples/coupon.kicad_pcb

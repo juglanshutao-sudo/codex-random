@@ -8,7 +8,7 @@ import json
 import shutil
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "evidence"
@@ -30,7 +30,6 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(QuietHandler,directory=str(ROOT
         assert page.locator("#count").inner_text()=="8"
         page.locator("#next").click()
         assert "J1" in page.locator("#selected").inner_text()
-        page.screenshot(path=OUT/(label+".png"), animations="disabled")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         with page.expect_download() as capture:
             page.locator("#download").click()
@@ -47,6 +46,26 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(QuietHandler,directory=str(ROOT
         assert page.locator("#selected").inner_text().startswith("F001")
         page.locator("#only").check()
         assert page.locator('#rows tr[data-active="true"] button').inner_text() == "F044"
+        assert "0.09848485" in page.locator("#bound").inner_text()
+        assert page.locator("#limits option").count()==15
+        assert "源行 66" in page.locator("#limits option").first.inner_text()
+        assert "6 对薄桥" in page.locator("#fixed").inner_text()
+        page.locator("#limits").select_option("43")
+        page.locator("#locate").click()
+        assert page.locator("#selected").inner_text()=="F043 · U2"
+        assert "80" in page.locator("#detail").inner_text()
+        page.get_by_role("button", name="0.12 mm").click()
+        page.locator("#use-candidate").click()
+        assert page.get_by_role("button", name="0.08 mm").get_attribute("aria-pressed")=="true"
+        page.locator("#locate").click()
+        assert page.locator('#rows [data-active="true"] button').inner_text()=="F043"
+        page.locator("#web-details summary").click()
+        expect(page.locator("#fixed-pairs li")).to_have_count(6)
+        page.locator(".inverse").evaluate("(el) => window.scrollTo(0, Math.max(0, el.offsetTop-(innerWidth<500?24:285)))")
+        page.screenshot(path=OUT/("v3-"+label+".png"), animations="disabled")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert csv_rows[28]["layer_limit_state"]=="bounded"
+        assert abs(float(csv_rows[28]["release_max_mm"]) - 0.26 / 4 / 0.66) < 1e-12
         page.locator("#settings").click()
         page.locator("[name=thicknesses]").fill("0.25,0.25")
         page.get_by_role("button",name="应用并重算").click()
@@ -62,8 +81,21 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(QuietHandler,directory=str(ROOT
         assert "输入 in" in page.locator("#meta").inner_text()
         page.locator("#demo").focus();page.keyboard.press("Enter")
         assert page.locator("#filename").inner_text()=="coupon-F_Paste.gbr"
+        page.locator("#file").set_input_files(ROOT/"examples/critical-window.gbr")
+        page.locator("#settings").click()
+        page.locator("[name=thicknesses]").fill("0.129999,0.13,0.130001")
+        page.locator("[name=area]").fill("0.5")
+        page.locator("[name=aspect]").fill("2")
+        page.get_by_role("button",name="应用并重算").click()
+        assert "0.13 mm" in page.locator("#bound").inner_text()
+        assert "F003 · 源行 12 · 宽厚比" in page.locator("#limits option").inner_text()
+        page.get_by_role("button",name="0.130001 mm",exact=True).click()
+        assert page.locator("#count").inner_text()=="3"
+        page.locator("#use-candidate").click()
+        assert page.locator("#count").inner_text()=="2"
+        assert "1 对薄桥" in page.locator("#fixed").inner_text()
         assert not errors,errors
-        records.append(dict(viewport=[width,height],scenario_mm=.08,flagged=8,export_rows=57,unsupported_line=3,keyboard_reload=True,errors=errors))
+        records.append(dict(viewport=[width,height],scenario_mm=.08,flagged=8,export_rows=57,unsupported_line=3,keyboard_reload=True,coupon_blockers=15,located_flash="F043",located_source_line=80,compared_limits_mm=[.13,.130001],critical_counts=[2,3],fixed_pairs=1,errors=errors))
         page.close()
     browser.close()
     server.shutdown()

@@ -3,7 +3,7 @@
   "project_id": "20261202-cfd2505b6a-P07",
   "title": "钢网孔尺",
   "category": "C",
-  "core_mechanism": "解析绝对坐标闪绘和孔径，按 A/(P·t) 与 w/t 比较候选厚度，按圆角轮廓间真距离测薄桥并定位源行",
+  "core_mechanism": "解析焊膏闪绘并按 A/(P·t) 与 w/t 精确反算允许厚度，定位全部限制孔与源行；另测轮廓间真实桥宽",
   "keywords": [
     "Gerber",
     "焊膏",
@@ -12,8 +12,8 @@
     "薄桥",
     "KiCad"
   ],
-  "status": "V2 修正待复验",
-  "version": "V2",
+  "status": "review_ready",
+  "version": "V3",
   "run": "python -m http.server 8077 --bind 127.0.0.1",
   "demo": "index.html"
 }

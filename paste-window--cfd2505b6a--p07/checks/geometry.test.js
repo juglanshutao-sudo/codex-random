@@ -55,3 +55,27 @@ test("不完整声明、范围、文件尾和参数故障均有诊断",()=>{
   for(const src of [prefix+"X0Y0D03*",prefix+"M02*",prefix+"X0Y0D03*M02*X0D03*",prefix+"%FOO",prefix+"D11*X0Y0D03*M02*",prefix+"X99999999999Y0D03*M02*"]) assert.throws(()=>parseGerber(src));
   for(const opt of [{thicknesses:[0]}, {thicknesses:[.1,.1]}, {area:NaN}, {web:-1}])assert.throws(()=>inspect(make("X0Y0D03*"),{...DEFAULTS,...opt}));
 });
+test("直径 0.4 mm 圆孔反算并保留双判据和并列开口",()=>{
+  const r=inspect(make("X0Y0D03*\nX1000000D03*"),{thicknesses:[.099,.1,.101], area:1,aspect:4,web:0});
+  assert.equal(r.releaseLimit.state,"bounded");
+  close(r.releaseLimit.maxMm,.1);
+  assert.deepEqual(r.releaseLimit.limiting.map(f=>[f.n,f.line,f.criteria]),[[1,5,["area","aspect"]],[2,6,["area","aspect"]]]);
+  assert.deepEqual(r.scenarios.map(s=>s.releaseFailures),[0,0,2]);
+  assert.equal(r.releaseLimit.thickestCandidateMm,.1);
+});
+test("薄桥限制独立于反算，关闭门槛和接触不产生虚假厚度",()=>{
+  const base={thicknesses:[.1,.2],area:0,aspect:0,web:.12};
+  const free=inspect(make("X0Y0D03*\nX500000D03*"),base);
+  assert.equal(free.releaseLimit.state,"unbounded");
+  assert.equal(free.releaseLimit.maxMm,null);
+  assert.deepEqual(free.releaseLimit.limiting,[]);
+  assert.equal(free.releaseLimit.thickestCandidateMm,.2);
+  assert.equal(free.pairs.length,1);
+  const merged=inspect(make("X0Y0D03*\nX100000D03*\nX1000000D03*"),{...base,area:1});
+  assert.equal(merged.releaseLimit.state,"indeterminate");
+  assert.equal(merged.releaseLimit.maxMm,null);
+  assert.equal(merged.releaseLimit.thickestCandidateMm,null);
+  assert.deepEqual(merged.releaseLimit.contactIds,[1,2]);
+  assert.equal(merged.releaseLimit.byFlash[2].n,3);
+  close(merged.releaseLimit.byFlash[2].maxMm,.1);
+});
