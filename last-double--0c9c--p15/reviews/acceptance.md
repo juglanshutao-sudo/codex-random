@@ -28,7 +28,7 @@ V1 核心规则、分支净值和两条合法游戏路径已验证。独立复�
 
 V2 增加 Branch & keep line 后，触屏重复两路线可从 Saved lines 恢复完整 4–4，刷新后再切回 6–2，两条最终比分与七手记录均保留。另以独立坐标解树比较原作在 128 个剩余边子集的 448 种合法落边，吃格数与最优后续净值完全一致。[V2 原始输出](independent-v2-results.txt)
 
-### V3 · 4e93f94 独立终验通过
+### V3 · 4e93f9426207c581bd85b54a13370a76ebdbd5d6 独立终验通过
 
 以 evidence/v3-source.sha256 核对五个实际运行源码，全部匹配。实开 [桌面](../evidence/v3-desktop.png)、[窄屏](../evidence/v3-mobile.png)及[两线对照图](../evidence/v3-compare.png)。New match 已清晰显示加号。对照窗在第二手直接呈现 Clay 一手得两格并续下，两列终局分别为 6–2、4–4。两个 V1 发现均已关闭。
 

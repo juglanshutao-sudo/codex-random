@@ -1,42 +1,73 @@
-import argparse, hashlib, json, pathlib, subprocess, sys
-from urllib.parse import unquote
-from collections import Counter
-parser=argparse.ArgumentParser(description='Check individual project records against this batch and the unified catalogue.')
-parser.add_argument('--catalog',action='store_true',help='also verify all batch entries in the merged catalogue')
-args=parser.parse_args()
-here=pathlib.Path(__file__).resolve().parent
-root=here.parents[2]
-batch=here.name
-slots=sorted(root.glob('*--0c9c--p*/project.json'), key=lambda f:f.parent.name[-2:])
-def check(flag, message):
-    if not flag: raise SystemExit(message)
-check(len(slots)==16,f'{len(slots)} project records present')
-if args.catalog:
-    catalog={i['project_id']:i for i in json.loads((root/'_lab/catalog/projects.json').read_text()) if i.get('batch_id')==batch}
-    check(len(catalog)==16,'missing batch catalogue entries')
-counts=Counter()
-owners=set()
-for index,meta in enumerate(slots,1):
-    path=meta.parent
-    d=json.loads(meta.read_text())
-    pid=f'{batch}-P{index:02}'
-    check(d['project_id']==pid and d['batch_id']==batch, f'{path}: id mismatch')
-    check(d['project_path']==path.name, f'{pid}: directory mismatch')
-    owners.add(d['owner'])
-    check(d['owner']==f'/root/p{index:02}',f'{pid}: owner mismatch')
-    for key in ('demo','review'):
-        entry=(path / d[key]).resolve()
-        check(entry.is_relative_to(path) and entry.exists(), f'{pid}: missing {key}')
-    check((path/'README.md').is_file() and bool(d['run']),f'{pid}: missing usage')
-    review_files=list((path/'reviews').glob('*.md'))
-    people=d['independent_reviewers']
-    check(len(set(people))>= (3 if d['exploratory'] else 1) and d['owner'] not in people,f'{pid}: reviewer count or independence')
-    for item in d['review_evidence']:
-        check((path/item).is_file(),f'{pid}: missing review evidence {item}')
-    check(len(review_files)>0,f'{pid}: no written assessment')
-    counts['research']+=bool(d['exploratory']);counts['need']+=bool(d['demand_driven'])
+"""Check the delivered batch, its project evidence, and optionally the shared catalogue."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+BATCH = Path(__file__).resolve().parent
+ROOT = BATCH.parents[2]
+
+
+def require(condition, error):
+    if not condition:
+        raise SystemExit(error)
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def contained(project, name):
+    entry = (project / name).resolve()
+    return entry.is_relative_to(project) and entry.exists()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--catalog", action="store_true", help="check the merged catalogue")
+    args = parser.parse_args()
+    catalogue = {}
     if args.catalog:
-        row=catalog[pid];check(row['path']==path.name and row['source_sha256']==hashlib.sha256(meta.read_bytes()).hexdigest(),f'{pid}: stale catalogue entry')
-    print(f'{pid}  {d["category"]}  {len(people)} independent reviewer(s)  {d["demo"]}')
-check(len(owners)==16 and min(counts['research'],counts['need'])>=4,f'ownership/quota: {counts}')
-print(f'{len(slots)} project records; {counts["research"]} research and {counts["need"]} demand-driven.')
+        rows = load(ROOT / "_lab/catalog/projects.json")
+        batch_rows = [row for row in rows if row.get("batch_id") == BATCH.name]
+        catalogue = {row["project_id"]: row for row in batch_rows}
+        require(len(batch_rows) == len(catalogue) == 16, "expected 16 unique catalogue records")
+
+    metas = sorted(ROOT.glob("*--0c9c--p*/project.json"), key=lambda p: p.parent.name[-2:])
+    require(len(metas) == 16, f"expected 16 project records, found {len(metas)}")
+    research = demand = 0
+    for index, meta in enumerate(metas, 1):
+        data = load(meta)
+        slot = f"P{index:02}"
+        pid = f"{BATCH.name}-{slot}"
+        directory = meta.parent
+        require(data["project_id"] == pid and data["batch_id"] == BATCH.name, f"{slot}: ID mismatch")
+        require(data["project_path"] == directory.name and data["slot"] == slot, f"{pid}: slot mismatch")
+        require(data["owner"] == f"/root/p{index:02}", f"{pid}: owner mismatch")
+        require(data["run"] and contained(directory, "README.md"), f"{pid}: missing usage")
+        for key in ("demo", "review"):
+            require(contained(directory, data[key]), f"{pid}: missing {key}")
+
+        reviewers = data["independent_reviewers"]
+        reports = data["review_evidence"]
+        require(len(set(reviewers)) == len(reviewers) == len(reports), f"{pid}: review metadata mismatch")
+        require(len(reviewers) >= (3 if data["exploratory"] else 1), f"{pid}: too few reviews")
+        require(data["owner"] not in reviewers, f"{pid}: self-review")
+        for report in reports:
+            require(contained(directory, report) and (directory / report).is_file(), f"{pid}: missing {report}")
+        research += int(data["exploratory"])
+        demand += int(data["demand_driven"])
+
+        if args.catalog:
+            row = catalogue.get(pid, {})
+            signature = hashlib.sha256(meta.read_bytes()).hexdigest()
+            require(row.get("path") == directory.name and row.get("source_sha256") == signature,
+                    f"{pid}: stale or missing catalogue record")
+        print(f"{pid}  {data['category']}  {len(reviewers)} independent reviewer(s)  {data['demo']}")
+
+    require(min(research, demand) >= 4, "batch quotas are incomplete")
+    print(f"{len(metas)} project records; {research} research and {demand} demand-driven.")
+
+
+if __name__ == "__main__":
+    main()
