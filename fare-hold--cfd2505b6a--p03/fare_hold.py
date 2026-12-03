@@ -99,12 +99,13 @@ def curve(case, prob):
     return [revenue(case, prob, h) for h in range(case.capacity + 1)]
 
 
-def tail_hold(case, prob):
-    """收益递增时才继续保护，从而取并列最优解中最小者。"""
+def tail_hold(case, prob, tie="lower"):
+    """在首个负边际停止；零边际是否继续由平手约定决定。"""
     surviving = F(1)
     for k in range(1, case.capacity + 1):
         surviving -= prob.get(k - 1, 0)
-        if case.high * surviving <= case.low:
+        marginal = case.high * surviving - case.low
+        if marginal < 0 or (marginal == 0 and tie == 'lower'):
             return k - 1
     return case.capacity
 
@@ -119,7 +120,9 @@ def best_holds(values):
     return [q for q, value in enumerate(values) if value == best]
 
 
-def evaluate(case):
+def evaluate(case, tie="lower"):
+    if tie not in ("lower", "upper"):
+        raise ValueError("tie 须为 lower 或 upper")
     mix = pooled(case, 'truth')
     predicted_mix = pooled(case, 'forecast')
     curves = [curve(case, s.truth) for s in case.states]
@@ -128,8 +131,8 @@ def evaluate(case):
     policies = {
         'fcfs': [0] * len(curves),
         'forecast_mean': [mean_hold(case, predicted_mix)] * len(curves),
-        'forecast_pooled': [tail_hold(case, predicted_mix)] * len(curves),
-        'forecast_conditioned': [tail_hold(case, s.forecast) for s in case.states],
+        'forecast_pooled': [tail_hold(case, predicted_mix, tie)] * len(curves),
+        'forecast_conditioned': [tail_hold(case, s.forecast, tie) for s in case.states],
         'oracle_fixed': [fixed_opt] * len(curves),
         'oracle_conditioned': informed_opt,
     }
@@ -154,17 +157,27 @@ def evaluate(case):
 LABELS = ('先到先得', '保护预测均值', '合并预测', '分状态预测', '真实最优固定', '真实最优分状态')
 
 
+def unique_object(pairs):
+    data = {}
+    for key, value in pairs:
+        if key in data:
+            raise ValueError(f'重复 JSON 字段 {key!r}')
+        data[key] = value
+    return data
+
+
 def main():
     parser = argparse.ArgumentParser(description='该留几张座 · 精确比较两档订座政策')
     parser.add_argument('case', nargs='?', default=str(Path(__file__).parent/'cases'/'signal.json'))
     parser.add_argument('--json', action='store_true', help='输出含真分布收入曲线的精确分数 JSON')
+    parser.add_argument('--tie', choices=('lower', 'upper'), default='lower', help='预测最优并列时取较少或较多保护席位')
     args = parser.parse_args()
     try:
-        raw = json.loads(Path(args.case).read_text(encoding='utf-8'), parse_float=str)
+        raw = json.loads(Path(args.case).read_text(encoding='utf-8'), parse_float=str, object_pairs_hook=unique_object)
         case = read_case(raw)
     except (OSError, KeyError, ValueError, TypeError) as err:
         parser.exit(2, f'案例读取失败：{err}\n')
-    result = evaluate(case)
+    result = evaluate(case, args.tie)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
         return

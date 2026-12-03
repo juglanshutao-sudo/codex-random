@@ -38,6 +38,7 @@ def shape_rows():
         state = dict(name='all', mass=1, forecast=SHAPES[fit], truth=SHAPES[truth])
         case = case_for(c, low, [state])
         result = evaluate(case)['policy']
+        upper = evaluate(case, 'upper')['policy']['forecast_pooled']
         row = dict(capacity=c, low=low, high=10, forecast=fit, truth=truth)
         for method in ('fcfs', 'forecast_mean', 'forecast_pooled', 'oracle_fixed'):
             policy = result[method]
@@ -45,6 +46,9 @@ def shape_rows():
             row[f'{method}_revenue'] = policy['revenue']
         row['forecast_regret'] = result['forecast_pooled']['regret_to_informed']
         row['forecast_gain_over_mean'] = result['forecast_pooled']['revenue'] - result['forecast_mean']['revenue']
+        row['upper_tie_hold'] = upper['holds'][0]
+        row['upper_tie_revenue'] = upper['revenue']
+        row['upper_tie_regret'] = upper['regret_to_informed']
         yield row
 
 
@@ -71,7 +75,9 @@ def signal_case(fit, truth, c=8, low=4):
 
 def signal_rows():
     for fit, truth in product(ACCURACIES, repeat=2):
-        result = evaluate(signal_case(fit, truth))
+        case = signal_case(fit, truth)
+        result = evaluate(case)
+        upper = evaluate(case, 'upper')
         policy = result['policy']
         yield dict(forecast_accuracy=fit, truth_accuracy=truth,
                    hold_quiet=policy['forecast_conditioned']['holds'][0],
@@ -83,7 +89,8 @@ def signal_rows():
                    best_conditioned=policy['oracle_conditioned']['revenue'],
                    information=result['information_value'],
                    cost=result['conditional_misspecification_cost'],
-                   net=result['conditional_gain_vs_best_fixed'])
+                   net=result['conditional_gain_vs_best_fixed'],
+                   upper_tie_net=upper['conditional_gain_vs_best_fixed'])
 
 
 def check():
@@ -98,6 +105,7 @@ def check():
             prob = pooled(case, 'truth')
             values = curve(case, prob)
             assert tail_hold(case, prob) == best_holds(values)[0], (weights, c, low)
+            assert tail_hold(case, prob, 'upper') == best_holds(values)[-1], (weights, c, low)
             for k in range(1, len(values)):
                 assert values[k] - values[k-1] == case.high * sum(p for d,p in prob.items() if d>=k) - case.low
             tested += 1
@@ -121,7 +129,10 @@ def run(out):
                    exhaustive_cases=checked, wrong_shape_losses=sum(r['forecast_regret']>0 for r in shapes),
                    worse_than_mean=sum(r['forecast_gain_over_mean']<0 for r in shapes),
                    max_shape_regret=str(max(r['forecast_regret'] for r in shapes)),
-                   signal_negative_net=sum(r['net']<0 for r in signals))
+                   signal_negative_net=sum(r['net']<0 for r in signals),
+                   upper_tie_shape_losses=sum(r['upper_tie_regret']>0 for r in shapes),
+                   changed_true_revenues=sum(r['upper_tie_revenue']!=r['forecast_pooled_revenue'] for r in shapes),
+                   upper_tie_signal_negative_net=sum(r['upper_tie_net']<0 for r in signals))
     (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(summary, ensure_ascii=False))
 

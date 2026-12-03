@@ -11,7 +11,7 @@
 ```sh
 python fare_hold.py
 python fare_hold.py cases/same-mean.json --json
-python fare_hold.py cases/tie.json
+python fare_hold.py cases/tie.json --tie upper
 python fare_hold.py cases/zero.json
 python experiment.py --out /tmp/fare-hold-replay
 python prototype.py
@@ -39,7 +39,7 @@ python figure.py --data /tmp/fare-hold-replay --out /tmp/fare-hold.png
 | 预测零或八人，真实固定四人 | 8 | 40 | 56 | 16 |
 | 预测与真实皆为二项分布 | 4 | 1617/32 | 1617/32 | 0 |
 
-换错方向会产生不对称的损失。第二行情形每多留一席都少收 4，第一行每少留一席损失为 10×1/2−4＝1。两种假设也可能给出相同政策，例如容量只有二且低价为四时，三种分布都保护两座。全网格最大损失 20 出现在低价为五的一组并列点上：零或八模型的每一席都打平，约定选择零席，而真实固定四人的最优保护量是四。报告这一约定才能复现该极值。
+换错方向会产生不对称的损失。第二行情形每多留一席都少收 4，第一行每少留一席损失为 10×1/2−4＝1。两种假设也可能给出相同政策，例如容量只有二且低价为四时，三种分布都保护两座。全网格最大损失 20 出现在低价为五的一组并列点上：零或八模型的前 min(C,8) 席边际收益为零；容量为 12 时，第 9 至 12 席每席边际为 −5，约定选择零席，而真实固定四人的最优保护量是四。改用 `--tie upper` 后，形状网格中有 6 行真实收入改变，有正后悔的行数由 132 降到 128。信号网格中净收益为负的行数从 216 降到 192。CSV 中的 upper_tie 字段保留另一决胜约定的结果。
 
 ## 实验二 · 把信息价值与错设代价拆开
 

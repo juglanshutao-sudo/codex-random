@@ -4,9 +4,16 @@
   "title": "该留几张座",
   "category": "F",
   "core_mechanism": "两阶段订座的边际尾概率与精确收入枚举交叉复核，拆解条件信息价值和分布错设代价",
-  "keywords": ["收益管理", "Littlewood", "订座保护", "条件信息", "模型错设", "离散尾概率"],
-  "status": "V1-ready-for-review",
-  "version": "1.0.0",
+  "keywords": [
+    "收益管理",
+    "Littlewood",
+    "订座保护",
+    "条件信息",
+    "模型错设",
+    "离散尾概率"
+  ],
+  "status": "V2 修正待复验",
+  "version": "2.0.0",
   "run": "python fare_hold.py",
   "demo": "figures/decisions.png"
 }
