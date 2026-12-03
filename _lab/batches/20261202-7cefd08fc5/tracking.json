@@ -1,12 +1,12 @@
 {
   "P01": {
-    "status": "审查中",
-    "review": "独立审查进行中",
-    "version": "V1",
+    "status": "待独立复验",
+    "review": "复验中",
+    "version": "V3",
     "title": "晶面消隐",
     "path": "facet-envelope--7cefd08fc5--p01",
     "category": "F",
-    "code_commit": "b0bda388",
+    "code_commit": "f25c9c4e4e7e7ecdca615496d95afb60f51ca5f2",
     "checks": [
       [
         "node",
@@ -31,13 +31,13 @@
     "demo": "README.md"
   },
   "P02": {
-    "status": "审查中",
-    "review": "独立审查进行中",
-    "version": "V1",
+    "status": "待独立复验",
+    "review": "复验中",
+    "version": "V3",
     "title": "评分席位",
     "path": "rater-budget--7cefd08fc5--p02",
     "category": "F",
-    "code_commit": "22a79a0d",
+    "code_commit": "bda7c89d964d0043d76aae6cdc5408881068e84d",
     "checks": [
       [
         "node",
@@ -61,13 +61,13 @@
     "demo": "README.md"
   },
   "P03": {
-    "status": "审查中",
-    "review": "独立审查进行中",
-    "version": "V1",
+    "status": "待独立复验",
+    "review": "复验中",
+    "version": "V3",
     "title": "波带焦线",
     "path": "zone-plate-focus--7cefd08fc5--p03",
     "category": "F",
-    "code_commit": "9b920a28",
+    "code_commit": "d4704e459e22af030bedf1e0cd8d03d79b7fa35e",
     "checks": [
       [
         "node",
@@ -92,12 +92,12 @@
   },
   "P04": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "递减捕获",
     "path": "depletion-passes--7cefd08fc5--p04",
     "category": "F",
-    "code_commit": "b0bda388",
+    "code_commit": "b0bda3886bb5acac79d65497dab9c2e77c756828",
     "checks": [
       [
         "python3",
@@ -118,12 +118,12 @@
   },
   "P05": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "木芯余量",
     "path": "slot-season--7cefd08fc5--p05",
     "category": "C",
-    "code_commit": "001f0d8f",
+    "code_commit": "001f0d8f3e4a0ff1641cc29b25884cbd0d1695df",
     "checks": [
       [
         "python3",
@@ -140,12 +140,12 @@
   },
   "P06": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "让时终点",
     "path": "yardstick-finish--7cefd08fc5--p06",
     "category": "C",
-    "code_commit": "971bc0b0",
+    "code_commit": "971bc0b012d0c482daf17c67fd12804dd5cf8bae",
     "checks": [
       [
         "python3",
@@ -164,12 +164,12 @@
   },
   "P07": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "放映场记卡",
     "path": "reel-cuecard--7cefd08fc5--p07",
     "category": "C",
-    "code_commit": "8acee7da",
+    "code_commit": "8acee7dacc032f6d3a87d527b08304ffe91ef8ff",
     "checks": [
       [
         "python3",
@@ -187,12 +187,12 @@
   },
   "P08": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "跨页拼印",
     "path": "poster-seams--7cefd08fc5--p08",
     "category": "C",
-    "code_commit": "34ae30a2",
+    "code_commit": "34ae30a2e7674725d725377d63a11d0fd54ef113",
     "checks": [
       [
         "python3",
@@ -210,7 +210,7 @@
   },
   "P09": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "锚堆棋",
     "path": "cairn-drift--7cefd08fc5--p09",
@@ -235,7 +235,7 @@
   },
   "P10": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "针幕片场",
     "path": "dusk-pins--7cefd08fc5--p10",
@@ -260,7 +260,7 @@
   },
   "P11": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "梭线针样",
     "path": "pillow-pricking--7cefd08fc5--p11",
@@ -285,7 +285,7 @@
   },
   "P12": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "四线谱案",
     "path": "custos-desk--7cefd08fc5--p12",
@@ -310,7 +310,7 @@
   },
   "P13": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "续算剧场",
     "path": "resumption-room--7cefd08fc5--p13",
@@ -332,7 +332,7 @@
   },
   "P14": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "分区回收机",
     "path": "zone-reclaimer--7cefd08fc5--p14",
@@ -355,7 +355,7 @@
   },
   "P15": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "圆度见证",
     "path": "annulus-witness--7cefd08fc5--p15",
@@ -388,7 +388,7 @@
   },
   "P16": {
     "status": "审查中",
-    "review": "独立审查进行中",
+    "review": "独立初审",
     "version": "V1",
     "title": "寄存器移时",
     "path": "register-retimer--7cefd08fc5--p16",
