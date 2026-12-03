@@ -1,0 +1,19 @@
+{
+  "slot": "P13",
+  "title": "雾中插景 · Depth Seams",
+  "category": "G",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P13",
+  "owner": "/root/p13",
+  "claim_event": "20261202-e4635f3d/P13/1",
+  "claim_sequence": 1656,
+  "path": "depth-seams--e4635f3d--p13",
+  "core_mechanism": "逐像素按 Z、ZBack 与表面深度切开均匀介质区间，按消光系数合并共占区间，用预乘色从前向后合成表面及体样本。",
+  "purpose": "让合成人员把实心招牌插进已有的雾层，移动其深度并逐像素解释前后遮挡。",
+  "main_user_action": "载入雾、灯牌和栅栏的样本图，合并两层体积，在雾中间插入或移动牌面，用不透明前景挖去后景，展开一个像素的贡献并导出新深图及平面图。",
+  "inputs_outputs": "带格式版本的逐像素深样本 JSON（面样本和有限均匀体）与层操作 → 分段深样本 JSON、线性 RGBA、可视 PNG、像素贡献轨迹。",
+  "research": false,
+  "demand_driven": false,
+  "status": "已登记，工作分支",
+  "references": "charter.json"
+}

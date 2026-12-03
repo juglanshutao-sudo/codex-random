@@ -1,0 +1,19 @@
+{
+  "slot": "P02",
+  "title": "临界簇的代价",
+  "category": "F",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P02",
+  "owner": "/root/p02",
+  "claim_event": "20261202-e4635f3d/P02/1",
+  "claim_sequence": 1647,
+  "path": "cluster-cost--e4635f3d--p02",
+  "core_mechanism": "在二维周期格点上运行 Wolff 单簇与随机单点 Metropolis 采样，固定更新次数间隔采样，按每百万次实际邻边检查换算有效样本数。另报计时和独立种子间波动。",
+  "purpose": "让统计物理仿真者按达到指定统计精度的成本选择二维伊辛采样器。",
+  "main_user_action": "选择温度、尺寸和计算预算，比较两种更新法对单位能量与绝对磁化强度得到的独立读数。",
+  "inputs_outputs": "温度、格点、种子和预算 → 轨迹、簇大小、相关函数、分块误差、成本换算表和效率比区间。",
+  "research": true,
+  "demand_driven": false,
+  "status": "已登记，工作分支",
+  "references": "charter.json"
+}

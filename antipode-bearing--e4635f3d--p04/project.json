@@ -1,0 +1,19 @@
+{
+  "slot": "P04",
+  "title": "对跖线两侧的初始方位",
+  "category": "F",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P04",
+  "owner": "/root/p04",
+  "claim_event": "20261202-e4635f3d/P04/1",
+  "claim_sequence": 1649,
+  "path": "antipode-bearing--e4635f3d--p04",
+  "core_mechanism": "用 WGS84 椭球直接问题在终点施加已知米制位移，重新求逆得到方位与距离。比较 δα≈δx横向/m12 的线性预测、球面指标与实测圆周角差，辨别同支路微分和最短支路跳变。",
+  "purpose": "让测地计算者判断经纬度误差会对初始最短路径方位造成多大影响，以及线性误差传播何时漏掉另一条路径。",
+  "main_user_action": "指定 WGS84 端点、距离对跖线的侧偏及定位误差，比较约化长度的一阶预测与各方向真实端点扰动后的逆解。",
+  "inputs_outputs": "成对坐标及扰动尺度 → 距离差、方位圆周差、约化长度、支路翻转比例、残差分区与可追溯反例。",
+  "research": true,
+  "demand_driven": false,
+  "status": "已登记，工作分支",
+  "references": "charter.json"
+}

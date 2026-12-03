@@ -1,0 +1,19 @@
+{
+  "slot": "P10",
+  "title": "末班验票室",
+  "category": "B",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P10",
+  "owner": "/root/p10",
+  "claim_event": "20261202-e4635f3d/P10/1",
+  "claim_sequence": 1653,
+  "path": "last-punch-office--e4635f3d--p10",
+  "core_mechanism": "六位打孔图案产生 64 张票。预设候选规则涉及镜像孔、相邻孔与行奇偶。每次查询返回两个二值判定，将候选按预测对分组，按完整真值表合并等价规则。",
+  "purpose": "一人扮演接班验票员，拿到两张已验过的车票和候选通行规程，用有限查询确定今夜的规则。",
+  "main_user_action": "从六个孔位选一对只差一孔的车票，先写预测再翻验票窗；在预算内淘汰规程，选中等价规程并给末班旅客验票。",
+  "inputs_outputs": "票面、成对查询和最终预测 → 判票记录、仍可相容的规程、胜负与反例复盘。",
+  "research": false,
+  "demand_driven": false,
+  "status": "已登记，工作分支",
+  "references": "charter.json"
+}

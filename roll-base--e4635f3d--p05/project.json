@@ -1,0 +1,19 @@
+{
+  "slot": "P05",
+  "title": "整卷同底 · Roll Base",
+  "category": "C",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P05",
+  "owner": "/root/p05",
+  "claim_event": "20261202-e4635f3d/P05/1",
+  "claim_sequence": 1650,
+  "path": "roll-base--e4635f3d--p05",
+  "core_mechanism": "从有效边框像素估计通道片基及离散度，计算相对光密度 -log10(T/B)，用共同斜率或可调整的逐通道增益映为正像。标出越界和饱和像素，整卷共用基准，逐帧裁切与例外保存在独立配方。",
+  "purpose": "为翻拍旧彩色负片的摄影档案员，以同卷空白片基校准一组画格，直接选出需要重扫的画格。",
+  "main_user_action": "导入同卷线性 RGB 扫描，圈选两个未曝光边框区和一帧的中性照片区域，查看过曝或片基不一致的通道，锁定整卷参数后逐帧裁切、旁路异常帧并重开配方导出。",
+  "inputs_outputs": "同卷线性 RGB 16 位 TIFF、裁切区、片基与中性区 → 正片 TIFF、带帧号的接触表、重扫清单与可重开的配方。",
+  "research": false,
+  "demand_driven": true,
+  "status": "已登记，工作分支",
+  "references": "charter.json"
+}
