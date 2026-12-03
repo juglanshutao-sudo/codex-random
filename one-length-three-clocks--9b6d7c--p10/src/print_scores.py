@@ -86,6 +86,23 @@ def grid(c,events,lanes,top,gap):
                 x=LEFT+(RIGHT-LEFT)*hit.tick/24
                 mark(c,x,y,hit.mark)
 
+def part_cue(bars, bar, lane):
+    """Mark full-bar rests and exact re-entries even when the other parts are absent."""
+    hits = [h for h in bars[bar-1] if h.lane == lane]
+    if not hits:
+        return '整小节休止，默数四拍'
+    if bar > 1 and not any(h.lane == lane for h in bars[bar-2]):
+        hit = hits[0]
+        beat, tick = divmod(hit.tick, 6)
+        when = [f'第{beat+1}拍', f'第{beat+1}拍后六分之一拍', f'第{beat+1}拍后三分之一拍',
+                f'第{beat+1}拍后半拍', f'第{beat+1}拍后三分之二拍', f'第{beat+1}拍后六分之五拍'][tick]
+        time = hit.frame / RATE
+        return f'{when}入，{int(time)//60}:{time%60:06.3f}，本节{len(hits)}击'
+    if lane == 0 and 11 <= bar <= 13:
+        return f'本节{len(hits)}击。' + PHRASE.get(bar, '数完余下的空格')
+    return PHRASE.get(bar, '')
+
+
 def print_book(solo=None):
     path=ROOT/'scores'/('00-full.pdf' if solo is None else f'0{solo+1}-{SLUGS[solo]}.pdf')
     c=canvas.Canvas(str(path),pagesize=(W,H),invariant=1)
@@ -109,8 +126,9 @@ def print_book(solo=None):
                 y=620-33.6*row
                 stamp(c,bar,y)
                 grid(c,bars[bar-1],[solo],y,0)
-                if bar in PHRASE:
-                    text(c,114,y+8,PHRASE[bar],8.1,color=RED)
+                cue = part_cue(bars,bar,solo)
+                if cue:
+                    text(c,114,y+8,cue,8.1,color=RED)
         line(c,36,89,636,89,INK,.8)
         text(c,36,70,'借拍　13–14 小节：两旧拍等分三击。第 15 小节，每一击成为一新拍（500 毫秒）。',9.8)
         text(c,36,54,'还拍　36–38 小节：三快拍等分两击。第 39 小节，每一击成为一慢拍（750 毫秒）。',9.8)
