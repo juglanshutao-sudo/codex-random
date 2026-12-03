@@ -1,0 +1,581 @@
+{
+  "job": "Field 22 • compare label credit",
+  "mass_unit": "lb",
+  "scale_step": "0.05",
+  "input_sha256": "15865e189c5d2c45b19559b3851d8fc15a75bc09b9cf5ab1ca35750783d061f6",
+  "selected_credit": {
+    "hard": true,
+    "dormant": false
+  },
+  "selected_status": "covered",
+  "scenarios": [
+    {
+      "job": "Field 22 • compare label credit",
+      "mass_unit": "lb",
+      "area_unit": "ac",
+      "area": "1",
+      "scale_step": "0.05",
+      "credit": {
+        "hard": false,
+        "dormant": false
+      },
+      "target_inputs": [
+        {
+          "species": "Alfalfa",
+          "basis": "pls_total",
+          "value": "7"
+        },
+        {
+          "species": "Radish",
+          "basis": "pls_total",
+          "value": "1.3"
+        }
+      ],
+      "lots": [
+        {
+          "id": "Mix-22",
+          "tag": "Illustrative label for two-species starter",
+          "mode": "fixed",
+          "stock_bulk": "5",
+          "planned_bulk": "2",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Alfalfa",
+              "purity_pct": "50",
+              "germ_pct": "50",
+              "hard_pct": "10",
+              "dormant_pct": "20",
+              "credited_pct": "50",
+              "pls_fraction": "0.25",
+              "contribution_pls": "0.5",
+              "remaining_pls": "0.75",
+              "substep_tail_pls": "0"
+            },
+            {
+              "species": "Radish",
+              "purity_pct": "30",
+              "germ_pct": "70",
+              "hard_pct": "0",
+              "dormant_pct": "0",
+              "credited_pct": "70",
+              "pls_fraction": "0.21",
+              "contribution_pls": "0.42",
+              "remaining_pls": "0.63",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 1,
+          "left_bulk": "3",
+          "reason": "fixed_draw",
+          "substep_tail_bulk": "0"
+        },
+        {
+          "id": "Vernal-22",
+          "tag": "Bismarck Plant Chat Spring 2015, heavy-coated alfalfa label; stock illustrative",
+          "mode": "topup",
+          "stock_bulk": "12",
+          "planned_bulk": "12",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Alfalfa",
+              "purity_pct": "65.8",
+              "germ_pct": "80",
+              "hard_pct": "10",
+              "dormant_pct": "0",
+              "credited_pct": "80",
+              "pls_fraction": "0.5264",
+              "contribution_pls": "6.3168",
+              "remaining_pls": "0",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 2,
+          "deficit_before_topup_pls": "6.5",
+          "left_bulk": "0",
+          "reason": "stock_limited",
+          "substep_tail_bulk": "0"
+        },
+        {
+          "id": "Radish-22",
+          "tag": "SD TN 16 p10 example; stock illustrative",
+          "mode": "topup",
+          "stock_bulk": "2",
+          "planned_bulk": "1.25",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Radish",
+              "purity_pct": "96",
+              "germ_pct": "74",
+              "hard_pct": "0",
+              "dormant_pct": "0",
+              "credited_pct": "74",
+              "pls_fraction": "0.7104",
+              "contribution_pls": "0.888",
+              "remaining_pls": "0.5328",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 3,
+          "deficit_before_topup_pls": "0.88",
+          "left_bulk": "0.75",
+          "reason": "target_covered",
+          "substep_tail_bulk": "0"
+        }
+      ],
+      "species": [
+        {
+          "species": "Alfalfa",
+          "requested": true,
+          "target_pls": "7",
+          "supplied_pls": "6.8168",
+          "short_pls": "0.1832",
+          "scale_short_pls": "0",
+          "stock_short_pls": "0.1832",
+          "extra_pls": "0"
+        },
+        {
+          "species": "Radish",
+          "requested": true,
+          "target_pls": "1.3",
+          "supplied_pls": "1.308",
+          "short_pls": "0",
+          "scale_short_pls": "0",
+          "stock_short_pls": "0",
+          "extra_pls": "0.008"
+        }
+      ],
+      "status": "short",
+      "selected": false,
+      "input_sha256": "15865e189c5d2c45b19559b3851d8fc15a75bc09b9cf5ab1ca35750783d061f6"
+    },
+    {
+      "job": "Field 22 • compare label credit",
+      "mass_unit": "lb",
+      "area_unit": "ac",
+      "area": "1",
+      "scale_step": "0.05",
+      "credit": {
+        "hard": true,
+        "dormant": false
+      },
+      "target_inputs": [
+        {
+          "species": "Alfalfa",
+          "basis": "pls_total",
+          "value": "7"
+        },
+        {
+          "species": "Radish",
+          "basis": "pls_total",
+          "value": "1.3"
+        }
+      ],
+      "lots": [
+        {
+          "id": "Mix-22",
+          "tag": "Illustrative label for two-species starter",
+          "mode": "fixed",
+          "stock_bulk": "5",
+          "planned_bulk": "2",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Alfalfa",
+              "purity_pct": "50",
+              "germ_pct": "50",
+              "hard_pct": "10",
+              "dormant_pct": "20",
+              "credited_pct": "60",
+              "pls_fraction": "0.3",
+              "contribution_pls": "0.6",
+              "remaining_pls": "0.9",
+              "substep_tail_pls": "0"
+            },
+            {
+              "species": "Radish",
+              "purity_pct": "30",
+              "germ_pct": "70",
+              "hard_pct": "0",
+              "dormant_pct": "0",
+              "credited_pct": "70",
+              "pls_fraction": "0.21",
+              "contribution_pls": "0.42",
+              "remaining_pls": "0.63",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 1,
+          "left_bulk": "3",
+          "reason": "fixed_draw",
+          "substep_tail_bulk": "0"
+        },
+        {
+          "id": "Vernal-22",
+          "tag": "Bismarck Plant Chat Spring 2015, heavy-coated alfalfa label; stock illustrative",
+          "mode": "topup",
+          "stock_bulk": "12",
+          "planned_bulk": "10.85",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Alfalfa",
+              "purity_pct": "65.8",
+              "germ_pct": "80",
+              "hard_pct": "10",
+              "dormant_pct": "0",
+              "credited_pct": "90",
+              "pls_fraction": "0.5922",
+              "contribution_pls": "6.42537",
+              "remaining_pls": "0.68103",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 2,
+          "deficit_before_topup_pls": "6.4",
+          "left_bulk": "1.15",
+          "reason": "target_covered",
+          "substep_tail_bulk": "0"
+        },
+        {
+          "id": "Radish-22",
+          "tag": "SD TN 16 p10 example; stock illustrative",
+          "mode": "topup",
+          "stock_bulk": "2",
+          "planned_bulk": "1.25",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Radish",
+              "purity_pct": "96",
+              "germ_pct": "74",
+              "hard_pct": "0",
+              "dormant_pct": "0",
+              "credited_pct": "74",
+              "pls_fraction": "0.7104",
+              "contribution_pls": "0.888",
+              "remaining_pls": "0.5328",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 3,
+          "deficit_before_topup_pls": "0.88",
+          "left_bulk": "0.75",
+          "reason": "target_covered",
+          "substep_tail_bulk": "0"
+        }
+      ],
+      "species": [
+        {
+          "species": "Alfalfa",
+          "requested": true,
+          "target_pls": "7",
+          "supplied_pls": "7.02537",
+          "short_pls": "0",
+          "scale_short_pls": "0",
+          "stock_short_pls": "0",
+          "extra_pls": "0.02537"
+        },
+        {
+          "species": "Radish",
+          "requested": true,
+          "target_pls": "1.3",
+          "supplied_pls": "1.308",
+          "short_pls": "0",
+          "scale_short_pls": "0",
+          "stock_short_pls": "0",
+          "extra_pls": "0.008"
+        }
+      ],
+      "status": "covered",
+      "input_sha256": "15865e189c5d2c45b19559b3851d8fc15a75bc09b9cf5ab1ca35750783d061f6",
+      "selected": true
+    },
+    {
+      "job": "Field 22 • compare label credit",
+      "mass_unit": "lb",
+      "area_unit": "ac",
+      "area": "1",
+      "scale_step": "0.05",
+      "credit": {
+        "hard": false,
+        "dormant": true
+      },
+      "target_inputs": [
+        {
+          "species": "Alfalfa",
+          "basis": "pls_total",
+          "value": "7"
+        },
+        {
+          "species": "Radish",
+          "basis": "pls_total",
+          "value": "1.3"
+        }
+      ],
+      "lots": [
+        {
+          "id": "Mix-22",
+          "tag": "Illustrative label for two-species starter",
+          "mode": "fixed",
+          "stock_bulk": "5",
+          "planned_bulk": "2",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Alfalfa",
+              "purity_pct": "50",
+              "germ_pct": "50",
+              "hard_pct": "10",
+              "dormant_pct": "20",
+              "credited_pct": "70",
+              "pls_fraction": "0.35",
+              "contribution_pls": "0.7",
+              "remaining_pls": "1.05",
+              "substep_tail_pls": "0"
+            },
+            {
+              "species": "Radish",
+              "purity_pct": "30",
+              "germ_pct": "70",
+              "hard_pct": "0",
+              "dormant_pct": "0",
+              "credited_pct": "70",
+              "pls_fraction": "0.21",
+              "contribution_pls": "0.42",
+              "remaining_pls": "0.63",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 1,
+          "left_bulk": "3",
+          "reason": "fixed_draw",
+          "substep_tail_bulk": "0"
+        },
+        {
+          "id": "Vernal-22",
+          "tag": "Bismarck Plant Chat Spring 2015, heavy-coated alfalfa label; stock illustrative",
+          "mode": "topup",
+          "stock_bulk": "12",
+          "planned_bulk": "12",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Alfalfa",
+              "purity_pct": "65.8",
+              "germ_pct": "80",
+              "hard_pct": "10",
+              "dormant_pct": "0",
+              "credited_pct": "80",
+              "pls_fraction": "0.5264",
+              "contribution_pls": "6.3168",
+              "remaining_pls": "0",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 2,
+          "deficit_before_topup_pls": "6.3",
+          "left_bulk": "0",
+          "reason": "target_covered",
+          "substep_tail_bulk": "0"
+        },
+        {
+          "id": "Radish-22",
+          "tag": "SD TN 16 p10 example; stock illustrative",
+          "mode": "topup",
+          "stock_bulk": "2",
+          "planned_bulk": "1.25",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Radish",
+              "purity_pct": "96",
+              "germ_pct": "74",
+              "hard_pct": "0",
+              "dormant_pct": "0",
+              "credited_pct": "74",
+              "pls_fraction": "0.7104",
+              "contribution_pls": "0.888",
+              "remaining_pls": "0.5328",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 3,
+          "deficit_before_topup_pls": "0.88",
+          "left_bulk": "0.75",
+          "reason": "target_covered",
+          "substep_tail_bulk": "0"
+        }
+      ],
+      "species": [
+        {
+          "species": "Alfalfa",
+          "requested": true,
+          "target_pls": "7",
+          "supplied_pls": "7.0168",
+          "short_pls": "0",
+          "scale_short_pls": "0",
+          "stock_short_pls": "0",
+          "extra_pls": "0.0168"
+        },
+        {
+          "species": "Radish",
+          "requested": true,
+          "target_pls": "1.3",
+          "supplied_pls": "1.308",
+          "short_pls": "0",
+          "scale_short_pls": "0",
+          "stock_short_pls": "0",
+          "extra_pls": "0.008"
+        }
+      ],
+      "status": "covered",
+      "selected": false,
+      "input_sha256": "15865e189c5d2c45b19559b3851d8fc15a75bc09b9cf5ab1ca35750783d061f6"
+    },
+    {
+      "job": "Field 22 • compare label credit",
+      "mass_unit": "lb",
+      "area_unit": "ac",
+      "area": "1",
+      "scale_step": "0.05",
+      "credit": {
+        "hard": true,
+        "dormant": true
+      },
+      "target_inputs": [
+        {
+          "species": "Alfalfa",
+          "basis": "pls_total",
+          "value": "7"
+        },
+        {
+          "species": "Radish",
+          "basis": "pls_total",
+          "value": "1.3"
+        }
+      ],
+      "lots": [
+        {
+          "id": "Mix-22",
+          "tag": "Illustrative label for two-species starter",
+          "mode": "fixed",
+          "stock_bulk": "5",
+          "planned_bulk": "2",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Alfalfa",
+              "purity_pct": "50",
+              "germ_pct": "50",
+              "hard_pct": "10",
+              "dormant_pct": "20",
+              "credited_pct": "80",
+              "pls_fraction": "0.4",
+              "contribution_pls": "0.8",
+              "remaining_pls": "1.2",
+              "substep_tail_pls": "0"
+            },
+            {
+              "species": "Radish",
+              "purity_pct": "30",
+              "germ_pct": "70",
+              "hard_pct": "0",
+              "dormant_pct": "0",
+              "credited_pct": "70",
+              "pls_fraction": "0.21",
+              "contribution_pls": "0.42",
+              "remaining_pls": "0.63",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 1,
+          "left_bulk": "3",
+          "reason": "fixed_draw",
+          "substep_tail_bulk": "0"
+        },
+        {
+          "id": "Vernal-22",
+          "tag": "Bismarck Plant Chat Spring 2015, heavy-coated alfalfa label; stock illustrative",
+          "mode": "topup",
+          "stock_bulk": "12",
+          "planned_bulk": "10.5",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Alfalfa",
+              "purity_pct": "65.8",
+              "germ_pct": "80",
+              "hard_pct": "10",
+              "dormant_pct": "0",
+              "credited_pct": "90",
+              "pls_fraction": "0.5922",
+              "contribution_pls": "6.2181",
+              "remaining_pls": "0.8883",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 2,
+          "deficit_before_topup_pls": "6.2",
+          "left_bulk": "1.5",
+          "reason": "target_covered",
+          "substep_tail_bulk": "0"
+        },
+        {
+          "id": "Radish-22",
+          "tag": "SD TN 16 p10 example; stock illustrative",
+          "mode": "topup",
+          "stock_bulk": "2",
+          "planned_bulk": "1.25",
+          "purity_basis": "whole_lot_bulk",
+          "components": [
+            {
+              "species": "Radish",
+              "purity_pct": "96",
+              "germ_pct": "74",
+              "hard_pct": "0",
+              "dormant_pct": "0",
+              "credited_pct": "74",
+              "pls_fraction": "0.7104",
+              "contribution_pls": "0.888",
+              "remaining_pls": "0.5328",
+              "substep_tail_pls": "0"
+            }
+          ],
+          "input_position": 3,
+          "deficit_before_topup_pls": "0.88",
+          "left_bulk": "0.75",
+          "reason": "target_covered",
+          "substep_tail_bulk": "0"
+        }
+      ],
+      "species": [
+        {
+          "species": "Alfalfa",
+          "requested": true,
+          "target_pls": "7",
+          "supplied_pls": "7.0181",
+          "short_pls": "0",
+          "scale_short_pls": "0",
+          "stock_short_pls": "0",
+          "extra_pls": "0.0181"
+        },
+        {
+          "species": "Radish",
+          "requested": true,
+          "target_pls": "1.3",
+          "supplied_pls": "1.308",
+          "short_pls": "0",
+          "scale_short_pls": "0",
+          "stock_short_pls": "0",
+          "extra_pls": "0.008"
+        }
+      ],
+      "status": "covered",
+      "selected": false,
+      "input_sha256": "15865e189c5d2c45b19559b3851d8fc15a75bc09b9cf5ab1ca35750783d061f6"
+    }
+  ]
+}

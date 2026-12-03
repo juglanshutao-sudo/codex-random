@@ -4,10 +4,16 @@
   "title": "净活种称量单",
   "category": "C",
   "core_mechanism": "逐物种标签净度与可计入活性折算，叠加预混供给后在秤分度和库存约束下逐批补足",
-  "keywords": ["pure live seed", "agriculture", "bulk inventory", "seed premix", "label audit"],
-  "status": "V1-ready-for-review",
-  "version": "V1",
+  "keywords": [
+    "pure live seed",
+    "agriculture",
+    "bulk inventory",
+    "seed premix",
+    "label audit"
+  ],
+  "status": "V3-ready-for-retest",
+  "version": "V3",
   "run": "python3 seed_sheet.py examples/paddock.json",
-  "demo": "evidence/v1-weigh.txt",
-  "review": "pending independent review"
+  "demo": "evidence/v3-policy-trial.txt",
+  "review": "Independent field V1 review on baseline 78b8fc5; V2/V3 sent for independent retest"
 }

@@ -29,5 +29,7 @@ python -B -m unittest -v
 ## 阶段
 
 - V0 检查单位、长度链和两种来源的隔离。运行 `python -B evidence/v0_spike.py`，保留了 [原始输出](evidence/v0.txt)。尖峰只有单点，无法追查输入行、同字段重复和整罐方位。
-- V1 加入计划、录入模板、规格限值、逐点验证、人工外观及原件导出。23 项读数覆盖 2 只罐，7 项回归均已执行。[测试记录](evidence/v1-tests.txt)
-- V1 待评项包括缺读数时如何展示极值以及跨测点保守界的区分。详细承诺和资料见 [立项约定](CHARTER.md)。
+- V1 加入计划、录入模板、规格限值、逐点验证、人工外观及原件导出。23 项读数覆盖 2 只罐，V1 的 7 项回归均已执行。[测试记录](evidence/v1-tests.txt)
+- V2 修复独立评审发现的光学零搭接问题。运行 `python -B seam.py inspect examples/plan.json examples/observed-zero.csv`，H2/B01/45 的第 18 行保留实测 0 mm，低于教学规格 1.0 mm，产生 LIMIT。空读数和缺行产生 MISSING，负长度和错误单位产生 INVALID。[修正前复现](evidence/v1-reproduced-zero.txt) · [V2 工作单](evidence/v2-zero.txt) · [V2 测试](evidence/v2-tests.txt)
+- V3 的逐罐汇总遍历已验证的逐点结果，分别报告本罐的最小计算搭接或最小光学搭接。表中同时显示搭接已记录数、整点全部字段齐全数和外观填写状态。若某处缺测，仍展示已记录值的最小值，标记 partial；全部缺测则留空并标记 missing。所有并列最小点都保留角度、来源行与仪器号。计算值还保留使用的盖板证书。这里的“完整”只指记录覆盖，即使所有点已记录也可能越限。[完整案例](evidence/complete.txt) · [零值导出](evidence/observed-zero.zip) · [12 项回归](evidence/v3-tests.txt)
+- 报表与 ZIP 中的 `sample_minima.csv`、`report.json` 列出同一汇总。可按第一条 inspect 命令重算。对已有切口的物理身份和测量真实性仍须现场复核。项目承诺和资料见 [立项约定](CHARTER.md)。

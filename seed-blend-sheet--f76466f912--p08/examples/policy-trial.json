@@ -1,0 +1,20 @@
+{
+  "job": "Field 22 • compare label credit",
+  "mass_unit": "lb", "area_unit": "ac", "area": "1", "scale_step": "0.05",
+  "credit": {"hard": true, "dormant": false},
+  "targets": [
+    {"species": "Alfalfa", "pls_total": "7"},
+    {"species": "Radish", "pls_total": "1.3"}
+  ],
+  "lots": [
+    {"id": "Mix-22", "tag": "Illustrative label for two-species starter", "mode": "fixed", "purity_basis": "whole_lot_bulk", "stock_bulk": "5", "draw_bulk": "2",
+     "components": [
+       {"species": "Alfalfa", "purity_pct": "50", "germ_pct": "50", "hard_pct": "10", "dormant_pct": "20"},
+       {"species": "Radish", "purity_pct": "30", "germ_pct": "70", "hard_pct": "0", "dormant_pct": "0"}
+     ]},
+    {"id": "Vernal-22", "tag": "Bismarck Plant Chat Spring 2015, heavy-coated alfalfa label; stock illustrative", "mode": "topup", "purity_basis": "whole_lot_bulk", "stock_bulk": "12",
+     "components": [{"species": "Alfalfa", "purity_pct": "65.8", "germ_pct": "80", "hard_pct": "10", "dormant_pct": "0"}]},
+    {"id": "Radish-22", "tag": "SD TN 16 p10 example; stock illustrative", "mode": "topup", "purity_basis": "whole_lot_bulk", "stock_bulk": "2",
+     "components": [{"species": "Radish", "purity_pct": "96", "germ_pct": "74", "hard_pct": "0", "dormant_pct": "0"}]}
+  ]
+}

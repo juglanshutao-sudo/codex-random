@@ -168,6 +168,10 @@ def inspect(p, data):
                 r["status"] = "duplicate"
             continue
         r = rows[0]
+        if not r["value"].strip():
+            r["status"] = "missing"
+            issue("MISSING", label, f"line {r['line']}: value not entered")
+            continue
         try:
             if r["source"] not in source_types(method,field) or not r["instrument"].strip():
                 raise ValueError("source or instrument/observer ID invalid")
@@ -176,8 +180,10 @@ def inspect(p, data):
                 if r["unit"] != "%" or val > 100:
                     raise ValueError("tightness requires 0..100 % unwrinkled")
             else:
-                if r["unit"] not in FACTOR or val <= 0:
-                    raise ValueError("dimension requires positive mm, in or mil")
+                if r["unit"] not in FACTOR:
+                    raise ValueError("dimension requires mm, in or mil")
+                if val == 0 and field != "optical_overlap":
+                    raise ValueError("length must be positive for " + field)
                 val *= FACTOR[r["unit"]]
         except ValueError as exc:
             issue("INVALID",label,f"line {r['line']}: {exc}")
@@ -198,7 +204,13 @@ def inspect(p, data):
                     issue("LIMIT",label,f"{field} {fmt(val)} {'%' if field=='tightness' else 'mm'}; {bound} {limit[bound]} {limit['unit']} [{p['spec_id']}]")
     plate = p["end_plate"]
     end_mm = asnum(plate["value"])*FACTOR[plate["unit"]]
+    sample_minima = []
+    records = {r["line"]: r for r in readings}
+    def source(line):
+        return f"line {line} [{records[line]['instrument']}]"
+
     for s in p["samples"]:
+        can_points = []
         base = s["head"]+"/"+s["can"]
         if not s["visual"].strip():
             issue("VISUAL",base,"missing exterior observation")
@@ -213,15 +225,35 @@ def inspect(p, data):
             if s["method"] == "micrometer" and all(f in values for f in ("body_hook","cover_hook","width")):
                 bh,ch,w = [values[f] for f in ("body_hook","cover_hook","width")]
                 value = bh[0]+ch[0]+end_mm-w[0]
-                out.update(calculated_mm=fmt(value),basis=f"BH line {bh[1]} + CH line {ch[1]} + plate {plate['source']} - W line {w[1]}")
+                out.update(calculated_mm=fmt(value),basis=f"BH {source(bh[1])} + CH {source(ch[1])} + plate {plate['source']} - W {source(w[1])}")
                 compare("calculated_overlap",value,label)
                 if value < 0:
                     issue("GEOMETRY",label,"negative calculated overlap; review input dimensions")
             elif "optical_overlap" in values:
                 value,line = values["optical_overlap"]
-                out.update(optical_mm=fmt(value),basis=f"optical reading line {line}")
-            points.append(out)
-    return dict(plan=p,points=points,issues=issues,readings=readings)
+                out.update(optical_mm=fmt(value),basis=f"optical reading {source(line)}")
+            can_points.append(out)
+        points.extend(can_points)
+        sample_minima.append(minimum_for_can(s,can_points))
+    return dict(plan=p,points=points,sample_minima=sample_minima,issues=issues,readings=readings)
+
+
+def minimum_for_can(sample, points):
+    column = "calculated_mm" if sample["method"] == "micrometer" else "optical_mm"
+    observed = [point for point in points if point[column] != ""]
+    complete_marks = sum(point["accepted"] == point["required"] for point in points)
+    row = dict(head=sample["head"], can=sample["can"], method=sample["method"],
+               planned_marks=len(points), complete_marks=complete_marks, overlap_count=len(observed),
+               overlap_coverage="missing", exterior_recorded=bool(sample["visual"].strip()),
+               calculated_min_mm="", optical_min_mm="", minimum_sources="")
+    if observed:
+        minimum = min(D(point[column]) for point in observed)
+        witnesses = [point for point in observed if D(point[column]) == minimum]
+        out_column = "calculated_min_mm" if column == "calculated_mm" else "optical_min_mm"
+        row[out_column] = fmt(minimum)
+        row["overlap_coverage"] = "complete" if len(observed) == len(points) else "partial"
+        row["minimum_sources"] = " | ".join(f"{p['angle']}° {p['basis']}" for p in witnesses)
+    return row
 
 
 def summary(report):
@@ -234,6 +266,14 @@ def summary(report):
         for point in report["points"]:
             if point["can"] == s["can"]:
                 lines.append(f"  {point['angle']:3}°   {point['accepted']}/{point['required']} fields   calculated {point['calculated_mm'] or '—'}   optical {point['optical_mm'] or '—'}   {point['basis']}")
+    lines.extend(["", "MINIMUM OVER RECORDED MARKS  •  mm"])
+    for m in report["sample_minima"]:
+        lines.append(f"  {m['head']}/{m['can']}  calculated {m['calculated_min_mm'] or '—'}   optical {m['optical_min_mm'] or '—'}"
+                     f"   overlap {m['overlap_count']}/{m['planned_marks']} ({m['overlap_coverage']})"
+                     f"   all fields {m['complete_marks']}/{m['planned_marks']} marks"
+                     f"   exterior {'recorded' if m['exterior_recorded'] else 'missing'}")
+        if m["minimum_sources"]:
+            lines.append("    " + m["minimum_sources"])
     lines.append(f"\nFOLLOW-UP  {len(report['issues'])} items")
     lines.extend(f"  {i['kind']}  {i['where']}  {i['detail']}" for i in report["issues"])
     return "\n".join(lines)+"\n"
@@ -244,6 +284,7 @@ def archive(path, results, plan_bytes, csv_bytes):
              "report.json":json.dumps(results,ensure_ascii=False,indent=2),
              "worksheet.txt":summary(results)}
     for key, columns in (("points",list(results["points"][0])),
+                         ("sample_minima",list(results["sample_minima"][0])),
                          ("readings",COLUMNS+["line","normalized","normalized_unit","status"]),
                          ("issues",["kind","where","detail"])):
         blobs[key+".csv"] = csv_text(results[key],columns,protect=True)

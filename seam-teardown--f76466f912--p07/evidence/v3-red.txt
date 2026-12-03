@@ -1,0 +1,15 @@
+test_minimum_never_combines_across_marks (test_seam.WorksheetTests.test_minimum_never_combines_across_marks) ... ERROR
+
+======================================================================
+ERROR: test_minimum_never_combines_across_marks (test_seam.WorksheetTests.test_minimum_never_combines_across_marks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/seam-teardown--f76466f912--p07/test_seam.py", line 82, in test_minimum_never_combines_across_marks
+    micro=seam.inspect(self.plan,data)["sample_minima"][0]
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'sample_minima'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

@@ -32,6 +32,32 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(report["species"][0]["short_pls"], D("1.25"))
         self.assertEqual([row["left_bulk"] for row in report["lots"]], [3, D(".12")])
 
+    def test_review_scale_only(self):
+        d = fixture("scale-check")
+        report = plan(d)
+        lot, row = report["lots"][0], report["species"][0]
+        self.assertEqual(lot["reason"], "scale_limited")
+        self.assertEqual(lot["substep_tail_bulk"], D(".12"))
+        self.assertEqual(lot["components"][0]["substep_tail_pls"], D(".09"))
+        self.assertEqual((row["stock_short_pls"], row["scale_short_pls"]), (0, D(".02")))
+        d["scale_step"] = "0.01"
+        fine = plan(d)
+        self.assertEqual(fine["lots"][0]["planned_bulk"], D("1.03"))
+        self.assertEqual(fine["status"], "covered")
+        self.assertEqual(fine["species"][0]["extra_pls"], D(".0025"))
+
+    def test_combined_shortage_and_fixed_eligibility(self):
+        d = fixture("short")
+        fixed = dict(d["lots"][-1], id="Reserved", mode="fixed", stock_bulk="9.20", draw_bulk=0)
+        d["lots"].append(fixed)
+        report = plan(d)
+        row = report["species"][0]
+        self.assertEqual(report["lots"][-1]["reason"], "stock_and_scale_limited")
+        self.assertEqual((row["short_pls"], row["stock_short_pls"], row["scale_short_pls"]),
+                         (D("1.25"), D("1.16"), D(".09")))
+        d["lots"][1]["stock_bulk"] = 1
+        self.assertEqual(plan(d)["lots"][-1]["reason"], "stock_limited")
+
     def test_public_colorado(self):
         d = fixture()
         lot = d["lots"].pop()
@@ -81,6 +107,36 @@ class SheetTests(unittest.TestCase):
             d["lots"][1]["components"][0][key] = value
             with self.subTest(key=key, value=value), self.assertRaises(SheetError):
                 plan(d)
+
+    def test_policy_comparison_cli(self):
+        import hashlib
+        import tempfile
+        d = fixture("policy-trial")
+        d["credit"] = {"hard": False, "dormant": False}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "job.json"
+            path.write_text(json.dumps(d))
+            before = path.read_bytes()
+            command = [sys.executable, str(ROOT / "seed_sheet.py"), str(path), "--json"]
+            run = subprocess.run(command + ["--compare-policies"], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 3)
+            self.assertEqual(before, path.read_bytes())
+            comparison = json.loads(run.stdout)
+            scenarios = comparison["scenarios"]
+            self.assertEqual(comparison["input_sha256"], hashlib.sha256(before).hexdigest())
+            self.assertEqual([r["selected"] for r in scenarios], [True, False, False, False])
+            self.assertEqual([r["lots"][1]["planned_bulk"] for r in scenarios], ["12", "10.85", "12", "10.5"])
+            self.assertEqual([r["species"][0]["short_pls"] for r in scenarios], ["0.1832", "0", "0", "0"])
+            self.assertEqual([r["species"][0]["extra_pls"] for r in scenarios], ["0", "0.02537", "0.0168", "0.0181"])
+            for scenario in scenarios:
+                self.assertEqual([lot["stock_bulk"] for lot in scenario["lots"]], ["5", "12", "2"])
+                d["credit"] = scenario["credit"]
+                path.write_text(json.dumps(d))
+                single = subprocess.run(command, capture_output=True, text=True)
+                self.assertIn(single.returncode, [0, 3])
+                original = json.loads(single.stdout)
+                self.assertEqual(scenario["species"], original["species"])
+                self.assertEqual(scenario["lots"], original["lots"])
 
     def test_cli(self):
         for name, code in [("paddock", 0), ("short", 3)]:

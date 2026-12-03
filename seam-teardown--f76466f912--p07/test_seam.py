@@ -1,4 +1,5 @@
 import copy
+import csv
 import hashlib
 import io
 import json
@@ -27,6 +28,26 @@ class WorksheetTests(unittest.TestCase):
         self.assertEqual([p["optical_mm"] for p in rep["points"]],["","","","1.14","1.09"])
         self.assertEqual(rep["readings"][3]["normalized"],"1.2192")
 
+    def test_observed_zero_keeps_line_and_limit(self):
+        data = (EX/"observed-zero.csv").read_bytes()
+        rep = seam.inspect(self.plan,data)
+        self.assertEqual([i["kind"] for i in rep["issues"]],["LIMIT"])
+        point = rep["points"][3]
+        self.assertEqual(point["accepted"],4)
+        self.assertEqual(point["optical_mm"],"0")
+        self.assertIn("line 18",point["basis"])
+        self.assertEqual(rep["readings"][16]["status"],"accepted")
+        self.assertIn("line 18",rep["issues"][0]["where"])
+
+    def test_blank_and_zero_fields(self):
+        for old,new,kind in ((b"45,optical_overlap,1.14",b"45,optical_overlap,","MISSING"),
+                             (b"45,optical_overlap,1.14",b"45,optical_overlap,-1","INVALID"),
+                             (b"45,optical_overlap,1.14,mm",b"45,optical_overlap,0,cm","INVALID"),
+                             (b"60,body_hook,0.079",b"60,body_hook,0","INVALID")):
+            with self.subTest(new=new):
+                rep = seam.inspect(self.plan,self.csv.replace(old,new))
+                self.assertEqual([i["kind"] for i in rep["issues"]],[kind])
+
     def test_independent_failures(self):
         plan = seam.load_plan((EX/"flags-plan.json").read_bytes())
         rep = seam.inspect(plan,(EX/"flags.csv").read_bytes())
@@ -34,6 +55,37 @@ class WorksheetTests(unittest.TestCase):
         self.assertFalse(any(p["optical_mm"] for p in rep["points"]))
         self.assertEqual(rep["points"][1]["accepted"],4)
         self.assertIn("1219.2",next(i["detail"] for i in rep["issues"] if i["kind"]=="LIMIT"))
+
+    def test_can_minimum_mixed_units_and_ties(self):
+        data = self.csv.replace(b"225,optical_overlap,1.09,mm",b"225,optical_overlap,50,mil")
+        data = data.replace(b"45,optical_overlap,1.14,mm",b"45,optical_overlap,1.27,mm")
+        micro,optical = seam.inspect(self.plan,data)["sample_minima"]
+        self.assertEqual((micro["calculated_min_mm"],micro["optical_min_mm"]),("1.27",""))
+        self.assertIn("180°",micro["minimum_sources"])
+        self.assertIn("MIC-07",micro["minimum_sources"])
+        self.assertEqual((optical["calculated_min_mm"],optical["optical_min_mm"]),("","1.27"))
+        for text in ("45°","225°","line 18","line 22","PROJ-04"):
+            self.assertIn(text,optical["minimum_sources"])
+
+    def test_incomplete_and_zero_minima(self):
+        data = (EX/"observed-zero.csv").read_bytes()
+        data = data.replace(b"225,optical_overlap,1.09,mm",b"225,optical_overlap,,mm")
+        optical = seam.inspect(self.plan,data)["sample_minima"][1]
+        self.assertEqual((optical["optical_min_mm"],optical["overlap_count"],optical["planned_marks"]),("0",1,2))
+        self.assertEqual(optical["overlap_coverage"],"partial")
+        none = seam.inspect(self.plan,self.csv.splitlines(keepends=True)[0])["sample_minima"][0]
+        self.assertEqual((none["overlap_coverage"],none["calculated_min_mm"]),("missing",""))
+        self.assertEqual(none["complete_marks"],0)
+
+    def test_minimum_never_combines_across_marks(self):
+        data=self.csv.replace(b"180,cover_hook,0.077",b"180,cover_hook,0.080")
+        data=data.replace(b"300,width,0.115",b"300,width,0.116")
+        micro=seam.inspect(self.plan,data)["sample_minima"][0]
+        # 60 and 300 tie at 0.051 in. Cross-mark components would give 0.049 in.
+        self.assertEqual(micro["calculated_min_mm"],"1.2954")
+        self.assertIn("60°",micro["minimum_sources"])
+        self.assertIn("300°",micro["minimum_sources"])
+        self.assertNotIn("180°",micro["minimum_sources"])
 
     def test_plan_geometry(self):
         for method, bad in ((0,[60,180,290]),(1,[45,45]),(1,[10])):
@@ -61,12 +113,17 @@ class WorksheetTests(unittest.TestCase):
             with zipfile.ZipFile(io.BytesIO(orig)) as z:
                 self.assertEqual(z.read("original.csv"),self.csv)
                 self.assertIn(hashlib.sha256(self.csv).hexdigest().encode(),z.read("inputs.sha256"))
-                self.assertFalse(json.loads(z.read("report.json"))["issues"])
+                report = json.loads(z.read("report.json"))
+                self.assertFalse(report["issues"])
+                minima = list(csv.DictReader(io.StringIO(z.read("sample_minima.csv").decode())))
+                self.assertEqual(minima[1]["optical_min_mm"],report["sample_minima"][1]["optical_min_mm"])
+                self.assertIn("line 22", minima[1]["minimum_sources"])
+                self.assertIn("PROJ-04",minima[1]["minimum_sources"])
             self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
             self.assertEqual(out.read_bytes(),orig)
 
     def test_missing_number_and_fraction(self):
-        for value in (b"NaN",b"-2",b"inf",b"1e99",b"",b"2.0x"):
+        for value in (b"NaN",b"-2",b"inf",b"1e99",b"2.0x"):
             with self.subTest(value=value):
                 rep=seam.inspect(self.plan,self.csv.replace(b"0.079",value,1))
                 self.assertEqual(rep["issues"][0]["kind"],"INVALID")

@@ -13,7 +13,22 @@ python3 seed_sheet.py examples/short.json
 python3 -B -m unittest discover -s tests -v
 ```
 
-第一个例子是自拟的两英亩工单，R-14 标签数值源于南达科他州公开萝卜例题。先称 M-07 预混 10 lb，供应萝卜 4.5、苜蓿 2.7 lb PLS。再称 R-14 共 5 lb，供应萝卜 3.552 lb PLS。目标 8 lb 的萝卜共得到 8.052 lb，苜蓿比目标多 0.3 lb。余量和明细见 [打印单](evidence/v1-weigh.txt) 和 [JSON 账本](evidence/v1-audit.json)。短料单保留可称不足一格的尾料 0.12 kg，萝卜欠 1.25 kg PLS。[查看短料单](evidence/v1-short.txt)
+第一个例子是自拟的两英亩工单，R-14 标签数值源于南达科他州公开萝卜例题。先称 M-07 预混 10 lb，供应萝卜 4.5、苜蓿 2.7 lb PLS。再称 R-14 共 5 lb，供应萝卜 3.552 lb PLS。目标 8 lb 的萝卜共得到 8.052 lb，苜蓿比目标多 0.3 lb。余量和明细见 [打印单](evidence/v3-weigh.txt) 和 [JSON 账本](evidence/v3-audit.json)。短料单保留可称不足一格的尾料 0.12 kg，萝卜欠 1.25 kg PLS。[查看短料单](evidence/v3-short.txt)
+
+## 分清缺种还是秤分度限制
+
+在 [秤格示例](examples/scale-check.json) 中，库存 1.12 kg、净活率 75%、目标 0.77 kg PLS。0.25 kg 分度最多称 1.00 kg，欠 0.02 kg PLS。剩下 0.12 kg 毛种含 0.09 kg PLS，足以补这个缺口。改用 0.01 kg 分度可称 1.03 kg，供给 0.7725 kg PLS。[原秤实算](evidence/v2-review-coarse.txt) · [细秤实算](evidence/v2-review-fine.txt)
+
+每个批号同时给出总剩余毛重、其中不足下一格的尾料，以及两者对应的逐物种 PLS。每个欠量物种的 `scale_short_pls` 是如果能在各单种补料批任意细分称量，理论上可从尾料补回的欠量；余下的 `stock_short_pls` 是在现有固定预混指令下仍超出可供库存的欠量。两项之和等于 `short_pls`。固定批次余料仍属原批，修改该批固定称量需要重新出单。
+
+## 对比合同计入政策
+
+```sh
+python3 seed_sheet.py examples/policy-trial.json --compare-policies
+python3 seed_sheet.py examples/policy-trial.json --compare-policies --json > comparison.json
+```
+
+程序从同一份初始库存独立计算仅发芽、加硬实、加休眠、两者都加四种合同口径，每种均重新分配称量。打印结果列出该口径下的逐批毛重、库存结余和逐种盈欠；JSON 保留各场景的完整标签、贡献、原工单 SHA-256 和选用口径。在含两种成分的自拟工单中，包衣苜蓿补料引用 Bismarck 公开例题的净度与发芽、硬实指标。只计发芽欠 0.1832 lb PLS，计入硬实后称 10.85 lb 毛种可满足目标。四组是备选口径，所选合同在表中标出；退出码跟随该合同。[工单](examples/policy-trial.json) · [四组实算](evidence/v3-policy-trial.txt) · [完整比较账本](evidence/v3-policy-trial.json)
 
 ## 填自己的工单
 
