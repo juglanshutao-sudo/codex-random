@@ -8,3 +8,14 @@
 .spectrum button .bar{height:calc(var(--gain) * var(--chart-h));min-height:1px}.spectrum button{border:0}
 .finding #uncertainty{font-size:11px}
 @media(max-width:590px){.gain-plot{--chart-h:66px;grid-template-columns:22px 1fr}}
+.views{display:flex;gap:20px;border-bottom:1px solid var(--rule)}
+.views button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 2px;font-size:14px}
+.views button[aria-selected=true]{border-color:var(--tone);font-weight:700}.presets{border-top:0}
+.replay-intro{margin:20px 0 14px}.replay-intro h2,.replay-head h3{margin:0}.replay-intro h2{font:700 24px/1.4 "Noto Serif CJK SC","Songti SC",serif}.replay-intro p{font-size:14px;color:var(--muted);margin:6px 0}
+.replay-controls{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr;gap:16px;padding:14px 18px;background:#e9ecdd}
+.replay-controls label{display:grid;gap:5px;font-size:12px}.replay-controls select{border:1px solid var(--rule);border-radius:2px;color:var(--ink);background:var(--paper);font:inherit;padding:5px;min-width:0}
+select:focus-visible{outline:3px solid var(--tone);outline-offset:2px}
+.replay-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 0 7px}.replay-head h3{font-size:16px}.replay-head span{font-size:12px;color:var(--muted)}
+.pair{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.pair th,.pair td{text-align:left;padding:6px 12px;border-bottom:1px solid var(--rule)}.pair small{font:11px monospace}.pair thead{background:var(--ink);color:var(--paper)}.pair tbody th{font-weight:500;color:var(--muted)}.pair td{font-family:ui-monospace,monospace}.pair td:last-child{background:#e9ecdd}
+#comparison{font-size:13px;margin:10px 0;padding-left:10px;border-left:3px solid var(--tone)}#aggregate{display:flex;gap:30px;border-block:1px solid var(--rule);padding:10px 0}#aggregate div{display:flex;align-items:baseline;gap:10px;font-size:13px}#aggregate strong{font-size:15px}#replay-panel details{margin-top:7px}
+@media(max-width:590px){.replay-intro{margin:13px 0}.replay-intro h2{font-size:21px}.replay-intro p{font-size:12px}.replay-controls{grid-template-columns:1fr 1fr;padding:10px;gap:8px 12px}.replay-controls select{font-size:12px}.replay-head{flex-wrap:wrap;margin:14px 0 5px}.replay-head span{font-size:11px}.pair{font-size:12px}.pair th,.pair td{padding:6px 4px}.pair td{font-size:12px}#aggregate{display:grid;gap:5px}#aggregate div{justify-content:space-between}.views button{min-height:36px}}

@@ -46,3 +46,30 @@
     ]
   ]
 }
+{
+  "protocol_sha256": "490852eed0f2957ed98dd2ceaf5f89ba31b292f2a3288c6b1732e54f51663d13",
+  "candidates": 483,
+  "design_perturbations": 25,
+  "held_out_rows": 768,
+  "paired_profiles": 48,
+  "selected": {
+    "nominal": {
+      "B": 60,
+      "C": 200,
+      "nominal_min": 0.6045756120108482,
+      "robust_min": 0.33366786449464425,
+      "witness_delta_B": 2,
+      "witness_delta_C": -2,
+      "witness_order": 10
+    },
+    "robust": {
+      "B": 120,
+      "C": 220,
+      "nominal_min": 0.5214493308339359,
+      "robust_min": 0.48564356323057284,
+      "witness_delta_B": -2,
+      "witness_delta_C": -1,
+      "witness_order": 9
+    }
+  }
+}

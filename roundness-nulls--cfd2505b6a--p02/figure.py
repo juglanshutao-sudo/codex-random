@@ -37,3 +37,29 @@ for i,(name,color) in enumerate(zip(names,colors)):
 b.set(xlim=(-.5,2.5),ylim=(0,None),xticks=range(3),xticklabels=["Equal\n4 / 11","Offset\n11 / 11","Selected\n11 / 11"],
       ylabel="Reported-subspace RMS error (µm)",xlabel="Reported / target harmonic count",title="B   24 held-out profiles")
 fig.savefig(base/"evidence/experiment.png")
+
+with (base/"evidence/robust-held-out.csv").open() as f:
+    paired=[r for r in csv.DictReader(f) if r["sigma_um"]=="0.06" and r["bound_deg"]=="2"
+            and r["inversion"]=="nominal"]
+fig=Figure(figsize=(8.7,4.15),dpi=150,facecolor="#f6f4ed",layout="constrained")
+FigureCanvasAgg(fig)
+axes=fig.subplots(1,2)
+fig.suptitle("Placement under installation error",ha="left",x=.02,fontsize=17,weight="bold")
+for ax,(column,title,unit) in zip(axes,[
+    ("actual_min_gain","A   Weakest actual gain","gain"),
+    ("common_rmse_um","B   Nominal-angle inversion","RMS error (µm)"),
+]):
+    x=np.array([float(r["nominal_"+column]) for r in paired])
+    y=np.array([float(r["robust_"+column]) for r in paired])
+    win=(y>x) if column=="actual_min_gain" else (y<x)
+    ax.set_facecolor("#f6f4ed")
+    lo=min(x.min(),y.min()); hi=max(x.max(),y.max()); pad=(hi-lo)*.08
+    limits=(max(0,lo-pad),hi+pad)
+    ax.plot(limits,limits,"--",lw=1,color="#829085")
+    ax.scatter(x[~win],y[~win],s=18,color="#a94222",alpha=.70,label=f"Robust loses ({sum(~win)})")
+    ax.scatter(x[win],y[win],s=18,color="#244d37",alpha=.82,label=f"Robust wins ({sum(win)})")
+    ax.set(xlim=limits,ylim=limits,aspect="equal",xlabel="Nominal design · "+unit,
+           ylabel="Robust design · "+unit,title=title)
+    ax.legend(fontsize=8,loc="best")
+    ax.spines[["top","right"]].set_visible(False)
+fig.savefig(base/"evidence/robust-comparison.png")

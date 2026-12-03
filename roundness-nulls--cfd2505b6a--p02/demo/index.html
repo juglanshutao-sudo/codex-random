@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>看不见的谐波 · 三探头圆度实验</title><link rel="stylesheet" href="style.css"><script src="lab.js" defer></script></head>
+<link rel="icon" href="data:,"><title>看不见的谐波 · 三探头圆度实验</title><link rel="stylesheet" href="style.css"><script src="../evidence/robust-replay.js" defer></script><script src="lab.js" defer></script><script src="replay.js" defer></script></head>
 <body><main>
-<header><div class="mast"><span class="icon" aria-hidden="true">◎</span> 圆度测量研究 <span class="en">ROUNDNESS METROLOGY</span></div><a href="../evidence/experiment.png">留出实验图 ↗</a></header>
+<header><div class="mast"><span class="icon" aria-hidden="true">◎</span> 圆度测量研究 <span class="en">ROUNDNESS METROLOGY</span></div><a id="experiment-figure" href="../evidence/experiment.png">留出实验图 ↗</a></header>
 <section class="title"><div><h1>看不见的谐波</h1><p>改变探头位置，观察工件的几何误差在哪些阶次消失。</p></div><span class="method">三探头误差分离<br><span>3-PROBE METHOD</span></span></section>
-<section class="presets" aria-label="探头布局"><strong>探头布局</strong><div id="presets"><button data-a="120" data-b="240" aria-pressed="true">等距三角</button><button data-a="119" data-b="240">近盲布局</button><button data-a="110" data-b="245">偏置布局</button><button data-a="60" data-b="200">频带选角</button></div></section>
+<div class="views" role="tablist" aria-label="实验视图"><button role="tab" id="lab-tab" aria-controls="lab-panel" aria-selected="true">单阶实验</button><button role="tab" id="replay-tab" aria-controls="replay-panel" aria-selected="false" tabindex="-1">安装误差对照</button></div>
+<div role="tabpanel" id="lab-panel" aria-labelledby="lab-tab"><section class="presets" aria-label="探头布局"><strong>探头布局</strong><div id="presets"><button data-a="120" data-b="240" aria-pressed="true">等距三角</button><button data-a="119" data-b="240">近盲布局</button><button data-a="110" data-b="245">偏置布局</button><button data-a="60" data-b="200">频带选角</button></div></section>
 <div class="workbench">
 <section class="plate"><div class="plate-head"><h2>探头与工件</h2><span class="tag">俯视图</span></div><canvas id="polar" role="img" aria-label="三探头角位置与合成真值轮廓"></canvas><div class="legend"><i></i>合成真值轮廓 <span>径向偏差放大显示</span></div></section>
 <section class="lab"><div class="plate-head"><h2>频阶增益</h2><span class="tag">|Hₖ|</span></div><div class="gain-plot"><div class="scale" aria-label="增益刻度"><span>1.8</span><span>0.9</span><span>0</span></div><div class="spectrum" id="spectrum" aria-label="点击频阶选择观测"></div></div><div class="spectrum-axis">阶次 k <span>1 至 12 次 / 转</span></div>
@@ -18,4 +19,17 @@
 <label>探头噪声 σ <output for="noise" id="no"></output><input id="noise" type="range" min="0" max="0.20" step="0.01" value=".06"></label>
 </div></section>
 <details><summary>读数与计算约定</summary><p>探头 A 固定为 0°。每转同步采样 256 点，工件含单个峰值 1 µm、初相 0.4 rad 的谐波。每个探头同时感受两个方向的主轴平移，三个通道叠加固定种子的独立高斯噪声。切换布局时使用同一噪声序列。</p><p>单位长度权向量与两个平移方向正交。增益小于 10⁻¹⁰ 视为零，低于 0.08 时拒绝反演。图中增益、逆增益均无量纲。浏览器固定用自己的伪随机序列；完整留出研究及矩阵条件数可通过项目中的 Python 命令复验。</p></details>
-<footer>合成实验 · 位移单位 µm <span>每转 256 点同步采样</span></footer></main></body></html>
+</div><div hidden role="tabpanel" id="replay-panel" aria-labelledby="replay-tab">
+<section class="replay-intro"><h2>两种布局的留出比较</h2><p>在同一个留出轮廓上，比较按标称角选出的布局与考虑 25 组安装扰动选出的布局。</p></section>
+<div class="replay-controls">
+<label>偏差上界 <select id="bound"></select></label><label>探头噪声 σ <select id="sigma"></select></label>
+<label>反演所用角度 <select id="inversion"><option value="nominal">标称角 · 未重新标定</option><option value="calibrated">已知实际角 · 理想标定</option></select></label>
+<label>留出种子 <select id="replay-seed"></select></label>
+</div>
+<section aria-live="polite" class="replay-results"><div class="replay-head"><h3>单次配对结果</h3><span id="installation"></span></div>
+<table class="pair"><thead><tr><th scope="col">读数</th><th scope="col">名义选角<br><small id="nominal-layout"></small></th><th scope="col">稳健选角<br><small id="robust-layout"></small></th></tr></thead><tbody id="pair-body"></tbody></table>
+<div id="comparison"></div>
+<div class="replay-head"><h3>同工况 48 组配对</h3><span>稳健布局视角</span></div>
+<div id="aggregate"></div></section>
+<details><summary>设计与留出边界</summary><p>两种设计都在 483 组标称角中搜索 2 至 12 阶。稳健设计另外取 B、C 角偏差各为 −2、−1、0、1、2° 的 25 种组合，最大化组合与频阶中的最小增益。最弱实角增益反映实际几何，理想标定假定实际角已知。</p><p>留出使用另外 48 个随机轮廓，两个布局共享该种子的角偏差与噪声；±4° 为超出设计范围的压力实验。表中的 RMS 只比较两种反演共同报告的阶次。胜平负按每个种子的配对差及 10⁻¹² 容差计算。</p><a href="../evidence/robust-held-out.csv">查看逐种子原始数据 ↗</a></details>
+</div><footer>合成实验 · 位移单位 µm <span>每转 256 点同步采样</span></footer></main></body></html>

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from robust import run_robust
 from model import (N, ORDERS, THETA, FLOOR, ZERO, TIE_TOL, candidates, geometry, invert,
                    profile, rank_condition, rms_profile, sense, transfer)
 
@@ -190,6 +191,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.command=="experiment":
         compare(args.out)
+        print(json.dumps(run_robust(args.out),indent=2))
     else:
         if not np.all(np.isfinite(args.angles)) or not np.isfinite(args.sigma) or args.sigma<0 or args.seed<0:
             parser.error("angles must be finite; sigma and seed must be nonnegative")
