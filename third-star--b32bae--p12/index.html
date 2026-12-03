@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第三颗星 · 等高度圈球面实验台</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="mast"><span class="brandmark" aria-hidden="true">✧</span><b>球面观测室</b><span class="slash">/</span><span class="mast-sub">等高度圈实验</span></div><div class="files"><button id="open">打开观测</button><button id="save" class="solid">保存观测 ↓</button><input type="file" accept="application/json,.json" id="file" hidden></div></header>
+<main>
+<section class="intro"><div><h1>第三颗星<span aria-hidden="true">.</span></h1><p>两次测高能给出两个地点。选择第三颗星，看看它能否分辨这两处。</p></div><label class="exercise">练习情境<select id="preset" aria-label="练习情境"><option value="standard">双解 · 对称观测</option><option value="touch">相切 · 同为 45°</option><option value="miss">无解 · 同为 60°</option><option value="same">重合 · 同向星下点</option><option value="opposite">重合 · 反向星下点</option><option value="near">近退化 · 极近星下点</option><option value="date">跨日期变更线</option><option value="custom" hidden>手动观测</option></select></label></section>
+<p id="feedback" role="status" hidden></p>
+<div class="workbench"><div class="plot-column"><section class="plot"><div class="plot-top"><div><div class="section-label">正射投影 · 经纬网 15°</div><h2>双半球投影</h2></div><div class="live"><i></i><span id="geoStatus"></span></div></div>
+<svg id="sky" tabindex="0" role="img" aria-label="两个互补半球上的等高度圈与候选地点。拖动或使用方向键旋转。" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="plot-base"><div class="legend"><span class="line a"></span>A 星圈<span class="line b"></span>B 星圈<span class="line c"></span>第三星圈</div><button id="home" title="回到初始视角">视角复位 ↺</button></div>
+<div class="plot-note">拖动球面或按方向键旋转。两个半球共同覆盖整颗地球。</div></section>
+<section class="panel predictions"><div class="section-label">x · g = sin h</div><h2>候选地点</h2><p id="explanation" class="muted"></p><div id="candidates" aria-live="polite"></div></section>
+</div><div class="input-column"><aside class="panel obs"><div class="section-label">A + B · 同时观测</div><h2>测高记录</h2><p class="muted">拖动星高，观察等高度圈的交点。</p><div id="sights"></div></aside>
+<section class="panel third"><h2>选择第三颗星</h2><p class="muted" id="advice"></p><div id="choices" role="group" aria-label="第三星选择"></div><div class="measure"><label>模拟实测星高 °<input id="observed" type="number" min="-90" max="90" step="any"></label><label>容许角差 ±°<input id="tolerance" type="number" min="0" max="180" step="any"></label></div><button id="apply" class="solid">检验第三次观测 →</button><p class="muted" id="filter" role="status"></p></section></div></div>
+<section class="panel ledger"><div class="ledger-head"><div><h2>逐星残差</h2></div><div class="files"><button id="exportSvg">导出双半球 SVG</button><button id="exportCsv">导出残差 CSV</button></div></div><p class="muted">角残差 = 预测星高 − 实测星高。比较其绝对值与第三星的容许角差。</p><div class="table-scroll"><table><thead><tr><th>候选</th><th>星卡</th><th>实测 (°)</th><th>预测 (°)</th><th>角残差 (°)</th></tr></thead><tbody id="residuals"></tbody></table></div></section>
+<footer><b>教学模型</b>　理想球面 · 静止观测者 · 同一时刻的模拟星下点与已改正星高。负星高表示在地平线下。仅供几何学习。</footer></main>
+<script src="data/coast.js"></script><script src="geometry.js"></script><script src="chart.js"></script><script src="app.js"></script></body></html>
