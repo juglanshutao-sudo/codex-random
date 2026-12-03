@@ -14,6 +14,21 @@
   "inputs_outputs": "PCM 单声道、按输出通道命名的箱位表、带时间的方位关键帧 → 多声道 WAV、逐时刻激活箱对及增益记录、不可覆盖区报告。",
   "research": false,
   "demand_driven": false,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe",
+  "run": "python vbap.py inspect examples/boxes.csv",
+  "demo": "demo/route.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P16-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/mediaengine",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P16-practical-final.md",
+      "code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe"
+    }
+  ],
+  "scope": "把移动声源渲染到不等距水平箱阵列，标明覆盖缺口；逐箱点名音和独立轨迹核验用于定位接线与渲染误差。",
+  "limits": "多声道 PCM 和路由均可独立解码；现场箱位、房间声学与主观声像定位未经实物监听。"
 }

@@ -14,6 +14,21 @@
   "inputs_outputs": "节点及带 ID 的有向有标号边、起点及表达式（标签、逆向、串接、并、星号等）→ 去重的可达端点与最短见证边序列、独立可重放的查询结果。",
   "research": false,
   "demand_driven": false,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe",
+  "run": "python walks.py replay examples/catalogue.json evidence/after-result.json --audit --sources",
+  "demo": "evidence/source-correction.txt",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P15-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/mediaengine",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P15-practical-final.md",
+      "code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe"
+    }
+  ],
+  "scope": "对来源图运行双向正则路径查询。即使端点名单不变，两版证书也能指出哪些最短见证引用了改正过出处的边。",
+  "limits": "有限内存图演示；最短按边数计，同长见证由已记录的排序规则决定。"
 }

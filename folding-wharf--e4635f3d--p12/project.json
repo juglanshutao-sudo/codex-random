@@ -14,6 +14,21 @@
   "inputs_outputs": "原创六图、排演台词、毫米停点、纸框尺寸 → 可单面印后粘合的 PDF、背面提示、四个半抽画面校样和一份排演计时表。",
   "research": false,
   "demand_driven": false,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V4",
+  "verified_code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe",
+  "run": "python src/rehearse.py",
+  "demo": "edition/half-platform.pdf",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P12-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/mediaengine",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P12-practical-final.md",
+      "code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe"
+    }
+  ],
+  "scope": "一套可按顺序抽演的 A4 纸芝居。半抽停点依次显露线索，表演者循背稿完成六次循环。",
+  "limits": "数字排演校验装台、抽距与错序恢复。复看者认出失物柜、取伞与共伞，具体交接过程仍需推断。实体试印和真人计时未验证。"
 }
