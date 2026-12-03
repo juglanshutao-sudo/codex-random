@@ -31,6 +31,29 @@ python tests/sora_compare.py
 
 Chariklo 的 40,356 个不同模型中，1,618 个符合全部阳性接触时限。Hakos 的 400 帧排除了其中 287 个（17.74%）。余下 1,331 个，半长轴覆盖网格中的 125–175 km。去掉 Onduruquea，可行数增到 3,581，去掉 Windhoek 时一起移除该站的两台相机，可行数为 1,611。上述比例由给定网格和时限决定。外包络仍涵盖许多轮廓可能性。图中绿色短段之间的空白是曝光以外的时间；横轴向左为东。[数据来源、原始时间及坐标](examples/SOURCES.md)
 
+## 比较两套投影
+
+同一批正负报告，在三倍时限下用首末时刻建轨可留下 1,331 个模型，用接触点建轨可留下 1,405 个，只有 1,054 个同时通过。收紧至一倍时限，两套分别留下 6 个、4 个，共同模型仅 1 个。接触点已用于标定第二套轨迹；这部分结果衡量建轨选择的影响。各站沿轨、横轨差值和两个方向的模型差集均可追溯。[完整成员表](demo/projection/membership.tsv) · [双投影方法与误差分解](docs/evidence/V2.md)
+
+```bash
+python projection_compare.py examples/chariklo.json examples/sora-contacts.csv out/projection
+```
+
+输入 CSV 用同一事件、同一切平面、未施加站钟改正的两个接触坐标和原始计时误差，表头见样本。默认依次以一倍、三倍原始误差重算，可用 `--scales 1 2 3` 指定。每条阳性记录各有一行。阴性轨迹保持输入值。
+
+## 复核一个可能漂移的时钟
+
+```bash
+python clock_profile.py examples/clock-lab.json examples/clock-lab-groups.json out/clock-lab
+python clock_profile.py examples/chariklo.json examples/chariklo-clock-groups.json out/clock-chariklo
+```
+
+每个时钟组给出 `clock` 名、共用这一时钟的记录 `records` 和附加修正先验 `delta_s=[最小秒,最大秒]`。一个记录至多属于一组，组外记录沿用已知改正。两个接触和同组的全部曝光一起平移。组间可以各取一个允许值；若需强制相同修正，须把记录放在同组。时钟分组依据实际授时链路；留一地点统计中的 `site` 仅表示地理分组。
+
+`clock-summary.json` 对照零附加修正、至少一个可行修正组合和所有修正组合均可行的模型数。`clock-models.jsonl` 列出通过组外固定记录的每个模型及共钟的可行分段。`allowed` 中每段为 [下限,上限,含下限,含上限]；`contacts` 列出每次接触要求的闭区间，`frames` 列出会导致单帧检出的排除闭区间及一基帧号。零修正作为固定基线单独计算，即便所给先验未包含零。
+
+Chariklo 的三倍带首末轨迹例中，对 Windhoek C14 再扰动 ±0.25 s，会让 1,462 个模型在某个修正下可行，仅 857 个在整个扰动范围均可行。[区间推导、开闭边界与两例实测](docs/evidence/V3.md)
+
 ## 输入契约
 
 | 字段 | 意义 |

@@ -6,7 +6,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs' / 'evidence'
+OUT = ROOT / 'docs' / 'evidence' / 'v3'
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):
         pass
@@ -23,6 +23,26 @@ def run(browser, url, width, height, capture):
     def act(name): click('[data-act="'+name+'"]')
     def says(s): assert s in p.locator('#work').inner_text(), (s,p.locator('#work').inner_text())
     def choose(r): click('[data-root="'+r+'"]')
+    def select_evidence(i): click('[data-evidence="'+i+'"]')
+    def certify(best, redundant):
+        says('装订最小证据页')
+        assert p.locator('[data-evidence="p2"]').count()==0
+        act('certify');says('证据不足');says('另有')
+        p.locator('.space summary').click();says('仅在 a 前');p.locator('.space summary').click()
+        select_evidence(best[0])
+        p.reload()
+        assert p.locator('[data-evidence="'+best[0]+'"]').get_attribute('aria-pressed')=='true'
+        act('certify');says('证据不足')
+        select_evidence(best[1]);select_evidence(redundant)
+        act('certify');says('证据充分，仍可缩短');says('最少 2 张')
+        if capture and best[1]=='w1':
+            p.locator('.proof-group').first.evaluate('(el)=>el.scrollIntoView({block:"start"})')
+            snap('proof-desktop' if width>500 else 'proof-narrow')
+        select_evidence(redundant);act('certify');says('已归档');says('最小充分证据 · 2 张')
+        p.locator('.proof-receipt summary').click()
+        says('取走');says('个解释成立')
+        p.locator('.proof-receipt summary').click()
+
     def snap(name):
         p.screenshot(path=str(OUT / (name+'.jpg')), quality=87)
     assert p.locator('tbody tr').count()==8
@@ -33,7 +53,15 @@ def run(browser, url, width, height, capture):
     p.keyboard.press('Escape')
     assert not p.locator('dialog').is_visible()
     if width<500:
-        click('a[href="#work"]')
+        note=p.locator('.ledger-note')
+        assert 'p → t' in note.inner_text() and 'tum' in note.inner_text() and 'pum' in note.inner_text()
+        assert note.bounding_box()['y']+note.bounding_box()['height'] <= height
+        p.locator('.ledger-table tbody tr').nth(4).evaluate('(el)=>el.scrollIntoView({block:"start"})')
+        assert 0<=note.bounding_box()['y']<2
+        click('.jumps a[href="#work"]')
+        click('#work a[href="#ledger"]')
+        assert p.locator('#ledger').bounding_box()['y'] < height
+        click('#ledger a[href="#work"]')
         rect = p.locator('[data-act="rule"]').bounding_box()
         assert 0 <= rect['y'] and rect['y']+rect['height'] <= height, rect
         print(f'{width}x{height} jump: primary control visible at y={rect["y"]:.0f}', flush=True)
@@ -44,25 +72,33 @@ def run(browser, url, width, height, capture):
     act('roots');says('预测盐湾')
     p.locator('#word').fill('1!');p.locator('#word').press('Enter');says('拉丁字母')
     p.locator('#word').fill('tum');p.locator('#word').press('Enter');says('与封签不符')
-    p.locator('#word').fill(' PUM ');p.locator('#word').press('Enter');says('已归档')
+    p.locator('#word').fill(' PUM ');p.locator('#word').press('Enter');certify(['r0' if width>500 else 'r6','p1'],'p0')
     print(f'{width}x{height} key: wildcard -> pan contradiction; tum contradicted; invalid, wrong and normalized correct seal all handled')
     act('next');click('[data-choice="i"]');act('rule')
     choose('kim');act('roots');says('还有一种');choose('gim');act('roots');says('拆哪一份补证')
+    assert not p.locator('.diagnostic').count() and 'gan' not in p.locator('.slips').inner_text()
     click('[data-witness="0"]');says('还需要另一份补证')
+    assert not p.locator('.diagnostic').count()
     click('[data-file="key"]');says('已归档')
     click('[data-file="shuttle"]');p.reload();says('kan')
     click('[data-witness="2"]');says('还需要另一份补证')
     click('[data-witness="1"]');says('据补证重选祖形');says('gan')
+    assert p.locator('.diagnostic').count()==1
+    assert '芦汊梭芯单' in p.locator('.diagnostic').inner_text()
+    assert p.locator('.diagnostic u').all_text_contents()==['k','g']
     if capture and width < 500:
         p.locator('#work').evaluate('(node)=>node.scrollIntoView({block:"start"})')
         snap('narrow-witness')
     choose('kim');act('roots');says('应读 kan');choose('kim');choose('gim')
-    act('roots');p.locator('#word').fill('gim');p.locator('#word').press('Enter');says('已归档')
+    act('roots');p.locator('#word').fill('gim');p.locator('#word').press('Enter');certify(['r5','w1'],'w0')
     print(f'{width}x{height} shuttle: both plausible -> north accessory + copy still ambiguous -> reed gan excludes kim -> gim sealed')
     act('next');click('[data-choice="u"]');act('rule')
     choose('sun');choose('zun');act('roots');says('预测盐湾')
-    p.locator('#word').fill('sun');p.locator('#word').press('Enter');says('已归档')
+    p.locator('#word').fill('sun');p.locator('#word').press('Enter');certify(['r3','r1' if width>500 else 'r5'],'p1')
     says('*sun');says('*zun')
+    assert p.locator('.derivations tbody tr').count()==2
+    assert p.locator('.derivations td').all_text_contents()==['sun']*6
+    p.locator('.derivations summary').click();says('声母 s 保留');p.locator('.derivations summary').click()
     assert '3 / 3' in p.locator('#progress').inner_text()
     if capture and width>500:
         p.evaluate('window.scrollTo(0,0)');snap('desktop-receipt')
@@ -71,6 +107,13 @@ def run(browser, url, width, height, capture):
     assert p.evaluate('document.documentElement.scrollWidth')==width
     assert not errors, errors
     print(f'{width}x{height} weight: two roots, one prediction; three archives survive reload; case-only reset confirmed; browser errors {errors}')
+    # A V1 archive had no proof IDs. Supplement it without losing the archive count.
+    p.evaluate('''localStorage.setItem("dialect-locker-v1",JSON.stringify({file:"key",pages:{key:{stage:"done",choice:"i",selected:["pum"],opened:[],word:"pum"}}}))''')
+    p.reload();says('补装最小证据页');act('append');says('装订最小证据页')
+    assert '1 / 3' in p.locator('#progress').inner_text()
+    select_evidence('r2');select_evidence('p1');act('certify');says('已归档')
+    assert '1 / 3' in p.locator('#progress').inner_text()
+    print(f'{width}x{height} proofs: insufficient + redundant + minimum 2 + deletion witness on every file; saved drafts and V1 archive supplementation verified')
     context.close()
 
 if __name__=='__main__':

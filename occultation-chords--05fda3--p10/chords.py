@@ -12,7 +12,6 @@ import sys
 
 PARAMS = ("f", "g", "a", "b", "angle_deg")
 LIMIT = 300_000
-EPS = 1e-9
 
 
 def number(x):
@@ -106,13 +105,26 @@ def roots(station, model):
     return (-along-half)/speed, (-along+half)/speed
 
 
+def contact_delta(predicted, recorded, error):
+    residual=predicted-recorded
+    return residual-error,residual+error
+
+
+def exposure_delta(left,right,a,b,threshold):
+    """Closed clock-shift interval that yields at least threshold overlap."""
+    if min(right-left,b-a)<threshold:
+        return None
+    return left+threshold-b,right-threshold-a
+
+
 def assess(station, model):
     times = roots(station, model)
     if station["kind"] == "positive":
         if times is None:
             return "no-crossing"
         for key, pred, actual, error in zip(("ingress","egress"),times,station["obs"],station["err"]):
-            if abs(pred-actual) > error + EPS:
+            lo,hi=contact_delta(pred,actual,error)
+            if not lo<=0<=hi:
                 return f"{key} residual={pred-actual:+.6f}s"
     elif times:
         start,end = times
@@ -122,13 +134,20 @@ def assess(station, model):
             if a >= end:
                 break
             duration = min(b,end)-max(a,start)
-            if duration > 0 and duration + EPS >= station["threshold"]:
+            blocked=exposure_delta(start,end,a,b,station["threshold"])
+            if blocked and blocked[0]<=0<=blocked[1]:
                 return f"live frame {i+1} [{a:.6f},{b:.6f}] overlap={duration:.6f}s"
     return ""
 
 
 def point(station,t):
     return [x+t*v for x,v in zip(station["p"],station["v"])]
+
+
+def models_in_grid(axes):
+    for model in itertools.product(*axes):
+        if model[2] >= model[3] and (model[2] != model[3] or model[4] == axes[4][0]):
+            yield model
 
 
 def run(raw, out):
@@ -144,9 +163,7 @@ def run(raw, out):
     with (out/"screen.tsv").open("w",encoding="utf-8",newline="") as audit:
         table = csv.writer(audit,delimiter="\t")
         table.writerow((*PARAMS,"status","station evidence"))
-        for model in itertools.product(*axes):
-            if model[2] < model[3] or (model[2] == model[3] and model[4] != axes[4][0]):
-                continue
+        for model in models_in_grid(axes):
             total += 1
             fails = [(s,reason) for s in stations if (reason := assess(s,model))]
             failed_sites = {s["site"] for s,reason in fails}
