@@ -1,5 +1,7 @@
 # 上下文秤 · Context Weigh
 
+> V3 已通过独立终验。[评审与版本](../_lab/batches/20261202-f76466f912/reviews/P16/README.md) · [批次运行记录](../_lab/batches/20261202-f76466f912/clean-run/README.md) · [同批作品与启动命令](../_lab/batches/20261202-f76466f912/README.md)
+
 检查二元样本在不同记忆深度下的逐位概率与损失。Python 3.10+ 标准库，无需安装依赖。以下命令在本目录运行。
 
 ```sh

@@ -1,0 +1,410 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "mode": "create_batch",
+  "projects": [
+    {
+      "slot": "P01",
+      "project_id": "20261202-f76466f912-P01",
+      "owner": "/root/p01",
+      "category": "F",
+      "title": "缺一块之后",
+      "path": "block-aftershock--f76466f912--p01",
+      "stage": "V4",
+      "reviewed_revision": "f17c99428ca2fe78cb9217c003b564645788212a",
+      "reviewed_tree": "78761cdbd7845f5b00250693680d45f1d9598aba",
+      "run": "python3 -B aftershock.py cut examples/bridge.json --pair A D",
+      "demo": "evidence/cut-exchange.json",
+      "summary": "相同预算下，交换后的 A−D 要失去 3 个区组才不可估；全设计最弱处理对为 2。",
+      "limits": "固定加性、独立同方差区组模型；交换搜索覆盖单次邻域。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_literature",
+          "report": "reviews/P01/literature/final-v4.md"
+        },
+        {
+          "reviewer": "/root/qa_methods",
+          "report": "reviews/P01/methods/final-v4.md"
+        },
+        {
+          "reviewer": "/root/qa_reproduction",
+          "report": "reviews/P01/external/final.md"
+        },
+        {
+          "reviewer": "/root",
+          "report": "reviews/P01/reproduction/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "project_id": "20261202-f76466f912-P02",
+      "owner": "/root/p02",
+      "category": "F",
+      "title": "轮换菱形",
+      "path": "rotation-diamonds--f76466f912--p02",
+      "stage": "V3",
+      "reviewed_revision": "8c46186c6c1e8136aacffe37412518b79bae4d48",
+      "reviewed_tree": "f3bbf450b8af8b32b5ca172d81d39acaaa1b833c",
+      "run": "python3 -B lab.py --input examples/cube.json graph",
+      "demo": "evidence/route.json",
+      "summary": "一个相邻偏好变化即可让两个仍然存在的轮换产生先后；两组三轮换案例的 45 对路线有最短换序证书。",
+      "limits": "完全严格、等规模双边偏好；穷举核验最多 7 对。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_literature",
+          "report": "reviews/P02/literature/final.md"
+        },
+        {
+          "reviewer": "/root/qa_methods",
+          "report": "reviews/P02/methods/final.md"
+        },
+        {
+          "reviewer": "/root/qa_reproduction",
+          "report": "reviews/P02/external/final.md"
+        },
+        {
+          "reviewer": "/root",
+          "report": "reviews/P02/reproduction/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "project_id": "20261202-f76466f912-P03",
+      "owner": "/root/p03",
+      "category": "F",
+      "title": "整线置信带",
+      "path": "linewide-bands--f76466f912--p03",
+      "stage": "V3",
+      "reviewed_revision": "732a2cf10a3a6541cb01129a4b214d4682d2b42a",
+      "reviewed_tree": "7db9f90e1e97951961d68ff545dd9921f2fb5f15",
+      "run": "python3 -B run.py --n 12 --interval -1 1",
+      "demo": "evidence/v3/demo.json",
+      "summary": "将整线问题缩到有限区间可收紧临界值；n=12、一个设计标准差半径时宽度减少 4.16%。",
+      "limits": "理论覆盖针对固定设计、同方差高斯误差与均值线。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_literature",
+          "report": "reviews/P03/literature/final.md"
+        },
+        {
+          "reviewer": "/root/qa_methods",
+          "report": "reviews/P03/methods/final.md"
+        },
+        {
+          "reviewer": "/root/qa_reproduction",
+          "report": "reviews/P03/external/final.md"
+        },
+        {
+          "reviewer": "/root",
+          "report": "reviews/P03/reproduction/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "project_id": "20261202-f76466f912-P04",
+      "owner": "/root/p04",
+      "category": "F",
+      "title": "随访镜面",
+      "path": "followup-mirror--f76466f912--p04",
+      "stage": "V3",
+      "reviewed_revision": "732a2cf10a3a6541cb01129a4b214d4682d2b42a",
+      "reviewed_tree": "57a6c289316a65ad4932a72969d6925ea507adb1",
+      "run": "python3 -B mirror.py bounds examples/equivalent.csv --median 9",
+      "demo": "evidence/bounds.txt",
+      "summary": "可从同一观察表构造潜在随访下中位数为 1、4、9 的逐人见证，并给出可达界。",
+      "limits": "非负整数观察时钟、同刻原事件优先；实际人群独立性不能从一张观察表检验。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_literature",
+          "report": "reviews/P04/literature/final.md"
+        },
+        {
+          "reviewer": "/root/qa_methods",
+          "report": "reviews/P04/methods/final.md"
+        },
+        {
+          "reviewer": "/root/qa_reproduction",
+          "report": "reviews/P04/external/final.md"
+        },
+        {
+          "reviewer": "/root",
+          "report": "reviews/P04/reproduction/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "project_id": "20261202-f76466f912-P05",
+      "owner": "/root/p05",
+      "category": "C",
+      "title": "前后桩号簿",
+      "path": "station-equations--f76466f912--p05",
+      "stage": "V3",
+      "reviewed_revision": "c037866dd2db9655bdacdac4948bca4732462761",
+      "reviewed_tree": "c4ddec244c7735faf3cda43086edab6057d4a811",
+      "run": "python3 -B station.py examples/missouri.json coverage",
+      "demo": "evidence/coverage.json",
+      "summary": "把工程断链变成可查询的多值映射，列出重号、缺号及逐个实际位置。",
+      "limits": "沿线一维桩号；不推算平面坐标。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_literature",
+          "report": "reviews/P05/literature/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "project_id": "20261202-f76466f912-P06",
+      "owner": "/root/p06",
+      "category": "C",
+      "title": "Gran 滴定簿",
+      "path": "gran-intercept--f76466f912--p06",
+      "stage": "V3",
+      "reviewed_revision": "8f4cdf022c08d1c6cc772f8436a31d6d161f040a",
+      "reviewed_tree": "1df9437ea6e945e7005feee666519a59fbd628f3",
+      "run": "python3 -B gran.py examples/hansen.json examples/hansen.csv --out result-hansen",
+      "demo": "evidence/hansen-v3/report.txt",
+      "summary": "以公开实测 26 点复算酸端 Gran 截距，并分开量化换窗和单点对端点的影响。",
+      "limits": "仅酸端 F1；输入酸浓度和窗口假设会影响结果。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_field",
+          "report": "reviews/P06/external/final.md"
+        },
+        {
+          "reviewer": "/root",
+          "report": "reviews/P06/field/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "project_id": "20261202-f76466f912-P07",
+      "owner": "/root/p07",
+      "category": "C",
+      "title": "卷边拆检簿",
+      "path": "seam-teardown--f76466f912--p07",
+      "stage": "V4",
+      "reviewed_revision": "8f2491b1d27456e38a33b428407cf0fb0b8757a2",
+      "reviewed_tree": "11c18f2e9d9474c698a5caf9b0a30907a268f914",
+      "run": "python3 -B seam.py inspect examples/plan.json examples/complete.csv",
+      "demo": "evidence/v3-zero.txt",
+      "summary": "保留不同测法、原行、单位与已测零值，逐罐列出最小搭接值及测点覆盖。",
+      "limits": "使用自拟教学规格；现场处置依赖实际供应商规格与外观复核。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_field",
+          "report": "reviews/P07/external/final.md"
+        },
+        {
+          "reviewer": "/root",
+          "report": "reviews/P07/field/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "project_id": "20261202-f76466f912-P08",
+      "owner": "/root/p08",
+      "category": "C",
+      "title": "净活种称量单",
+      "path": "seed-blend-sheet--f76466f912--p08",
+      "stage": "V3",
+      "reviewed_revision": "d36d2de4412cabd9d62d503f4bd5bdbe1d840184",
+      "reviewed_tree": "d9ac19353f4faac99d0ace033443d6937309fef3",
+      "run": "python3 -B seed_sheet.py examples/paddock.json",
+      "demo": "evidence/v3-policy-trial.txt",
+      "summary": "把预混库存分解到各物种，区分真缺料与不够一秤格，并并列四种标签政策。",
+      "limits": "按给定用料顺序生成称量单；活性口径由当地标签与合同决定。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_field",
+          "report": "reviews/P08/external/final.md"
+        },
+        {
+          "reviewer": "/root",
+          "report": "reviews/P08/field/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "project_id": "20261202-f76466f912-P09",
+      "owner": "/root/p09",
+      "category": "B",
+      "title": "回环渡口",
+      "path": "loop-harbour--f76466f912--p09",
+      "stage": "V3",
+      "reviewed_revision": "b4b2fa4afb72945634e20c36c201a44694f6b5dd",
+      "reviewed_tree": "60a18059f7c9380f6d782f547e4cba22a0da4cdf",
+      "run": "python3 -m http.server 7109 --bind 127.0.0.1",
+      "demo": "index.html",
+      "summary": "沿轨道逐段读懂吃子，再用残局、双人或人机对局验证；导出的整盘可跨浏览器重放。",
+      "limits": "采用单子捕获规则变体；对手用于练习，触屏经过浏览器仿真。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_methods",
+          "report": "reviews/P09/methods/review.md"
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "project_id": "20261202-f76466f912-P10",
+      "owner": "/root/p10",
+      "category": "B",
+      "title": "五缕香札",
+      "path": "five-incenses--f76466f912--p10",
+      "stage": "V3",
+      "reviewed_revision": "f73bd811eb8f66490cd47d9ae21942305109664f",
+      "reviewed_tree": "884bb4a5add4bf72967ea06fd0de61b06656e699",
+      "run": "python3 -m http.server 7110 --bind 127.0.0.1",
+      "demo": "index.html",
+      "summary": "听五段音色，记录同音分组；收藏折帖支持回听并复核当时的错对。",
+      "limits": "浏览器音频实播已测，未测真人群体听辨率。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_methods",
+          "report": "reviews/P10/methods/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "project_id": "20261202-f76466f912-P11",
+      "owner": "/root/p11",
+      "category": "D",
+      "title": "转场的那一侧",
+      "path": "axis-cutboard--f76466f912--p11",
+      "stage": "V3",
+      "reviewed_revision": "97d5865cfcab979f609b592521f76f9fc0dacd47",
+      "reviewed_tree": "de33438cc77e9318fd727f7630f8c714eaf964cc",
+      "run": "python3 -m http.server 7111 --bind 127.0.0.1",
+      "demo": "index.html",
+      "summary": "在俯视舞台布置双人戏，把画外、过轴和中性过渡落实到真实镜头与分镜纸。",
+      "limits": "服务双人场面调度；越轴可以是创作选择。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_studio",
+          "report": "reviews/P11/studio/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "project_id": "20261202-f76466f912-P12",
+      "owner": "/root/p12",
+      "category": "D",
+      "title": "石线随流",
+      "path": "andamento-studio--f76466f912--p12",
+      "stage": "V4",
+      "reviewed_revision": "7e2c175b503f543301a13ff6847d08ce1a2245ab",
+      "reviewed_tree": "ee5b507e1511f3f88114f4bd3f99964550dfadf3",
+      "run": "python3 -m http.server 7112 --bind 127.0.0.1",
+      "demo": "index.html",
+      "summary": "沿手画曲线铺石、拆分、着色，再测量或修整导出石片间的实际最窄缝。",
+      "limits": "几何单位用于图稿，未实物切割。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_studio",
+          "report": "reviews/P12/studio/final-v4.md"
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "project_id": "20261202-f76466f912-P13",
+      "owner": "/root/p13",
+      "category": "G",
+      "title": "新字见证",
+      "path": "freshword--f76466f912--p13",
+      "stage": "V3",
+      "reviewed_revision": "957a0bc266d64ed6e4d5ebf4d29113036b80dac6",
+      "reviewed_tree": "1dfce3d57c2d1b1807b4ac2280626d767e86e17a",
+      "run": "python3 -B freshword.py compare examples/left.json examples/right.json",
+      "demo": "evidence/v3-tradeoff.json",
+      "summary": "为两个数据词自动机找最短区分词或闭包证书，并量化少用名字与少走步骤的差别。",
+      "limits": "确定性、每台一个寄存器，只观察名字是否相等。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_field",
+          "report": "reviews/P13/external/final.md"
+        },
+        {
+          "reviewer": "/root",
+          "report": "reviews/P13/reproduction/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "project_id": "20261202-f76466f912-P14",
+      "owner": "/root/p14",
+      "category": "G",
+      "title": "胜区契约",
+      "path": "parity-dominion--f76466f912--p14",
+      "stage": "V3",
+      "reviewed_revision": "48f46ce1f5fd0866773b8e376dfcedc9f00c9d8a",
+      "reviewed_tree": "6a2cf7e15fec8bc7f1f736ab6784067cbe01ab57",
+      "run": "python3 -B demo.py",
+      "demo": "evidence/v3-demo.txt",
+      "summary": "求无限路径奇偶胜区，返回能独立核验的策略，并在任意起点回放导致胜负的循环。",
+      "limits": "有限全出边图、最大无限出现优先级判胜。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_literature",
+          "report": "reviews/P14/literature/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "project_id": "20261202-f76466f912-P15",
+      "owner": "/root/p15",
+      "category": "G",
+      "title": "循环节拍",
+      "path": "cycle-tempo--f76466f912--p15",
+      "stage": "V3",
+      "reviewed_revision": "ce712fdabc84a1003487e0d43b89294797d950c3",
+      "reviewed_tree": "b692f5214d9ccf72c0fc561c8bf13985fd65d203",
+      "run": "python3 -B tempo.py solve examples/inspection-cell.json",
+      "demo": "evidence/v3-demo.txt",
+      "summary": "并列瓶颈被归入各自的临界强连通分量；检测工位的单边延时余量为 5/2，可独立验算。",
+      "limits": "渐近平均步长基于输入的有向图与整数边权。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_studio",
+          "report": "reviews/P15/studio/final.md"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "project_id": "20261202-f76466f912-P16",
+      "owner": "/root/p16",
+      "category": "G",
+      "title": "上下文秤",
+      "path": "context-weigh--f76466f912--p16",
+      "stage": "V3",
+      "reviewed_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+      "reviewed_tree": "c532b7460eed91802ee3d2a5380c089fc34e6c0e",
+      "run": "python3 -B weigh.py audit --history 01 --bits 001 --nodes",
+      "demo": "evidence/v3-depth.json",
+      "summary": "逐位解释二元预测，将不同深度的模型贡献和两种后继概率与完整模型枚举核对。",
+      "limits": "实验针对二元有限上下文；完整树枚举的深度受组合规模约束。",
+      "reviews": [
+        {
+          "reviewer": "/root/qa_field",
+          "report": "reviews/P16/external/final.md"
+        },
+        {
+          "reviewer": "/root",
+          "report": "reviews/P16/forecast/final.md"
+        }
+      ]
+    }
+  ]
+}

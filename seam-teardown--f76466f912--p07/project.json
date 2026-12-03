@@ -13,13 +13,13 @@
     "千分尺",
     "光学截面"
   ],
-  "status": "V4 frozen for independent retest",
+  "status": "已完成研发与独立终验",
   "version": "V4",
   "exploratory": false,
   "demand_driven": true,
-  "run": "python -B seam.py inspect examples/plan.json examples/complete.csv",
-  "demo": "evidence/v4-negative.txt",
-  "review": "../_lab/batches/20261202-f76466f912/reviews/P07/field/review.md",
+  "run": "python3 -B seam.py inspect examples/plan.json examples/complete.csv",
+  "demo": "evidence/v3-zero.txt",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P07/README.md",
   "evidence": [
     "evidence/v3-tests.txt",
     "evidence/v3-zero.txt",
@@ -28,5 +28,23 @@
     "evidence/v4-red.txt",
     "evidence/v4-tests.txt",
     "evidence/negative-overlap.zip"
-  ]
+  ],
+  "audience": "罐装质量记录员整理拆检尺寸",
+  "main_user_action": "按罐头及多测点录入，区分实际光学搭接与理论值",
+  "inputs_outputs": "拆检数据与规格 → 可复核记录和未测项目",
+  "path": "seam-teardown--f76466f912--p07",
+  "delivery_summary": "保留不同测法、原行、单位与已测零值，逐罐列出最小搭接值及测点覆盖。",
+  "limits": "使用自拟教学规格；现场处置依赖实际供应商规格与外观复核。",
+  "reviewed_tree": "11c18f2e9d9474c698a5caf9b0a30907a268f914",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_field",
+      "report": "reviews/P07/external/final.md"
+    },
+    {
+      "reviewer": "/root",
+      "report": "reviews/P07/field/final.md"
+    }
+  ],
+  "verified_code_commit": "8f2491b1d27456e38a33b428407cf0fb0b8757a2"
 }

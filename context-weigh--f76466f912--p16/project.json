@@ -11,10 +11,30 @@
     "上下文树",
     "对数损失"
   ],
-  "status": "V3 完成，待独立复验",
+  "status": "已完成研发与独立终验",
   "version": "V3",
-  "run": "python3 -B weigh.py exact --history 1 --bits 010010 --nodes",
+  "run": "python3 -B weigh.py audit --history 01 --bits 001 --nodes",
   "demo": "evidence/v3-depth.json",
-  "review": "../_lab/batches/20261202-f76466f912/reviews/P16/forecast/review.md",
-  "test": "python3 -B -m unittest -v"
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P16/README.md",
+  "test": "python3 -B -m unittest -v",
+  "audience": "压缩研究者查看自适应序列预测",
+  "main_user_action": "对二元样本进行逐位预测，查看剪枝模型各层的概率贡献",
+  "inputs_outputs": "样本、阶数、初始历史 → 逐位损失、证据表与预测",
+  "path": "context-weigh--f76466f912--p16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "delivery_summary": "逐位解释二元预测，将不同深度的模型贡献和两种后继概率与完整模型枚举核对。",
+  "limits": "实验针对二元有限上下文；完整树枚举的深度受组合规模约束。",
+  "reviewed_tree": "c532b7460eed91802ee3d2a5380c089fc34e6c0e",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_field",
+      "report": "reviews/P16/external/final.md"
+    },
+    {
+      "reviewer": "/root",
+      "report": "reviews/P16/forecast/final.md"
+    }
+  ],
+  "verified_code_commit": "1ba18394a07ca83719fade0d86beb96417904069"
 }

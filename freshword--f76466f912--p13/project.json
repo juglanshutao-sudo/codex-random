@@ -11,9 +11,29 @@
     "data words",
     "最短反例"
   ],
-  "status": "V3 冻结，独立复验待执行",
+  "status": "已完成研发与独立终验",
   "version": "V3",
   "run": "python3 -B freshword.py compare examples/left.json examples/right.json",
   "demo": "evidence/v3-tradeoff.json",
-  "review": "../_lab/batches/20261202-f76466f912/reviews/P13/reproduction/review.md"
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P13/README.md",
+  "audience": "自动机学习者验证含数据寄存器的两台机器",
+  "main_user_action": "输入两台机器，重放最短区分词或查阅等价封闭证书",
+  "inputs_outputs": "单寄存器自动机对 → 具体最短词或闭包证书",
+  "path": "freshword--f76466f912--p13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "delivery_summary": "为两个数据词自动机找最短区分词或闭包证书，并量化少用名字与少走步骤的差别。",
+  "limits": "确定性、每台一个寄存器，只观察名字是否相等。",
+  "reviewed_tree": "1dfce3d57c2d1b1807b4ac2280626d767e86e17a",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_field",
+      "report": "reviews/P13/external/final.md"
+    },
+    {
+      "reviewer": "/root",
+      "report": "reviews/P13/reproduction/final.md"
+    }
+  ],
+  "verified_code_commit": "957a0bc266d64ed6e4d5ebf4d29113036b80dac6"
 }

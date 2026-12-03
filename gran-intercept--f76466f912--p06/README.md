@@ -1,5 +1,7 @@
 # Gran 滴定簿
 
+> V3 已通过独立终验。[评审与版本](../_lab/batches/20261202-f76466f912/reviews/P06/README.md) · [批次运行记录](../_lab/batches/20261202-f76466f912/clean-run/README.md) · [同批作品与启动命令](../_lab/batches/20261202-f76466f912/README.md)
+
 把现场滴定表中的累计加酸量和 pH 转成酸端 Gran 图的端点、碱度或酸中和容量（ANC）。适合手头有原始曲线、需要解释“换几行数据，端点会移动多少”的水质分析员。
 
 ## 复算 Hansen Cave 水样

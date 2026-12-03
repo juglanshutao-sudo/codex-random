@@ -1,0 +1,40 @@
+task /root/qa_field; batch 20261202-f76466f912; independent external reviewer
+
+python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]; Linux-6.18.64-x86_64-with-glibc2.41
+
+git commit 957a0bc266d64ed6e4d5ebf4d29113036b80dac6
+
+35 frozen project blobs verified with git ls-tree and SHA1(blob envelope).
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_certificate_import_and_raw_inputs (test_entrypoints.ReplayTests.test_certificate_import_and_raw_inputs) ... ok
+test_closed_certificate (test_freshword.FreshTests.test_closed_certificate) ... ok
+test_empty_and_nonminimal (test_freshword.FreshTests.test_empty_and_nonminimal) ... ok
+test_seeded_differential (test_freshword.FreshTests.test_seeded_differential) ... ok
+test_third_atom (test_freshword.FreshTests.test_third_atom) ... ok
+test_witness_tamper (test_freshword.FreshTests.test_witness_tamper) ... ok
+test_closure_deletion_and_budget_mismatch (test_profiles.BudgetTests.test_closure_deletion_and_budget_mismatch) ... ok
+test_fewest_and_fastest_differ (test_profiles.BudgetTests.test_fewest_and_fastest_differ) ... ok
+test_fixed_domain_differential (test_profiles.BudgetTests.test_fixed_domain_differential) ... ok
+test_zero_names_and_all_equal (test_profiles.BudgetTests.test_zero_names_and_all_equal) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.347s
+
+OK
+
+exit 0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /workspace/batch-20261202-f76466f912/_lab/batches/20261202-f76466f912/reviews/P13/external/reproduce.py.log /tmp/f764-field-external/freshword--f76466f912--p13
+budgets 1,2,3,4 [4, 4, 3, 3] profile optimum {'fewest_names': 1, 'steps_at_fewest': 4, 'shortest_steps': 3, 'names_for_shortest': 3}
+rejected check: claimed optimum does not follow from the budget proofs
+budgets 1,2,3,4 [None, None, 3, 3] profile optimum {'fewest_names': 3, 'steps_at_fewest': 3, 'shortest_steps': 3, 'names_for_shortest': 3}
+rejected check: relation not closed at ('third', 'third', 'apart') on ('scan', 1)
+rejected check: word exceeds its data-name budget
+rejected freshword: word exceeds its data-name budget
+budgets 1,2,3,4 [None, None, None, None] profile optimum None
+unlimited compare / reload / verify different {'verified': 'different', 'shortest_length': 3}
+unlimited compare / reload / verify equivalent {'verified': 'equivalent', 'closed_orbits': 5}
+30 machine pairs, 4 literal finite name domains each, fixed seed 230428 {(0, 0, 0): 5, (4, 3, 3): 1, (3, 3, 3): 5, (None, 2, 2): 1, (4, 4, 4): 1, (1, 1, 1): 6, (2, 2, 2): 1, (3, 2, 2): 2, (5, 5, 5): 1, (6, 5, 5): 1, (None, 3, 3): 2, (None, 7, 7): 1, (None, None, None): 2, (6, 3, 3): 1}
+
+exit 0

@@ -14,11 +14,37 @@
     "并列",
     "依赖删失"
   ],
-  "status": "V3 已冻结待独立复验",
+  "status": "已完成研发与独立终验",
   "version": "V3",
   "entry": "mirror.py",
-  "run": "python -B mirror.py analyze examples/mixed.csv",
+  "run": "python3 -B mirror.py bounds examples/equivalent.csv --median 9",
   "demo": "evidence/bounds.txt",
-  "review": "../_lab/batches/20261202-f76466f912/reviews/P04/",
-  "research": "docs/protocol.md"
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P04/README.md",
+  "research": "docs/protocol.md",
+  "audience": "生存分析研究者核对潜在随访长度",
+  "main_user_action": "比较普通中位数、逆KM和潜在删失真值",
+  "inputs_outputs": "合成时间/事件 → 中位数、不可识别率与偏差表",
+  "path": "followup-mirror--f76466f912--p04",
+  "delivery_summary": "可从同一观察表构造潜在随访下中位数为 1、4、9 的逐人见证，并给出可达界。",
+  "limits": "非负整数观察时钟、同刻原事件优先；实际人群独立性不能从一张观察表检验。",
+  "reviewed_tree": "57a6c289316a65ad4932a72969d6925ea507adb1",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_literature",
+      "report": "reviews/P04/literature/final.md"
+    },
+    {
+      "reviewer": "/root/qa_methods",
+      "report": "reviews/P04/methods/final.md"
+    },
+    {
+      "reviewer": "/root/qa_reproduction",
+      "report": "reviews/P04/external/final.md"
+    },
+    {
+      "reviewer": "/root",
+      "report": "reviews/P04/reproduction/final.md"
+    }
+  ],
+  "verified_code_commit": "732a2cf10a3a6541cb01129a4b214d4682d2b42a"
 }

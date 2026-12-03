@@ -1,0 +1,24 @@
+$ python -B seam.py inspect examples/plan.json examples/complete.csv --export smoke-result.zip
+TEARDOWN  TRAIN-017  •  Teaching sample / round two-piece can  /  END-X47
+Worksheet specification FICTIONAL-X47-R2 · training only   |   all overlap values in mm
+
+H1 / A01  micrometer  2026-12-02T07:30:00+08:00  Training-Q1
+Exterior: No visible irregularity around circumference   Action recorded: Worksheet filed
+   60°   5/5 fields   calculated 1.2954   optical —   BH line 2 [MIC-07] + CH line 3 [MIC-07] + plate Training end-coil certificate C-9 - W line 4 [MIC-07]
+  180°   5/5 fields   calculated 1.27   optical —   BH line 7 [MIC-07] + CH line 8 [MIC-07] + plate Training end-coil certificate C-9 - W line 9 [MIC-07]
+  300°   5/5 fields   calculated 1.3208   optical —   BH line 12 [MIC-07] + CH line 13 [MIC-07] + plate Training end-coil certificate C-9 - W line 14 [MIC-07]
+
+H2 / B01  optical  2026-12-02T07:32:00+08:00  Training-Q2
+Exterior: Full seam visually checked; no visible irregularity   Action recorded: Worksheet filed
+   45°   4/4 fields   calculated —   optical 1.14   optical reading line 18 [PROJ-04]
+  225°   4/4 fields   calculated —   optical 1.09   optical reading line 22 [PROJ-04]
+
+MINIMUM OVER RECORDED MARKS  •  mm
+  H1/A01  calculated 1.27   optical —   overlap 3/3 (complete)   all fields 3/3 marks   exterior recorded
+    180° BH line 7 [MIC-07] + CH line 8 [MIC-07] + plate Training end-coil certificate C-9 - W line 9 [MIC-07]
+  H2/B01  calculated —   optical 1.09   overlap 2/2 (complete)   all fields 2/2 marks   exterior recorded
+    225° optical reading line 22 [PROJ-04]
+
+FOLLOW-UP  0 items
+
+Exit: 0

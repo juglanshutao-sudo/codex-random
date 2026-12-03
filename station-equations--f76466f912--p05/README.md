@@ -1,5 +1,7 @@
 # 前后桩号簿 · Station Equations
 
+> V3 已通过独立终验。[评审与版本](../_lab/batches/20261202-f76466f912/reviews/P05/README.md) · [批次运行记录](../_lab/batches/20261202-f76466f912/clean-run/README.md) · [同批作品与启动命令](../_lab/batches/20261202-f76466f912/README.md)
+
 在一条已知长度的路线上，查找图纸桩号所在的**全部实距**，或从一处实距反查前后桩号，并为班组导出可追溯的 CSV 工单。Python 3.9+，仅用标准库，离线运行。英文列名和 BK/AH 与施工图上的标注对应。
 
 ## 先核对公开例题

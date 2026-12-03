@@ -1,0 +1,4 @@
+equal scores [6, 6, 6] errors [[[0, 3], [1, 3], [2, 3], [3, 4]], [[0, 4], [1, 4], [2, 4], [3, 4]], [[0, 3], [1, 3], [2, 3], [3, 4]]]
+legacy scores [7, 7, 7] errors [None, None, None]
+legacy actual AudioBuffer pulse counts [5, 4, 2, 1, 3] expected [5, 4, 2, 1, 3]
+open fold alternative guesses survived with visibly distinct original wrong pairs

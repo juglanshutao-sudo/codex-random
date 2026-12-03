@@ -1,5 +1,7 @@
 # 净活种称量单 · Seed blend sheet
 
+> V3 已通过独立终验。[评审与版本](../_lab/batches/20261202-f76466f912/reviews/P08/README.md) · [批次运行记录](../_lab/batches/20261202-f76466f912/clean-run/README.md) · [同批作品与启动命令](../_lab/batches/20261202-f76466f912/README.md)
+
 把一张复播配方和手头的种批转成仓库称量单。每个批号对应毛重与结存，每个物种对应目标 PLS、实际供给、欠量和超量。PLS 为按标签估算的净活种质量。
 
 ## 跑一次工单

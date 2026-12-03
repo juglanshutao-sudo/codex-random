@@ -1,13 +1,36 @@
 {
-  "batch_id":"20261202-f76466f912",
-  "project_id":"20261202-f76466f912-P15",
-  "title":"循环节拍",
-  "category":"G",
-  "core_mechanism":"Karp 精确最大循环均值、紧边分量及带可验阈值的单边延时预算",
-  "keywords":["重复事件图","最大循环均值","平行边","临界环","节点势","时序分析"],
-  "status":"V3 冻结，待独立复验",
-  "version":"V3",
-  "run":"python3 tempo.py solve examples/inspection-cell.json",
-  "demo":"evidence/v3-demo.txt",
-  "review":"studio 已评 V1；V2 大整数读回与 V3 临界族、预算阈值待独立复验"
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P15",
+  "title": "循环节拍",
+  "category": "G",
+  "core_mechanism": "Karp 精确最大循环均值、紧边分量及带可验阈值的单边延时预算",
+  "keywords": [
+    "重复事件图",
+    "最大循环均值",
+    "平行边",
+    "临界环",
+    "节点势",
+    "时序分析"
+  ],
+  "status": "已完成研发与独立终验",
+  "version": "V3",
+  "run": "python3 -B tempo.py solve examples/inspection-cell.json",
+  "demo": "evidence/v3-demo.txt",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P15/README.md",
+  "audience": "依赖图设计者定位长期平均延迟瓶颈",
+  "main_user_action": "编辑边权，读取保证最坏平均值的循环和节点势",
+  "inputs_outputs": "整数有向图 → 有理数、临界环和势证书",
+  "path": "cycle-tempo--f76466f912--p15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "delivery_summary": "并列瓶颈被归入各自的临界强连通分量；检测工位的单边延时余量为 5/2，可独立验算。",
+  "limits": "渐近平均步长基于输入的有向图与整数边权。",
+  "reviewed_tree": "b692f5214d9ccf72c0fc561c8bf13985fd65d203",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_studio",
+      "report": "reviews/P15/studio/final.md"
+    }
+  ],
+  "verified_code_commit": "ce712fdabc84a1003487e0d43b89294797d950c3"
 }

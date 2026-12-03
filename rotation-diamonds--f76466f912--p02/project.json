@@ -10,9 +10,37 @@
     "相邻干预",
     "独立穷举"
   ],
-  "status": "v3_frozen_for_final_review",
+  "status": "已完成研发与独立终验",
   "version": "V3",
-  "run": "python3 lab.py graph",
-  "demo": "python3 lab.py --input examples/cube.json connect --from 0 1 2 --to 2 1 0",
-  "review": "V1 三方初审已处理，V3 待独立复验"
+  "run": "python3 -B lab.py --input examples/cube.json graph",
+  "demo": "evidence/route.json",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P02/README.md",
+  "audience": "组合研究者研究稳定匹配空间",
+  "main_user_action": "比较可交换的最小轮换，追踪从一端到另一端的路径",
+  "inputs_outputs": "偏好表 → 匹配格、旋转见证、穷举对照",
+  "path": "rotation-diamonds--f76466f912--p02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "delivery_summary": "一个相邻偏好变化即可让两个仍然存在的轮换产生先后；两组三轮换案例的 45 对路线有最短换序证书。",
+  "limits": "完全严格、等规模双边偏好；穷举核验最多 7 对。",
+  "reviewed_tree": "f3bbf450b8af8b32b5ca172d81d39acaaa1b833c",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_literature",
+      "report": "reviews/P02/literature/final.md"
+    },
+    {
+      "reviewer": "/root/qa_methods",
+      "report": "reviews/P02/methods/final.md"
+    },
+    {
+      "reviewer": "/root/qa_reproduction",
+      "report": "reviews/P02/external/final.md"
+    },
+    {
+      "reviewer": "/root",
+      "report": "reviews/P02/reproduction/final.md"
+    }
+  ],
+  "verified_code_commit": "8c46186c6c1e8136aacffe37412518b79bae4d48"
 }

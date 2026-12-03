@@ -11,9 +11,25 @@
     "Web Audio",
     "可收藏纹样"
   ],
-  "status": "V3 ready for independent retest",
+  "status": "已完成研发与独立终验",
   "version": "V3",
-  "run": "python -m http.server 7110 --bind 127.0.0.1",
+  "run": "python3 -m http.server 7110 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "V1 external review recorded in _lab/batches/20261202-f76466f912/reviews/P10/methods; V2 and V3 ready for independent retest"
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P10/README.md",
+  "audience": "听觉游戏玩家辨认重复音色",
+  "main_user_action": "依次试听五段，按记忆分组，翻札核对与重听",
+  "inputs_outputs": "合成声纹和玩家分组 → 评分、真值图与复盘",
+  "path": "five-incenses--f76466f912--p10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "delivery_summary": "听五段音色，记录同音分组；收藏折帖支持回听并复核当时的错对。",
+  "limits": "浏览器音频实播已测，未测真人群体听辨率。",
+  "reviewed_tree": "884bb4a5add4bf72967ea06fd0de61b06656e699",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_methods",
+      "report": "reviews/P10/methods/final.md"
+    }
+  ],
+  "verified_code_commit": "f73bd811eb8f66490cd47d9ae21942305109664f"
 }

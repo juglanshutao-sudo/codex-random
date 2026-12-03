@@ -1,0 +1,59 @@
+test_exact_threshold_and_strict_failure_cli (test_bottlenecks.BottleneckTests.test_exact_threshold_and_strict_failure_cli) ... ok
+test_independent_cycle_oracle_for_all_edges (test_bottlenecks.BottleneckTests.test_independent_cycle_oracle_for_all_edges) ... ok
+test_parallel_ties_and_intercomponent_tight_bridges (test_bottlenecks.BottleneckTests.test_parallel_ties_and_intercomponent_tight_bridges) ... ok
+test_tampered_budget_certificates (test_bottlenecks.BottleneckTests.test_tampered_budget_certificates) ... ok
+test_4299_digit_weights_export_and_verify_4301_digit_numerator (test_decimal_roundtrip.DecimalRoundTrip.test_4299_digit_weights_export_and_verify_4301_digit_numerator) ... ok
+test_cli_workflow (test_tempo.TempoTests.test_cli_workflow) ... ok
+test_input_failures (test_tempo.TempoTests.test_input_failures) ... ok
+test_invalid_certificates (test_tempo.TempoTests.test_invalid_certificates) ... ok
+test_one_vertex_negative_and_parallel (test_tempo.TempoTests.test_one_vertex_negative_and_parallel) ... ok
+test_period_and_big_integers (test_tempo.TempoTests.test_period_and_big_integers) ... ok
+test_random_circuit_oracle (test_tempo.TempoTests.test_random_circuit_oracle) ... ok
+test_reordered_graph_verifies (test_tempo.TempoTests.test_reordered_graph_verifies) ... ok
+test_tight_dead_end_precedes_two_parallel_optima (test_tempo.TempoTests.test_tight_dead_end_precedes_two_parallel_optima) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.694s
+
+OK
+729 weight vectors: all critical-family edge groups match known simple cycles; 4374 edge limits, floors and strict breaches match independent formulas
+VERIFIED edge=stroke limit=21/2 first_breach=11 witness_mean=20/3
+tampered weight_limit 2 REJECTED: reported headroom or threshold disagrees with the proof
+tampered return_path 2 REJECTED: return path is disconnected or repeats the target/vertex
+tampered distances 2 REJECTED: distance inequality fails on 'camera-ready'
+tampered first_breach_witness_mean 2 REJECTED: invalid strict-breach witness mean
+updated stroke 10 period 13/2
+updated stroke 11 period 20/3
+solve 12-node huge ring input_digits 4299 numerator_digits 4301 denominator 12 native export bytes 4773 checker exit 0
+budget 12-node huge ring input_digits 4299 numerator_digits 4301 denominator 12 native export bytes 22530 checker exit 0
+{
+  "mean": {
+    "numerator": 4,
+    "denominator": 1
+  },
+  "families": [
+    {
+      "nodes": [
+        "infeed",
+        "sensor"
+      ],
+      "edges": [
+        "ack",
+        "sample-A",
+        "sample-B"
+      ]
+    },
+    {
+      "nodes": [
+        "press"
+      ],
+      "edges": [
+        "fixture"
+      ]
+    }
+  ],
+  "tight_between_components": [
+    "enable",
+    "send"
+  ]
+}

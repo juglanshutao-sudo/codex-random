@@ -11,9 +11,29 @@
     "seed premix",
     "label audit"
   ],
-  "status": "V3-ready-for-retest",
+  "status": "已完成研发与独立终验",
   "version": "V3",
-  "run": "python3 seed_sheet.py examples/paddock.json",
+  "run": "python3 -B seed_sheet.py examples/paddock.json",
   "demo": "evidence/v3-policy-trial.txt",
-  "review": "Independent field V1 review on baseline 78b8fc5; V2/V3 sent for independent retest"
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P08/README.md",
+  "audience": "草地复播人员计算多批种子的实际称量",
+  "main_user_action": "录入种子标签、目标净活种量和预混库存，核对可供各成分",
+  "inputs_outputs": "种子标签和面积目标 → 称量单、余量与欠量",
+  "path": "seed-blend-sheet--f76466f912--p08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "delivery_summary": "把预混库存分解到各物种，区分真缺料与不够一秤格，并并列四种标签政策。",
+  "limits": "按给定用料顺序生成称量单；活性口径由当地标签与合同决定。",
+  "reviewed_tree": "d9ac19353f4faac99d0ace033443d6937309fef3",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_field",
+      "report": "reviews/P08/external/final.md"
+    },
+    {
+      "reviewer": "/root",
+      "report": "reviews/P08/field/final.md"
+    }
+  ],
+  "verified_code_commit": "d36d2de4412cabd9d62d503f4bd5bdbe1d840184"
 }
