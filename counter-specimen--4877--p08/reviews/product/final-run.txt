@@ -1,0 +1,40 @@
+✔ fallback supplies digits and signs, original style supplies both outer affixes (2.358901ms)
+✔ WPT-style reciprocal fixed ranges can resolve before a cycle occurs (0.615987ms)
+✔ grapheme padding preserves original code points and narrow spacing (0.363177ms)
+✔ additive is greedy even when a different sum exists, and handles zero explicitly (0.347403ms)
+✔ cycle, unknown style, disjoint explicit ranges and sign policy (0.553944ms)
+✔ repetition is bounded before allocation; empty symbols remain valid (1.714431ms)
+✔ reject malformed descriptors rather than silently defaulting them (0.688997ms)
+✔ separate exact collisions, repeated requests and canonical equivalents (0.697701ms)
+✔ the same value requested twice cannot alone trigger either ambiguity check (0.476588ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22.127471
+test_descending (__main__.Cli.test_descending) ... ok
+test_invalid_args (__main__.Cli.test_invalid_args) ... ok
+test_invalid_files (__main__.Cli.test_invalid_files) ... ok
+test_public_circled_example (__main__.Cli.test_public_circled_example) ... ok
+test_station_audit_keeps_each_original_row (__main__.Cli.test_station_audit_keeps_each_original_row) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.650s
+
+OK
+Exact [([1, 5, 9], [1, 2, 3, 4])] repeat [(5, [2, 3])] NFC values []
+Exact [] repeat [(5, [1, 2])] NFC values []
+Exact [([1, 3], [1, 3])] repeat [(2, [2, 4])] NFC values [[[1, 3], [2]]]
+Exact [([3, 6], [3, 6])] repeat [] NFC values [[[1], [2], [3, 6]]]
+Compatibility-only circled A and plain A stay separate.
+Chromium 156.0.8078.79: 30/30 exact ListMarker strings
+Chromium 156.0.8078.79: 8/8 exact ListMarker strings
+Title:           Counter specimen — press.json
+Pages:           1
+Page size:       594.96 x 841.92 pts (A4)
+Title:           Counter specimen — accents.json — cs-accent
+Pages:           1
+Page size:       594.96 x 841.92 pts (A4)

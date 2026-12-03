@@ -1,0 +1,5 @@
+Exact [([1, 5, 9], [1, 2, 3, 4])] repeat [(5, [2, 3])] NFC values []
+Exact [] repeat [(5, [1, 2])] NFC values []
+Exact [([1, 3], [1, 3])] repeat [(2, [2, 4])] NFC values [[[1, 3], [2]]]
+Exact [([3, 6], [3, 6])] repeat [] NFC values [[[1], [2], [3, 6]]]
+Compatibility-only circled A and plain A stay separate.
