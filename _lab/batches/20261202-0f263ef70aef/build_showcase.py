@@ -9,7 +9,7 @@ ROOT = HERE.parents[2]
 BATCH = HERE.name
 SCOPE = json.loads((HERE / "candidates.json").read_text())["selected"]
 LABELS = dict(A="视觉作品", B="游戏", C="实用软件", D="创作工具", F="工程与科研", G="基础系统")
-GITHUB = f"https://github.com/juglanshutao-sudo/codex-random/tree/batch/{BATCH}/"
+GITHUB = f"https://github.com/juglanshutao-sudo/codex-random/tree/main/"
 esc = html.escape
 
 
@@ -29,12 +29,27 @@ def project_entry(plan):
         extra.append((prefix + quote(demo), label))
     if (directory / "index.html").is_file() and demo != "index.html":
         extra.insert(0, (prefix + "index.html", "打开作品"))
+    samples = {
+        "P02": [("evidence/listening/fixed.wav", "听固定调律"),
+                ("evidence/listening/adaptive.wav", "听动态调律")],
+        "P05": [("demo/zenodo/advanced-recovery.zip", "下载实录恢复包")],
+        "P10": [("evidence/v3/two-windows.svg", "打开可续编印样")],
+    }
+    for relative, caption in samples.get(plan["slot"], []):
+        if (directory / relative).is_file():
+            extra.append((prefix + quote(relative), caption))
+    if plan["slot"] == "P11":
+        extra.extend([("print/letterbox.pdf", "印盘 I · 投信"),
+                      ("print/dead-letter.pdf", "印盘 II · 分拣"),
+                      ("print/window-closed.pdf", "印盘 III · 无人窗口")])
     external = GITHUB + quote(plan["directory"])
     extra += [(external + "/README.md", "运行与源码"), (external + "/reviews", "独立审查")]
     links = " ".join(f'<a href="{esc(url)}">{esc(label)}</a>' for url, label in extra)
-    stills = {"P09": "evidence/v1/desktop-chain.png", "P10": "evidence/desktop.png",
-              "P11": "evidence/desktop.png", "P12": "evidence/desktop.png"}
+    stills = {"P09": "evidence/v3/desktop-release.png", "P10": "evidence/v3/desktop-read.png",
+              "P11": "evidence/v3/desktop.png", "P12": "evidence/v3-desktop.png"}
     still = stills.get(plan["slot"])
+    if plan["slot"] == "P07":
+        still = "demo/scan-design/residuals.svg"
     if not still and isinstance(demo, str) and demo.lower().endswith((".png", ".svg", ".jpg", ".webp")):
         still = demo
     preview = ""
