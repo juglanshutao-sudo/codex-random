@@ -1,6 +1,6 @@
 {
   "batch_id": "20261202-4e21931763",
-  "observed_at": "2026-12-02T18:52:22.346743+00:00",
+  "observed_at": "2026-12-03T11:12:12.809192+00:00",
   "projects": [
     {
       "slot": "P01",
@@ -95,6 +95,7 @@
       "run": "python -B section.py examples/deer-creek/section.json examples/deer-creek/observations.csv --out audit",
       "demo": "evidence/deer-creek/section.svg",
       "written_review_files": [
+        "reviews/P05/product.md",
         "reviews/P05/visual.md"
       ]
     },
@@ -112,6 +113,7 @@
       "run": "python -B wardrobe.py reopen demo/plan.json",
       "demo": "demo/dresser-sheets.html",
       "written_review_files": [
+        "reviews/P06/product.md",
         "reviews/P06/visual.md"
       ]
     },
@@ -119,36 +121,86 @@
       "slot": "P07",
       "title": "气密试验归算台",
       "path": "pressure-fit--4e21931763--p07",
-      "snapshots": [],
-      "written_review_files": []
+      "snapshots": [
+        {
+          "commit": "01aea99b427c59eb3af83025f5ec3f5ebfc76d41",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "awaiting_independent_review",
+      "run": "node cli.js import data/dtu-meta.json data/dtu-readings.csv /tmp/p07-dtu",
+      "demo": "demo.html",
+      "written_review_files": [
+        "reviews/P07/visual.md"
+      ]
     },
     {
       "slot": "P08",
       "title": "泳池排道簿",
       "path": "lane-draw--4e21931763--p08",
-      "snapshots": [],
-      "written_review_files": []
+      "snapshots": [
+        {
+          "commit": "b81167b1097e687f1aced65521701c9071e4a470",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "V1 frozen candidate; independent review pending",
+      "run": "python lane_draw.py --help",
+      "demo": "demo/index.html",
+      "written_review_files": [
+        "reviews/P08/visual.md"
+      ]
     },
     {
       "slot": "P09",
       "title": "退潮换壳局",
       "path": "shell-after-tide--4e21931763--p09",
-      "snapshots": [],
-      "written_review_files": []
+      "snapshots": [
+        {
+          "commit": "300919e1f89d1601f288d09449f09058a297f29f",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "V1 待独立评审",
+      "run": "python -m http.server 8000 --bind 127.0.0.1",
+      "demo": "index.html",
+      "written_review_files": [
+        "reviews/P09/visual.md"
+      ]
     },
     {
       "slot": "P10",
       "title": "夜班的两台打字机",
       "path": "night-shift-duet--4e21931763--p10",
-      "snapshots": [],
-      "written_review_files": []
+      "snapshots": [
+        {
+          "commit": "9c95dd4d995763bc62810b8ee0316ab445050ee4",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "V1 完整实现，待独立审查",
+      "run": "python3 render.py --out /tmp/night-shift-edition && python3 verify.py --root /tmp/night-shift-edition",
+      "demo": "recording/night-shift.mp3",
+      "written_review_files": [
+        "reviews/P10/listening.md"
+      ]
     },
     {
       "slot": "P11",
       "title": "省道搬家",
       "path": "dart-apex-studio--4e21931763--p11",
-      "snapshots": [],
-      "written_review_files": []
+      "snapshots": [
+        {
+          "commit": "bfdc2c2d5dd88d9e594cba3fca2dec283533c1fe",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "v1_ready_for_independent_review",
+      "run": "python -m http.server 8011",
+      "demo": "index.html",
+      "written_review_files": [
+        "reviews/P11/visual.md"
+      ]
     },
     {
       "slot": "P12",
@@ -161,8 +213,18 @@
       "slot": "P13",
       "title": "端口二重奏",
       "path": "port-duet--4e21931763--p13",
-      "snapshots": [],
-      "written_review_files": []
+      "snapshots": [
+        {
+          "commit": "32d9d856cf2b4fda26db0328932a38e3ae825776",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "V1 ready for independent review",
+      "run": "python -B duet.py run examples/arithmetic.rules.json examples/join.net.json --steps",
+      "demo": "evidence/demo.txt",
+      "written_review_files": [
+        "reviews/P13/product.md"
+      ]
     },
     {
       "slot": "P14",
