@@ -1,0 +1,78 @@
+Global priority over all legal old words:
+  can win     any  witness 'C' at old offset 0
+  unreachable specific  earlier any covers every matching context
+Observed firings from supplied axiom over 1 step(s):
+  any  1
+  specific  0
+Global priority over all legal old words:
+  can win     specific  witness 'AC' at old offset 1
+  can win     any  witness 'C' at old offset 0
+Observed firings from supplied axiom over 1 step(s):
+  specific  1
+  any  0
+Constructive priority labels checked: 1512
+Pure insertion/deletion alignment checks: 960
+error: replay mismatch at generation 1, first divergence offset 2
+  expected [2,3)  len=3  context [0,3) 'A+K'
+  recorded [2,3)  len=3  context [0,3) 'A+Z'
+  G0 expected emitters, 1 source row(s):
+    C@2 via any → [2,3)
+  Source rows describe the expected derivation; the edit history is unknown.
+
+insert at erased seam
+error: replay mismatch at generation 1, first divergence offset 2
+  expected [2,2)  len=6  context [0,6) 'XXXXDE'
+  recorded [2,3)  len=7  context [0,7) 'XXQXXDE'
+  G0 expected insertion-seam neighbors / erased centers, 3 source row(s):
+    A@0 via grow → [0,2)
+    B@1 via erase → [2,2)
+    C@2 via copy → [2,4)
+  Source rows describe the expected derivation; the edit history is unknown.
+
+drop repeated X
+error: replay mismatch at generation 1, first divergence offset 3
+  expected [3,4)  len=6  context [0,6) 'XXXXDE'
+  recorded [3,3)  len=5  context [0,5) 'XXXDE'
+  equivalent single-indel starts 0..3 inclusive (repeated symbols)
+  G0 expected emitters, 2 source row(s):
+    A@0 via grow → [0,2)
+    C@2 via copy → [2,4)
+  Source rows describe the expected derivation; the edit history is unknown.
+
+append
+error: replay mismatch at generation 1, first divergence offset 6
+  expected [6,6)  len=6  context [0,6) 'XXXXDE'
+  recorded [6,7)  len=7  context [0,7) 'XXXXDEQ'
+  G0 expected insertion-seam neighbors / erased centers, 1 source row(s):
+    E@4 via identity → [5,6)
+  Source rows describe the expected derivation; the edit history is unknown.
+
+remove tail
+error: replay mismatch at generation 1, first divergence offset 5
+  expected [5,6)  len=6  context [0,6) 'XXXXDE'
+  recorded [5,5)  len=5  context [0,5) 'XXXXD'
+  G0 expected emitters, 1 source row(s):
+    E@4 via identity → [5,6)
+  Source rows describe the expected derivation; the edit history is unknown.
+
+replace expanded copies
+error: replay mismatch at generation 1, first divergence offset 0
+  expected [0,4)  len=6  context [0,6) 'XXXXDE'
+  recorded [0,4)  len=6  context [0,6) 'ZZZZDE'
+  G0 expected emitters, 2 source row(s):
+    A@0 via grow → [0,2)
+    C@2 via copy → [2,4)
+  Source rows describe the expected derivation; the edit history is unknown.
+
+insert repeated X
+error: replay mismatch at generation 1, first divergence offset 4
+  expected [4,4)  len=6  context [0,6) 'XXXXDE'
+  recorded [4,5)  len=7  context [0,7) 'XXXXXDE'
+  equivalent single-indel starts 0..4 inclusive (repeated symbols)
+  G0 expected insertion-seam neighbors / erased centers, 4 source row(s):
+    A@0 via grow → [0,2)
+    B@1 via erase → [2,2)
+    C@2 via copy → [2,4)
+    D@3 via identity → [4,5)
+  Source rows describe the expected derivation; the edit history is unknown.
+PASS V2 review counterexamples and bounded diagnostics

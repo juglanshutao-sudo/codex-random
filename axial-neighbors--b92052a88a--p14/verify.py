@@ -74,6 +74,40 @@ def exhaustive():
                 flat_vs_tree_differing_pairs=flat_disagreements, index_vs_tree_differing_pairs=0)
 
 
+def review_and_lineage():
+    proc = subprocess.run([sys.executable, "-B", "experiments/revision_cases.py"], cwd=ROOT,
+                          capture_output=True, text=True, check=True)
+    require(proc.stdout == (ROOT/"evidence/v2-review-counterexamples.txt").read_text(), "V2 review evidence")
+    print("PASS  priority proofs, reversed rules, divergence owners, repeated-symbol alignments")
+    def trace(record, at, *args):
+        return json.loads(cli("lineage", "evidence/"+record+"-replay.json", "--at", at, "--json", *args))
+    report = trace("signal", 3)
+    nodes = report["nodes"]
+    require(report["stop"] == "axiom" and len(nodes) == 10, report)
+    require(len({(e["generation"],e["offset"]) for e in nodes}) == len(nodes), nodes)
+    require(nodes[0]["parents"] == [
+        dict(role="producer", generation=2, offset=3, symbol="A"),
+        dict(role="left match", generation=2, offset=2, symbol="X")], nodes[0])
+    require(any(n["kind"] == "axiom" and n["symbol"] == "X" and n["offset"] == 0 for n in nodes), nodes)
+    require(cli("lineage","evidence/signal-replay.json","--at",3) ==
+            (ROOT/"evidence/v3-signal-lineage.txt").read_text(), "signal lineage capture")
+    both = trace("nested", 6)["nodes"][0]
+    require([(p["role"],p["offset"]) for p in both["parents"]] ==
+            [("producer",3),("left match",0),("right match",7)], both)
+    # Offsets 0..3 share an expanding owner. The first copied close bracket after
+    # D's empty span is owned by old offset 8 rather than the erased old D@7.
+    require(trace("nested", 2)["nodes"][0]["span"] == [0,4], "expansion ownership")
+    require(trace("nested", 10)["nodes"][0]["parents"][0] ==
+            dict(role="structure",generation=0,offset=8,symbol="]"), "empty span boundary")
+    require(trace("signal", 3,"--limit",1)["pending"] == 2, "bounded breadth")
+    require(trace("signal", 3,"--depth",1)["stop"] == "depth limit", "bounded depth")
+    require(trace("signal", 0,"--generation",0)["nodes"][0]["kind"] == "axiom", "generation zero")
+    require("outside generation" in cli("lineage","evidence/signal-replay.json","--at",4,ok=False), "lineage range")
+    require("first divergence offset 2" in cli("lineage","examples/damaged-replay.json","--at",2,ok=False),
+            "reject corrupt provenance")
+    print("PASS  multigeneration lineage, two-sided context, growth, erased spans, limits and damaged input")
+
+
 def main():
     print(json.dumps(exhaustive(), sort_keys=True))
     def inspect(name, at, *args):
@@ -115,6 +149,7 @@ def main():
         require("mismatch at generation 1" in cli("replay",record,ok=False), "tamper")
         record.write_text('{"axiom":"A","axiom":"B","rules":[]}')
         require("duplicate" in cli("run",record,ok=False), "duplicate keys")
+    review_and_lineage()
     probe = subprocess.check_output([sys.executable, "-B", "experiments/probe.py"], cwd=ROOT)
     require(json.loads(probe) == json.loads((ROOT/"evidence/v0.json").read_text()), "V0 raw capture")
     print("PASS  crossing, axis tip, same-generation reads, rule priority, edited bracket,")

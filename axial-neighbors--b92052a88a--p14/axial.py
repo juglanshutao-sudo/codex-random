@@ -7,7 +7,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from engine import Grammar, InputError, candidates, checked_steps, fields, rewrite, run
+from engine import Grammar, InputError, candidates, checked_steps, rewrite, run
+from diagnostics import lineage, lineage_lines, lint_lines, priority, verify_record
 
 FORMAT = "axial-replay/1"
 
@@ -116,28 +117,40 @@ def main():
             mode.add_argument("--at", type=int, required=True, help="zero-based offset including brackets")
             mode.add_argument("--generation", type=int, default=0, help="old generation to inspect")
             mode.add_argument("--json", action="store_true", help="print machine-readable evidence")
+    lint = modes.add_parser("lint", help="prove rule reachability before choosing an old word")
+    lint.add_argument("grammar")
+    lint.add_argument("--axiom", help="replace axiom for observed firing counts")
+    lint.add_argument("--steps", type=int, help="also count observed firings over this many steps")
     replay = modes.add_parser("replay", help="rederive and compare all saved generations")
     replay.add_argument("record")
+    history = modes.add_parser("lineage", help="trace an emitted character and winning context across generations")
+    history.add_argument("record", help="verified replay JSON")
+    history.add_argument("--generation", type=int, help="start at this generation (default: last)")
+    history.add_argument("--at", type=int, required=True, help="zero-based output offset")
+    history.add_argument("--depth", type=int, default=3, help="maximum generations back, 0..32")
+    history.add_argument("--limit", type=int, default=32, help="maximum locations to show, 1..128")
+    history.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    if args.cmd == "replay":
-        record = load(args.record)
-        keys = {"format", "grammar", "steps", "words"}
-        fields(record, keys, keys, "record")
-        if record["format"] != FORMAT:
-            raise InputError("unknown replay format")
-        words = run(Grammar(record["grammar"]), record["steps"])
-        stored = record["words"]
-        if not isinstance(stored, list) or len(stored) != len(words):
-            raise InputError("replay has an incorrect generation count")
-        for n, (expected, found) in enumerate(zip(words, stored)):
-            if expected != found:
-                raise InputError(f"replay mismatch at generation {n}")
+    if args.cmd in ("replay", "lineage"):
+        grammar, words = verify_record(load(args.record), FORMAT)
+        if args.cmd == "lineage":
+            generation = len(words)-1 if args.generation is None else args.generation
+            report = lineage(grammar, words, generation, args.at, args.depth, args.limit)
+            print(json.dumps(report, indent=2) if args.json else "\n".join(lineage_lines(report)))
+            return
         print(f"Replay matches {len(words)} generations; final word {words[-1]!r}")
         return
     data = load(args.grammar)
     if args.axiom is not None and isinstance(data, dict):
         data["axiom"] = args.axiom
     grammar = Grammar(data)
+    if args.cmd == "lint":
+        print("\n".join(lint_lines(grammar, args.steps)))
+        return
+    for proof in priority(grammar):
+        if proof["blocked_by"]:
+            print(f"priority: globally unreachable {proof['rule']} (covered by {proof['blocked_by']}); see lint",
+                  file=sys.stderr)
     if args.cmd == "inspect":
         checked_steps(args.generation + 1)
         old = run(grammar, args.generation)[-1]
