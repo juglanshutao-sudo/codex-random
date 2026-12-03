@@ -26,7 +26,9 @@
       "{port}",
       "--bind",
       "127.0.0.1"
-    ]
+    ],
+    "run": "README.md",
+    "demo": "README.md"
   },
   "P02": {
     "status": "审查中",
@@ -54,7 +56,9 @@
       "{port}",
       "--bind",
       "127.0.0.1"
-    ]
+    ],
+    "run": "README.md",
+    "demo": "README.md"
   },
   "P03": {
     "status": "审查中",
@@ -82,7 +86,9 @@
       "{port}",
       "--bind",
       "127.0.0.1"
-    ]
+    ],
+    "run": "README.md",
+    "demo": "README.md"
   },
   "P04": {
     "status": "审查中",
@@ -106,7 +112,9 @@
       "{port}",
       "--bind",
       "127.0.0.1"
-    ]
+    ],
+    "run": "README.md",
+    "demo": "README.md"
   },
   "P05": {
     "status": "审查中",
@@ -126,7 +134,9 @@
       "python3",
       "slot_season.py",
       "examples/cabinet.json"
-    ]
+    ],
+    "run": "README.md",
+    "demo": "README.md"
   },
   "P06": {
     "status": "审查中",
@@ -148,7 +158,9 @@
       "serve",
       "--port",
       "{port}"
-    ]
+    ],
+    "run": "README.md",
+    "demo": "README.md"
   },
   "P07": {
     "status": "审查中",
@@ -169,7 +181,9 @@
       "booth.py",
       "--port",
       "{port}"
-    ]
+    ],
+    "run": "README.md",
+    "demo": "README.md"
   },
   "P08": {
     "status": "审查中",
@@ -190,12 +204,14 @@
       "studio.py",
       "--port",
       "{port}"
-    ]
+    ],
+    "run": "README.md",
+    "demo": "README.md"
   },
   "P09": {
-    "status": "已登记",
-    "review": "未审",
-    "version": "selection",
+    "status": "审查中",
+    "review": "独立审查进行中",
+    "version": "V1",
     "title": "锚堆棋",
     "path": "cairn-drift--7cefd08fc5--p09",
     "category": "B",
@@ -212,62 +228,184 @@
       "{port}",
       "--bind",
       "127.0.0.1"
-    ]
+    ],
+    "run": "README.md",
+    "demo": "README.md",
+    "code_commit": "35dc491aa5d20bd6a710d1077f3550e0dbdf9278"
   },
   "P10": {
-    "status": "已登记",
-    "review": "未审",
-    "version": "selection",
+    "status": "审查中",
+    "review": "独立审查进行中",
+    "version": "V1",
     "title": "针幕片场",
     "path": "dusk-pins--7cefd08fc5--p10",
-    "category": "D"
+    "category": "D",
+    "launch": [
+      "python3",
+      "-m",
+      "http.server",
+      "{port}",
+      "--bind",
+      "127.0.0.1"
+    ],
+    "checks": [
+      [
+        "node",
+        "tools/check.cjs"
+      ]
+    ],
+    "run": "README.md",
+    "demo": "README.md",
+    "code_commit": "c17f4917073041097a30f94c24aaee8eb54499d2"
   },
   "P11": {
-    "status": "已登记",
-    "review": "未审",
-    "version": "selection",
+    "status": "审查中",
+    "review": "独立审查进行中",
+    "version": "V1",
     "title": "梭线针样",
     "path": "pillow-pricking--7cefd08fc5--p11",
-    "category": "D"
+    "category": "D",
+    "launch": [
+      "python3",
+      "-m",
+      "http.server",
+      "{port}",
+      "--bind",
+      "127.0.0.1"
+    ],
+    "checks": [
+      [
+        "node",
+        "tests/verify.mjs"
+      ]
+    ],
+    "run": "README.md",
+    "demo": "README.md",
+    "code_commit": "20037ad9736b0ea795c0f64bc8eac1c55f6afdaf"
   },
   "P12": {
-    "status": "已登记",
-    "review": "未审",
-    "version": "selection",
+    "status": "审查中",
+    "review": "独立审查进行中",
+    "version": "V1",
     "title": "四线谱案",
     "path": "custos-desk--7cefd08fc5--p12",
-    "category": "D"
+    "category": "D",
+    "launch": [
+      "python3",
+      "-m",
+      "http.server",
+      "{port}",
+      "--bind",
+      "127.0.0.1"
+    ],
+    "checks": [
+      [
+        "node",
+        "tests/core.mjs"
+      ]
+    ],
+    "run": "README.md",
+    "demo": "README.md",
+    "code_commit": "b9068c05390dec54ceb163605ead3cd87905637d"
   },
   "P13": {
-    "status": "已登记",
-    "review": "未审",
-    "version": "selection",
+    "status": "审查中",
+    "review": "独立审查进行中",
+    "version": "V1",
     "title": "续算剧场",
     "path": "resumption-room--7cefd08fc5--p13",
-    "category": "G"
+    "category": "G",
+    "launch": [
+      "python3",
+      "room.py",
+      "examples/forward.json"
+    ],
+    "checks": [
+      [
+        "python3",
+        "verify.py"
+      ]
+    ],
+    "run": "README.md",
+    "demo": "README.md",
+    "code_commit": "bbcab31bdf8b8ab184bca3a6fb1e6e7aee7e8c6e"
   },
   "P14": {
-    "status": "已登记",
-    "review": "未审",
-    "version": "selection",
+    "status": "审查中",
+    "review": "独立审查进行中",
+    "version": "V1",
     "title": "分区回收机",
     "path": "zone-reclaimer--7cefd08fc5--p14",
-    "category": "G"
+    "category": "G",
+    "launch": [
+      "python3",
+      "zone.py",
+      "compare",
+      "examples/diverging.json"
+    ],
+    "checks": [
+      [
+        "python3",
+        "verify.py"
+      ]
+    ],
+    "run": "README.md",
+    "demo": "README.md",
+    "code_commit": "cfe875601e40494b3b1d8a626360d35e8aa7007e"
   },
   "P15": {
-    "status": "已登记",
-    "review": "未审",
-    "version": "selection",
+    "status": "审查中",
+    "review": "独立审查进行中",
+    "version": "V1",
     "title": "圆度见证",
     "path": "annulus-witness--7cefd08fc5--p15",
-    "category": "F"
+    "category": "F",
+    "launch": [
+      "python3",
+      "annulus.py",
+      "data/hemisphere_xy_um.csv",
+      "--box",
+      "-.02",
+      ".02",
+      "-.02",
+      ".02",
+      "--tol",
+      ".00001",
+      "--unit",
+      "um"
+    ],
+    "checks": [
+      [
+        "python3",
+        "verify.py",
+        "--output",
+        "{output}"
+      ]
+    ],
+    "run": "README.md",
+    "demo": "README.md",
+    "code_commit": "83fc8936dc979a32ec6964e4620d6375bf215ec2"
   },
   "P16": {
-    "status": "已登记",
-    "review": "未审",
-    "version": "selection",
+    "status": "审查中",
+    "review": "独立审查进行中",
+    "version": "V1",
     "title": "寄存器移时",
     "path": "register-retimer--7cefd08fc5--p16",
-    "category": "G"
+    "category": "G",
+    "launch": [
+      "python3",
+      "retimer.py",
+      "examples/balance.json"
+    ],
+    "checks": [
+      [
+        "python3",
+        "verify.py"
+      ]
+    ],
+    "run": "README.md",
+    "demo": "README.md",
+    "code_commit": "dd296fae731ad86ae2c59498d719dc68d38641a6"
   }
 }

@@ -5,8 +5,8 @@
   "batch_id": "20261202-7cefd08fc5",
   "title": "锚堆棋",
   "category": "B",
-  "status": "已登记",
-  "version": "selection",
+  "status": "审查中",
+  "version": "V1",
   "core_mechanism": "移动整叠棋子并预测哪些棋群会因失去与锚点的连接而消失。",
   "mechanism_detail": "A stack must travel exactly its current height along a hex axis and land occupied. Its top counter controls the resulting stack. After a jump, flood-fill occupied hexes from all stacks containing an anchor and clear disconnected components simultaneously. Pass when immobilized and score controlled heights after consecutive passes. Use original small pre-dealt scenarios inspired by DVONN.",
   "owner": "/root/p09",
@@ -14,5 +14,8 @@
   "keywords": [
     "cairn-drift"
   ],
-  "review_status": "未审"
+  "review_status": "独立审查进行中",
+  "run": "README.md",
+  "demo": "README.md",
+  "code_commit": "35dc491aa5d20bd6a710d1077f3550e0dbdf9278"
 }

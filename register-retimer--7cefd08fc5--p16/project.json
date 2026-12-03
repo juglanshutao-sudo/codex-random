@@ -5,8 +5,8 @@
   "batch_id": "20261202-7cefd08fc5",
   "title": "寄存器移时",
   "category": "G",
-  "status": "已登记",
-  "version": "selection",
+  "status": "审查中",
+  "version": "V1",
   "core_mechanism": "沿同步电路移动寄存器，检查指定时钟周期是否可达并输出可核实见证。",
   "mechanism_detail": "For each ordered vertex pair compute the least register count W along any path and the greatest delay D among paths attaining W. Translate requested timing and nonnegative edge-register requirements into integer difference constraints. Bellman-Ford potentials yield retimed edge counts, while a negative constraint cycle explains infeasibility.",
   "owner": "/root/p16",
@@ -14,5 +14,8 @@
   "keywords": [
     "register-retimer"
   ],
-  "review_status": "未审"
+  "review_status": "独立审查进行中",
+  "run": "README.md",
+  "demo": "README.md",
+  "code_commit": "dd296fae731ad86ae2c59498d719dc68d38641a6"
 }
