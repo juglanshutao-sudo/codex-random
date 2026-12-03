@@ -18,7 +18,8 @@ FORM = {"0": "持有（压缩）", "1": "持有（逐项）", " ": "馆藏（形
 class Field:
     tag: str
     pos: int
-    ind: str
+    ind1: str | None
+    ind2: str | None
     subs: list
 
     def all(self, code):
@@ -31,15 +32,26 @@ class Field:
     def ref(self):
         return f"{self.tag}@{self.pos}"
 
+    @property
+    def valid_indicators(self):
+        return all(value is not None and len(value) == 1 for value in (self.ind1, self.ind2))
+
     def public(self):
-        return dict(ref=self.ref, indicators=self.ind,
-                    subfields=[pair for pair in self.subs if pair[0] != "x"])
+        indicators = self.ind1 + self.ind2 if self.valid_indicators else [self.ind1, self.ind2]
+        return dict(ref=self.ref, indicators=indicators,
+                    subfields=[pair for pair in self.subs if self.tag == "853" or pair[0] != "x"])
 
 
 def key(raw):
     if not re.fullmatch(r"[0-9]{1,18}(?:\.[0-9]{1,18})?", raw):
         return None
     return tuple(map(int, raw.split(".")))
+
+
+def visible_caption(label):
+    if label == "*" or (label.startswith("(") and label.endswith(")")):
+        return ""
+    return label
 
 
 def display(field, caption):
@@ -57,6 +69,17 @@ def display(field, caption):
     if not (field.get("a") or field.get("i")) or (field.get("b") and not field.get("a")) or (field.get("j") and not field.get("i")):
         raise ValueError("缺少卷期或年代的上一级")
 
+    # DP09 §1.2.1 的两级纯卷期压缩例：只重排已记录的四个端点。
+    # 含年代、合期或开放端时保持各层值，避免误配两端。
+    if field.ind2 == "0" and not field.get("i") and not field.get("j"):
+        ranges = [re.fullmatch(r"([0-9]+)-([0-9]+)", field.get(k)) for k in "ab"]
+        if all(ranges) and all(caption.get(k).strip("()").casefold() not in
+                               {"year", "month", "season", "day", "week", "quarter"} for k in "ab"):
+            labels = [visible_caption(caption.get(k)) for k in "ab"]
+            endpoints = [":".join(label + match[i] for label, match in zip(labels, ranges))
+                         for i in (1, 2)]
+            return "-".join(endpoints)
+
     enum, dates = [], []
     for k in supported:
         value, label = field.get(k), caption.get(k)
@@ -70,8 +93,7 @@ def display(field, caption):
             if not 1 <= month <= 12:
                 raise ValueError("月份越界：" + value)
             value = MONTHS[month - 1]
-        silent = label.startswith("(") and label.endswith(")") or label == "*"
-        part = ("" if silent else label) + value
+        part = visible_caption(label) + value
         (enum if k in "ab" else dates).append(part)
     heading, date = ":".join(enum), ":".join(dates)
     if heading and date:
@@ -79,17 +101,40 @@ def display(field, caption):
     return heading or date
 
 
+def coded_statement(field, captions):
+    """同一判断同时控制公开显示和数值中断的端点资格。"""
+    if not field.valid_indicators:
+        return "待核", "863 的指示符无效"
+    if field.ind2 in {"2", "3"}:
+        return "待核", "须用 866 文字显示，未找到适用的 866"
+    if field.ind2 not in FORM:
+        return "待核", "未知的 863 第二指示符"
+    if len(captions) != 1:
+        return "待核", "未找到唯一的 853 题名"
+    if not captions[0].valid_indicators:
+        return "待核", "对应的 853 指示符无效"
+    try:
+        return FORM[field.ind2], display(field, captions[0])
+    except ValueError as err:
+        return "待核", str(err)
+
+
 def bounded_gap(left, right, caption):
-    """仅两侧均为单层闭合整数卷时推导中间卷号。"""
-    label = caption.get("a") if caption else ""
-    if not label or label.startswith("(") or label == "*":
+    """单层整数编号，或两端显式使用同一纯年份字段时，计算中间范围。"""
+    fields = (left, right)
+    code = "a" if any(f.all("a") for f in fields) else "i"
+    label = caption.get(code)
+    year_only = label.strip("()").casefold() == "year" and all(
+        not any(f.all(k) for k in "abij" if k != code) for f in fields)
+    if not year_only and (code != "a" or not visible_caption(label)):
         return ""
-    pattern = r"(0|[1-9][0-9]{0,11})(?:-(0|[1-9][0-9]{0,11}))?"
+    digits = r"[0-9]{4}" if year_only else r"0|[1-9][0-9]{0,11}"
+    pattern = rf"({digits})(?:-({digits}))?"
     endpoints = []
-    for f in (left, right):
-        if any(f.all(k) for k in "bcdefght") or len(f.all("a")) != 1:
+    for f in fields:
+        if any(f.all(k) for k in "bcdefght") or len(f.all(code)) != 1:
             return ""
-        m = re.fullmatch(pattern, f.get("a"))
+        m = re.fullmatch(pattern, f.get(code))
         if not m:
             return ""
         begin, end = int(m[1]), int(m[2] or m[1])
@@ -99,12 +144,14 @@ def bounded_gap(left, right, caption):
     lo, hi = endpoints[0][1] + 1, endpoints[1][0] - 1
     if hi < lo:
         return ""
+    if year_only:
+        return f"{lo:04d}年" if hi == lo else f"{lo:04d}-{hi:04d}年"
     return label + (str(lo) if hi == lo else f"{lo}-{hi}")
 
 
 def analyze(record, position, prefix):
     rid = record.findtext(f"{prefix}controlfield[@tag='001']", default="（缺 001）")
-    fields = [Field(n.get("tag", ""), i, n.get("ind1", " ") + n.get("ind2", " "),
+    fields = [Field(n.get("tag", ""), i, n.get("ind1"), n.get("ind2"),
                     [(s.get("code", ""), s.text or "") for s in n.findall(prefix + "subfield")])
               for i, n in enumerate(record.findall(prefix + "datafield"), 1)]
     rows = []
@@ -120,6 +167,10 @@ def analyze(record, position, prefix):
             continue
         if f.tag not in {"853", "863", "866"}:
             continue
+        if not f.valid_indicators:
+            add("待核", "ind1 和 ind2 必须各占一个字符；空白应为一个空格", f)
+            if f.tag == "866":
+                continue
         keys = [key(link) for link in f.all("8")]
         if not keys or None in keys or (f.tag != "866" and len(keys) != 1):
             add("待核", "$8 缺失、重复或格式不支持", f)
@@ -128,6 +179,10 @@ def analyze(record, position, prefix):
         if f.tag == "866":
             if len(set(keys)) != len(keys) or (len(keys) > 1 and ((0,) in keys or any(len(k) != 1 for k in keys))):
                 add("待核", "866 的多个关联范围无法消歧", f)
+                continue
+            groups = sorted(k[0] for k in keys)
+            if groups[-1] - groups[0] + 1 != len(groups):
+                add("待核", "同一 866 重复 $8 的组号必须连续", f)
                 continue
             for k in keys:
                 texts[k].append(f)
@@ -161,7 +216,7 @@ def analyze(record, position, prefix):
 
     # 重叠的文字范围不能择一当成已核定的馆藏。全局范围也涵盖独立 866。
     conflicting = set()
-    for k in keys_in_use | {k for k in texts if len(k) == 1 and k != (0,)}:
+    for k in keys_in_use | {k for k in texts if len(k) == 1}:
         scopes = {(0,), k[:1], k}
         matches = {t.pos for scope in scopes for t in texts.get(scope, [])}
         if len(matches) > 1:
@@ -178,6 +233,7 @@ def analyze(record, position, prefix):
                 else:
                     emit_candidate(t)
             continue
+        coded = {f.pos: coded_statement(f, caps) for _, f in batch}
         for idx, (seq, f) in enumerate(batch):
             k = (group, seq)
             notes = " / ".join(f.all("z"))
@@ -188,18 +244,10 @@ def analyze(record, position, prefix):
                 add("待核", "多条 866 文字显示范围重叠", f, *candidates.values())
             elif candidates:
                 emit_candidate(next(iter(candidates.values())))
-            elif f.ind[1] in "23":
-                add("待核", "须用 866 文字显示，未找到适用的 866", f)
-            elif f.ind[1] not in FORM:
-                add("待核", "未知的 863 第二指示符", f)
-            elif len(caps) != 1:
-                add("待核", "未找到唯一的 853 题名", f, *caps)
-            else:
-                try:
-                    message = display(f, caps[0])
-                    add(FORM[f.ind[1]], message, f, caps[0], notes=notes)
-                except ValueError as err:
-                    add("待核", str(err), f, caps[0])
+            elif f.valid_indicators:
+                status, message = coded[f.pos]
+                refs = [f] if f.ind2 in {"2", "3"} or f.ind2 not in FORM else [f, *caps]
+                add(status, message, *refs, notes=notes)
             if not f.all("w") or texts.get((0,)) or texts.get((group,)):
                 continue
             brk = f.get("w")
@@ -211,8 +259,8 @@ def analyze(record, position, prefix):
                 continue
             s2, after = batch[idx + 1]
             span = ""
-            if (len(caps) == 1 and f.ind[1] in FORM and after.ind[1] in FORM
-                    and not texts.get((group, s2))):
+            if (not candidates and not texts.get((group, s2))
+                    and coded[f.pos][0] != "待核" and coded[after.pos][0] != "待核"):
                 span = bounded_gap(f, after, caps[0])
             if brk == "g":
                 status, detail = "馆藏缺口", "原因也可能不详"

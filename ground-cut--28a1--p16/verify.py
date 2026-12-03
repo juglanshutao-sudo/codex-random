@@ -46,6 +46,10 @@ def verify(cert):
     require(len(set(ids))==len(ids), '边 ID 重复')
     names = lambda mask: [k for i,k in enumerate(ids) if (mask >> i) & 1]
     full = (1 << len(rows))-1
+    claims = cert['states']
+    require(isinstance(claims, list) and len(claims) <= full + 1, '状态表格式或长度不合法')
+    require(all(isinstance(s, dict) and type(s.get('mask')) is int and 0 <= s['mask'] <= full
+                for s in claims), '每个局面掩码须为范围内的 JSON 整数')
     start = grounded(rows, roots, full)
     frontier = [start]
     transitions = {}

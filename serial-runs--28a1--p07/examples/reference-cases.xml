@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<collection xmlns="http://www.loc.gov/MARC21/slim">
+  <record type="Holdings">
+    <controlfield tag="001">DP09-PAIRED-ENDS</controlfield>
+    <datafield tag="853" ind1="0" ind2="3">
+      <subfield code="8">1</subfield>
+      <subfield code="a">v.</subfield>
+      <subfield code="b">[no.]</subfield>
+    </datafield>
+    <datafield tag="863" ind1="4" ind2="0">
+      <subfield code="8">1.1</subfield>
+      <subfield code="a">1-7</subfield>
+      <subfield code="b">1-12</subfield>
+    </datafield>
+  </record>
+  <record type="Holdings">
+    <controlfield tag="001">LOC-CALENDAR</controlfield>
+    <datafield tag="853" ind1="2" ind2="0">
+      <subfield code="8">1</subfield>
+      <subfield code="a">v.</subfield>
+      <subfield code="b">no.</subfield>
+      <subfield code="u">6</subfield>
+      <subfield code="v">r</subfield>
+      <subfield code="i">(year)</subfield>
+      <subfield code="j">(month)</subfield>
+      <subfield code="w">m</subfield>
+      <subfield code="x">01,07</subfield>
+    </datafield>
+    <datafield tag="863" ind1="3" ind2="0">
+      <subfield code="8">1.1</subfield>
+      <subfield code="a">113-123</subfield>
+      <subfield code="i">1923-1928</subfield>
+    </datafield>
+  </record>
+  <record type="Holdings">
+    <controlfield tag="001">LOC-NONGAP</controlfield>
+    <datafield tag="853" ind1="2" ind2="0">
+      <subfield code="8">1</subfield>
+      <subfield code="a">(year)</subfield>
+    </datafield>
+    <datafield tag="863" ind1="4" ind2="0">
+      <subfield code="8">1.1</subfield>
+      <subfield code="a">1900-1915</subfield>
+      <subfield code="w">n</subfield>
+    </datafield>
+    <datafield tag="863" ind1="4" ind2="0">
+      <subfield code="8">1.2</subfield>
+      <subfield code="a">1917-1940</subfield>
+    </datafield>
+  </record>
+</collection>
