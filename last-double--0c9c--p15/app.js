@@ -2,13 +2,18 @@
 const G=LastDouble, $=id=>document.getElementById(id), names=['Moss','Clay'];
 const titles={handout:'The double handout',small:'Pocket board',classic:'Club board',wide:'Long board'};
 const KEY='last-double.game.1';
-let game, pos, cursor, b, log, timer, suggestion,selected=null;
-function initial(key='handout',mode='cpu'){return {key,mode,moves:[]};}
+let game, pos, cursor, b, log, timer, suggestion;
+function initial(key='handout',mode='cpu'){return {key,mode,moves:[],lines:[]};}
 function load(){
   try{
     const p=JSON.parse(localStorage.getItem(KEY));
     if(p && ['cpu','local'].includes(p.mode) && Array.isArray(p.moves)){
       G.replay(p.key,p.moves);
+      p.lines=Array.isArray(p.lines)?p.lines.filter(line=>{
+        if(!Array.isArray(line)||!line.length)return false;
+        try{G.replay(p.key,line);return true}catch{return false}
+      }):[];
+
       return p;
     }
   }catch{}
@@ -16,7 +21,7 @@ function load(){
 }
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(game))}catch{}}
 function setup(data){
-  clearTimeout(timer);game=data;pos=data.key;cursor=data.moves.length;suggestion=null;selected=null;
+  clearTimeout(timer);game=data;pos=data.key;cursor=data.moves.length;suggestion=null;
   show();schedule();
 }
 function rebuild(){
@@ -24,7 +29,7 @@ function rebuild(){
 }
 function addEdge(id) {
   if (cursor!==game.moves.length || b.edges[id].owner>=0) return;
-  game.moves.push(id);cursor++;suggestion=null;selected=null;persist();show();schedule();
+  game.moves.push(id);cursor++;suggestion=null;persist();show();schedule();
 }
 function thinking(){return cursor===game.moves.length&&game.mode==='cpu'&&b.turn===1&&b.open>0}
 function schedule(){
@@ -77,7 +82,7 @@ function history(){
   });
 }
 function show(){
-  rebuild();draw();history();
+  rebuild();draw();history();variations();
   const replay=cursor<game.moves.length, score=b.scores,last=log.at(-1);
   $('kind').textContent=(pos==='handout'?'Endgame study':'Match')+'  /  '+b.w+' × '+b.h;
   $('position').textContent=titles[pos];$('counter').textContent=b.open+' open edge'+(b.open===1?'':'s');
@@ -96,7 +101,24 @@ function jump(n){
   clearTimeout(timer);cursor=Math.max(0,Math.min(n,game.moves.length));suggestion=null;show();schedule();
 }
 $('prev').onclick=()=>jump(cursor-1);$('next').onclick=()=>jump(cursor+1);
-$('branch').onclick=()=>{game.moves.splice(cursor);persist();show();schedule()};
+function keepLine(moves){
+  if(moves.length && !game.lines.some(line=>line.join(',')===moves.join(',')))game.lines.push(moves.slice());
+}
+function variations(){
+  $('variations').hidden=!game.lines.length;
+  $('saved').replaceChildren();
+  game.lines.forEach((line,i)=>{
+    const ending=G.replay(pos,line),first=G.label(ending.edges[line[0]]);
+    const button=newElement('button','savedline',(ending.open?'In play ':'Final ')+ending.scores.join('–')+' · '+first+' · '+line.length+' moves');
+    button.onclick=()=>{
+      const [chosen]=game.lines.splice(i,1);
+      keepLine(game.moves);
+      game.moves=chosen;cursor=chosen.length;suggestion=null;persist();show();schedule();
+    };
+    $('saved').append(button);
+  });
+}
+$('branch').onclick=()=>{keepLine(game.moves);game.moves.splice(cursor);persist();show();schedule()};
 $('undo').onclick=()=>{
   let n=game.moves.length-1;
   if(game.mode==='cpu'){while(n>0&&log[n].who===1)n--;}
@@ -110,7 +132,7 @@ function modal(title,html){
   clearTimeout(timer);$('dialogTitle').textContent=title;$('body').innerHTML=html;$('dialog').showModal();
 }
 $('close').onclick=()=>$('dialog').close();$('dialog').addEventListener('close',schedule);
-$('rules').onclick=()=>modal('How to play','<p>Choose a dashed horizontal or vertical edge between neighboring dots. A move that closes the fourth side claims the box and scores one point. Completing two boxes at once scores two.</p><p>After a capture, the same player must draw again. Otherwise play passes. Claim the most boxes to win. Equal scores draw.</p><p>In a study, the first position is already set. Use the arrows in Move record to replay your choices. Play from here replaces the later moves.</p><p>Tab to an open edge and press Enter or Space. Moss uses a ring and Clay a diamond. A rust-colored line marks the latest move.</p><p>The computer searches every continuation with 14 or fewer open edges. On larger positions it uses a capture-and-risk heuristic.</p>');
+$('rules').onclick=()=>modal('How to play','<p>Choose a dashed horizontal or vertical edge between neighboring dots. A move that closes the fourth side claims the box and scores one point. Completing two boxes at once scores two.</p><p>After a capture, the same player must draw again. Otherwise play passes. Claim the most boxes to win. Equal scores draw.</p><p>In a study, the first position is already set. Use the arrows in Move record to replay your choices. Branch &amp; keep line saves the previous record under Saved lines. Select it to restore the full route, including its score.</p><p>Tab to an open edge and press Enter or Space. Moss uses a ring and Clay a diamond. A rust-colored line marks the latest move.</p><p>The computer searches every continuation with 14 or fewer open edges. On larger positions it uses a capture-and-risk heuristic.</p>');
 $('new').onclick=()=>{
   modal('Set up a match','<label>Starting position<select id="setting">'+Object.entries(titles).map(([k,v])=>'<option value="'+k+'">'+v+' · '+G.positions[k].w+' × '+G.positions[k].h+'</option>').join('')+'</select></label><label>Players<select id="players"><option value="cpu">Moss vs computer (Clay)</option><option value="local">Two players on this board</option></select></label><p>Starting a match replaces the current record.</p><button class="start" id="start">Start match</button>');
   $('setting').value=pos;$('players').value=game.mode;

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Last Double · Dots &amp; Boxes</title><link rel="stylesheet" href="style.css">
-<header><div class="wrap top"><a href="#" class="brand" aria-label="Last Double home"><i class="brandmark" aria-hidden="true"></i>Dots &amp; Boxes</a><nav><button id="rules">How to play</button><button id="new" class="bright">New match <b aria-hidden="true">↗</b></button></nav></div></header>
+<header><div class="wrap top"><a href="#" class="brand" aria-label="Last Double home"><i class="brandmark" aria-hidden="true"></i>Dots &amp; Boxes</a><nav><button id="rules">How to play</button><button id="new" class="bright">New match <b aria-hidden="true">+</b></button></nav></div></header>
 <main class="wrap">
 <section class="intro"><h1>Last <em>Double</em></h1><p>Draw one edge. Close a box to score<br class="desktop"> and play again.</p></section>
 <div class="desk">
@@ -15,7 +15,7 @@
 <div class="turnbox" aria-live="polite" aria-atomic="true"><div class="label" id="mode"></div><h2 id="turn"></h2><p id="detail"></p></div>
 <div class="controls"><button id="hint">Analyze move</button><button id="undo">Undo</button></div><p id="advice" role="status"></p>
 </aside></div>
-<section class="history"><div class="historyhead"><div><div class="label light">Replay</div><h2>Move record</h2></div><div class="replay"><button id="prev" aria-label="Previous move">←</button><output id="step"></output><button id="next" aria-label="Next move">→</button><button id="branch" hidden>Play from here</button></div></div><div id="log"></div></section>
+<section class="history"><div class="historyhead"><div><div class="label light">Replay</div><h2>Move record</h2></div><div class="replay"><button id="prev" aria-label="Previous move">←</button><output id="step"></output><button id="next" aria-label="Next move">→</button><button id="branch" hidden>Branch &amp; keep line</button></div></div><div id="log"></div><div id="variations" hidden><h3>Saved lines</h3><div id="saved"></div></div></section>
 </main>
 <dialog id="dialog"><div class="dialogtop"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="body"></div></dialog>
 <script src="engine.js"></script><script src="app.js"></script></html>

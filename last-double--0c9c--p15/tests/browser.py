@@ -35,6 +35,19 @@ with sync_playwright() as pw:
     assert desk.locator('#counter').inner_text()=='11 open edges'
     desk.locator('#undo').click();assert desk.locator('#counter').inner_text()=='12 open edges'
     desk.locator('#rules').click();desk.keyboard.press('Escape');assert not desk.locator('dialog').is_visible()
+    # Preserve both completed branches through switching and browser reload.
+    desk.locator('#new').click();desk.locator('#setting').select_option('handout');desk.locator('#start').click()
+    for id in [15,16,17,18,19,20,21]: desk.locator(f'[data-id="{id}"]').click()
+    assert desk.locator('#turn').inner_text()=='Drawn match'
+    for i in range(7): desk.locator('#prev').click()
+    desk.locator('#branch').click()
+    for id in [16,15,17,18,19,20,21]: desk.locator(f'[data-id="{id}"]').click()
+    assert desk.locator('#turn').inner_text()=='Moss wins'
+    desk.locator('#saved button').first.click()
+    assert desk.locator('#turn').inner_text()=='Drawn match'
+    desk.reload();desk.locator('#saved button').first.click()
+    assert desk.locator('#turn').inner_text()=='Moss wins'
+    print('PASS both exact endings switch 4-4 / 6-2 after a fork and reload')
     mobile=browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
     mobile.goto(url);check(mobile)
     mobile.locator('#hint').tap()
