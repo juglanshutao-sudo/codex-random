@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流色印版 · Cycle Plates</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><i aria-hidden="true"><b></b><b></b><b></b></i><strong>流色印版</strong><span>CYCLE PLATES</span></div><nav aria-label="工程"><button id="new">新建 / 示例</button><button id="open">打开</button><button id="save">保存工程</button><button id="export" class="hot">导出帧表 ↗</button></nav><input type="file" id="file" accept=".json,application/json" hidden></header>
+<main>
+<section class="mast"><div><div class="eyebrow"><i></i> 索引动画工作台</div><h1 id="title"></h1></div><div class="stats"><div><small>画布尺寸</small><strong id="size"></strong></div><div><small>合成周期</small><strong id="cycle"></strong></div></div></section>
+<div class="workspace"><section class="editor" aria-label="编辑画布">
+<div class="toolrow"><h2>印版画布</h2><div class="tools"><button id="brush" aria-pressed="true">画笔</button><button id="fill" aria-pressed="false">填充</button><button id="pick" aria-pressed="false">取色</button><button id="undo" disabled>↶ 撤销</button></div></div>
+<div class="stage"><canvas id="canvas" tabindex="0" aria-label="索引绘图画布。方向键移动，回车落笔"></canvas></div>
+<div class="caption"><span id="point">方向键定位 · 回车落笔</span><span id="toolstatus"></span></div>
+<div class="transport"><button id="play" class="dark">▶ 播放</button><label for="frame">时间帧</label><input type="range" id="frame" min="0" value="0"><output id="counter"></output></div>
+<div class="striptitle"><h2>帧样</h2><span>点击跳至对应时间</span></div><div id="film"></div>
+</section>
+<aside><section class="bands"><div class="sectionhead"><h2>循环色带</h2><button id="addBand" class="link">＋ 新色带</button></div><div id="bands"></div></section>
+<section class="inks"><div class="sectionhead"><h2>索引调色板</h2><span id="inkcount"></span></div><div id="palette"></div><div class="inkfoot"><label><input type="color" id="color"> <span id="colorLabel"></span></label><button id="addColor" class="link">＋ 加色</button></div></section></aside></div>
+<p role="status" id="status"></p></main>
+<dialog id="dialog"><form id="form"><div class="dlghead"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="关闭">×</button></div><div id="fields"></div><p id="error" role="alert"></p><div class="actions"><button type="button" id="extra" hidden></button><button type="button" id="cancel">取消</button><button type="submit" id="confirm" class="hot">应用</button></div></form></dialog>
+<script src="engine.js"></script><script src="scenes.js"></script><script src="export.js"></script><script src="app.js"></script></body></html>
