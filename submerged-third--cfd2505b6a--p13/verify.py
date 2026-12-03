@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 from scipy.optimize import minimize_scalar
+from scipy.signal import butter, sosfilt
 
 from render import FS, STEMS, carriers, oscillator
 
@@ -82,6 +83,42 @@ def boundaries():
     cases["phase_boundary_abs_error"]=round(float(abs(next_sound[0]-expected)),14)
     return cases
 
+def coda_transition(waves, notes):
+    coda_index = next(i for i,row in enumerate(notes) if row["mix"]=="alone")
+    gate = int(notes[coda_index]["start_sample"])
+    before = [row for row in notes[:coda_index] if row["mix"]=="recede"]
+    # Reconstruct only delayed sends from the preceding phrase. Never read the master
+    # to generate the prediction. After the longest reflection the expected sends are zero.
+    previous_start = int(before[0]["start_sample"])
+    envelope = np.zeros(gate-previous_start)
+    for i,row in enumerate(before):
+        first = int(row["start_sample"])-previous_start
+        last = int(row["end_sample"])-previous_start
+        envelope[first:last] = 1-(i+np.arange(last-first)/(last-first))/len(before)
+    tail_frames = round(.157*FS)
+    echoes = np.zeros((tail_frames,2))
+    bright = sosfilt(butter(6,720,fs=FS,btype="highpass",output="sos"),waves["product"])
+    for voice,send,taps in ((waves["x"],.33,(73,117)),(waves["y"],.28,(131,89)),
+                            (bright,.14,(99,157))):
+        for ch,ms in enumerate(taps):
+            d = round(ms*FS/1000)
+            echoes[:d,ch] += .115*send*voice[gate-d:gate]*envelope[-d:]
+    residual = waves["master"][gate:] - (.85*1.26*waves["difference"][gate:])[:,None]
+    largest = float(np.max(abs(residual)))
+    exceeded = np.where(np.max(abs(residual),axis=1)>.00004)[0]
+    unexplained = residual.copy()
+    unexplained[:tail_frames] -= echoes
+    error = float(np.max(abs(unexplained)))
+    check(error<.00004,"Coda differs from the independently reconstructed delayed sends")
+    check(len(exceeded)>0 and exceeded[-1]<tail_frames,"Unknown reflected tail")
+    return {"dry_sends_close_at_frame":gate,"frames_checked":len(residual),
+            "maximum_pre_decay_residual":largest,"last_frame_beyond_tolerance":int(gate+exceeded[-1]),
+            "first_frame_after_last_exceedance":int(gate+exceeded[-1]+1),
+            "frames_exceeding_tolerance":len(exceeded),"max_possible_echo_delay_frames":tail_frames,
+            "max_error_after_modelled_reflections":error,
+            "max_error_from_delay_bound_to_end":float(np.max(abs(residual[tail_frames:]))),
+            "quantization_tolerance":.00004}
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("stems",type=Path)
@@ -121,11 +158,7 @@ def main():
             fields["decodes"][f"{file} / {k}"]=dict(codec=stream["codec_name"],
                 channels=stream["channels"],correlation=round(correlation,7),peak=round(peak,6))
         fields["decodes"][f"{file} / chapters"]=[c["tags"]["title"] for c in meta["chapters"]]
-    coda=int(next(n["start_sample"] for n in notes if n["mix"]=="alone"))+FS
-    ref=.85*1.26*waves["difference"][coda:]
-    err=np.max(np.abs(waves["master"][coda:]-ref[:,None]))
-    check(err<.00004,"Finale includes an unscored sound source")
-    fields["coda_difference_only_max_abs_error"]=float(err)
+    fields["coda_transition"]=coda_transition(waves,notes)
     fields["mono_fold_peak"],fields["mono_fold_rms"]=levels(waves["master"].mean(axis=1))
     (a.evidence/"validation.json").write_text(json.dumps(fields,ensure_ascii=False,indent=2)+"\n")
     print(f"Validated {samples} samples, {len(notes)} notes, 3 spectral windows and 6 complete decodes.")

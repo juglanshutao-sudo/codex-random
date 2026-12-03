@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
 from scipy.io import wavfile
+from render import MIX
 
 ROOT=Path(__file__).resolve().parent
 FS=48000
@@ -30,7 +31,7 @@ def score(notes,out):
     fig,axes=plt.subplots(3,1,figsize=(11,7.3))
     fig.subplots_adjust(left=.105,right=.958,bottom=.095,top=.815,hspace=.72)
     fig.text(.087,.946,"第三部在水下" if ZH else "The Submerged Third",fontsize=28,weight="bold")
-    fig.text(.088,.891,"导听谱    /    乐句按时值展开。横线位置为音高；最后一个乐章逐步关闭干声。" if ZH
+    fig.text(.088,.891,"导听谱    /    线的位置是音高，浓淡表示送入合奏的强弱，淡底线保留未送入的乐谱。" if ZH
              else "Listening score     /     Horizontal lines follow written pitch and duration.",fontsize=11)
     chapters=("测深线","逆向渡口","灯灭以后") if ZH else ("Sounding line","Reverse crossing","After lights out")
     phrases_en=("Port call","Starboard reply","Waterline","Wake","Watchkeeper","Reverse","Ferry","Turn",
@@ -41,9 +42,18 @@ def score(notes,out):
         begin,end=int(ns[0]["start_sample"])/FS,int(ns[-1]["end_sample"])/FS
         prev=None
         for n in ns:
+            phrase_notes = [v for v in ns if v["phrase"]==n["phrase"]]
+            position = phrase_notes.index(n) + .5
             a,b=int(n["start_sample"])/FS,int(n["end_sample"])/FS
             for k,c in zip(("x_hz","y_hz","difference_hz"),COLORS):
-                gain= .28 if (n["mix"]=="alone" and k!="difference_hz") or (n["mix"] in ("left","right") and k=="difference_hz") else 1
+                bus = ("x_hz","y_hz","difference_hz").index(k)
+                gain = MIX[n["mix"]][bus]
+                if n["mix"]=="recede" and bus<2:
+                    gain *= 1-position/len(phrase_notes)
+                if n["mix"]=="reveal" and bus==2:
+                    gain *= min(1.,position/2)
+                reference_gain = (.62,.61,1.26)[bus]
+                gain = .14+.86*min(1.,gain/reference_gain)**.65
                 ax.plot((a,b-.025),[float(n[k])]*2,color=c,linewidth=2.8 if k=="difference_hz" else 1.8,
                         alpha=gain,solid_capstyle="butt")
             if n["phrase"]!=prev:

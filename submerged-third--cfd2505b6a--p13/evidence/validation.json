@@ -192,7 +192,18 @@
       "III · 灯灭以后"
     ]
   },
-  "coda_difference_only_max_abs_error": 3.1525620288685996e-05,
+  "coda_transition": {
+    "dry_sends_close_at_frame": 2041097,
+    "frames_checked": 522761,
+    "maximum_pre_decay_residual": 0.0004272591326639607,
+    "last_frame_beyond_tolerance": 2044658,
+    "first_frame_after_last_exceedance": 2044659,
+    "frames_exceeding_tolerance": 2728,
+    "max_possible_echo_delay_frames": 7536,
+    "max_error_after_modelled_reflections": 3.1525620288685996e-05,
+    "max_error_from_delay_bound_to_end": 3.1525620288685996e-05,
+    "quantization_tolerance": 4e-05
+  },
   "mono_fold_peak": 0.5040894802697836,
   "mono_fold_rms": 0.1370691997916183
 }
