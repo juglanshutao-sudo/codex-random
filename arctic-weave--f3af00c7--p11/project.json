@@ -5,7 +5,7 @@
   "category": "A",
   "project_id": "20261202-f3af00c7-P11",
   "batch_id": "20261202-f3af00c7",
-  "status": "V3 待独立复验",
+  "status": "已通过独立复验",
   "keywords": [
     "生成版画",
     "Aztec diamond",
@@ -16,5 +16,7 @@
   "demo": "index.html",
   "run": "python -m http.server 43111 --bind 127.0.0.1",
   "version": "V3",
-  "review": "V1 独立审查 9568d826，修正后待复验"
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "6b145fdeeebb92ce26c373322aaa623d600e31e6"
 }
