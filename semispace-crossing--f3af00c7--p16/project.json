@@ -5,7 +5,7 @@
   "category": "G",
   "project_id": "20261202-f3af00c7-P16",
   "batch_id": "20261202-f3af00c7",
-  "status": "V3 待独立复验",
+  "status": "已通过独立复验",
   "keywords": [
     "垃圾收集",
     "Cheney",
@@ -16,5 +16,7 @@
   "demo": "examples/crossing.txt",
   "run": "python3 crossing.py examples/crossing.heap --capacity 20 --verify",
   "version": "V3",
-  "review": "V1 独立首审 c424e1ba，SC-01 与 SC-02 已修正，V3 待独立复验。"
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "6da15781ed637ac573701748cbbfab4e1c6e0ea9"
 }
