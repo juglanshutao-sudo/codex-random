@@ -135,6 +135,114 @@ class SpoolTest(unittest.TestCase):
                 m["messages"][0][key] = old
                 self.write_manifest(m)
 
+    def test_all_faults_and_source_are_independently_audited(self):
+        self.split(FIXTURE.read_bytes())
+        (self.bundle / "000001.eml").unlink()
+        (self.bundle / "000003.eml").write_bytes(b"changed")
+        (self.bundle / "extra.eml").write_bytes(b"unlisted")
+        p = subprocess.run([sys.executable, str(ROOT / "spool.py"), "audit", str(self.bundle),
+                            "--against", str(self.source), "--json"], capture_output=True)
+        self.assertEqual(p.returncode, 1, p.stderr)
+        report = json.loads(p.stdout)
+        self.assertEqual([r["ordinal"] for r in report["issues"]], [1, 3])
+        self.assertEqual([r["offset"] for r in report["issues"]], [0, 499])
+        self.assertEqual(report["verified_messages"], 1)
+        self.assertEqual(report["unexpected_eml"], ["extra.eml"])
+        self.assertEqual(report["original"]["status"], "verified")
+        self.assertEqual(report["reassembled_archive"], "incomplete")
+
+    def test_audit_good_messages_with_wrong_original(self):
+        self.split(FIXTURE.read_bytes())
+        clean = json.loads(self.cli("audit", self.bundle, "--json"))
+        self.assertTrue(clean["ok"])
+        self.assertEqual(clean["original"]["status"], "unchecked")
+        self.source.write_bytes(b"wrong")
+        p = subprocess.run([sys.executable, str(ROOT / "spool.py"), "audit", str(self.bundle),
+                            "--against", str(self.source), "--json"], capture_output=True)
+        report = json.loads(p.stdout)
+        self.assertEqual(p.returncode, 1)
+        self.assertEqual(report["original"]["status"], "failed")
+        self.assertEqual(report["reassembled_archive"], "verified")
+
+    def test_recover_from_manifest_only(self):
+        self.split(FIXTURE.read_bytes())
+        want = (self.bundle / "000003.eml").read_bytes()
+        for file in self.bundle.glob("*.eml"):
+            file.unlink()
+        pin = hashlib.sha256(self.source.read_bytes()).hexdigest().upper()
+        self.cli("recover", self.bundle, self.source, self.dest, "--offset", 675, "--source-sha256", pin)
+        self.assertEqual(self.dest.read_bytes(), want)
+        self.assertEqual(list(self.bundle.glob("*.eml")), [])
+
+    def test_recover_refuses_invalid_source_or_destination(self):
+        self.split(FIXTURE.read_bytes())
+        destination = self.bundle / "not-a-target.eml"
+        self.assertIn("outside", self.cli("recover", self.bundle, self.source, destination, "--message", 1, fail=True))
+        self.assertFalse(destination.exists())
+        self.dest.symlink_to(self.base / "missing")
+        self.assertIn("output exists", self.cli("recover", self.bundle, self.source, self.dest, "--message", 2, fail=True))
+        self.assertTrue(self.dest.is_symlink())
+        self.dest.unlink()
+        for flag, value in [("--message", 0), ("--message", 4), ("--offset", -1), ("--offset", 676)]:
+            with self.subTest(value=value):
+                self.assertIn("outside", self.cli("recover", self.bundle, self.source, self.dest, flag, value, fail=True))
+        self.assertIn("trusted source", self.cli("recover", self.bundle, self.source, self.dest, "--message", 2,
+                                                 "--source-sha256", "00" * 32, fail=True))
+        self.assertFalse(self.dest.exists())
+
+    def test_recover_verifies_selected_hash_and_line_counts(self):
+        self.split(FIXTURE.read_bytes())
+        manifest = self.reread()
+        row = manifest["messages"][1]
+        for key, field, bad, text in [("record", "sha256", "00" * 32, "record SHA-256"),
+                                      ("eml", "sha256", "00" * 32, "EML SHA-256"),
+                                      ("lines", "lf", 100, "line counts")]:
+            with self.subTest(key=key):
+                old = row[key][field]
+                row[key][field] = bad
+                self.write_manifest(manifest)
+                self.assertIn(text, self.cli("recover", self.bundle, self.source, self.dest, "--message", 2, fail=True))
+                self.assertFalse(self.dest.exists())
+                self.assertFalse(list(self.base.glob(".spool-*")))
+                row[key][field] = old
+
+    def test_source_index_checks_boundaries_crossing_chunk(self):
+        # Place the boundary marker at every possible cut across the 1 MiB hash blocks.
+        for k in range(6):
+            with self.subTest(k=k):
+                first = b"From a\n"
+                raw = first + b"x" * (1024 * 1024 - len(first) - k) + b"\nFrom b\n>>From beyond"
+                src = self.base / f"chunk-{k}"
+                bundle = self.base / f"box-{k}"
+                dest = self.base / f"result-{k}"
+                src.write_bytes(raw)
+                self.cli("split", src, bundle)
+                self.cli("recover", bundle, src, dest, "--message", 2)
+                self.assertEqual(dest.read_bytes(), b">From beyond")
+
+    def test_forged_index_does_not_misnumber_an_authentic_message(self):
+        self.split(FIXTURE.read_bytes())
+        manifest = self.reread()
+        first, second, last = manifest["messages"]
+        first["record"]["bytes"] += second["record"]["bytes"]
+        first["eml"]["bytes"] += second["record"]["bytes"]
+        last.update(ordinal=2, file="000002.eml")
+        manifest["messages"] = [first, last]
+        self.write_manifest(manifest)
+        self.assertIn("boundaries differ",
+                      self.cli("recover", self.bundle, self.source, self.dest, "--message", 2, fail=True))
+        self.assertFalse(self.dest.exists())
+
+    def test_recover_empty_payloads(self):
+        self.split(b"From one\r\nFrom two")
+        self.cli("recover", self.bundle, self.source, self.dest, "--offset", 15)
+        self.assertEqual(self.dest.read_bytes(), b"")
+
+    def test_recovery_demo(self):
+        p = subprocess.run([sys.executable, str(ROOT / "examples" / "recovery_demo.py")], capture_output=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn(b"254/256", p.stdout)
+
     def test_wrong_original(self):
         self.split(FIXTURE.read_bytes())
         self.source.write_bytes(b"From other\n")

@@ -10,9 +10,8 @@ STRING = "#7a8b85"
 ACCENT = "#934325"
 REFERENCE = "#48685c"
 PAPER_WIDTH = 210
-TILE_HEIGHT = 234
+MAX_TILE_HEIGHT = 248
 OVERLAP = 20
-STEP = TILE_HEIGHT - OVERLAP
 BODY_TOP = 34
 
 
@@ -91,7 +90,16 @@ class Drawing:
 
     @property
     def tiles(self):
-        return 1 + max(0, ceil((self.height - TILE_HEIGHT) / STEP))
+        return 1 + max(0, ceil((self.height - MAX_TILE_HEIGHT) / (MAX_TILE_HEIGHT - OVERLAP)))
+
+    @property
+    def tile_height(self):
+        # Equal bands keep the saddle off a nearly empty tail sheet.
+        return (self.height + (self.tiles - 1) * OVERLAP) / self.tiles
+
+    @property
+    def step(self):
+        return self.tile_height - OVERLAP
 
 
 def scales():
@@ -99,9 +107,13 @@ def scales():
     x, y = 96, 22
     items = [
         Line("check-x", (x, y), (x + 100, y), REFERENCE, .25),
-        Label("check-x-label", (x, y - 3), "X   /   100 mm", 2.7, REFERENCE, True),
+        Label("check-x-label", (x, y - 3), "X   /   0", 2.7, REFERENCE, True),
+        Label("check-x-mid", (x+48, y-3), "50", 2.65, REFERENCE),
+        Label("check-x-end", (x+90, y-3), "100 mm", 2.65, REFERENCE, True),
         Line("check-y", (14, 66), (14, 166), REFERENCE, .25),
-        Label("check-y-label", (11, 62), "Y / 100", 2.6, REFERENCE, True),
+        Label("check-y-label", (11, 62), "Y / 0", 2.6, REFERENCE, True),
+        Label("check-y-mid", (18, 117), "50", 2.6, REFERENCE),
+        Label("check-y-end", (11, 171), "100 mm", 2.6, REFERENCE, True),
     ]
     for i in range(0, 101, 5):
         tick = 3 if i % 10 == 0 else 1.5
@@ -185,25 +197,31 @@ def write_pdf(path, drawing, fingerprint):
             pdf.drawString(item.point[0]*mm, (297-item.point[1]-yshift)*mm, item.value)
 
     for tile in range(drawing.tiles):
-        start = tile * STEP
+        start = tile * drawing.step
         for item in header(drawing.board.spec, fingerprint, f"A4 TEMPLATE   /   {tile+1:02d} OF {drawing.tiles:02d}"):
             paint(item)
         pdf.saveState()
         clip = pdf.beginPath()
-        clip.rect(10*mm, (297-BODY_TOP-TILE_HEIGHT)*mm, 190*mm, TILE_HEIGHT*mm)
+        clip.rect(10*mm, (297-BODY_TOP-drawing.tile_height)*mm, 190*mm, drawing.tile_height*mm)
         pdf.clipPath(clip, stroke=0, fill=0)
         for item in drawing.items:
             paint(item, BODY_TOP - start)
         for seam in (tile, tile+1):
             if not 0 < seam < drawing.tiles:
                 continue
-            y = BODY_TOP + seam*STEP + OVERLAP/2 - start
+            y = BODY_TOP + seam*drawing.step + OVERLAP/2 - start
             for x in (25, 185):
                 paint(Line("join-h", (x-3,y), (x+3,y), ACCENT, .23))
                 paint(Line("join-v", (x,y-3), (x,y+3), ACCENT, .23))
                 paint(Label("join-label", (x-3,y+6), f"J{seam}", 2.6, ACCENT, True))
+                # These two ticks exist on different physical sheets after trimming.
+                above = seam == tile + 1
+                witness_y = y - 25 if above else y + 25
+                tag = "A" if above else "B"
+                paint(Line("witness", (x-2,witness_y), (x+2,witness_y), REFERENCE, .24))
+                paint(Label("witness-label", (x-2,witness_y+4), f"J{seam}{tag}", 2.55, REFERENCE, True))
         pdf.restoreState()
-        for item in footer(drawing.board.spec, 272):
-            paint(item)
+        paint(Label("pdf-footer", (13, 287), "ACTUAL SIZE 100%   /   Measure 0 to 100 mm on both axes.   /   BASS LEFT   /   N = NEUTRAL   /   * THEORETICAL SADDLE",
+                    2.5, INK))
         pdf.showPage()
     pdf.save()

@@ -1,0 +1,18 @@
+test_nonzero_media_origin_and_unequal_crop (__main__.EndToEnd.test_nonzero_media_origin_and_unequal_crop) ... FAIL
+
+======================================================================
+FAIL: test_nonzero_media_origin_and_unequal_crop (__main__.EndToEnd.test_nonzero_media_origin_and_unequal_crop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/fold-allowance--2a9598--p15/scripts/verify.py", line 128, in test_nonzero_media_origin_and_unequal_crop
+    dst=self.run_job(self.job(source=str(target)),f"origin-{num}")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-dec02/fold-allowance--2a9598--p15/scripts/verify.py", line 50, in run_job
+    self.assertEqual(run.returncode,0 if succeeds else 2,run.stderr)
+AssertionError: 2 != 0 : 工单失败：源第 1 页与 trim_mm 或页面框不匹配。请将每页导出为无旋转、MediaBox=CropBox 的成品尺寸。
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.229s
+
+FAILED (failures=1)

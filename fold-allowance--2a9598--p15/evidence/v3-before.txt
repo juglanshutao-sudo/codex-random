@@ -1,0 +1,18 @@
+test_non_linear_profile_in_printed_pages_and_report (__main__.EndToEnd.test_non_linear_profile_in_printed_pages_and_report) ... FAIL
+
+======================================================================
+FAIL: test_non_linear_profile_in_printed_pages_and_report (__main__.EndToEnd.test_non_linear_profile_in_printed_pages_and_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/fold-allowance--2a9598--p15/scripts/verify.py", line 152, in test_non_linear_profile_in_printed_pages_and_report
+    dest=self.run_job(job)
+         ^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-dec02/fold-allowance--2a9598--p15/scripts/verify.py", line 53, in run_job
+    self.assertEqual(run.returncode,0 if succeeds else 2,run.stderr)
+AssertionError: 2 != 0 : 工单失败：basis 只允许 caliper_mm、measured_edge_mm、spread_pt 三选一
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.188s
+
+FAILED (failures=1)

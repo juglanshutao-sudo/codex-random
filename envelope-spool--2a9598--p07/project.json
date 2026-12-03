@@ -10,12 +10,29 @@
   "main_user_action": "拆分、检查、重组与比对邮件卷",
   "core_mechanism": "信封行与 EML 分存，逐层可逆的 mboxrd 引号处理、连续字节范围与多级摘要验证",
   "technology": "Python 3 标准库命令行",
-  "keywords": ["邮件归档", "mboxrd", "EML", "数字保存", "SHA-256"],
-  "version": "V1",
-  "status": "V1 已完成作者端到端验证，待独立评审",
+  "keywords": [
+    "邮件归档",
+    "mboxrd",
+    "EML",
+    "数字保存",
+    "SHA-256"
+  ],
+  "version": "V3",
+  "status": "V3 作者验证 19 项通过，待独立复验",
   "entry": "README.md",
   "demo": "evidence/reading-room/manifest.json",
-  "source_version": "docs/v1.sha256",
-  "evidence": ["evidence/v0.txt", "evidence/v1-tests.txt", "evidence/reading-room", "evidence/inventory.txt", "evidence/rebuilt.mbox"],
-  "reproduce": "python -B test_spool.py -v"
+  "source_version": "docs/v3.sha256",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/reading-room",
+    "evidence/inventory.txt",
+    "evidence/rebuilt.mbox",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/recovery-256.txt",
+    "docs/iterations.md"
+  ],
+  "reproduce": "python -B test_spool.py -v && python -B examples/recovery_demo.py",
+  "recovery_demo": "examples/recovery_demo.py"
 }

@@ -4,13 +4,17 @@
   <desc>Bass at left. Slots extend between board edges. Coordinate units are millimetres.</desc>
   <text id="heading" x="13" y="15" font-size="6" fill="#253a37" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Fan Datum</text>
   <text id="sheet" x="13" y="21" font-size="2.9" fill="#48685c" font-family="Helvetica, Arial, sans-serif" font-weight="bold">CONTINUOUS TEMPLATE   /   1:1</text>
-  <text id="plan-id" x="13" y="26" font-size="2.5" fill="#48685c" font-family="Helvetica, Arial, sans-serif">916759EA   /   6 STRINGS   /   24 FRETS</text>
+  <text id="plan-id" x="13" y="26" font-size="2.5" fill="#48685c" font-family="Helvetica, Arial, sans-serif">916759EA-P3   /   6 STRINGS   /   24 FRETS</text>
   <text id="brief" x="96" y="13" font-size="3" fill="#253a37" font-family="Helvetica, Arial, sans-serif" font-weight="bold">S1 635 mm   /   S6 673.1 mm   /   NEUTRAL 8</text>
   <line id="heading-rule" x1="13" y1="30" x2="197" y2="30" stroke="#48685c" stroke-width="0.2" />
   <line id="check-x" x1="96" y1="22" x2="196" y2="22" stroke="#48685c" stroke-width="0.25" />
-  <text id="check-x-label" x="96" y="19" font-size="2.7" fill="#48685c" font-family="Helvetica, Arial, sans-serif" font-weight="bold">X   /   100 mm</text>
+  <text id="check-x-label" x="96" y="19" font-size="2.7" fill="#48685c" font-family="Helvetica, Arial, sans-serif" font-weight="bold">X   /   0</text>
+  <text id="check-x-mid" x="144" y="19" font-size="2.65" fill="#48685c" font-family="Helvetica, Arial, sans-serif">50</text>
+  <text id="check-x-end" x="186" y="19" font-size="2.65" fill="#48685c" font-family="Helvetica, Arial, sans-serif" font-weight="bold">100 mm</text>
   <line id="check-y" x1="14" y1="66" x2="14" y2="166" stroke="#48685c" stroke-width="0.25" />
-  <text id="check-y-label" x="11" y="62" font-size="2.6" fill="#48685c" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Y / 100</text>
+  <text id="check-y-label" x="11" y="62" font-size="2.6" fill="#48685c" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Y / 0</text>
+  <text id="check-y-mid" x="18" y="117" font-size="2.6" fill="#48685c" font-family="Helvetica, Arial, sans-serif">50</text>
+  <text id="check-y-end" x="11" y="171" font-size="2.6" fill="#48685c" font-family="Helvetica, Arial, sans-serif" font-weight="bold">100 mm</text>
   <line id="x-tick-0" x1="96" y1="22" x2="96" y2="25" stroke="#48685c" stroke-width="0.18" />
   <line id="y-tick-0" x1="14" y1="66" x2="17" y2="66" stroke="#48685c" stroke-width="0.18" />
   <line id="x-tick-5" x1="101" y1="22" x2="101" y2="23.5" stroke="#48685c" stroke-width="0.18" />

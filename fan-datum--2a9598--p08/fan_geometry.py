@@ -30,7 +30,7 @@ class Spec:
             ("nut_margin", 0.5, 10), ("end_extra", 0, 20),
         ):
             value = getattr(self, key)
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or not lower <= value <= upper:
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not lower <= value <= upper or not isfinite(value):
                 raise ValueError(f"{key} must be a finite number from {lower} to {upper} mm")
         for key, lower, upper in (("strings", 2, 16), ("frets", 1, 36), ("neutral", 0, self.frets)):
             value = getattr(self, key)

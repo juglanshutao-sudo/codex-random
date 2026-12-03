@@ -8,7 +8,7 @@ import tempfile
 
 import pymupdf as pdf
 
-from geometry import PT_PER_MM as U, faces, layers, number
+from geometry import PT_PER_MM as U, calibrate, faces, number
 
 INK = (.13, .16, .17)
 ACCENT = (.75, .24, .12)
@@ -41,7 +41,13 @@ def plan(job, doc):
             raise ValueError(f"源页不存在或页码无效：{page}")
     for index in {p for p in order if p is not None}:
         page = doc[index-1]
-        if page.rotation or page.cropbox != page.mediabox or any(abs(a-b*U) > .02 for a,b in zip(page.rect.br, (w,h))):
+        # PyMuPDF reports CropBox y from the top of MediaBox, even when
+        # the raw PDF boxes coincide at a nonzero user-space origin.
+        media = page.mediabox
+        expected_crop = pdf.Rect(media.x0, 0, media.x1, media.height)
+        same_boxes = all(abs(a-b) < .0001 for a,b in zip(page.cropbox, expected_crop))
+        match_size = all(abs(a-b*U) <= .02 for a,b in zip(page.rect.br, (w,h)))
+        if page.rotation or not same_boxes or not match_size:
             raise ValueError(f"源第 {index} 页与 trim_mm 或页面框不匹配。请将每页导出为无旋转、MediaBox=CropBox 的成品尺寸。")
         if page.first_annot or page.first_widget:
             raise ValueError(f"源第 {index} 页含批注或表单，请先将需印刷的外观扁平化。")
@@ -60,13 +66,13 @@ def plan(job, doc):
     start, sequence = 1, []
     for sn, sig in enumerate(sigs, 1):
         count, basis = sig["sheets"], sig["basis"]
-        shifts = layers(count, basis)
-        if shifts[-1] > safe + 1e-9:
-            raise ValueError(f"第 {sn} 手向脊移动 {shifts[-1]:.4f} mm，超过 inner_safe_mm={safe} mm。")
+        shifts = calibrate(count, basis)
+        if shifts[-1].mm > safe + 1e-9:
+            raise ValueError(f"第 {sn} 手向脊移动 {shifts[-1].mm:.4f} mm，超过 inner_safe_mm={safe} mm。")
         for depth, (pairs, shift) in enumerate(zip(faces(start,count), shifts)):
             for side, pair in zip(("A","B"), pairs):
                 sequence.append((sn, depth+1, count, side, shift, pair,
-                                 tuple(order[n-1] for n in pair), basis))
+                                 tuple(order[n-1] for n in pair), basis, shifts[-1].mm))
         start += 4*count
     return sw, sh, w, h, sequence
 
@@ -90,7 +96,8 @@ def press_marks(page, sw, sh, w, h):
 
 
 def proof_marks(page, sw, sh, w, row):
-    sn, layer, total, side, shift, pair, source, basis = row
+    sn, layer, total, side, offset, pair, source, basis, endpoint = row
+    shift = offset.mm
     label(page,7,5.5,f"FOLD ALLOWANCE  /  SIGNATURE {sn:02}    SHEET {layer:02}/{total:02}    FACE {side}",9)
     label(page,sw/2+4,5.5,f"ONE EDGE {shift:.3f} mm    SPREAD {2*shift:.3f} mm",8,ACCENT)
     for i, sign in enumerate((1,-1)):
@@ -98,7 +105,8 @@ def proof_marks(page, sw, sh, w, row):
         line(page,x,7.5,x,10.0)
         line(page,x+sign*shift,10,x+sign*shift,12.5,ACCENT,1.1)
         label(page,7+i*sw/2,sh-8.5,
-              f"{'L' if i==0 else 'R'}  /  FOLIO {pair[i]}  /  SOURCE {source[i] or 'BLANK'}")
+              f"{'L' if i==0 else 'R'}  /  FOLIO {pair[i]}  /  SOURCE {source[i] or 'BLANK'}"
+              + (f"     {offset.method.upper()}" if i==0 else ""))
     line(page,7,sh-4,57,sh-4)
     for tick in range(51):
         length = 2 if tick%10==0 else 1 if tick%5==0 else .45
@@ -118,6 +126,20 @@ def place(page, doc, source, left, top, w, h, delta):
     page.show_pdf_page(target_rect,doc,source-1,clip=source_rect,keep_proportion=False)
 
 
+def write_calibration(path, rows):
+    with path.open("w",newline="",encoding="utf-8") as file:
+        out = csv.writer(file)
+        out.writerow(("signature","sheet_outer_1","basis","method","observed_edge_mm",
+                      "anchor_from_sheet","anchor_to_sheet","applied_edge_mm",
+                      "applied_spread_mm","endpoint_linear_mm","vs_endpoint_linear_mm"))
+        for sn, layer, total, side, offset, pair, pages, basis, endpoint in rows:
+            if side == "A":
+                baseline = endpoint*(layer-1)/max(total-1,1)
+                out.writerow((sn,layer,next(iter(basis)),offset.method,offset.observed,
+                              offset.first_anchor,offset.last_anchor,round(offset.mm,6),
+                              round(2*offset.mm,6),round(baseline,6),round(offset.mm-baseline,6)))
+
+
 def export(jobfile, output):
     job = json.loads(jobfile.read_text(encoding="utf-8"))
     if not isinstance(job,dict) or not isinstance(job.get("source"),str) or not job["source"].strip():
@@ -132,12 +154,15 @@ def export(jobfile, output):
         with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
             stage = Path(temporary)/"package"
             stage.mkdir()
+            write_calibration(stage/"calibration.csv",rows)
             with pdf.open() as plates, pdf.open() as proofs, (stage/"sheets.csv").open("w",newline="",encoding="utf-8") as f:
                 csvout = csv.writer(f)
                 csvout.writerow(("pdf_face","signature","sheet_outer_1","face","left_folio","right_folio",
                                  "left_source","right_source","left_dx_mm","right_dx_mm","spread_mm","basis","input"))
                 for face_index,row in enumerate(rows,1):
-                    sn, layer, total, side, shift, pair, pages, basis = row
+                    sn, layer, total, side, offset, pair, pages, basis, endpoint = row
+                    shift = offset.mm
+                    mode, raw = next(iter(basis.items()))
                     plate = plates.new_page(width=sw*U,height=sh*U)
                     proof = proofs.new_page(width=sw*U,height=sh*U)
                     proof_marks(proof,sw,sh,w,row)
@@ -146,7 +171,7 @@ def export(jobfile, output):
                             place(output_page,source,pages[i],sw/2 + (i-1)*w,(sh-h)/2,w,h,multiplier*shift)
                         press_marks(output_page,sw,sh,w,h)
                     csvout.writerow((face_index,sn,layer,side,*pair,*pages,
-                                     round(shift,6),round(-shift,6),round(2*shift,6),*next(iter(basis.items()))))
+                                     round(shift,6),round(-shift,6),round(2*shift,6),mode,offset.observed if mode=="edge_profile_mm" else raw))
                 for doc, name in ((plates,"press"),(proofs,"proof")):
                     doc.set_metadata({"title":f"Fold Allowance / {name}","creator":"Fold Allowance"})
                     doc.save(stage/f"{name}.pdf",garbage=4,deflate=True)
@@ -163,7 +188,7 @@ def main():
         count=export(args.job,args.output)
     except (ValueError,OSError,RuntimeError) as exc:
         cli.exit(2,f"工单失败：{exc}\n")
-    print(f"{count} 个印面，{count//2} 张纸 → {args.output}/press.pdf, proof.pdf, sheets.csv")
+    print(f"{count} 个印面，{count//2} 张纸 → {args.output}/press.pdf, proof.pdf, sheets.csv, calibration.csv")
 
 
 if __name__ == "__main__":

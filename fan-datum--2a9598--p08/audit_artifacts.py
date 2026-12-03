@@ -2,7 +2,7 @@
 import argparse
 import csv
 import json
-from math import dist
+from math import dist, isfinite
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -139,6 +139,7 @@ def audit(folder):
             if spec["bass"] == spec["treble"]:
                 a,z = vectors[f"fret-{k}"]
                 errors.append(abs(a[1]-z[1]))
+            require(all(isfinite(v) for v in errors), 'non-finite measurement in export')
             max_error = max(max_error, *errors)
     require(len(rows_seen)==strings*(frets+1) and max_error < SVG_TOL,"CSV/SVG geometry mismatch")
     wanted = {k:v for k,v in vectors.items() if k.startswith(("fret-","string-","edge-"))
