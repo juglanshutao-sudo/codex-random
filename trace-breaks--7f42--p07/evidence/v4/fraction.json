@@ -1,0 +1,65 @@
+{
+  "format": "trace-breaks/2",
+  "source_sha256": "0333352b2d9dd6203174d8e16ff1ad13366e0f411871914077bf0114e61b456c",
+  "policy": {
+    "seconds": "300",
+    "meters": 500.0,
+    "comparison": "strictly-greater",
+    "earth_radius_m": 6371008.8,
+    "match": "either"
+  },
+  "tracks": [
+    {
+      "name": "Threshold control",
+      "segments": [
+        {
+          "points": 4,
+          "retain_segment": false
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "candidates": [
+    {
+      "id": "T1.S1.P2",
+      "before": {
+        "lat": "0",
+        "lon": "0",
+        "time": "2025-01-01T00:00:00.1000000000000000001Z"
+      },
+      "after": {
+        "lat": "0",
+        "lon": "0",
+        "time": "2025-01-01T00:00:00.1000000000000000000Z"
+      },
+      "distance_m": 0.0,
+      "elapsed_s": "-1E-19",
+      "reasons": [
+        "clock-reversed"
+      ],
+      "retain_segment": false,
+      "decision": null
+    },
+    {
+      "id": "T1.S1.P3",
+      "before": {
+        "lat": "0",
+        "lon": "0",
+        "time": "2025-01-01T00:00:00.1000000000000000000Z"
+      },
+      "after": {
+        "lat": "0",
+        "lon": "0",
+        "time": "2025-01-01T00:05:00.1000000000000000001Z"
+      },
+      "distance_m": 0.0,
+      "elapsed_s": "300.0000000000000000001",
+      "reasons": [
+        "time-gap"
+      ],
+      "retain_segment": false,
+      "decision": null
+    }
+  ]
+}

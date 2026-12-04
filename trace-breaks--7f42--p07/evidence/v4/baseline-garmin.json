@@ -1,0 +1,24 @@
+{
+  "format": "trace-breaks/1",
+  "source_sha256": "7c624f58f0675d00f780e258f0004ae7868429c8c9e577f38afda2974b507fe6",
+  "policy": {
+    "seconds": 49.0,
+    "meters": 999999.0,
+    "comparison": "strictly-greater",
+    "earth_radius_m": 6371008.8,
+    "match": "either"
+  },
+  "tracks": [
+    {
+      "name": "2020-12-18 07:24:29",
+      "segments": [
+        {
+          "points": 104,
+          "retain_segment": false
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "candidates": []
+}

@@ -1,6 +1,6 @@
 """Read GPX 1.1 and classify adjacent track points without moving them."""
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation, MAX_EMAX, MIN_EMIN, localcontext
 from hashlib import sha256
 import math
 import re
@@ -9,6 +9,10 @@ from lxml import etree
 
 NS = "{http://www.topografix.com/GPX/1/1}"
 EARTH_RADIUS_M = 6371008.8
+FORMAT = "trace-breaks/2"
+LEGACY_FORMAT = "trace-breaks/1"
+DECIMAL_SECONDS = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
+
 STAMP = re.compile(r"(\d{4}-\d{2}-\d{2}T\d\d:\d\d:\d\d)(\.\d+)?(Z|[+-]\d\d:\d\d)$", re.ASCII)
 
 
@@ -41,6 +45,29 @@ def distance(a, b):
     return 2 * EARTH_RADIUS_M * math.asin(math.sqrt(min(1, max(0, half_chord))))
 
 
+def seconds_limit(value):
+    text = str(value)
+    if DECIMAL_SECONDS.fullmatch(text):
+        try:
+            number = Decimal(text)
+            if number.is_finite() and number >= 0:
+                return number
+        except InvalidOperation:
+            pass
+    raise ValueError("seconds must be a finite nonnegative decimal")
+
+
+def exact_sum(left, right):
+    # Cover every place from the highest input digit down to the finest input
+    # exponent, with one extra digit for a carry. Decimal's default is 28 digits.
+    finest = min(left.as_tuple().exponent, right.as_tuple().exponent)
+    highest = max(left.adjusted(), right.adjusted())
+    with localcontext() as ctx:
+        ctx.prec = highest - finest + 2
+        ctx.Emax, ctx.Emin = MAX_EMAX, MIN_EMIN
+        return left + right
+
+
 def instant(raw):
     """Return UTC epoch seconds or a reason an instant cannot be compared."""
     if raw is None:
@@ -64,15 +91,18 @@ def instant(raw):
         moment = datetime.fromisoformat(whole + ("+00:00" if zone == "Z" else zone))
         interval = moment - datetime(1970, 1, 1, tzinfo=timezone.utc)
         seconds = Decimal(interval.days * 86400 + interval.seconds + day_offset)
-        return seconds + Decimal(fraction or 0), None
+        if fraction:
+            seconds = exact_sum(seconds, Decimal(fraction))
+        return seconds, None
     except ValueError:
         return None, "invalid-or-unzoned-time"
 
 
 def analyze(root, data, seconds, meters, match="either"):
-    seconds, meters = float(seconds), float(meters)
-    if any(not math.isfinite(x) or x < 0 for x in (seconds, meters)):
-        raise ValueError("limits must be finite, nonnegative numbers")
+    seconds = seconds_limit(seconds)
+    meters = float(meters)
+    if not math.isfinite(meters) or meters < 0:
+        raise ValueError("meters must be a finite nonnegative number")
     if match not in ("either", "both"):
         raise ValueError("threshold match must be either or both")
     events, warnings, tracks = [], [], []
@@ -89,19 +119,22 @@ def analyze(root, data, seconds, meters, match="either"):
             for pi, point in enumerate(points, 1):
                 key = f"{prefix}.P{pi}"
                 coord = coordinates(point, key)
-                raw_time = point.findtext(NS + "time")
+                time_node = point.find(NS + "time")
+                raw_time = "".join(time_node.itertext()) if time_node is not None else None
                 t, problem = instant(raw_time)
+                if time_node is not None and any(isinstance(child.tag, str) for child in time_node):
+                    t, problem = None, "invalid-or-unzoned-time"
                 if problem:
                     warnings.append({"point": key, "reason": problem})
                 desc = {"lat": point.get("lat"), "lon": point.get("lon"), "time": raw_time}
                 if previous is not None:
                     last_coord, last_t, last_desc = previous
                     m = distance(last_coord, coord)
-                    elapsed = t - last_t if t is not None and last_t is not None else None
+                    elapsed = exact_sum(t, last_t.copy_negate()) if t is not None and last_t is not None else None
                     reasons = []
                     if elapsed is not None and elapsed < 0:
                         reasons.append("clock-reversed")
-                    if elapsed is not None and elapsed > Decimal(str(seconds)):
+                    if elapsed is not None and elapsed > seconds:
                         reasons.append("time-gap")
                     if m > meters:
                         reasons.append("distance-gap")
@@ -115,7 +148,7 @@ def analyze(root, data, seconds, meters, match="either"):
                                        "reasons": reasons, "retain_segment": locked,
                                        "decision": "keep" if locked else None})
                 previous = coord, t, desc
-    return {"format": "trace-breaks/1", "source_sha256": sha256(data).hexdigest(),
-            "policy": {"seconds": seconds, "meters": meters, "comparison": "strictly-greater",
+    return {"format": FORMAT, "source_sha256": sha256(data).hexdigest(),
+            "policy": {"seconds": str(seconds), "meters": meters, "comparison": "strictly-greater",
                        "earth_radius_m": EARTH_RADIUS_M, "match": match},
             "tracks": tracks, "warnings": warnings, "candidates": events}

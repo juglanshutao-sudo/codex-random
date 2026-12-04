@@ -11,7 +11,7 @@ from xml.parsers import expat
 from xml.sax.saxutils import escape
 
 from lxml import etree
-from core import NS, analyze, parse
+from core import FORMAT, LEGACY_FORMAT, NS, analyze, parse, seconds_limit
 
 
 def new_file(path, data):
@@ -38,10 +38,16 @@ def save_json(path, value):
 
 def read_review(path):
     plan = json.loads(path.read_bytes())
-    if not isinstance(plan, dict) or plan.get("format") != "trace-breaks/1":
+    if not isinstance(plan, dict) or plan.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError("unrecognized review file; run scan first")
     if not isinstance(plan.get("candidates"), list) or not isinstance(plan.get("policy"), dict):
         raise ValueError("incomplete review file")
+    seconds = plan["policy"].get("seconds")
+    if plan["format"] == FORMAT and not isinstance(seconds, str):
+        raise ValueError("review policy must store decimal seconds as a string")
+    if plan["format"] == LEGACY_FORMAT and type(seconds) not in (float, int):
+        raise ValueError("legacy review policy must store numeric seconds")
+    seconds_limit(seconds)
     return plan
 
 
@@ -180,9 +186,13 @@ def apply(args):
     try:
         policy = plan["policy"]
         measured = analyze(root, data, policy["seconds"], policy["meters"], policy.get("match", "either"))
-        if "match" not in policy:
-            # Reviews created before joint matching implicitly used the either rule.
-            del measured["policy"]["match"]
+        if plan["format"] == LEGACY_FORMAT:
+            # Legacy writers persisted a JSON number, sometimes without match.
+            # Measure using that saved threshold before comparing the old shape.
+            measured["format"] = LEGACY_FORMAT
+            measured["policy"]["seconds"] = policy["seconds"]
+            if "match" not in policy:
+                del measured["policy"]["match"]
     except (KeyError, TypeError):
         raise ValueError("review has an invalid threshold policy") from None
     cuts = verify_review(plan, measured)
@@ -198,7 +208,7 @@ def main():
     commands = cli.add_subparsers(dest="command", required=True)
     inspect = commands.add_parser("scan", help="measure adjacent points and write an auditable review file")
     inspect.add_argument("source", type=Path)
-    inspect.add_argument("--seconds", type=float, default=300, help="flag positive gaps strictly over this limit (default 300)")
+    inspect.add_argument("--seconds", default="300", help="flag gaps strictly over this decimal limit (default 300)")
     inspect.add_argument("--meters", type=float, default=500, help="flag distances strictly over this limit (default 500)")
     inspect.add_argument("--match", choices=("either", "both"), default="either",
                          help="require either or both positive thresholds; clock reversals are always listed")

@@ -21,6 +21,8 @@ python trace_breaks.py scan "$run_dir/split.gpx" -o "$run_dir/check.json"
 ## 判读边界
 
 - 默认时差超过 300 秒或距离超过 500 米，即列为候选。严格大于阈值才命中。时间倒退单列原因，无论倒退多少。等价时区表示、零时差、缺时间分别处理。合法的本地日末时间（如 `24:00:00.000+08:00`）按次日零点比较，审计保留原文。缺失、无时区或无法解析的时间记入 `warnings`，默认模式仍可按距离判断。
+- `--seconds` 接受非负有限十进制数，包括科学计数法。审计格式 `trace-breaks/2` 将秒阈值写为十进制字符串；读回后按同一数值严格比较。时间戳中的小数位参与时差计算，夹在文字间的 XML 注释、处理指令不改变时间值。距离仍是球面浮点估计。
+- 原有 `trace-breaks/1` 数字政策继续按文件已保存的值重放。例如旧文件记录 `49.0`，它只保留了 49 秒这个政策。要恢复更精细的意图，应使用原命令行阈值重新扫描。若新测量与旧决策文件的候选边或数值不一致，导出会拒绝并保留原文件。
 - 对于移动速度较快的记录，可在 `scan` 加上 `--match both`，仅列出距离与正向时差双双超限的边。缺时间无法满足双阈值。时钟回拨在两种模式下都需要复核。
 - 比较限于同一 `trkseg` 的相邻轨迹点。使用平均地球半径 6,371,008.8 米的球面距离，跨越 180° 时取短弧。这是采样点之间的地表近似距离，不包含高差，不能用于测定实际绕行长度。
 - 原有航点、路线、轨迹顺序、点坐标、点扩展及其他对象随原 XML 子树保存。段上有属性、扩展或其他子元素时，可能无法判断数据应归属哪个新段，命中的边都会标为必须保留。点级扩展不会造成此限制。分段时复制原段的 XML 开始标签，以保留扩展中 QName 值依赖的命名空间及重名覆盖。
@@ -35,6 +37,8 @@ python trace_breaks.py scan "$run_dir/split.gpx" -o "$run_dir/check.json"
 python -B -m unittest discover -s tests -v
 ```
 
+Garmin 第 73 点距前一点恰好 49 秒。以 `--meters 999999` 隔离时间条件，秒阈值为 `48.999999999999999` 时只命中这一边，设为 `49` 时没有候选。按该边切开后两段各有 72、32 点。[运行与复现](evidence/v4/README.md)
+
 测试通过真实 CLI 新建并重开文件，覆盖正反时差、跨日期变更线、多个原段、按原因复核、保留 XML 对象、源文件变化、已存在路径、手工误改、空段及缺失时间。[迭代记录](ITERATIONS.md)
 
 ## 参照与取舍
@@ -45,6 +49,6 @@ python -B -m unittest discover -s tests -v
 
 ## 来源与归属
 
-项目负责人为批次 20261201-7f42d6a9 的 P07。原创新代码、中文说明及 `field-log.gpx`、`midnight-scopes.gpx` 两份合成边界样本使用 MIT 许可。驾车原件及其派生输出按上游 Apache 2.0 使用。原件的 SHA-256 为 `7c624f58f0675d00f780e258f0004ae7868429c8c9e577f38afda2974b507fe6`。上游文件保持原样。[固定版本来源](https://github.com/tkrajina/gpxpy/blob/120b03988024816a789458383eb9e2fea3b4b3b1/test_files/around-visnjan-with-car.gpx) · [上游许可](samples/gpxpy-LICENSE.txt) · [上游 NOTICE](samples/gpxpy-NOTICE.txt) · [本项目许可](LICENSE)
+项目负责人为批次 20261201-7f42d6a9 的 P07。原创新代码、中文说明及 `field-log.gpx`、`midnight-scopes.gpx` 及 `fractional-crossing.gpx` 合成边界样本使用 MIT 许可。驾车原件及其派生输出按上游 Apache 2.0 使用。原件的 SHA-256 为 `7c624f58f0675d00f780e258f0004ae7868429c8c9e577f38afda2974b507fe6`。上游文件保持原样。[固定版本来源](https://github.com/tkrajina/gpxpy/blob/120b03988024816a789458383eb9e2fea3b4b3b1/test_files/around-visnjan-with-car.gpx) · [上游许可](samples/gpxpy-LICENSE.txt) · [上游 NOTICE](samples/gpxpy-NOTICE.txt) · [本项目许可](LICENSE)
 
 [独立审查、发现的问题与复验](reviews/README.md)
