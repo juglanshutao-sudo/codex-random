@@ -1,0 +1,144 @@
+name: Dot V4 final independent Chromium acceptances
+on:
+  push:
+    branches:
+      - dot/v4-final-browser-qa-20261204
+permissions:
+  contents: read
+jobs:
+  kiln-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _lab/dot-final-qa-20261204
+          filter: blob:none
+          persist-credentials: false
+      - name: Archive exact tested project revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/base" "$RUNNER_TEMP/fix"
+          cd "$RUNNER_TEMP/source"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd e985110702fb0d69ed3468558caead1c98562c5c
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd projects/kiln-shelf-cards--cedar9ac7--p15 | tar -x -C "$RUNNER_TEMP/base"
+          git archive e985110702fb0d69ed3468558caead1c98562c5c projects/kiln-shelf-cards--cedar9ac7--p15 | tar -x -C "$RUNNER_TEMP/fix"
+      - name: Run independent verified browser scenario
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          if command -v google-chrome >/dev/null; then
+            export CHROMIUM="$(command -v google-chrome)"
+            "$CHROMIUM" --version
+          else
+            python -m playwright install chromium
+          fi
+          python -B _lab/dot-final-qa-20261204/fix.py --scope kiln --kiln-base "$RUNNER_TEMP/base/projects/kiln-shelf-cards--cedar9ac7--p15" --kiln-fix "$RUNNER_TEMP/fix/projects/kiln-shelf-cards--cedar9ac7--p15"
+  kiln-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _lab/dot-final-qa-20261204
+          filter: blob:none
+          persist-credentials: false
+      - name: Archive exact tested project revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/base" "$RUNNER_TEMP/fix"
+          cd "$RUNNER_TEMP/source"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd e985110702fb0d69ed3468558caead1c98562c5c
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd projects/kiln-shelf-cards--cedar9ac7--p15 | tar -x -C "$RUNNER_TEMP/base"
+          git archive e985110702fb0d69ed3468558caead1c98562c5c projects/kiln-shelf-cards--cedar9ac7--p15 | tar -x -C "$RUNNER_TEMP/fix"
+      - name: Run independent verified browser scenario
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          if command -v google-chrome >/dev/null; then
+            export CHROMIUM="$(command -v google-chrome)"
+            "$CHROMIUM" --version
+          else
+            python -m playwright install chromium
+          fi
+          python -B _lab/dot-final-qa-20261204/fix.py --scope kiln-offline --kiln-base "$RUNNER_TEMP/base/projects/kiln-shelf-cards--cedar9ac7--p15" --kiln-fix "$RUNNER_TEMP/fix/projects/kiln-shelf-cards--cedar9ac7--p15"
+  latch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _lab/dot-final-qa-20261204
+          filter: blob:none
+          persist-credentials: false
+      - name: Archive exact tested project revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/base" "$RUNNER_TEMP/fix"
+          cd "$RUNNER_TEMP/source"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd c57789270d72e1dc1ebcc853f032c2156ef4d0af
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd latch-garden--d87c50--p09 | tar -x -C "$RUNNER_TEMP/base"
+          git archive c57789270d72e1dc1ebcc853f032c2156ef4d0af latch-garden--d87c50--p09 | tar -x -C "$RUNNER_TEMP/fix"
+      - name: Run independent verified browser scenario
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          if command -v google-chrome >/dev/null; then
+            export CHROMIUM="$(command -v google-chrome)"
+            "$CHROMIUM" --version
+          else
+            python -m playwright install chromium
+          fi
+          python -B _lab/dot-final-qa-20261204/fix.py --scope latch --latch-base "$RUNNER_TEMP/base/latch-garden--d87c50--p09" --latch-fix "$RUNNER_TEMP/fix/latch-garden--d87c50--p09"
+  salt-cairn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _lab/dot-final-qa-20261204
+          filter: blob:none
+          persist-credentials: false
+      - name: Archive exact tested project revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/base" "$RUNNER_TEMP/fix"
+          cd "$RUNNER_TEMP/source"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd salt-cairn--68f0cdf3--p11 | tar -x -C "$RUNNER_TEMP/base"
+
+      - name: Run independent verified browser scenario
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          if command -v google-chrome >/dev/null; then
+            export CHROMIUM="$(command -v google-chrome)"
+            "$CHROMIUM" --version
+          else
+            python -m playwright install chromium
+          fi
+          python -B _lab/dot-final-qa-20261204/salt.py "$RUNNER_TEMP/base" --case salt-cairn
