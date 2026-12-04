@@ -2,89 +2,25 @@
 <title>六段声音 · 匿名对听</title>
 <style>
 :root{--paper:#f3f0e5;--ink:#172d2b;--line:#aaafa2;--accent:#afd5c4;--muted:#52625a;--serif:"Noto Serif CJK SC","Songti SC",serif;--sans:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
-*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.65 var(--sans)}main{max-width:800px;margin:32px auto;padding:0 24px 48px}header{border-top:3px solid var(--ink);padding:15px 0}h1,h2{font-family:var(--serif);margin:0}h1{font-size:clamp(31px,5vw,51px);letter-spacing:-.04em}h2{font-size:22px}.desc,.hint{color:var(--muted);font-size:14px;margin:5px 0 0}.windows,.actions{display:flex;gap:6px;flex-wrap:wrap}.windows{margin:15px 0}.windows button{flex:1;min-width:36px}.actions button{min-width:80px}button,textarea{font:inherit;color:var(--ink)}button{cursor:pointer;background:transparent;border:1px solid var(--line);padding:7px 12px;min-height:42px}button[aria-pressed=true]{background:var(--accent);border-color:var(--ink);font-weight:bold}button:hover{border-color:var(--ink)}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ab4d2f;outline-offset:3px}.console{color:var(--paper);background:#18332f;padding:18px}.console button{color:var(--paper);border-color:#75948b}.console button[aria-pressed=true]{color:var(--ink);background:var(--accent)}.console .hint{color:#cfddd4}.line{display:flex;justify-content:space-between;align-items:center;gap:12px}.rail{height:8px;background:#386055;margin:14px 0 17px}.rail i{height:100%;width:0;display:block;background:#b6e0cb}#time{font-family:monospace}label{display:block;font-size:14px;font-weight:600;margin:11px 0 3px}textarea{width:100%;border:1px solid var(--line);background:#fffdf3;resize:vertical;padding:7px 9px;font-size:14px;min-height:48px}.notes{margin-top:22px}.end{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.answer{background:#dde5d8;padding:12px 15px;margin-top:10px;font-size:14px}.answer p{margin:3px 0}#save{border-color:var(--ink)}[hidden]{display:none!important}a{color:var(--ink)}.foot{margin:20px 0 0;font-size:13px}@media(max-width:500px){main{margin:18px auto;padding:0 14px 24px}.console{padding:12px}.windows button,.actions button{padding:6px 8px}.line{gap:8px}.actions{gap:5px}.actions button{min-width:65px}}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.65 var(--sans)}main{max-width:800px;margin:32px auto;padding:0 24px 48px}header{border-top:3px solid var(--ink);padding:15px 0}h1,h2{font-family:var(--serif);margin:0}h1{font-size:clamp(31px,5vw,51px);letter-spacing:-.04em}h2{font-size:22px}.desc,.hint{color:var(--muted);font-size:14px;margin:5px 0 0}.windows,.actions{display:flex;gap:6px;flex-wrap:wrap}.windows{margin:15px 0}.windows button{flex:1;min-width:36px}.actions button{min-width:80px}button,textarea{font:inherit;color:var(--ink)}button{cursor:pointer;background:transparent;border:1px solid var(--line);padding:7px 12px;min-height:42px}button[aria-pressed=true]{background:var(--accent);border-color:var(--ink);font-weight:bold}button:disabled{cursor:default;opacity:.55}textarea:read-only{background:#eeeae0}.confirm{margin:10px 0;border-left:3px solid var(--ink);padding:5px 14px}.confirm p{margin:3px 0 10px}button:hover{border-color:var(--ink)}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ab4d2f;outline-offset:3px}.console{color:var(--paper);background:#18332f;padding:18px}.console button{color:var(--paper);border-color:#75948b}.console button[aria-pressed=true]{color:var(--ink);background:var(--accent)}.console .hint{color:#cfddd4}.line{display:flex;justify-content:space-between;align-items:center;gap:12px}.rail{height:8px;background:#386055;margin:14px 0 17px}.rail i{height:100%;width:0;display:block;background:#b6e0cb}#time{font-family:monospace}label{display:block;font-size:14px;font-weight:600;margin:11px 0 3px}textarea{width:100%;border:1px solid var(--line);background:#fffdf3;resize:vertical;padding:7px 9px;font-size:14px;min-height:48px}.notes{margin-top:22px}.end{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.answer{background:#dde5d8;padding:12px 15px;margin-top:10px;font-size:14px}.answer p{margin:3px 0}#save{border-color:var(--ink)}[hidden]{display:none!important}a{color:var(--ink)}.foot{margin:20px 0 0;font-size:13px}@media(max-width:500px){main{margin:18px auto;padding:0 14px 24px}.console{padding:12px}.windows button,.actions button{padding:6px 8px}.line{gap:8px}.actions{gap:5px}.actions button{min-width:65px}}
 </style>
 <main><header><h1>六段声音</h1><p class="desc">在同一段落听 A 和 B。每次都从相同位置开始，先写下你想到的地点、动作与重复的声音。</p></header>
 <nav class="windows" aria-label="选择听辨段落" id="windows"></nav>
 <section class="console" aria-label="匿名对听"><div class="line"><h2 id="windowTitle">第 1 段</h2><span id="time">0.0 秒</span></div><div class="rail" aria-hidden="true"><i id="bar"></i></div>
 <div class="actions"><button type="button" id="playA">播放 A</button><button type="button" id="playB">播放 B</button><button type="button" id="playDry" hidden>原声</button><button type="button" id="stop">停止</button></div><p class="hint" id="status" role="status">准备就绪</p></section>
-<section class="notes"><h2>听见了什么</h2>
+<section class="notes"><h2>听见了什么</h2><p class="hint" id="notesHint">可按自己的话填写，也可以留空。</p>
 <label for="noteA">A 的地点、人物或动作</label><textarea id="noteA" rows="2"></textarea>
 <label for="noteB">B 的地点、人物或动作</label><textarea id="noteB" rows="2"></textarea>
 <label for="noteSame">两段有没有共同的声音？请描述其节奏或位置。</label><textarea id="noteSame" rows="2"></textarea>
-</section><div class="end"><div class="actions"><button id="reveal" type="button">核对本段原声与演出谱</button><button id="save" type="button">导出听记</button></div>
-<p class="hint">需要全程盲听时，请先写完六段再揭晓。听记在本页内存中，离开前可导出 JSON。</p>
+<div id="postField" hidden><label for="postNote">结束盲听后的补记</label><textarea id="postNote" rows="2"></textarea></div>
+</section>
+<div class="end"><div class="actions"><button id="reveal" type="button" disabled>核对本段原声与演出谱</button><button id="save" type="button">导出听记</button></div>
+<p class="hint" id="revealHint" aria-live="polite">听完本段的 A 和 B 可核对原声。</p>
+<div class="confirm" id="confirmation" hidden><p>揭晓会结束这次盲听并锁定全部六段原话。尚未写的段落将保留为空。</p><div class="actions"><button type="button" id="cancelReveal">继续盲听</button><button type="button" id="confirmReveal">锁定原话并揭晓</button></div></div>
+<p class="hint">听记保存在本页，离开前可导出 JSON。</p>
 <div id="answer" class="answer" hidden></div></div>
-<p class="foot"><a href="index.html">返回整剧监听台</a></p></main>
-<script src="blind-data.js"></script>
-<script>
-(() => {
- const $=id=>document.getElementById(id), list=window.blindWindows;
- if(!list?.length){$("status").textContent="无法载入段落表，请检查文件";return;}
- const params=new URLSearchParams(location.search);
- const requested=Number(params.get("cue")||1);
- let index=Number.isInteger(requested)&&requested>=1&&requested<=list.length?requested-1:0;
- const reverse=params.get("order")==="ba";
- const names={A:reverse?"two":"one",B:reverse?"one":"two",Dry:"dry"};
- const uid=()=>Math.random().toString(36).slice(2,9);
- const session=uid();
- const records=list.map((_,i)=>({cue:i+1,A:"",B:"",common:"",plays:[],revealed:false}));
- let player=null,firstReveal=null;
- const fields={noteA:"A",noteB:"B",noteSame:"common"};
- const seconds=value=>value.toFixed(1)+" 秒";
- function progress(t){
-   const duration=list[index].frames/48000;
-   $("time").textContent=seconds(t)+" / "+seconds(duration);
-   $("bar").style.width=100*Math.min(1,t/duration)+"%";
- }
- function stop(message){
-   const prev=player;player=null;
-   if(prev){prev.pause();prev.removeAttribute("src");prev.load();}
-   for(const key of Object.keys(names))$("play"+key).setAttribute("aria-pressed","false");
-   progress(0);$("status").textContent=message;
- }
- function show(){
-   const row=list[index],record=records[index];$("windowTitle").textContent="第 "+(index+1)+" 段";
-   for(const [id,key] of Object.entries(fields))$(id).value=record[key];
-   Array.from($("windows").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
-   $("answer").hidden=!record.revealed;$("playDry").hidden=!record.revealed;
-   $("reveal").disabled=record.revealed;$("reveal").textContent=record.revealed?"本段已揭晓":"核对本段原声与演出谱";
-   $("answer").replaceChildren();
-   if(record.revealed){for(const text of ["A · "+row.key[reverse?1:0],"B · "+row.key[reverse?0:1],"共同手势 · "+row.hand+"。原声在 "+seconds(row.anchor_offset/48000)+" 进入。"]){
-     const p=document.createElement("p");p.textContent=text;$("answer").append(p);
-   }}
- }
- function play(label){
-   stop("载入中");const a=new Audio();player=a;const which=index;
-   const name=label==="Dry"?"原声":label;
-   const entry={track:label,after_reveal:records[index].revealed,after_any_reveal:firstReveal!==null,status:"loading"};
-   records[index].plays.push(entry);
-   a.src="audio/windows/"+String(index+1).padStart(2,"0")+"/"+names[label]+".flac";
-   $("play"+label).setAttribute("aria-pressed","true");
-   const active=()=>player===a && index===which;
-   const failed=()=>{if(active()){entry.status="failed";stop("未能播放 "+name+"，可再次点击重试");}};
-   a.addEventListener("playing",()=>{if(active()){entry.status="played";$("status").textContent="播放中 · "+name;}});
-   a.addEventListener("timeupdate",()=>{if(active()){progress(a.currentTime);entry.heard_seconds=+a.currentTime.toFixed(2);}});
-   a.addEventListener("ended",()=>{if(active()){entry.status="ended";entry.heard_seconds=+a.duration.toFixed(2);
-     stop(name+" 已播完，可原位重听");progress(list[index].frames/48000);}});
-   a.addEventListener("error",failed);a.play().catch(failed);
- }
- for(const [id,key] of Object.entries(fields))$(id).oninput=()=>{records[index][key]=$(id).value;};
- for(const label of Object.keys(names))$("play"+label).onclick=()=>play(label);
- $("stop").onclick=()=>stop("已停止");
- list.forEach((_,i)=>{const b=document.createElement("button");b.type="button";b.textContent=String(i+1).padStart(2,"0");
- b.setAttribute("aria-label","第 "+(i+1)+" 段");b.onclick=()=>{stop("准备就绪");index=i;progress(0);show();};$("windows").append(b);});
- $("reveal").onclick=()=>{
-   if(firstReveal===null){
-     firstReveal={cue:index+1,at:new Date().toISOString()};
-     for(const r of records)r.before_any_reveal={A:r.A,B:r.B,common:r.common};
-   }
-   const r=records[index];r.pre_reveal={A:r.A,B:r.B,common:r.common};r.revealed=true;show();
- };
- $("save").onclick=()=>{const data={schema:1,session,first_reveal:firstReveal,order:reverse?"ba":"ab",sample_rate:48000,records};
- const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
- const link=document.createElement("a");link.href=url;link.download="听记-"+session+".json";link.click();
- setTimeout(()=>URL.revokeObjectURL(url),5000);};
- stop("准备就绪");show();
-})();
-</script></html>
+<p class="foot" id="returnLink" hidden><a href="index.html">返回整剧监听台</a></p></main>
+<script src="blind-timing.js"></script>
+<script src="blind-playback.js"></script>
+<script src="blind-listen.js"></script>
+</html>
