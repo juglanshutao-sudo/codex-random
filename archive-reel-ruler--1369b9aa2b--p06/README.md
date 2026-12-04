@@ -28,13 +28,17 @@ python3 -m unittest -v
 
 ## 用 LibreOffice Calc 交接清单
 
-保管好生成清单时的测量底稿（如 `bench.csv`）和原清单（如 `catalog.csv`）。经手人收到、打开和交回的是单表 XLSX。下列命令需 Python 3.9+ 和可运行的 `soffice`；也可将环境变量 `SOFFICE` 设为该程序的路径。
+保管好生成清单时的测量底稿（如 `bench.csv`）和原清单（如 `catalog.csv`）。经手人收到、打开和交回的是单表 XLSX。下列交接命令支持 Linux，需要 Python 3.9+ 和前台运行的 `soffice`。可用 `SOFFICE` 指定程序路径。自定义启动器须保留传入的文件描述符并等到转换结束。
 
 ```sh
 python3 calc_handoff.py pack catalog.csv work.xlsx
 # 在 Calc 中打开 work.xlsx；可排序整行，保存并交回这张工作簿。
 python3 calc_handoff.py receive work.xlsx catalog.csv returned.csv
 ```
+
+同一台 Linux 机器上，以同一有效用户身份、共享同一本地 `/tmp` 的本工具交接请求会依次使用 Calc。打包的两次转换、获准的缺产物重试和最终发布属于同一次交接。等待上限默认 120 秒；可在子命令前指定秒数，例如 `python3 calc_handoff.py --queue-timeout 10 receive work.xlsx catalog.csv returned.csv`。设为 `0` 表示繁忙时立即退出。排队超时会提示“本次未启动转换”并返回 2，不创建目标文件。此上限只计算等待队列的时间。
+
+队列使用本工具的用户私有目录 `/tmp/archive-reel-ruler-calc-<有效 UID>`。目录在交接结束后保留，锁由内核随最后一个持有描述符的进程关闭而释放，无需手动清理。其他应用及直接运行的 Calc 使用自己的启动方式。[排队、超时与异常释放实测](evidence/fdeep-r3/README.md)
 
 `pack` 让 Calc 按 UTF-8、逗号分隔、双引号定界读取原清单，把 20 列全部指定为文本。它先将生成的 XLSX 试导回 CSV，核对成功才交出工作簿。`receive` 从交回的 XLSX 导出 UTF-8 CSV，调用原校验器重算，并按「卷号、情景速度」与保管的原清单逐字段核对。行或列调换顺序仍可核对。两个输出路径均须是新文件；遇到差异会以状态 2 退出，原清单仍可用于重新交接。确需修订测量数据时，请更新测量底稿并重新生成清单。
 

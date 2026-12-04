@@ -55,9 +55,9 @@ class CatalogReceiptTests(unittest.TestCase):
                     return CompletedProcess(command, rc, "", "")
 
                 stage = Path(self.temp.name) / str(rc)
-                with patch("calc_handoff.subprocess.run", side_effect=native) as run:
+                with self.original.open("rb") as fd, patch("calc_handoff.subprocess.run", side_effect=native) as run:
                     with self.assertRaises(ValueError):
-                        convert(self.original, stage, "csv")
+                        convert(self.original, stage, "csv", queue_fd=fd.fileno())
                     self.assertEqual(run.call_count, 1)
 
     @unittest.skipUnless(os.name == "posix" and os.geteuid() != 0, "requires POSIX directory permissions")
@@ -72,9 +72,9 @@ class CatalogReceiptTests(unittest.TestCase):
             return CompletedProcess(command, 1, "", "")
 
         try:
-            with patch("calc_handoff.subprocess.run", side_effect=native) as run:
+            with self.original.open("rb") as fd, patch("calc_handoff.subprocess.run", side_effect=native) as run:
                 with self.assertRaises(PermissionError):
-                    convert(self.original, Path(self.temp.name) / "stage", "csv")
+                    convert(self.original, Path(self.temp.name) / "stage", "csv", queue_fd=fd.fileno())
                 self.assertEqual(run.call_count, 1)
         finally:
             for directory in locked:

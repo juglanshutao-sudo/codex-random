@@ -1,6 +1,8 @@
 """用 LibreOffice Calc 交接胶片卷尺的单表清单。"""
 import argparse
+from contextlib import contextmanager
 import csv
+import math
 import os
 from pathlib import Path
 import shutil
@@ -8,6 +10,7 @@ import stat
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+import time
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -22,7 +25,46 @@ IMPORT = f"{CSV_FILTER}:44,34,76,1,{TEXT_COLUMNS},0,false,false"
 EXPORT = f"csv:{CSV_FILTER}:44,34,76,1,,0,false,false,true,false,false,0,false,false"
 
 
-def convert(source, stage, output_filter, input_filter=None):
+@contextmanager
+def calc_slot(timeout):
+    if sys.platform != "linux":
+        raise ValueError("电子表格交接队列目前仅支持 Linux。")
+    import fcntl
+
+    uid = os.geteuid()
+    # Use one stable inode per user across checkouts, even when TMPDIR differs.
+    directory = Path("/tmp") / f"archive-reel-ruler-calc-{uid}"
+    try:
+        directory.mkdir(mode=0o700)
+    except FileExistsError:
+        pass
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        info = os.fstat(fd)
+        if info.st_uid != uid or info.st_mode & 0o077:
+            raise ValueError(f"队列目录须归当前用户独占：{directory}")
+        deadline = time.monotonic() + timeout
+        waiting = False
+        while True:
+            if waiting and time.monotonic() >= deadline:
+                raise TimeoutError(f"等待胶片卷尺的 Calc 队列超时（{timeout:g} 秒），本次未启动转换。"
+                                   "可稍后重试，或在子命令前指定 --queue-timeout 秒数。")
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if not waiting:
+                    print("另一项胶片卷尺交接正在使用 Calc，等待队列。", file=sys.stderr, flush=True)
+                waiting = True
+                time.sleep(min(0.1, max(0, deadline - time.monotonic())))
+        yield fd
+    finally:
+        # The foreground launcher inherits the same open file description. Closing
+        # (rather than unlocking) keeps the slot occupied if the CLI exits first.
+        os.close(fd)
+
+
+def convert(source, stage, output_filter, input_filter=None, *, queue_fd):
     source = source.resolve()
     suffix = output_filter.split(":", 1)[0]
     for attempt in (1, 2):
@@ -34,7 +76,8 @@ def convert(source, stage, output_filter, input_filter=None):
         if input_filter:
             command.append(f"--infilter={input_filter}")
         command.extend(["--convert-to", output_filter, "--outdir", str(outdir), str(source)])
-        result = subprocess.run(command, capture_output=True, text=True, errors="replace")
+        result = subprocess.run(command, capture_output=True, text=True, errors="replace",
+                                pass_fds=(queue_fd,))
         product = outdir / f"{source.stem}.{suffix}"
         try:
             info = product.lstat()
@@ -93,8 +136,15 @@ def publish(source, target):
             raise
 
 
+def require_new_output(path):
+    if os.path.lexists(path):
+        raise ValueError(f"输出路径已存在，请换一个新文件名：{path}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--queue-timeout", type=float, default=120, metavar="秒",
+                        help="等待本用户的 Calc 队列的秒数，默认 120；0 表示忙时立即退出")
     commands = parser.add_subparsers(dest="operation", required=True)
     pack = commands.add_parser("pack", help="将原清单按全列文本导入 Calc，生成新的 XLSX")
     pack.add_argument("catalog", type=Path, help="保管的原清单 CSV（20 列）")
@@ -104,23 +154,25 @@ def main():
     receive.add_argument("catalog", type=Path, help="打包时保管的原清单 CSV（20 列）")
     receive.add_argument("output", type=Path, help="新的 .csv 路径")
     args = parser.parse_args()
+    if not math.isfinite(args.queue_timeout) or args.queue_timeout < 0:
+        parser.error("--queue-timeout 须为有限的非负秒数")
 
     try:
         packing = args.operation == "pack"
         suffix = ".xlsx" if packing else ".csv"
         if args.output.suffix.lower() != suffix:
             raise ValueError(f"输出文件名须以 {suffix} 结尾")
-        if os.path.lexists(args.output):
-            raise ValueError(f"输出路径已存在，请换一个新文件名：{args.output}")
-        with TemporaryDirectory(prefix="reel-calc-") as folder:
+        require_new_output(args.output)
+        with calc_slot(args.queue_timeout) as fd, TemporaryDirectory(prefix="reel-calc-") as folder:
+            require_new_output(args.output)
             temp = Path(folder).resolve()
             if packing:
                 workbook = convert(args.catalog, temp / "import",
-                                   "xlsx:Calc MS Excel 2007 XML", IMPORT)
+                                   "xlsx:Calc MS Excel 2007 XML", IMPORT, queue_fd=fd)
             else:
                 workbook = args.workbook
             check_sheet_count(workbook)
-            returned = convert(workbook, temp / "export", EXPORT)
+            returned = convert(workbook, temp / "export", EXPORT, queue_fd=fd)
             message = check_returned(args.catalog, returned)
             publish(workbook if packing else returned, args.output)
         print(f"{message} 已保存 {args.output}")
