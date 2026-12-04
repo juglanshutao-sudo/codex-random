@@ -1,0 +1,960 @@
+{
+  "require_plan_id": true,
+  "test": "FDEEP-TESSERA-P01-R1",
+  "case": "channel-sail.png",
+  "versions": {
+    "Python": "3.12.14",
+    "Playwright": "1.62.0",
+    "Calc": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+    "openpyxl": "3.1.5",
+    "Chromium": "156.0.8078.79"
+  },
+  "sessions": {
+    "desktop": {
+      "viewport": [
+        1366,
+        900
+      ],
+      "input": "mouse.click",
+      "devicePixelRatio": 1,
+      "viewportCssWidth": 1366,
+      "variants": {
+        "first": {
+          "svg_file": "channel-sail-24x12-TL1-3406B05A-BC00C40F-编号.svg",
+          "csv_file": "channel-sail-24x12-TL1-3406B05A-BC00C40F-用料.csv",
+          "counts": {
+            "A": 237,
+            "B": 4,
+            "C": 0,
+            "D": 1,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 43,
+            "I": 0,
+            "J": 0,
+            "×": 3
+          },
+          "rows": [
+            "AAAAAAAAAAAAAAAAAAAAAAAB",
+            "AADAAAAAAABAAAAAAAAAAAAA",
+            "AAAAAAAAHAAAAAAAAAAAAAAA",
+            "AAAAAAAHHAAAAAAAAAA×AAAA",
+            "AAAAAAHHHAAAAAAAAAAAAAAA",
+            "AAAAAHHHHAAAAAAABAAAAAAA",
+            "AAAAHHHHHAAAAAAAAAAAAAAA",
+            "AAAHHHHHHAAAAAAAAAAAAAAA",
+            "AAHHHHHHHHHHHHHAAAAAAAAA",
+            "AAAAHHHHHHHHHAAAAAAAA×AA",
+            "ABAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAA×AAAAAAAAAAAAAAAA"
+          ],
+          "taps": [
+            [
+              1,
+              1,
+              "A",
+              "A",
+              "第 1 行 · 第 1 列　A 瓷白（保留原配色）"
+            ],
+            [
+              1,
+              24,
+              "B",
+              "B",
+              "第 1 行 · 第 24 列　B 亚麻（保留原配色）"
+            ],
+            [
+              12,
+              1,
+              "A",
+              "A",
+              "第 12 行 · 第 1 列　A 瓷白（保留原配色）"
+            ],
+            [
+              12,
+              24,
+              "A",
+              "A",
+              "第 12 行 · 第 24 列　A 瓷白（保留原配色）"
+            ],
+            [
+              3,
+              9,
+              "H",
+              "H",
+              "第 3 行 · 第 9 列　H 陶红（保留原配色）"
+            ],
+            [
+              7,
+              7,
+              "H",
+              "H",
+              "第 7 行 · 第 7 列　H 陶红（保留原配色）"
+            ],
+            [
+              6,
+              17,
+              "B",
+              "B",
+              "第 6 行 · 第 17 列　B 亚麻（保留原配色）"
+            ],
+            [
+              2,
+              3,
+              "J",
+              "D",
+              "第 2 行 · 第 3 列　J 灰蓝 → D 鼠尾草"
+            ],
+            [
+              4,
+              20,
+              "J",
+              "×",
+              "第 4 行 · 第 20 列　J 灰蓝 → 缺砖留空"
+            ],
+            [
+              10,
+              22,
+              "J",
+              "×",
+              "第 10 行 · 第 22 列　J 灰蓝 → 缺砖留空"
+            ],
+            [
+              12,
+              8,
+              "J",
+              "×",
+              "第 12 行 · 第 8 列　J 灰蓝 → 缺砖留空"
+            ]
+          ],
+          "svg_titles": [
+            "TL1-3406B05A-BC00C40F · 编号施工图，24 列 × 12 行",
+            "配砖单号见文档标题。与用料 CSV 末列核对。左上为第 1 行第 1 列，列向右、行向下，× 留空。"
+          ],
+          "extra_printed_text": [],
+          "calc_cells": [
+            [
+              "代码",
+              "色名",
+              "HEX",
+              "实际用量",
+              "库存上限",
+              "余量",
+              "配砖单号"
+            ],
+            [
+              "A",
+              "瓷白",
+              "#F2EBD5",
+              237,
+              237,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "B",
+              "亚麻",
+              "#D9CA9D",
+              4,
+              4,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "C",
+              "苔芽",
+              "#BACA98",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "D",
+              "鼠尾草",
+              "#9DAC82",
+              1,
+              1,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "E",
+              "蕨绿",
+              "#728767",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "F",
+              "松针",
+              "#405A48",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "G",
+              "赭石",
+              "#AC8A62",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "H",
+              "陶红",
+              "#AC6958",
+              43,
+              43,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "I",
+              "深栗",
+              "#51443D",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "J",
+              "灰蓝",
+              "#778895",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "×",
+              "缺砖",
+              null,
+              3,
+              null,
+              null,
+              "TL1-3406B05A-BC00C40F"
+            ]
+          ],
+          "receipt": {
+            "id": "TL1-3406B05A-BC00C40F",
+            "root_title": "TL1-3406B05A-BC00C40F · 编号施工图，24 列 × 12 行",
+            "csv_last_header": "配砖单号",
+            "csv_rows_checked": 11,
+            "same_pair_accepted": true
+          }
+        },
+        "second": {
+          "svg_file": "channel-sail-24x12-TL1-B3E4A9EF-8FF72139-编号.svg",
+          "csv_file": "channel-sail-24x12-TL1-B3E4A9EF-8FF72139-用料.csv",
+          "counts": {
+            "A": 237,
+            "B": 0,
+            "C": 0,
+            "D": 1,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 43,
+            "I": 0,
+            "J": 4,
+            "×": 3
+          },
+          "rows": [
+            "AAAAAAAAAAAAAAAAAAAAAAAD",
+            "AAJAAAAAAA×AAAAAAAAAAAAA",
+            "AAAAAAAAHAAAAAAAAAAAAAAA",
+            "AAAAAAAHHAAAAAAAAAAJAAAA",
+            "AAAAAAHHHAAAAAAAAAAAAAAA",
+            "AAAAAHHHHAAAAAAA×AAAAAAA",
+            "AAAAHHHHHAAAAAAAAAAAAAAA",
+            "AAAHHHHHHAAAAAAAAAAAAAAA",
+            "AAHHHHHHHHHHHHHAAAAAAAAA",
+            "AAAAHHHHHHHHHAAAAAAAAJAA",
+            "A×AAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAJAAAAAAAAAAAAAAAA"
+          ],
+          "taps": [
+            [
+              1,
+              1,
+              "A",
+              "A",
+              "第 1 行 · 第 1 列　A 瓷白（保留原配色）"
+            ],
+            [
+              1,
+              24,
+              "B",
+              "D",
+              "第 1 行 · 第 24 列　B 亚麻 → D 鼠尾草"
+            ],
+            [
+              12,
+              1,
+              "A",
+              "A",
+              "第 12 行 · 第 1 列　A 瓷白（保留原配色）"
+            ],
+            [
+              12,
+              24,
+              "A",
+              "A",
+              "第 12 行 · 第 24 列　A 瓷白（保留原配色）"
+            ],
+            [
+              3,
+              9,
+              "H",
+              "H",
+              "第 3 行 · 第 9 列　H 陶红（保留原配色）"
+            ],
+            [
+              7,
+              7,
+              "H",
+              "H",
+              "第 7 行 · 第 7 列　H 陶红（保留原配色）"
+            ],
+            [
+              6,
+              17,
+              "B",
+              "×",
+              "第 6 行 · 第 17 列　B 亚麻 → 缺砖留空"
+            ],
+            [
+              2,
+              11,
+              "B",
+              "×",
+              "第 2 行 · 第 11 列　B 亚麻 → 缺砖留空"
+            ],
+            [
+              11,
+              2,
+              "B",
+              "×",
+              "第 11 行 · 第 2 列　B 亚麻 → 缺砖留空"
+            ]
+          ],
+          "svg_titles": [
+            "TL1-B3E4A9EF-8FF72139 · 编号施工图，24 列 × 12 行",
+            "配砖单号见文档标题。与用料 CSV 末列核对。左上为第 1 行第 1 列，列向右、行向下，× 留空。"
+          ],
+          "extra_printed_text": [],
+          "calc_cells": [
+            [
+              "代码",
+              "色名",
+              "HEX",
+              "实际用量",
+              "库存上限",
+              "余量",
+              "配砖单号"
+            ],
+            [
+              "A",
+              "瓷白",
+              "#F2EBD5",
+              237,
+              237,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "B",
+              "亚麻",
+              "#D9CA9D",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "C",
+              "苔芽",
+              "#BACA98",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "D",
+              "鼠尾草",
+              "#9DAC82",
+              1,
+              1,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "E",
+              "蕨绿",
+              "#728767",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "F",
+              "松针",
+              "#405A48",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "G",
+              "赭石",
+              "#AC8A62",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "H",
+              "陶红",
+              "#AC6958",
+              43,
+              43,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "I",
+              "深栗",
+              "#51443D",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "J",
+              "灰蓝",
+              "#778895",
+              4,
+              4,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "×",
+              "缺砖",
+              null,
+              3,
+              null,
+              null,
+              "TL1-B3E4A9EF-8FF72139"
+            ]
+          ],
+          "receipt": {
+            "id": "TL1-B3E4A9EF-8FF72139",
+            "root_title": "TL1-B3E4A9EF-8FF72139 · 编号施工图，24 列 × 12 行",
+            "csv_last_header": "配砖单号",
+            "csv_rows_checked": 11,
+            "same_pair_accepted": true
+          }
+        }
+      },
+      "mixed_pair": {
+        "same_svg_name": false,
+        "same_csv_name": false,
+        "equal_total": true,
+        "equal_missing": true,
+        "mismatch_when_matching_first_svg_with_second_csv": [
+          "B",
+          "J"
+        ],
+        "first_svg_second_csv": "rejected: different plan numbers",
+        "second_svg_first_csv": "rejected: different plan numbers"
+      }
+    },
+    "narrow": {
+      "viewport": [
+        390,
+        844
+      ],
+      "input": "touchscreen.tap",
+      "devicePixelRatio": 2,
+      "viewportCssWidth": 390,
+      "variants": {
+        "first": {
+          "svg_file": "channel-sail-24x12-TL1-3406B05A-BC00C40F-编号.svg",
+          "csv_file": "channel-sail-24x12-TL1-3406B05A-BC00C40F-用料.csv",
+          "counts": {
+            "A": 237,
+            "B": 4,
+            "C": 0,
+            "D": 1,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 43,
+            "I": 0,
+            "J": 0,
+            "×": 3
+          },
+          "rows": [
+            "AAAAAAAAAAAAAAAAAAAAAAAB",
+            "AADAAAAAAABAAAAAAAAAAAAA",
+            "AAAAAAAAHAAAAAAAAAAAAAAA",
+            "AAAAAAAHHAAAAAAAAAA×AAAA",
+            "AAAAAAHHHAAAAAAAAAAAAAAA",
+            "AAAAAHHHHAAAAAAABAAAAAAA",
+            "AAAAHHHHHAAAAAAAAAAAAAAA",
+            "AAAHHHHHHAAAAAAAAAAAAAAA",
+            "AAHHHHHHHHHHHHHAAAAAAAAA",
+            "AAAAHHHHHHHHHAAAAAAAA×AA",
+            "ABAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAA×AAAAAAAAAAAAAAAA"
+          ],
+          "taps": [
+            [
+              1,
+              1,
+              "A",
+              "A",
+              "第 1 行 · 第 1 列　A 瓷白（保留原配色）"
+            ],
+            [
+              1,
+              24,
+              "B",
+              "B",
+              "第 1 行 · 第 24 列　B 亚麻（保留原配色）"
+            ],
+            [
+              12,
+              1,
+              "A",
+              "A",
+              "第 12 行 · 第 1 列　A 瓷白（保留原配色）"
+            ],
+            [
+              12,
+              24,
+              "A",
+              "A",
+              "第 12 行 · 第 24 列　A 瓷白（保留原配色）"
+            ],
+            [
+              3,
+              9,
+              "H",
+              "H",
+              "第 3 行 · 第 9 列　H 陶红（保留原配色）"
+            ],
+            [
+              7,
+              7,
+              "H",
+              "H",
+              "第 7 行 · 第 7 列　H 陶红（保留原配色）"
+            ],
+            [
+              6,
+              17,
+              "B",
+              "B",
+              "第 6 行 · 第 17 列　B 亚麻（保留原配色）"
+            ],
+            [
+              2,
+              3,
+              "J",
+              "D",
+              "第 2 行 · 第 3 列　J 灰蓝 → D 鼠尾草"
+            ],
+            [
+              4,
+              20,
+              "J",
+              "×",
+              "第 4 行 · 第 20 列　J 灰蓝 → 缺砖留空"
+            ],
+            [
+              10,
+              22,
+              "J",
+              "×",
+              "第 10 行 · 第 22 列　J 灰蓝 → 缺砖留空"
+            ],
+            [
+              12,
+              8,
+              "J",
+              "×",
+              "第 12 行 · 第 8 列　J 灰蓝 → 缺砖留空"
+            ]
+          ],
+          "svg_titles": [
+            "TL1-3406B05A-BC00C40F · 编号施工图，24 列 × 12 行",
+            "配砖单号见文档标题。与用料 CSV 末列核对。左上为第 1 行第 1 列，列向右、行向下，× 留空。"
+          ],
+          "extra_printed_text": [],
+          "calc_cells": [
+            [
+              "代码",
+              "色名",
+              "HEX",
+              "实际用量",
+              "库存上限",
+              "余量",
+              "配砖单号"
+            ],
+            [
+              "A",
+              "瓷白",
+              "#F2EBD5",
+              237,
+              237,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "B",
+              "亚麻",
+              "#D9CA9D",
+              4,
+              4,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "C",
+              "苔芽",
+              "#BACA98",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "D",
+              "鼠尾草",
+              "#9DAC82",
+              1,
+              1,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "E",
+              "蕨绿",
+              "#728767",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "F",
+              "松针",
+              "#405A48",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "G",
+              "赭石",
+              "#AC8A62",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "H",
+              "陶红",
+              "#AC6958",
+              43,
+              43,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "I",
+              "深栗",
+              "#51443D",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "J",
+              "灰蓝",
+              "#778895",
+              0,
+              0,
+              0,
+              "TL1-3406B05A-BC00C40F"
+            ],
+            [
+              "×",
+              "缺砖",
+              null,
+              3,
+              null,
+              null,
+              "TL1-3406B05A-BC00C40F"
+            ]
+          ],
+          "receipt": {
+            "id": "TL1-3406B05A-BC00C40F",
+            "root_title": "TL1-3406B05A-BC00C40F · 编号施工图，24 列 × 12 行",
+            "csv_last_header": "配砖单号",
+            "csv_rows_checked": 11,
+            "same_pair_accepted": true
+          }
+        },
+        "second": {
+          "svg_file": "channel-sail-24x12-TL1-B3E4A9EF-8FF72139-编号.svg",
+          "csv_file": "channel-sail-24x12-TL1-B3E4A9EF-8FF72139-用料.csv",
+          "counts": {
+            "A": 237,
+            "B": 0,
+            "C": 0,
+            "D": 1,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 43,
+            "I": 0,
+            "J": 4,
+            "×": 3
+          },
+          "rows": [
+            "AAAAAAAAAAAAAAAAAAAAAAAD",
+            "AAJAAAAAAA×AAAAAAAAAAAAA",
+            "AAAAAAAAHAAAAAAAAAAAAAAA",
+            "AAAAAAAHHAAAAAAAAAAJAAAA",
+            "AAAAAAHHHAAAAAAAAAAAAAAA",
+            "AAAAAHHHHAAAAAAA×AAAAAAA",
+            "AAAAHHHHHAAAAAAAAAAAAAAA",
+            "AAAHHHHHHAAAAAAAAAAAAAAA",
+            "AAHHHHHHHHHHHHHAAAAAAAAA",
+            "AAAAHHHHHHHHHAAAAAAAAJAA",
+            "A×AAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAJAAAAAAAAAAAAAAAA"
+          ],
+          "taps": [
+            [
+              1,
+              1,
+              "A",
+              "A",
+              "第 1 行 · 第 1 列　A 瓷白（保留原配色）"
+            ],
+            [
+              1,
+              24,
+              "B",
+              "D",
+              "第 1 行 · 第 24 列　B 亚麻 → D 鼠尾草"
+            ],
+            [
+              12,
+              1,
+              "A",
+              "A",
+              "第 12 行 · 第 1 列　A 瓷白（保留原配色）"
+            ],
+            [
+              12,
+              24,
+              "A",
+              "A",
+              "第 12 行 · 第 24 列　A 瓷白（保留原配色）"
+            ],
+            [
+              3,
+              9,
+              "H",
+              "H",
+              "第 3 行 · 第 9 列　H 陶红（保留原配色）"
+            ],
+            [
+              7,
+              7,
+              "H",
+              "H",
+              "第 7 行 · 第 7 列　H 陶红（保留原配色）"
+            ],
+            [
+              6,
+              17,
+              "B",
+              "×",
+              "第 6 行 · 第 17 列　B 亚麻 → 缺砖留空"
+            ],
+            [
+              2,
+              11,
+              "B",
+              "×",
+              "第 2 行 · 第 11 列　B 亚麻 → 缺砖留空"
+            ],
+            [
+              11,
+              2,
+              "B",
+              "×",
+              "第 11 行 · 第 2 列　B 亚麻 → 缺砖留空"
+            ]
+          ],
+          "svg_titles": [
+            "TL1-B3E4A9EF-8FF72139 · 编号施工图，24 列 × 12 行",
+            "配砖单号见文档标题。与用料 CSV 末列核对。左上为第 1 行第 1 列，列向右、行向下，× 留空。"
+          ],
+          "extra_printed_text": [],
+          "calc_cells": [
+            [
+              "代码",
+              "色名",
+              "HEX",
+              "实际用量",
+              "库存上限",
+              "余量",
+              "配砖单号"
+            ],
+            [
+              "A",
+              "瓷白",
+              "#F2EBD5",
+              237,
+              237,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "B",
+              "亚麻",
+              "#D9CA9D",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "C",
+              "苔芽",
+              "#BACA98",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "D",
+              "鼠尾草",
+              "#9DAC82",
+              1,
+              1,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "E",
+              "蕨绿",
+              "#728767",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "F",
+              "松针",
+              "#405A48",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "G",
+              "赭石",
+              "#AC8A62",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "H",
+              "陶红",
+              "#AC6958",
+              43,
+              43,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "I",
+              "深栗",
+              "#51443D",
+              0,
+              0,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "J",
+              "灰蓝",
+              "#778895",
+              4,
+              4,
+              0,
+              "TL1-B3E4A9EF-8FF72139"
+            ],
+            [
+              "×",
+              "缺砖",
+              null,
+              3,
+              null,
+              null,
+              "TL1-B3E4A9EF-8FF72139"
+            ]
+          ],
+          "receipt": {
+            "id": "TL1-B3E4A9EF-8FF72139",
+            "root_title": "TL1-B3E4A9EF-8FF72139 · 编号施工图，24 列 × 12 行",
+            "csv_last_header": "配砖单号",
+            "csv_rows_checked": 11,
+            "same_pair_accepted": true
+          }
+        }
+      },
+      "mixed_pair": {
+        "same_svg_name": false,
+        "same_csv_name": false,
+        "equal_total": true,
+        "equal_missing": true,
+        "mismatch_when_matching_first_svg_with_second_csv": [
+          "B",
+          "J"
+        ],
+        "first_svg_second_csv": "rejected: different plan numbers",
+        "second_svg_first_csv": "rejected: different plan numbers"
+      }
+    }
+  }
+}

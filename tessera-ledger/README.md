@@ -2,7 +2,9 @@
 
 《月下青蛾》的背景和翅缘合计需要 961 块松针绿。如果手里只有 480 块，哪些地方最值得保留原色？在嵌色账簿里输入现有砖数，整幅马赛克会重新配色。点一个方格，可以查出它的行列、原色和替代色。
 
-**[下载独立工作台 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/tessera-ledger/tessera-ledger.zip)** · [可打印的 A4 施工图](evidence/limited-stock-A4.pdf) · [同一张图的用料 CSV](evidence/limited-stock.csv)
+**[下载本版本的独立工作台 ZIP](tessera-ledger.zip)** · [可打印的 A4 施工图](evidence/limited-stock-A4.pdf) · [同一张图的用料 CSV](evidence/limited-stock.csv)
+
+交接施工文件时，先用浏览器打开导出的 SVG，再用表格软件打开 CSV。SVG 标签页标题开头和 CSV 末列的配砖单号应一致。即使只多备一块砖、所有格位都照旧，两次库存也有各自的单号。[帆船练习的原图、配套文件与独立验收记录](evidence/FDEEP-TESSERA-P01-R1/README.md)
 
 ![嵌色账簿的铺砖效果与十色库存表，月形大蚕蛾以绿色小方砖铺在松针绿底上](evidence/workshop.webp)
 
@@ -38,7 +40,7 @@ python3 tests/oracle.py
 python3 tests/browser_check.py --loopback
 ```
 
-| 检查 | 本次实际结果 |
+| 检查 | 首版验收结果 |
 | --- | --- |
 | 配砖与导出规则 | Node 24 的 10 项测试通过。覆盖 60×60 图样、零库存、用量守恒、确定性、小规模穷举、施工编号与 CSV。 |
 | 独立数值对照 | Python、NumPy、SciPy 将库存展开为独立砖位，以线性指派求解。固定种子的 600 组图样与 JS 结果总代价一致，缺口与各色容量均符合约束。 |
