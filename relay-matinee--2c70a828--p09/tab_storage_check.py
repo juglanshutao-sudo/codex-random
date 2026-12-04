@@ -131,6 +131,68 @@ def legacy_save(context, url, evidence):
     expect("Reset survives legacy fallback", [tape(page), page.locator("#phase-count").inner_text()], ["", "最佳 6 拍"])
 
 
+def damaged_session(context, url, evidence):
+    old = open_tab(context, url)
+    writer = open_tab(context, url)
+    select(writer, 2)
+    writer.keyboard.press("ArrowDown")
+    writer.evaluate("localStorage.setItem('relay-matinee.1.session.0', '{')")
+    snapshot = "Object.fromEntries(Object.entries(localStorage))"
+    before = writer.evaluate(snapshot)
+    print("Damaged I fixture:", before)
+    fresh = open_tab(context, url)
+    opened = (fresh.locator("#stage").input_value(), tape(fresh))
+    fresh.reload()
+    refreshed = tape(fresh)
+    if evidence:
+        fresh.screenshot(path=evidence / "reel-II-refresh.png")
+    select(old, 2)
+    entered = tape(old)
+    expect("Read and navigation preserve every stored value", old.evaluate(snapshot), before)
+    expect("New tab, refresh and stale tab entering II", [opened, refreshed, entered], [("1", "D"), "D", "D"])
+
+    select(fresh, 1)
+    expect("Damaged reel has an empty take", tape(fresh), "")
+    fresh.keyboard.press("ArrowUp")
+    fresh.reload()
+    expect("Rerecording the damaged reel restores its take", tape(fresh), "U")
+    select(fresh, 2)
+    expect("Repairing I preserves the original bytes of II",
+           fresh.evaluate("localStorage.getItem('relay-matinee.1.session.1')"), before["relay-matinee.1.session.1"])
+    fresh.keyboard.press("ArrowLeft")
+    fresh.locator("#undo").click()
+    fresh.reload()
+    expect("Editing II, undo and refresh", tape(fresh), "D")
+
+
+def damaged_best(context, url, evidence):
+    page = open_tab(context, url)
+    finish_first(page, "RRRRRR")
+    select(page, 2)
+    page.keyboard.press("ArrowDown")
+    page.evaluate("localStorage.setItem('relay-matinee.1.win.0.1', '{')")
+    fresh = open_tab(context, url)
+    second = tape(fresh)
+    select(fresh, 1)
+    expect("Bad score leaves II and the valid six-beat best readable",
+           [second, tape(fresh, "live"), fresh.locator("#phase-count").inner_text()],
+           ["D", "RRRRRR", "最佳 6 拍"])
+
+
+def damaged_legacy_session(context, url, evidence):
+    page = open_tab(context, url)
+    film = dict(version=1, stage=1, phase="record", record="D", live="")
+    old = dict(v=1, stage=1, sessions={"0": dict(film, stage=0, record="X"), "1": film},
+               best={"0": dict(version=1, stage=0, phase="live", record="ULL", live="RRRRRR")})
+    page.evaluate("save => localStorage.setItem('relay-matinee.1', JSON.stringify(save))", old)
+    page.reload()
+    selected = page.locator("#stage").input_value()
+    second = tape(page)
+    select(page, 1)
+    expect("Bad legacy take leaves selection, II and best I readable",
+           [selected, second, page.locator("#phase-count").inner_text()], ["1", "D", "最佳 6 拍"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, help="save a screenshot of fresh tab C after refresh")
@@ -145,7 +207,8 @@ def main():
         browser = pw.chromium.launch(executable_path=shutil.which("chromium"), args=["--no-sandbox"])
         print("Chromium", browser.version, "origin", url)
         print("app.js SHA-256", hashlib.sha256((ROOT / "app.js").read_bytes()).hexdigest())
-        for scenario in (stale_switch, finished_reel, edit_undo_reopen, legacy_save, competing_best):
+        for scenario in (stale_switch, finished_reel, edit_undo_reopen, legacy_save, competing_best,
+                         damaged_session, damaged_best, damaged_legacy_session):
             with browser.new_context() as context:
                 try:
                     scenario(context, url, args.evidence)

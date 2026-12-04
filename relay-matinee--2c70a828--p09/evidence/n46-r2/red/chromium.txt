@@ -1,0 +1,34 @@
+Chromium 156.0.8078.79 origin http://127.0.0.1:36123/
+app.js SHA-256 1ff8e9d7b58131566204b4a292e52ef5fbe584873e16aded64255a7e0b043f1e
+A on I after Up: 'U' (expected 'U')
+Storage after Up: {"relay-matinee.1.selected":"0","relay-matinee.1.session.0":"{\"version\":1,\"stage\":0,\"phase\":\"record\",\"record\":\"U\",\"live\":\"\"}"}
+Storage after stale B switches to II: {"relay-matinee.1.selected":"1","relay-matinee.1.session.0":"{\"version\":1,\"stage\":0,\"phase\":\"record\",\"record\":\"U\",\"live\":\"\"}"}
+Fresh C opens selected reel: '1' (expected '1')
+C on I before and after refresh: ['U', 'U'] (expected ['U', 'U'])
+PASS stale_switch
+A wins reel I: '最佳 6 拍' (expected '最佳 6 拍')
+Fresh C restores II: 'D' (expected 'D')
+Fresh C restores I win and best: ['ULL', 'RRRRRR', '最佳 6 拍'] (expected ['ULL', 'RRRRRR', '最佳 6 拍'])
+Restart clears the tape and keeps best: ['', '最佳 6 拍'] (expected ['', '最佳 6 拍'])
+Restart of I preserves II: 'D' (expected 'D')
+PASS finished_reel
+B enters already edited target reel: 'L' (expected 'L')
+Undo restores the first take: 'L' (expected 'L')
+Reopened II after undo: 'L' (expected 'L')
+Refresh restores unrelated I: 'R' (expected 'R')
+PASS edit_undo_reopen
+Legacy tape and best: ['U', '最佳 6 拍'] (expected ['U', '最佳 6 拍'])
+Reset survives legacy fallback: ['', '最佳 6 拍'] (expected ['', '最佳 6 拍'])
+PASS legacy_save
+Later seven-beat finish keeps six-beat best in B: '最佳 6 拍' (expected '最佳 6 拍')
+Latest take and shortest best after refresh: ['WWWRRRR', '最佳 6 拍'] (expected ['WWWRRRR', '最佳 6 拍'])
+PASS competing_best
+Damaged I fixture: {'relay-matinee.1.session.1': '{"version":1,"stage":1,"phase":"record","record":"D","live":""}', 'relay-matinee.1.selected': '1', 'relay-matinee.1.session.0': '{'}
+Read and navigation preserve every stored value: {'relay-matinee.1.session.1': '{"version":1,"stage":1,"phase":"record","record":"D","live":""}', 'relay-matinee.1.selected': '1', 'relay-matinee.1.session.0': '{'} (expected {'relay-matinee.1.session.1': '{"version":1,"stage":1,"phase":"record","record":"D","live":""}', 'relay-matinee.1.selected': '1', 'relay-matinee.1.session.0': '{'})
+New tab, refresh and stale tab entering II: [('1', ''), '', ''] (expected [('1', 'D'), 'D', 'D'])
+FAIL damaged_session New tab, refresh and stale tab entering II
+Bad score leaves II and the valid six-beat best readable: ['', 'RRRRRR', ''] (expected ['D', 'RRRRRR', '最佳 6 拍'])
+FAIL damaged_best Bad score leaves II and the valid six-beat best readable
+Bad legacy take leaves selection, II and best I readable: ['0', '', ''] (expected ['1', 'D', '最佳 6 拍'])
+FAIL damaged_legacy_session Bad legacy take leaves selection, II and best I readable
+Failed: damaged_session, damaged_best, damaged_legacy_session
