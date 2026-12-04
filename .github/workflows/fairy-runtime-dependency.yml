@@ -1,0 +1,64 @@
+name: Fairy isolated dependency coverage
+on:
+  push:
+    branches: [dot/fairy-runtime-dependency-20261204]
+permissions:
+  contents: read
+jobs:
+  scoped-offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: reverse-leaf, project: reverse-leaf--7e32a9--p14}
+          - {kind: powder, project: powder-witness--c42c47--p05}
+          - {kind: kepler, project: kepler-18-observatory}
+          - {kind: label-weave, project: label-weave--7e32a9--p07}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-runtime-dependency-20261204
+      - uses: actions/checkout@v4
+        with:
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject
+          persist-credentials: false
+          sparse-checkout: ${{ matrix.project }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        if: matrix.kind == 'reverse-leaf'
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - uses: actions/setup-node@v4
+        if: matrix.kind == 'label-weave'
+        with:
+          node-version: '24'
+      - name: Install only declared runtime dependencies
+        env:
+          KIND: ${{ matrix.kind }}
+          PROJECT: ${{ matrix.project }}
+        run: |
+          if [ "$KIND" = powder ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fi
+          case "$KIND" in
+            powder|kepler) python -m pip install -r "$GITHUB_WORKSPACE/subject/$PROJECT/requirements.txt";;
+            label-weave) python -m pip install 'praat-parselmouth==0.4.7';;
+          esac
+      - name: Run pinned offline project checks
+        env:
+          KIND: ${{ matrix.kind }}
+        run: bash _lab/fairy-runtime-dependency-20261204/ci-only.sh "$KIND" "$GITHUB_WORKSPACE/subject" "$RUNNER_TEMP/fairy-dependency-receipts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-receipts-${{ matrix.kind }}
+          path: ${{ runner.temp }}/fairy-dependency-receipts
+          if-no-files-found: warn
