@@ -1,0 +1,43 @@
+revision	suite	case	receive_exit	native_exit (output_bytes)	equal_of_120	original_verifier_exit	new_csv
+baseline	matrix	serial-1-different	0	0 (996)	120	0	yes
+baseline	matrix	serial-1-same	0	0 (996)	120	0	yes
+baseline	matrix	serial-1-separate	0	0 (996)	120	0	yes
+baseline	matrix	serial-2-different	0	0 (996)	120	0	yes
+baseline	matrix	serial-2-same	0	0 (996)	120	0	yes
+baseline	matrix	serial-2-separate	0	0 (996)	120	0	yes
+baseline	matrix	serial-3-different	0	0 (996)	120	0	yes
+baseline	matrix	serial-3-same	0	0 (996)	120	0	yes
+baseline	matrix	serial-3-separate	0	0 (996)	120	0	yes
+baseline	matrix	pair-1-different	0	0 (996)	120	0	yes
+baseline	matrix	pair-1-same	0	0 (996)	120	0	yes
+baseline	matrix	pair-2-different	0	0 (996)	120	0	yes
+baseline	matrix	pair-2-same	0	0 (996)	120	0	yes
+baseline	matrix	pair-3-different	0	0 (996)	120	0	yes
+baseline	matrix	pair-3-same	0	0 (996)	120	0	yes
+baseline	matrix	general-converted-but-refused	2	0 (962)	106	2	no
+baseline	matrix	existing-destination	2	not launched			kept existing
+baseline	fault	once	2	1 (absent)			no
+baseline	fault	init-only-once	2	0 (absent)			no
+baseline	fault	always	2	1 (absent)			no
+baseline	fault	general	2	0 (962)	106	2	no
+candidate	matrix	serial-1-different	0	0 (996)	120	0	yes
+candidate	matrix	serial-1-same	0	0 (996)	120	0	yes
+candidate	matrix	serial-1-separate	0	0 (996)	120	0	yes
+candidate	matrix	serial-2-different	0	0 (996)	120	0	yes
+candidate	matrix	serial-2-same	0	0 (996)	120	0	yes
+candidate	matrix	serial-2-separate	0	0 (996)	120	0	yes
+candidate	matrix	serial-3-different	0	0 (996)	120	0	yes
+candidate	matrix	serial-3-same	0	0 (996)	120	0	yes
+candidate	matrix	serial-3-separate	0	0 (996)	120	0	yes
+candidate	matrix	pair-1-different	0	0 (996)	120	0	yes
+candidate	matrix	pair-1-same	0	0 (996)	120	0	yes
+candidate	matrix	pair-2-different	0	0 (996)	120	0	yes
+candidate	matrix	pair-2-same	0	0 (996)	120	0	yes
+candidate	matrix	pair-3-different	0	0 (996)	120	0	yes
+candidate	matrix	pair-3-same	0	0 (996)	120	0	yes
+candidate	matrix	general-converted-but-refused	2	0 (962)	106	2	no
+candidate	matrix	existing-destination	2	not launched			kept existing
+candidate	fault	once	0	1 (absent) / 0 (996)	120	0	yes
+candidate	fault	init-only-once	0	0 (absent) / 0 (996)	120	0	yes
+candidate	fault	always	2	1 (absent) / 1 (absent)			no
+candidate	fault	general	2	0 (962)	106	2	no

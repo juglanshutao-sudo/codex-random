@@ -40,6 +40,8 @@ python3 calc_handoff.py receive work.xlsx catalog.csv returned.csv
 
 要演练整个流程，先运行 `python3 ruler.py examples/calc-bench.csv -o catalog.csv`，然后运行上面两条命令。最后可独立执行 `python3 ruler.py --verify returned.csv --against examples/calc-bench.csv`，应得到「核对通过：5 卷，6 个情景。」这份[合成底稿](examples/calc-bench.csv)含卷号 `000123`、片包直径 `6.40` 和带逗号、双引号的中文备注。用通用格式直接打开 CSV，宿主会将前两项写为 `123` 和 `6.4`。[LibreOffice 正反对照与独立回执](evidence/fdeep-r1/README.md)
 
+如果 Calc 已退出且预期的输出文件没有生成，交接命令会记录进程退出码，以全新的 Calc 配置和输出目录再尝试一次。已产生空文件、进程异常且留下部分输出、工作簿结构错误或字段核对失败时，交接立即结束。可用同一组命令收取与 `catalog.csv` 放在同目录的 `catalog.xlsx`。[同名、并行和原生转换失败的复验](evidence/fdeep-r2/README.md)
+
 ## 读清单
 
 米、英尺和秒各有下限和上限。数值由未取整的中间量分别向外取整。秒数按整卷经过片门计，含片头、片尾及空白段。fps 留空时保留长度并将秒数留空。同径点值给出零长度。直径区间有重叠时，所有允许的几何关系里可能有空卷，下限为零。若片包上限小于芯下限，命令报错并指出行号及卷号，既有目标文件仍可使用。

@@ -4,7 +4,9 @@ import csv
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 import zipfile
@@ -20,22 +22,34 @@ IMPORT = f"{CSV_FILTER}:44,34,76,1,{TEXT_COLUMNS},0,false,false"
 EXPORT = f"csv:{CSV_FILTER}:44,34,76,1,,0,false,false,true,false,false,0,false,false"
 
 
-def convert(source, target_dir, profile, output_filter, input_filter=None):
+def convert(source, stage, output_filter, input_filter=None):
     source = source.resolve()
-    target_dir.mkdir()
-    command = [os.environ.get("SOFFICE", "soffice"),
-               f"-env:UserInstallation={profile.as_uri()}", "--headless"]
-    if input_filter:
-        command.append(f"--infilter={input_filter}")
-    command.extend(["--convert-to", output_filter, "--outdir", str(target_dir), str(source)])
-    result = subprocess.run(command, capture_output=True, text=True, errors="replace")
     suffix = output_filter.split(":", 1)[0]
-    converted = target_dir / f"{source.stem}.{suffix}"
-    # Some Calc conversion errors are reported as text with a zero exit status.
-    if result.returncode or not converted.is_file() or not converted.stat().st_size:
-        detail = (result.stdout + result.stderr).strip()
-        raise ValueError(f"LibreOffice 未完成 {suffix} 转换。{detail}")
-    return converted
+    for attempt in (1, 2):
+        workspace = stage / str(attempt)
+        outdir = workspace / "out"
+        outdir.mkdir(parents=True)
+        profile = (workspace / "profile").as_uri()
+        command = [os.environ.get("SOFFICE", "soffice"), f"-env:UserInstallation={profile}", "--headless"]
+        if input_filter:
+            command.append(f"--infilter={input_filter}")
+        command.extend(["--convert-to", output_filter, "--outdir", str(outdir), str(source)])
+        result = subprocess.run(command, capture_output=True, text=True, errors="replace")
+        product = outdir / f"{source.stem}.{suffix}"
+        try:
+            info = product.lstat()
+        except FileNotFoundError:
+            info = None
+        if info and stat.S_ISREG(info.st_mode) and info.st_size > 0 and result.returncode == 0:
+            return product
+
+        state = f"已有输出（{info.st_size} 字节）但转换未完成" if info else "未生成输出"
+        detail = "\n".join(dict.fromkeys((result.stdout + "\n" + result.stderr).strip().splitlines()))
+        failure = f"LibreOffice 第 {attempt} 次 {suffix} 转换{state}（进程退出码 {result.returncode}）。\n{detail}"
+        # Only a missing artifact gets another native launch. Never retry partial or rejected data.
+        if info is not None or attempt == 2:
+            raise ValueError(failure)
+        print(f"{failure}\n将使用新的临时目录和配置重试一次。", file=sys.stderr)
 
 
 def check_returned(original, returned):
@@ -100,14 +114,13 @@ def main():
             raise ValueError(f"输出路径已存在，请换一个新文件名：{args.output}")
         with TemporaryDirectory(prefix="reel-calc-") as folder:
             temp = Path(folder).resolve()
-            profile = temp / "profile"
             if packing:
-                workbook = convert(args.catalog, temp / "import", profile,
+                workbook = convert(args.catalog, temp / "import",
                                    "xlsx:Calc MS Excel 2007 XML", IMPORT)
             else:
                 workbook = args.workbook
             check_sheet_count(workbook)
-            returned = convert(workbook, temp / "export", profile, EXPORT)
+            returned = convert(workbook, temp / "export", EXPORT)
             message = check_returned(args.catalog, returned)
             publish(workbook if packing else returned, args.output)
         print(f"{message} 已保存 {args.output}")

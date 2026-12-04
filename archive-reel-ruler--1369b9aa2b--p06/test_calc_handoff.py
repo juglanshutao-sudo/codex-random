@@ -1,10 +1,13 @@
 """Field-level receipt and destination guarantees; Calc itself is tested by the host replay."""
 import csv
+import os
 from pathlib import Path
+from subprocess import CompletedProcess
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from calc_handoff import check_returned, publish
+from calc_handoff import check_returned, convert, publish
 
 
 class CatalogReceiptTests(unittest.TestCase):
@@ -42,6 +45,40 @@ class CatalogReceiptTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             publish(self.original, self.returned)
         self.assertEqual(self.returned.read_bytes(), b"keep this copy")
+
+    def test_partial_or_empty_product_is_terminal(self):
+        for rc, contents in ((1, b"partial table"), (0, b"")):
+            with self.subTest(rc=rc):
+                def native(command, **kwargs):
+                    outdir = Path(command[command.index("--outdir") + 1])
+                    (outdir / "catalog.csv").write_bytes(contents)
+                    return CompletedProcess(command, rc, "", "")
+
+                stage = Path(self.temp.name) / str(rc)
+                with patch("calc_handoff.subprocess.run", side_effect=native) as run:
+                    with self.assertRaises(ValueError):
+                        convert(self.original, stage, "csv")
+                    self.assertEqual(run.call_count, 1)
+
+    @unittest.skipUnless(os.name == "posix" and os.geteuid() != 0, "requires POSIX directory permissions")
+    def test_inaccessible_product_is_not_treated_as_missing(self):
+        locked = []
+
+        def native(command, **kwargs):
+            outdir = Path(command[command.index("--outdir") + 1])
+            (outdir / "catalog.csv").write_bytes(b"partial")
+            outdir.chmod(0)
+            locked.append(outdir)
+            return CompletedProcess(command, 1, "", "")
+
+        try:
+            with patch("calc_handoff.subprocess.run", side_effect=native) as run:
+                with self.assertRaises(PermissionError):
+                    convert(self.original, Path(self.temp.name) / "stage", "csv")
+                self.assertEqual(run.call_count, 1)
+        finally:
+            for directory in locked:
+                directory.chmod(0o700)
 
 
 if __name__ == "__main__":
