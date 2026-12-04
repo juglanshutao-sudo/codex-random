@@ -1,0 +1,41 @@
+name: Fairy independent candidate browsers wave 6
+on:
+  push:
+    branches: [dot/fairy-browser-wave6-20261204]
+permissions:
+  contents: read
+jobs:
+  candidate-chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-browser-wave6-20261204
+      - uses: actions/checkout@v4
+        with:
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject-base
+          persist-credentials: false
+          sparse-checkout: galley-harbor--ad33--p11
+      - uses: actions/checkout@v4
+        with:
+          ref: a289b238ab91bd970bcdff8df331b789e7034237
+          path: subject-galley
+          persist-credentials: false
+          sparse-checkout: galley-harbor--ad33--p11
+      - uses: actions/checkout@v4
+        with:
+          ref: bdbfa1c7bd524cb49306d6089b9eaf9ad638ff39
+          path: subject-oven
+          persist-credentials: false
+          sparse-checkout: oven-tide--ece7--p09
+      - name: Verify pinned sources and run isolated Chromium
+        run: bash _lab/fairy-browser-wave6-20261204/run.sh "$GITHUB_WORKSPACE/subject-base" "$GITHUB_WORKSPACE/subject-galley" "$GITHUB_WORKSPACE/subject-oven" "$RUNNER_TEMP/wave6-receipts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave6-browser-receipts
+          path: ${{ runner.temp }}/wave6-receipts
+          if-no-files-found: error
