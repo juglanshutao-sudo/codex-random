@@ -80,8 +80,8 @@ PY
   printf '%s\n' CAPTURE_READY_NOT_PLAYBACK_CERTIFIED > gate.status
   exit 0
 fi
-(( EUID != 0 && $# == 5 )) || exit 2
-expected=$1; fixtures=$(realpath "$2"); mode=$3; out=$(realpath -m "$4"); controls=$(realpath "$5")
+(( EUID != 0 && $# == 6 )) || exit 2
+expected=$1; fixtures=$(realpath "$2"); mode=$3; out=$(realpath -m "$4"); controls=$(realpath "$5"); separated_sha=$6
 [[ $(uname -m) == x86_64 && $(readlink /proc/self/ns/net) == "$expected" ]] || exit 4
 [[ ! -v WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS && ! -v SPEECHD_ADDRESS ]] || exit 4
 [[ $(dpkg-query -W -f='${Version}' foliate) == '4.~really3.1.1-1' ]] || exit 4
@@ -96,6 +96,7 @@ ip -o link show up dev lo | grep -F UP >/dev/null
 case "$mode" in
  complete) sha=d152917a75cf13074bb905857f23ecca717b1b99b4d3cfa926ca153b1e330764 ;;
  partial) sha=3257c045d59915fafd67734667e8450ddd3d81a12faa161aa0fb6722328172dc ;;
+ separated) [[ $separated_sha =~ ^[0-9a-f]{64}$ ]] || exit 4; sha=$separated_sha ;;
  *) exit 2 ;;
 esac
 epub="$fixtures/$mode.epub"
