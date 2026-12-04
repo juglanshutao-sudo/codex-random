@@ -1,0 +1,42 @@
+name: Dot V4 Wick independent Chromium check
+on:
+  push:
+    branches:
+      - dot/v4-wick-chromium-qa-20261204
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the two Wick project revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/wick-source"
+          cd "$RUNNER_TEMP/wick-source"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --depth=1 --filter=blob:none --no-tags origin 3b46330b732d766379d40cbec53ac284ba73542c 328c076031b014abf988fbc3f55d77f4db62f30c
+          p=wick-press--4326--p16
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          git archive 3b46330b732d766379d40cbec53ac284ba73542c "$p" | tar -x -C "$RUNNER_TEMP/base"
+          git archive 328c076031b014abf988fbc3f55d77f4db62f30c "$p" | tar -x -C "$RUNNER_TEMP/head"
+      - name: Run same browser on both pinned versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/v4-browser-venv"
+          source "$RUNNER_TEMP/v4-browser-venv/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          test -x "$CHROMIUM"
+          export CHROMIUM
+          p=wick-press--4326--p16
+          python -B "$RUNNER_TEMP/head/$p/tests/replay_focus.py" --site "$RUNNER_TEMP/base/$p" --expect-baseline
+          python -B "$RUNNER_TEMP/head/$p/tests/replay_focus.py" --site "$RUNNER_TEMP/head/$p"
+          cd "$RUNNER_TEMP/head/$p"
+          node tests/game.cjs
+          python -B tests/browser.py
