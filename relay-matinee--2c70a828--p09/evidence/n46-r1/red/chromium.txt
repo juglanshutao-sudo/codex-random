@@ -1,0 +1,20 @@
+Chromium 156.0.8078.79 origin http://127.0.0.1:35267/
+app.js SHA-256 e6c1a9bf8e8b4dadfb2183619d2fa21656198f68ee73b59c4c1b59092a72acb6
+A on I after Up: 'U' (expected 'U')
+Storage after Up: {"relay-matinee.1":"{\"v\":1,\"stage\":0,\"sessions\":{\"0\":{\"version\":1,\"stage\":0,\"phase\":\"record\",\"record\":\"U\",\"live\":\"\"}},\"best\":{}}"}
+Storage after stale B switches to II: {"relay-matinee.1":"{\"v\":1,\"stage\":1,\"sessions\":{\"1\":{\"version\":1,\"stage\":1,\"phase\":\"record\",\"record\":\"\",\"live\":\"\"}},\"best\":{}}"}
+Fresh C opens selected reel: '1' (expected '1')
+C on I before and after refresh: ['', ''] (expected ['U', 'U'])
+FAIL stale_switch C on I before and after refresh
+A wins reel I: '最佳 6 拍' (expected '最佳 6 拍')
+Fresh C restores II: 'D' (expected 'D')
+Fresh C restores I win and best: ['', '', ''] (expected ['ULL', 'RRRRRR', '最佳 6 拍'])
+FAIL finished_reel Fresh C restores I win and best
+B enters already edited target reel: '' (expected 'L')
+FAIL edit_undo_reopen B enters already edited target reel
+Legacy tape and best: ['U', '最佳 6 拍'] (expected ['U', '最佳 6 拍'])
+Reset survives legacy fallback: ['', '最佳 6 拍'] (expected ['', '最佳 6 拍'])
+PASS legacy_save
+Later seven-beat finish keeps six-beat best in B: '最佳 7 拍' (expected '最佳 6 拍')
+FAIL competing_best Later seven-beat finish keeps six-beat best in B
+Failed: stale_switch, finished_reel, edit_undo_reopen, competing_best
