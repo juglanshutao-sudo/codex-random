@@ -76,6 +76,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import sys
 from threading import Thread
+from urllib.request import urlopen
 
 tester = Path("tools/play.py").resolve()
 raw = tester.read_bytes()
@@ -86,12 +87,15 @@ types = {"index.html": "text/html", "engine.js": "text/javascript", "app.js": "t
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         name = self.path.removeprefix("/")
-        if name not in types:
+        if name == "__qa_probe__":
+            media_type, data = "text/html", b"<title>Rack QA fixture</title><p>loopback-ready</p>"
+        elif name in types:
+            media_type, data = types[name], (root / name).read_bytes()
+        else:
             self.send_error(404)
             return
-        data = (root / name).read_bytes()
         self.send_response(200)
-        self.send_header("Content-Type", types[name] + "; charset=utf-8")
+        self.send_header("Content-Type", media_type + "; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -101,16 +105,28 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
     worker.start()
     try:
         origin = f"http://127.0.0.1:{server.server_port}"
+        with urlopen(origin + "/index.html", timeout=3) as response:
+            assert response.status == 200 and response.read() == (root / "index.html").read_bytes()
+        print("Rack Python HTTP control: exact index bytes matched", file=sys.stderr, flush=True)
         source = raw.decode()
         head, tail = source.index("def open_game(page):"), source.index("\nwith sync_playwright()")
         replacement = (
             "def open_game(page):\n"
-            "    page.goto(url,wait_until='domcontentloaded',timeout=15000)\n"
+            "    page.on('requestfailed', lambda r: print('Rack request failed:', r.url, r.failure, file=sys.stderr, flush=True))\n"
+            "    page.goto('data:text/html,<title>Rack renderer control</title>')\n"
+            "    assert page.title() == 'Rack renderer control'\n"
+            "    response = page.goto(" + repr(origin + "/__qa_probe__") + ", wait_until='domcontentloaded', timeout=10000)\n"
+            "    assert response and response.status == 200 and page.title() == 'Rack QA fixture'\n"
+            "    print('Rack Chromium loopback positive control:', page.title(), file=sys.stderr, flush=True)\n"
+            "    response = page.goto(url,wait_until='domcontentloaded',timeout=15000)\n"
+            "    assert response and response.status == 200\n"
             "    page.wait_for_selector('[data-cell]')\n"
             "    assert page.evaluate('location.origin') == " + repr(origin) + "\n"
         )
         source = (source[:head] + replacement + source[tail:]).replace("http://rack.test", origin)
-        source = source.replace("Playwright route.fulfill / HTTP", "Pinned four-asset loopback HTTP")
+        assert source.count("args=['--disable-crashpad-for-testing']") == 1
+        source = source.replace("args=['--disable-crashpad-for-testing']", "args=['--no-sandbox']")
+        source = source.replace("Playwright route.fulfill / HTTP", "Pinned four-asset loopback HTTP with QA positive controls")
         sys.argv[0] = str(tester)
         exec(compile(source, str(tester), "exec"), {"__file__": str(tester), "__name__": "__main__"})
     finally:
