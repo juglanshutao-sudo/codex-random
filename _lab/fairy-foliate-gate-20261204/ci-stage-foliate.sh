@@ -16,7 +16,7 @@ sudo -n true
 ns="foliate-qa-$$"; qauser="foliateqa"
 ! id "$qauser" >/dev/null 2>&1
 sudo useradd --no-create-home --user-group --shell /usr/sbin/nologin "$qauser"
-stage=$(sudo mktemp -d /var/tmp/foliate-gate.XXXXXX)
+stage=$(sudo mktemp -d /var/lib/foliate-gate.XXXXXX)
 cleanup() { sudo ip netns del "$ns" >/dev/null 2>&1 || true; sudo rm -rf -- "$stage"; sudo userdel "$qauser" >/dev/null 2>&1 || true; rm -rf -- "$work"; }
 trap cleanup EXIT
 sudo chgrp "$qauser" "$stage"; sudo chmod 0750 "$stage"
