@@ -13,6 +13,8 @@ const fmt = p => p.join('–');
 const sign = n => n > 0 ? '+'+n : String(n);
 const outcome = n => n === 0 ? '和棋' : names[n>0?0:1]+'胜 '+Math.abs(n)+' 分';
 let savedWarning = '';
+let bookId='legacy';
+const newRevision=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 function fresh(opening='sample', mode='local', human=0) {
   const prefix=G.replay(initial[opening]);
   return {opening,mode,human,round:1,previous:null,prefix,history:prefix};
@@ -23,15 +25,18 @@ function readStoredBook(){
   const data=JSON.parse(raw);
   const stored=ArcBook.read(data);
   const revision=data.storageRevision || 'legacy';
+  const selectionRevision=data.storageSelectionRevision || revision;
   const [savedRevision,index]=(localStorage.getItem(selectionKey)||'').split(':');
-  if(savedRevision===revision && /^\d+$/.test(index) && stored.lines[Number(index)]){
+  if(savedRevision===selectionRevision && /^\d+$/.test(index) && stored.lines[Number(index)]){
     stored.active=Number(index);
   }
-  return {book:stored,revision};
+  return {book:stored,revision,selectionRevision,id:data.storageBookId || 'legacy'};
 }
 function restore(){
   try {
-    return readStoredBook()?.book ?? ArcBook.start(fresh());
+    const stored=readStoredBook();
+    if(stored){bookId=stored.id;return stored.book;}
+    return ArcBook.start(fresh());
   }catch{savedWarning='无法读取上局，已打开两针示范。';return ArcBook.start(fresh());}
 }
 let book=restore(), game=book.lines[book.active].state;
@@ -39,11 +44,39 @@ let unsavedContent=false;
 let selected=[],cursor=null,forecast=null,timer=0,epoch=0;
 const visible=()=>cursor===null?game.history:game.history.slice(0,cursor);
 const isCPU=()=>game.mode==='cpu'&&game.history.length<4&&game.history.length%2!==game.human;
-function persist(){
+// All content writers take the same origin-wide lock before checking their target.
+// Plain HTTP can lack Web Locks; an IndexedDB read/write transaction also
+// excludes transactions on the same store in other tabs.
+let lockDatabase;
+async function withBookWrite(action){
+  if(navigator.locks){
+    let entered=false;
+    try{return await navigator.locks.request(key,()=>{entered=true;return action(true);});}
+    catch(error){if(entered)throw error;return action(false);}
+  }
+  let transaction;
   try{
-    // Bind navigation bookmarks to this content write, including replacements by import.
-    const storageRevision=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-    localStorage.setItem(key,JSON.stringify({...book,storageRevision}));
+    lockDatabase ??= new Promise((resolve,reject)=>{
+      const open=indexedDB.open(key+'.writers',1);
+      open.onupgradeneeded=()=>open.result.createObjectStore('turns');
+      open.onsuccess=()=>resolve(open.result);
+      open.onerror=()=>reject(open.error);
+    });
+    transaction=(await lockDatabase).transaction('turns','readwrite');
+  }catch{return action(false);}
+  return new Promise((resolve,reject)=>{
+    const request=transaction.objectStore('turns').get(key);
+    request.onsuccess=()=>{
+      try{resolve(action(true));}catch(error){reject(error);}
+    };
+    request.onerror=()=>resolve(action(false));
+  });
+}
+function persist(canWrite,active,revision,selectionRevision=revision){
+  try{
+    if(!canWrite)throw Error('Shared storage unavailable');
+    localStorage.setItem(key,JSON.stringify({...book,active,storageBookId:bookId,
+      storageRevision:revision,storageSelectionRevision:selectionRevision}));
     unsavedContent=false;savedWarning='';
   }catch{unsavedContent=true;savedWarning='本机无法保存，此页仍可打完本局。';}
 }
@@ -51,17 +84,92 @@ function occupant(index) {
   if(game.mode==='cpu')return game.human===index?'我':'电脑';
   return (game.round===1?index===0:index===1)?'甲':'乙';
 }
-function saveRender(){persist();render();queueCPU();}
+// A confirmed click may be followed immediately by reload while waiting for
+// another tab's lock. Keep its intent in this tab until its locked write finishes.
+const pendingKey=key+'.pending';
+let lastEdit;
+function pendingEdits(){
+  try{
+    const edits=JSON.parse(sessionStorage.getItem(pendingKey));
+    return Array.isArray(edits)?edits.filter(op=>op && typeof op.token==='string' &&
+      ['move','round','fork','replace'].includes(op.kind)):[];
+  }catch{return [];}
+}
+function savePending(edits){
+  try{
+    if(edits.length)sessionStorage.setItem(pendingKey,JSON.stringify(edits));
+    else sessionStorage.removeItem(pendingKey);
+  }catch{ /* The open page can still finish its queued write. */ }
+}
+function submit(kind,fields={}){
+  const op={kind,token:newRevision(),id:bookId,index:book.active,
+    expected:JSON.stringify(book.lines[book.active]),...fields};
+  if(kind!=='cpu')savePending([...pendingEdits(),op]);
+  lastEdit=runEdit(op,epoch);
+  return lastEdit;
+}
+function runEdit(op,turn){
+  return withBookWrite(canWrite=>{
+    try{applyEdit(op,turn,canWrite);}
+    finally{
+      if(op.kind!=='cpu')savePending(pendingEdits().filter(entry=>entry.token!==op.token));
+    }
+  });
+}
+function applyEdit(op,turn,canWrite){
+  const background=op.kind==='cpu';
+  if(background && (turn!==epoch || cursor!==null || !isCPU() || document.querySelector('dialog[open]')))return;
+  let stored;
+  if(canWrite && (!unsavedContent || op.kind==='replace')){
+    try{stored=readStoredBook();}catch{if(op.kind!=='replace')canWrite=false;}
+  }
+  if(stored?.revision===op.token)return;
+  if(op.kind==='replace'){
+    book=op.incoming;bookId=op.token;
+    persist(canWrite,book.active,op.token);showLine(book.active);
+    return;
+  }
+  const sharedActive=stored?.book.active ?? op.index;
+  if(stored){book=stored.book;bookId=stored.id;}
+  if(bookId!==op.id || op.expected!==JSON.stringify(book.lines[op.index])){
+    // An import replaced this book, or another writer already took this turn.
+    if(!background)savedWarning='另一标签页已更新棋谱，请按新局面重新操作。';
+    showLine(bookId===op.id && book.lines[op.index]?op.index:sharedActive,false);
+    return;
+  }
+  book.active=op.index;game=book.lines[op.index].state;
+  if(op.kind==='fork'){
+    const prefix=game.history.slice(0,op.depth);
+    resetView();
+    game={...game,opening:'branch',prefix,history:op.move?G.stitch(prefix,op.move):prefix};
+    ArcBook.add(book,game,op.index,op.depth);
+  }else if(op.kind==='round'){
+    const previous=G.ledger(game.history).margin;
+    resetView();
+    game=game.round===1?{...game,round:2,human:1-game.human,previous,history:G.replay(game.prefix)}:
+      fresh('blank',game.mode,game.human===0?1:0);
+    if(book.lines.length>1)ArcBook.add(book,game);else book=ArcBook.start(game);
+    game=book.lines[book.active].state;
+  }else{
+    const move=background?G.solve(game.history).line[0]:op.move;
+    game.history=G.stitch(game.history,move);selected=[];
+  }
+  persist(canWrite && !unsavedContent,background?sharedActive:book.active,op.token,
+    background && stored?stored.selectionRevision:op.token);
+  get('audit').open=game.history.length===4;
+  render();queueCPU();
+}
+function replaceBook(incoming){
+  resetView();
+  return submit('replace',{incoming});
+}
 function queueCPU(){
   clearTimeout(timer);
   if(cursor!==null||!isCPU()||document.querySelector('dialog[open]'))return;
   const turn=epoch;
   timer=setTimeout(()=>{
     if(turn!==epoch||cursor!==null||!isCPU()||document.querySelector('dialog[open]'))return;
-    const next=G.solve(game.history).line[0];
-    game.history=G.stitch(game.history,next);selected=[];
-    if(game.history.length===4)get('audit').open=true;
-    saveRender();
+    submit('cpu');
   },440);
 }
 function resetView(){epoch++;clearTimeout(timer);cursor=null;selected=[];}
@@ -153,30 +261,12 @@ get('replayBack').onclick=()=>review(0);
 get('prev').onclick=()=>review(Math.max(0,cursor-1));
 get('next').onclick=()=>review(Math.min(game.history.length,cursor+1));
 get('return').onclick=()=>{resetView();render();queueCPU();};
-get('branch').onclick=()=>{
-  const prefix=visible();resetView();
-  const parent=book.active;
-  // A variation keeps the actual seating and series balance of its source.
-  game={...game,opening:'branch',prefix,history:prefix};
-  ArcBook.add(book,game,parent,prefix.length);
-  get('audit').open=false;saveRender();
-};
+get('branch').onclick=()=>submit('fork',{depth:visible().length});
 get('clear').onclick=()=>{selected=[];render();};
 get('commit').onclick=()=>{
   if(cursor!==null)return;
-  if(game.history.length===4){
-    const previous=G.ledger(game.history).margin;
-    resetView();
-    if(game.round===1)game={...game,round:2,human:1-game.human,previous,history:G.replay(game.prefix)};
-    else game=fresh('blank',game.mode,game.human===0?1:0);
-    if(book.lines.length>1)ArcBook.add(book,game);else book=ArcBook.start(game);
-    game=book.lines[book.active].state;
-    get('audit').open=false;saveRender();return;
-  }
-  if(selected.length!==2||isCPU())return;
-  game.history=G.stitch(game.history,selected);selected=[];
-  if(game.history.length===4)get('audit').open=true;
-  saveRender();
+  if(game.history.length===4)return submit('round');
+  if(selected.length===2 && !isCPU())return submit('move',{move:selected.slice()});
 };
 function lineName(i) {
   const entry=book.lines[i];
@@ -202,19 +292,19 @@ function renderLines(){
   get('lineStatus').textContent=parent===null?'当前查看实局。线路菜单可打开已保留的变体。':
     '从'+lineName(parent)+'的第 '+depth+' 针后分出；双方的棋谱和比分分别保留。';
 }
-function showLine(i){
+function showLine(i,resume=true){
   resetView();book.active=i;game=book.lines[i].state;
-  get('audit').open=game.history.length===4;render();queueCPU();
+  get('audit').open=game.history.length===4;render();if(resume)queueCPU();
 }
 function switchLine(i){
   if(!unsavedContent){
     try{
       const stored=readStoredBook();
       if(stored){
-        book=stored.book;
+        book=stored.book;bookId=stored.id;
         if(!book.lines[i])i=book.active;
-        // A reader may have missed new variations. Only publish the selected index.
-        localStorage.setItem(selectionKey,stored.revision+':'+i);
+        // CPU replies keep this bookmark generation valid across their writes.
+        localStorage.setItem(selectionKey,stored.selectionRevision+':'+i);
         savedWarning='';
       }
     }catch{savedWarning='本机无法同步当前选谱。';}
@@ -224,18 +314,29 @@ function switchLine(i){
 get('lineSelect').onchange=e=>switchLine(Number(e.target.value));
 get('sourceLine').onclick=()=>switchLine(book.lines[book.active].parent);
 get('childLine').onclick=()=>switchLine(childrenOf(book.active).at(-1));
-get('exportBook').onclick=()=>{
-  const body=JSON.stringify(book,null,2)+'\n';
+get('exportBook').onclick=async()=>{
+  await lastEdit;
+  let exported=book;
+  if(!unsavedContent){
+    try{
+      const stored=readStoredBook();
+      if(stored){
+        exported=stored.book;
+        if(stored.id===bookId && exported.lines[book.active])exported.active=book.active;
+      }
+    }catch{ /* The page still has its last readable book. */ }
+  }
+  const body=JSON.stringify(exported,null,2)+'\n';
   const url=URL.createObjectURL(new Blob([body],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='arc-rivals.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
-  get('fileStatus').textContent='已导出 '+book.lines.length+' 条线路。';
+  get('fileStatus').textContent='已导出 '+exported.lines.length+' 条线路。';
 };
 get('importBook').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   try{
     const incoming=ArcBook.read(JSON.parse(await file.text()));
-    book=incoming;persist();showLine(incoming.active);
+    await replaceBook(incoming);
     get('fileStatus').textContent='已载入 '+book.lines.length+' 条线路。';
   }catch{get('fileStatus').textContent='载入失败，当前绣谱已保留。请检查文件格式、孔号与分支来源。';}
   e.target.value='';
@@ -248,9 +349,9 @@ const newForm=get('newForm');
 function modeChanged(){get('seatSelect').hidden=newForm.elements.mode.value!=='cpu';}
 newForm.onchange=modeChanged;
 newForm.onsubmit=e=>{
-  e.preventDefault();resetView();game=fresh(newForm.elements.opening.value,newForm.elements.mode.value,Number(get('side').value));
-  book=ArcBook.start(game);game=book.lines[book.active].state;
-  get('setup').close();get('audit').open=false;get('fileStatus').textContent='';saveRender();
+  e.preventDefault();
+  const incoming=ArcBook.start(fresh(newForm.elements.opening.value,newForm.elements.mode.value,Number(get('side').value)));
+  get('setup').close();get('fileStatus').textContent='';return replaceBook(incoming);
 };
 get('analysis').onclick=()=>{
   const base=visible(), hasChoice=selected.length===2;
@@ -337,11 +438,9 @@ function updateComparison(){
   get('verdict').textContent=verdict;
 }
 function tryCandidate(i){
-  const base=comparison.base, next=G.stitch(base,displayedCandidate(i));
-  const parent=book.active;
-  resetView();game={...game,opening:'branch',prefix:base,history:next};
-  ArcBook.add(book,game,parent,base.length);
-  get('compare').close();get('audit').open=next.length===4;saveRender();
+  const action=submit('fork',{depth:comparison.base.length,move:displayedCandidate(i)});
+  get('compare').close();
+  return action;
 }
 get('compareOpen').onclick=setComparison;
 for(let i=0;i<2;i++){
@@ -349,4 +448,9 @@ for(let i=0;i<2;i++){
   get('try'+i).onclick=()=>tryCandidate(i);
 }
 if(game.history.length===4)get('audit').open=true;
-render();queueCPU();
+render();
+async function resumeBook(){
+  for(const op of pendingEdits())await runEdit(op,epoch);
+  queueCPU();
+}
+lastEdit=resumeBook();
