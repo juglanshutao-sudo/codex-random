@@ -20,12 +20,25 @@ function writeItem(key,value){
   }
 }
 
+function restoreFilm(id,decode,bestOnly=false){
+  try{
+    const film=decode();
+    if(film==null)return;
+    const {won}=inspect(film);
+    if(film.stage!==id || (bestOnly && !won))throw Error();
+    return film;
+  }catch{storageIssue='第 '+(id+1)+' 卷有一条存档未能载入，可导入之前导出的胶片。';}
+}
+function storedFilm(id,key,bestOnly=false){
+  const raw=readItem(key);
+  if(raw!==null)return restoreFilm(id,()=>JSON.parse(raw),bestOnly);
+}
 function refreshBest({id,limit}){
   // Distinct lengths cannot overwrite each other, even if two tabs finish together.
   const ceiling=best[id]?.live.length??limit+1;
   for(let beats=1;beats<ceiling;beats++){
-    const win=JSON.parse(readItem(winKey(id,beats)));
-    if(win && win.stage===id && win.live.length===beats && inspect(win).won){
+    const win=storedFilm(id,winKey(id,beats),true);
+    if(win && win.live.length===beats){
       best[id]=win;
       break;
     }
@@ -33,12 +46,8 @@ function refreshBest({id,limit}){
 }
 function refreshReels(){
   for(const stage of stages){
-    const entry=JSON.parse(readItem(sessionKey(stage.id)));
-    if(entry){
-      inspect(entry);
-      if(entry.stage!==stage.id)throw Error();
-      sessions[stage.id]=entry;
-    }
+    const entry=storedFilm(stage.id,sessionKey(stage.id));
+    if(entry)sessions[stage.id]=entry;
     refreshBest(stage);
   }
 }
@@ -50,10 +59,10 @@ function load(){
     if(saved){
       if(saved.v!==1)throw Error();
       for(const {id} of stages){
-        const entry=saved.sessions?.[id];
-        if(entry){inspect(entry); if(entry.stage!==id)throw Error(); sessions[id]=entry;}
-        const win=saved.best?.[id];
-        if(win && win.stage===id && inspect(win).won)best[id]=win;
+        const entry=restoreFilm(id,()=>saved.sessions?.[id]);
+        if(entry)sessions[id]=entry;
+        const win=restoreFilm(id,()=>saved.best?.[id],true);
+        if(win)best[id]=win;
       }
       selected=saved.stage;
     }
