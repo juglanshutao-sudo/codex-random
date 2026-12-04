@@ -1,0 +1,379 @@
+{
+  "browser": "156.0.8078.79",
+  "app_blob": "4480d16a75551b101ddfb45dde0af1f19c9bd642",
+  "origin": "http://127.0.0.1:42669/",
+  "ticket": {
+    "native_timers": [
+      {
+        "requested_ms": 440,
+        "expired_ms": 440.39999999990687
+      },
+      "released"
+    ],
+    "B_callback_held": {
+      "format": "arc-rivals",
+      "version": 2,
+      "active": 2,
+      "lines": [
+        {
+          "parent": null,
+          "depth": 0,
+          "state": {
+            "opening": "sample",
+            "mode": "cpu",
+            "human": 1,
+            "round": 1,
+            "previous": null,
+            "prefix": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ]
+            ],
+            "history": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "parent": 0,
+          "depth": 2,
+          "state": {
+            "opening": "branch",
+            "mode": "cpu",
+            "human": 1,
+            "round": 1,
+            "previous": null,
+            "prefix": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ]
+            ],
+            "history": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ]
+            ]
+          }
+        },
+        {
+          "parent": 0,
+          "depth": 3,
+          "state": {
+            "opening": "branch",
+            "mode": "cpu",
+            "human": 1,
+            "round": 1,
+            "previous": null,
+            "prefix": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "history": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          }
+        }
+      ],
+      "storageRevision": "mx8jgxhr-x3e600ckjs8"
+    },
+    "after_B_callback": {
+      "format": "arc-rivals",
+      "version": 2,
+      "active": 1,
+      "lines": [
+        {
+          "parent": null,
+          "depth": 0,
+          "state": {
+            "opening": "sample",
+            "mode": "cpu",
+            "human": 1,
+            "round": 1,
+            "previous": null,
+            "prefix": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ]
+            ],
+            "history": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "parent": 0,
+          "depth": 2,
+          "state": {
+            "opening": "branch",
+            "mode": "cpu",
+            "human": 1,
+            "round": 1,
+            "previous": null,
+            "prefix": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ]
+            ],
+            "history": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          }
+        }
+      ],
+      "storageRevision": "mx8jgxj1-hxmbr7w5z9m"
+    },
+    "C_open": [
+      "原谱 · 4 针 · 2 ∶ 2",
+      "变体 1 · 3 针 · 1 ∶ 1"
+    ],
+    "C_refreshed": [
+      "原谱 · 4 针 · 2 ∶ 2",
+      "变体 1 · 3 针 · 1 ∶ 1"
+    ],
+    "C_active": "1",
+    "checks": {
+      "only_target_line_changed": false,
+      "A_export_includes_B_reply": false,
+      "reply_applied_once": true,
+      "C_three_on_open_and_refresh": false,
+      "latest_selection_preserved": false,
+      "export_import_refresh_all_three": false
+    }
+  },
+  "duplicate_first_seat": {
+    "lengths": [
+      4,
+      3
+    ],
+    "timers": [
+      [
+        {
+          "requested_ms": 440,
+          "expired_ms": 441
+        },
+        "released"
+      ],
+      [
+        {
+          "requested_ms": 440,
+          "expired_ms": 440.19999999995343
+        },
+        "released"
+      ]
+    ],
+    "checks": {
+      "one_reply_only": true,
+      "duplicate_makes_no_write": false,
+      "original_intact": true
+    }
+  },
+  "duplicate_second_seat": {
+    "lengths": [
+      4,
+      4
+    ],
+    "timers": [
+      [
+        {
+          "requested_ms": 440,
+          "expired_ms": 440.9000000001397
+        },
+        "released"
+      ],
+      [
+        {
+          "requested_ms": 440,
+          "expired_ms": 440.19999999995343
+        },
+        "released"
+      ]
+    ],
+    "checks": {
+      "one_reply_only": true,
+      "duplicate_makes_no_write": false,
+      "original_intact": true
+    }
+  },
+  "distinct_simultaneous": {
+    "lengths": [
+      4,
+      3,
+      3
+    ],
+    "timers": [
+      [
+        {
+          "requested_ms": 440,
+          "expired_ms": 440.69999999995343
+        },
+        "released"
+      ],
+      [
+        {
+          "requested_ms": 440,
+          "expired_ms": 440.5
+        },
+        "released"
+      ]
+    ],
+    "checks": {
+      "both_seats_replied": false,
+      "latest_selection_kept": false,
+      "original_intact": true
+    }
+  },
+  "distinct_indexeddb": {
+    "lengths": [
+      4,
+      3,
+      3
+    ],
+    "timers": [
+      [
+        {
+          "requested_ms": 440,
+          "expired_ms": 440.39999999990687
+        },
+        "released"
+      ],
+      [
+        {
+          "requested_ms": 440,
+          "expired_ms": 440.4000000001397
+        },
+        "released"
+      ]
+    ],
+    "checks": {
+      "both_seats_replied": false,
+      "latest_selection_kept": false,
+      "original_intact": true
+    }
+  },
+  "replaced_book": {
+    "checks": {
+      "replacement_untouched": false
+    }
+  },
+  "reply_before_fork": {
+    "lengths": [
+      4,
+      2,
+      3
+    ],
+    "checks": {
+      "later_foreground_fork_keeps_reply": false
+    }
+  },
+  "untouched_timer": {
+    "before": [
+      4,
+      2,
+      3
+    ],
+    "after": [
+      4,
+      3
+    ],
+    "A_fork_observed_ms": 165,
+    "B_reply_observed_ms": 1001,
+    "C_menu_count": 2,
+    "checks": {
+      "unmodified_timer_preserves_third_line": false
+    }
+  },
+  "immediate_reload": {
+    "checks": {
+      "confirmed_move_survives_reload": true,
+      "confirmed_fork_survives_reload_once": true
+    }
+  },
+  "errors": []
+}

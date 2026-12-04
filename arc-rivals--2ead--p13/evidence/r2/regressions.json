@@ -1,0 +1,260 @@
+{
+  "app_blob": "1ef15457397b4afc0d72cf15f6646b78104c26e4",
+  "node_tests": [
+    {
+      "history": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "move": [
+        5,
+        6
+      ],
+      "immediate": {
+        "cross": 0,
+        "nest": 0,
+        "apart": 3
+      },
+      "margin": 0,
+      "reply": [
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "history": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "move": [
+        5,
+        7
+      ],
+      "immediate": {
+        "cross": 0,
+        "nest": 0,
+        "apart": 3
+      },
+      "margin": 1,
+      "reply": [
+        [
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "history": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "move": [
+        5,
+        8
+      ],
+      "immediate": {
+        "cross": 0,
+        "nest": 0,
+        "apart": 3
+      },
+      "margin": -1,
+      "reply": [
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "history": [
+        [
+          1,
+          3
+        ]
+      ],
+      "move": [
+        2,
+        8
+      ],
+      "immediate": {
+        "cross": 1,
+        "nest": 0,
+        "apart": 0
+      },
+      "margin": 0,
+      "reply": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ]
+    },
+    {
+      "history": [
+        [
+          1,
+          3
+        ]
+      ],
+      "move": [
+        4,
+        5
+      ],
+      "immediate": {
+        "cross": 0,
+        "nest": 0,
+        "apart": 1
+      },
+      "margin": 1,
+      "reply": [
+        [
+          2,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "positions": 5489,
+      "orderedTerminals": 2520,
+      "uniqueTerminals": 105,
+      "terminalsWithMixedLastStitch": 1020,
+      "emptyMinimax": 0,
+      "allAssertions": "pass"
+    },
+    {
+      "legacyRead": true,
+      "validBranchRoundTrip": true,
+      "rejected": 7
+    }
+  ],
+  "browser.py": {
+    "browser": "Chromium",
+    "desktop": [
+      1280,
+      800
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "checks": [
+      "Keyboard-confirmed 2–8 gives cross one immediately, yielded optimal 2–2 after three forecast steps. 4–5 loses by one.",
+      "All three teaching outcomes reached. Six scored relations, reload, step back/forward, return, branch, exchanged-seat total +2/-2.",
+      "Solo as nesting played computer opening and response from an empty board to terminal.",
+      "Computer placed last forced stitch and exposed terminal audit.",
+      "Malformed save recovered with visible notice.",
+      "390×844 touch preview and full four-stitch game end 2–2, zero horizontal overflow."
+    ],
+    "pageErrors": []
+  },
+  "variations.py": {
+    "source": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "sourceScore": "2:2",
+    "forkDepth": 1,
+    "branch": [
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "branchScore": "2:1",
+    "checks": [
+      "reload during third turn",
+      "both lines retained",
+      "JSON downloaded and parsed",
+      "fresh browser context imported and reloaded",
+      "cyclic parent rejected without changing active line",
+      "returned to correct original and variation"
+    ],
+    "pageErrors": []
+  },
+  "comparison.py": {
+    "checks": [
+      "Compared both completed branches at A 1–3. Checked immediate points, minimax role margin, principal line, actual terminal and selectable variation.",
+      "At a fork with two free holes, the only legal continuation is labeled forced.",
+      "390×844 comparison stayed within dialog; touch trial from 4–5 finished 2–1; reload and restore returned to one-stitch source, nesting to act."
+    ],
+    "pageErrors": []
+  },
+  "shared_tabs.py": {
+    "blob": "1ef15457397b4afc0d72cf15f6646b78104c26e4",
+    "counts": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "checks": {
+      "navigation_leaves_content_bytes_unchanged": true,
+      "return_refreshes_B_menu": true,
+      "C_opens_on_selected_source": true,
+      "export_preserves_selection_and_all_lines": true,
+      "import_and_reload_match_export": true,
+      "replacement_uses_imported_selection": true,
+      "switch_preserves_every_line": true,
+      "new_tab_has_three": true,
+      "refresh_keeps_all_three": true,
+      "selection_survives_reload": true,
+      "no_page_errors": true
+    }
+  }
+}
