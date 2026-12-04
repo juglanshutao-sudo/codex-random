@@ -186,6 +186,19 @@ const TileDraw = (() => {
       + '" fill="none" stroke="#665e50" stroke-width=".6"/>';
   }
 
+  // Same construction plan, same reference, including limits that do not bind.
+  // Hash a versioned UTF-8 record with FNV-1a/64 for offline file pairing.
+  function planId(cols, rows, result, palette, caps) {
+    const colors = palette.map(({code, name, hex}) => [code, name, hex]);
+    const record = JSON.stringify([1, cols, rows, colors, caps, result.cells]);
+    let hash = 0xcbf29ce484222325n;
+    for (const byte of new TextEncoder().encode(record)) {
+      hash = BigInt.asUintN(64, (hash ^ BigInt(byte)) * 0x100000001b3n);
+    }
+    const digits = hash.toString(16).toUpperCase().padStart(16, '0');
+    return 'TL1-' + digits.slice(0, 8) + '-' + digits.slice(8);
+  }
+
   function svg(cols, rows, result, palette, opt = {}) {
     const mode = opt.mode || 'mosaic';
     const prefix = 'tile-' + String(opt.prefix || 'tessera').replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -201,13 +214,18 @@ const TileDraw = (() => {
     const ground = mode === 'mosaic' ? 'url(#' + prefix + '-grout)' : paper;
     const artwork = mode === 'mosaic' ? mosaic(cols, rows, result, palette, opt.highlight, hatch, prefix)
       : diagram(cols, rows, result, palette, opt.highlight, mode, hatch);
+    const documentTitle = (opt.planId ? xml(opt.planId) + ' · ' : '')
+      + title + '，' + cols + ' 列 × ' + rows + ' 行';
+    const description = opt.planId
+      ? '<desc>配砖单号见文档标题。与用料 CSV 末列核对。左上为第 1 行第 1 列，列向右、行向下，× 留空。</desc>'
+      : '';
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h
-      + '" role="img" aria-label="' + title + '"><title>' + title + '，' + cols + ' 列 × '
-      + rows + ' 行</title><defs>' + defs + '</defs><rect width="' + w + '" height="'
+      + '" role="img" aria-label="' + title + '"><title>' + documentTitle
+      + '</title>' + description + '<defs>' + defs + '</defs><rect width="' + w + '" height="'
       + h + '" fill="' + ground + '"/>' + artwork + '</svg>';
   }
 
-  function csv(result, palette, caps) {
+  function csv(result, palette, caps, id) {
     const fields = [['代码', '色名', 'HEX', '实际用量', '库存上限', '余量']];
     palette.forEach((color, i) => {
       const cap = caps && caps[i];
@@ -216,6 +234,7 @@ const TileDraw = (() => {
         Number.isFinite(cap) ? cap : '不限', Number.isFinite(cap) ? cap - used : '不限']);
     });
     fields.push(['×', '缺砖', '', result.missing, '', '']);
+    if (id) fields.forEach((row, i) => row.push(i === 0 ? '配砖单号' : id));
     const escape = value => {
       const str = String(value);
       return /[",\r\n]/.test(str) ? '"' + str.replace(/"/g, '""') + '"' : str;
@@ -223,5 +242,5 @@ const TileDraw = (() => {
     return '\uFEFF' + fields.map(row => row.map(escape).join(',')).join('\r\n') + '\r\n';
   }
 
-  return {svg, csv};
+  return {svg, csv, planId};
 })();
