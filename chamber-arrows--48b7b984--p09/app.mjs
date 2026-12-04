@@ -8,15 +8,34 @@ const $ = id => document.getElementById(id);
 const key = 'chamber-arrows.table.v1';
 const sideName = side => side === 'W' ? '白' : '黑';
 let state = fresh(), message = '', saveNote = '本机自动保存';
-try {
-  const text = localStorage.getItem(key);
-  if (text) state = validate(JSON.parse(text));
-} catch { saveNote = '上次棋谱无法读取，已开启新桌。'; }
+let lastSaved = null;
 let from = null, to = null, lens = false, focusCell = 0, botTimer = 0;
+function readChangedSave() {
+  const text = localStorage.getItem(key);
+  if (text === lastSaved) return false;
+  const latest = text === null ? fresh() : validate(JSON.parse(text));
+  if (latest.id !== state.id) focusCell = 0;
+  state = latest;
+  lastSaved = text;
+  clearPhase();
+  return true;
+}
+function refreshSave() {
+  // A disabled store still permits an in-memory game.
+  try { return readChangedSave(); }
+  catch { return false; }
+}
+try { readChangedSave(); }
+catch { saveNote = '上次棋谱无法读取，已开启新桌。'; }
 const label = Object.entries(tables).map(([id,t])=>'<option value="'+id+'">'+t.name+'</option>').join('');
 $('tableChoice').innerHTML=label;
 function save() {
-  try { localStorage.setItem(key,JSON.stringify(state)); saveNote='本机自动保存'; }
+  try {
+    const text = JSON.stringify(state);
+    localStorage.setItem(key,text);
+    lastSaved = text;
+    saveNote='本机自动保存';
+  }
   catch { saveNote='本机存储不可用，可导出棋谱。'; }
 }
 function clearPhase() { from=null; to=null; message=''; }
@@ -28,14 +47,22 @@ function commit(m, automatic=true) {
   clearPhase();save();render();
   if(automatic) queueBot();
 }
+function playBot() {
+  // A queued or paused reply belongs to the position that requested it.
+  if (refreshSave()) { render(); return; }
+  const {board,side} = position(state);
+  if (state.mode !== 'bot' || side !== 'B') return;
+  const move = choose(board,side,!!tables[state.id].study);
+  if (refreshSave()) { render(); return; }
+  if (move) commit(move,false);
+}
 function queueBot() {
   const {board,side}=position(state);
   if(state.mode!=='bot' || side!=='B' || !mobile(board,side) || state.cursor!==state.history.length) return;
   stopBot();
   botTimer=setTimeout(()=>{
     botTimer=0;
-    const move=choose(board,side,!!tables[state.id].study);
-    if(move) commit(move,false);
+    playBot();
   },280);
   render();
 }
@@ -153,12 +180,18 @@ $('board').addEventListener('keydown',e=>{
   } else if(e.key==='Escape'){clearPhase();render();}
 });
 $('cancel').onclick=()=>{clearPhase();render();};
-$('botStep').onclick=()=>{const {board,side}=position(state);const m=choose(board,side,!!tables[state.id].study);if(m)commit(m,false);};
+$('botStep').onclick=playBot;
 $('undo').onclick=()=>{if(from!==null){clearPhase();render();}else navigate(state.cursor-1);};
 $('redo').onclick=()=>navigate(state.cursor+1);
 $('map').onclick=()=>{lens=!lens;render();};
 $('history').onclick=e=>{const b=e.target.closest('button[data-ply]');if(b)navigate(Number(b.dataset.ply));};
-$('opponent').onchange=()=>{stopBot();state.mode=$('opponent').value;clearPhase();save();render();queueBot();};
+$('opponent').onchange=()=>{
+  const mode = $('opponent').value;
+  stopBot();
+  refreshSave();
+  state.mode=mode;
+  clearPhase();save();render();queueBot();
+};
 const dialog=$('dialog');
 function showDialog(html) {
   $('dialogBody').innerHTML=html;
