@@ -30,27 +30,47 @@ function rebuild(){
   state=[...level().start];
   for(const [i,op] of hist) state[i]=change(state[i],op);
 }
+function readSave(){
+  const raw=localStorage.getItem(key);
+  if(!raw)return null;
+  const d=JSON.parse(raw),validIndex=n=>Number.isInteger(n)&&n>=0&&n<9;
+  const validJournal=j=>j && validIndex(j.selected) && Array.isArray(j.history) &&
+    j.history.every(a=>Array.isArray(a)&&a.length===2&&validIndex(a[0])&&moves.includes(a[1]));
+  if(!Number.isInteger(d.shelf) || !shelves[d.shelf] || !Array.isArray(d.best) ||
+    d.best.length!==shelves.length || !d.best.every((v,i)=>v===null || (Number.isSafeInteger(v)&&v>=shelves[i].par))) throw Error('invalid progress');
+  if(d.version===1 && validJournal(d)){
+    const migrated=shelves.map(()=>({selected:0,history:[]}));
+    migrated[d.shelf]={selected:d.selected,history:d.history};
+    return {version:2,shelf:d.shelf,journals:migrated,best:d.best};
+  }
+  if(d.version!==2 || !Array.isArray(d.journals) || d.journals.length!==shelves.length || !d.journals.every(validJournal)) throw Error('invalid journal');
+  return {version:2,shelf:d.shelf,journals:d.journals,best:d.best};
+}
 function restore(){
   try{
-    const raw=localStorage.getItem(key);
-    if(!raw) return;
-    const d=JSON.parse(raw),validIndex=n=>Number.isInteger(n)&&n>=0&&n<9;
-    const validJournal=j=>j && validIndex(j.selected) && Array.isArray(j.history) &&
-      j.history.every(a=>Array.isArray(a)&&a.length===2&&validIndex(a[0])&&moves.includes(a[1]));
-    if(!Number.isInteger(d.shelf) || !shelves[d.shelf] || !Array.isArray(d.best) ||
-      d.best.length!==shelves.length || !d.best.every((v,i)=>v===null || (Number.isSafeInteger(v)&&v>=shelves[i].par))) throw Error('invalid progress');
-    if(d.version===1 && validJournal(d)){
-      journals[d.shelf]={selected:d.selected,history:d.history};
-    }else if(d.version===2 && Array.isArray(d.journals) && d.journals.length===shelves.length && d.journals.every(validJournal)){
-      journals=d.journals;
-    }else throw Error('invalid journal');
-    shelfIndex=d.shelf;selected=journals[shelfIndex].selected;hist=journals[shelfIndex].history;best=d.best;
+    const d=readSave();if(!d)return;
+    journals=d.journals;shelfIndex=d.shelf;selected=journals[shelfIndex].selected;hist=journals[shelfIndex].history;best=d.best;
   } catch {info=tr('The saved shelf could not be read. A fresh shelf is ready.','上次的进度无法读取，已重新摆好第一关。');}
 }
-function save(){
-  journals[shelfIndex]={selected,history:hist};
-  try {localStorage.setItem(key,JSON.stringify({version:2,shelf:shelfIndex,journals,best}));}
-  catch {info=tr('Storage is unavailable. You can play for this session.','浏览器存储不可用，可继续在本次会话中游玩。');}
+function save(kind='edit'){
+  const here=shelfIndex;
+  journals[here]={selected,history:hist};
+  try {
+    let current;
+    // An invalid on-disk record cannot contribute progress; allow a fresh save.
+    try {current=readSave();} catch (error) {
+      if(!(error instanceof SyntaxError) && !['invalid progress','invalid journal'].includes(error.message))throw error;
+    }
+    const merged=current?.journals??[...journals];
+    if(kind==='selection') merged[here]={selected,history:merged[here].history};
+    else if(kind==='edit') merged[here]={selected,history:hist};
+    else if(kind==='navigate'){
+      selected=merged[here].selected;hist=merged[here].history;rebuild();
+    }
+    best=best.map((v,i)=>v===null?current?.best[i]??null:Math.min(v,current?.best[i]??Infinity));
+    localStorage.setItem(key,JSON.stringify({version:2,shelf:kind==='selection'?current?.shelf??here:here,journals:merged,best}));
+    journals=merged;
+  } catch {info=tr('Storage is unavailable. You can play for this session.','浏览器存储不可用，可继续在本次会话中游玩。');}
 }
 function tileLabel(i,visible){
   const face=state[i]<4?tr('front','正面'):tr('back','背面');
@@ -96,7 +116,7 @@ function draw(focus=false){
   if(focus) document.querySelector('[data-cell="'+selected+'"]').focus({preventScroll:true});
 }
 function select(i,focus=true){
-  selected=i;save();draw(focus);
+  selected=i;save('selection');draw(focus);
 }
 function play(op,focus=false){
   if(won) return;
@@ -113,14 +133,14 @@ function undo(focus=false) {
 function start(i,replay=false){
   shelfIndex=i;trace=null;
   const journal=replay?{selected:0,history:[]}:journals[i];
-  selected=journal.selected;hist=journal.history;info='';rebuild();save();draw();window.scrollTo(0,0);
+  selected=journal.selected;hist=journal.history;info='';rebuild();save(replay?'edit':'navigate');draw();window.scrollTo(0,0);
 }
 function hint(){
   const path=solve(state,level().terminals);
   if(!path?.length) return;
   selected=path[0].i;
   info=cellName(selected)+' · '+(path[0].action==='turn'?tr('Turn clockwise','顺转'):tr('Flip the tile','翻面'))+tr('. Shortest route from here: '+path.length+' '+(path.length===1?'move.':'moves.'),'。当前最短解还需 '+path.length+' 步。');
-  save();draw();
+  save('selection');draw();
 }
 function openDialog(tag,html){
   modalOpener=document.activeElement;
