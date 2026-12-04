@@ -1,0 +1,2757 @@
+{
+  "sha256": {
+    "app.js": "eb0672964906fbaae4c32b69078cd078bb92e25679939ea8b9184b95829d2361",
+    "engine.js": "56755c9a20a91cec6fce8becd4a81857b29e83766de241b87f06e6f816eaadd2",
+    "index.html": "1d3d9cbd8f6f843c025671bd4c71036fd920371517b4a35de95b13086ad7e5d4",
+    "style.css": "8335ba8c5e8533dfbc509dbba8b8b6b95574e4e1336ec51846d4935e6ee66c3d",
+    "samples.js": "39861eb4e870456a6a7c7fc6f1cf4257e442cfc5a8180e924ce1e20eae77b2f5",
+    "r1-three-windows.json": "3f94d9ac2076b0e76a7486cfe6015fea9e3f2b9bb48d450679497f11fe07316d",
+    "observations.json": "88cc6d8ae3ef28739ded9b409b8cc6f14ab45b3c890c9e6a3f67e24bc20328af",
+    "oracle.json": "dbea561a256a2213a800993112293dc2d73ff5456849be40ee85822874cd35a6"
+  },
+  "source": "observations.json",
+  "browser": "Chromium 156.0.8078.79",
+  "fresh_browser_processes": 2,
+  "check_locator": {
+    "text": "夹页 · 全谱第 4 步 T\n\n观察高亮两根在本动作的交叉。\n\n1\n2\n3\n4\n5\n6\n7\n8",
+    "highlighted_from_left": [
+      "3",
+      "4"
+    ]
+  },
+  "direction_options": [
+    "未知 / 撤回此项",
+    "左压右",
+    "右压左",
+    "无交叉"
+  ],
+  "page_errors": [],
+  "chronology": [
+    {
+      "stage": "empty input",
+      "candidate_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "advice": "下一查　出桥 · 1C · 中间交叉的上层线轴编号\n\n无论看到哪种结果，最多还剩 7 种可能。\n\n录入这项检查 →",
+      "visible_record_rows": "尚未录入针位内的检查。",
+      "tail_choices": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "tail 1 = B",
+      "candidate_ids": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "advice": "下一查　出桥 · 1C · 中间交叉的上层线轴编号\n\n无论看到哪种结果，最多还剩 6 种可能。\n\n录入这项检查 →",
+      "visible_record_rows": "尚未录入针位内的检查。",
+      "tail_choices": [
+        "id/B",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "tail 3 = 松绿",
+      "candidate_ids": [
+        4,
+        5,
+        8
+      ],
+      "advice": "下一查　出桥 · 1C · 中间交叉的上层线轴编号\n\n无论看到哪种结果，最多还剩 2 种可能。\n\n录入这项检查 →",
+      "visible_record_rows": "尚未录入针位内的检查。",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "top at step 6 = C, steps 4 and 5 masked",
+      "candidate_ids": [
+        4,
+        5
+      ],
+      "advice": "现有可见检查无法继续区分\n\n保留全部候选。若实物有新的可见位置，可在编辑针谱中添加可检查项。",
+      "visible_record_rows": "出桥 · 1C · 中间交叉的上层线轴编号　C\n撤回",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "step 4 left opened",
+      "candidate_ids": [
+        4,
+        5
+      ],
+      "advice": "下一查　夹页 · 2T · 左对交叉的越线方向\n\n无论看到哪种结果，最多还剩 1 种可能。\n\n录入这项检查 →",
+      "visible_record_rows": "出桥 · 1C · 中间交叉的上层线轴编号　C\n撤回",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "unknown submitted",
+      "candidate_ids": [
+        4,
+        5
+      ],
+      "advice": "下一查　夹页 · 2T · 左对交叉的越线方向\n\n无论看到哪种结果，最多还剩 1 种可能。\n\n录入这项检查 →",
+      "visible_record_rows": "出桥 · 1C · 中间交叉的上层线轴编号　C\n撤回",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "counterfactual right over left",
+      "candidate_ids": [
+        5
+      ],
+      "advice": "漏第 5 步 T\n\n只有这条历史符合已录证据。\n\n查看叠图与反向卡",
+      "visible_record_rows": "出桥 · 1C · 中间交叉的上层线轴编号　C\n撤回\n夹页 · 2T · 左对交叉的越线方向　右压左\n撤回",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "counterfactual withdrawn",
+      "candidate_ids": [
+        4,
+        5
+      ],
+      "advice": "下一查　夹页 · 2T · 左对交叉的越线方向\n\n无论看到哪种结果，最多还剩 1 种可能。\n\n录入这项检查 →",
+      "visible_record_rows": "出桥 · 1C · 中间交叉的上层线轴编号　C\n撤回",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "occluded again",
+      "candidate_ids": [
+        4,
+        5
+      ],
+      "advice": "现有可见检查无法继续区分\n\n保留全部候选。若实物有新的可见位置，可在编辑针谱中添加可检查项。",
+      "visible_record_rows": "出桥 · 1C · 中间交叉的上层线轴编号　C\n撤回",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "observable absence recorded",
+      "candidate_ids": [
+        4
+      ],
+      "advice": "漏第 4 步 T\n\n只有这条历史符合已录证据。\n\n查看叠图与反向卡",
+      "visible_record_rows": "出桥 · 1C · 中间交叉的上层线轴编号　C\n撤回\n夹页 · 2T · 左对交叉的越线方向　无交叉\n撤回",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "occluded archive in new Chromium",
+      "candidate_ids": [
+        4,
+        5
+      ],
+      "advice": "现有可见检查无法继续区分\n\n保留全部候选。若实物有新的可见位置，可在编辑针谱中添加可检查项。",
+      "visible_record_rows": "出桥 · 1C · 中间交叉的上层线轴编号　C\n撤回",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "unknown archive in new Chromium",
+      "candidate_ids": [
+        4,
+        5
+      ],
+      "advice": "下一查　夹页 · 2T · 左对交叉的越线方向\n\n无论看到哪种结果，最多还剩 1 种可能。\n\n录入这项检查 →",
+      "visible_record_rows": "出桥 · 1C · 中间交叉的上层线轴编号　C\n撤回",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "stage": "resolved archive in new Chromium",
+      "candidate_ids": [
+        4
+      ],
+      "advice": "漏第 4 步 T\n\n只有这条历史符合已录证据。\n\n查看叠图与反向卡",
+      "visible_record_rows": "出桥 · 1C · 中间交叉的上层线轴编号　C\n撤回\n夹页 · 2T · 左对交叉的越线方向　无交叉\n撤回",
+      "tail_choices": [
+        "id/B",
+        "",
+        "color/松绿",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "reverse": {
+    "blank": {
+      "0": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 A 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　E　A　C　G　H　F",
+          "order_before_reconstructed": "BDECAGHF",
+          "step": 9,
+          "order": "BDEACGHF",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "C",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 C 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　G　C　H　F",
+          "order_before_reconstructed": "BDEACGHF",
+          "step": 8,
+          "order": "BDAEGCHF",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 G 越过 C 回到第 6 位；左压右，把第 7 位的 H 越过 F 回到第 8 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　G　F　H",
+          "order_before_reconstructed": "BDAEGCHF",
+          "step": 7,
+          "order": "BDAECGFH",
+          "reverse_crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDAECGFH",
+          "step": 6,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 C 越过 F 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 5,
+          "order": "BDEAFCGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 4,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 3,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ],
+      "1": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 B 越过 D 回到第 4 位。",
+          "restored": "退回后，从左到右　A　C　E　B　D　G　H　F",
+          "order_before_reconstructed": "ACEDBGHF",
+          "step": 9,
+          "order": "ACEBDGHF",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "D",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 E 越过 B 回到第 4 位；左压右，把第 5 位的 D 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　A　C　B　E　G　D　H　F",
+          "order_before_reconstructed": "ACEBDGHF",
+          "step": 8,
+          "order": "ACBEGDHF",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "B",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "D",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 G 越过 D 回到第 6 位；左压右，把第 7 位的 H 越过 F 回到第 8 位。",
+          "restored": "退回后，从左到右　A　C　B　E　D　G　F　H",
+          "order_before_reconstructed": "ACBEGDHF",
+          "step": 7,
+          "order": "ACBEDGFH",
+          "reverse_crossings": [
+            {
+              "over": "G",
+              "under": "D",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　A　C　B　E　D　F　G　H",
+          "order_before_reconstructed": "ACBEDGFH",
+          "step": 6,
+          "order": "ACBEDFGH",
+          "reverse_crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "左压右，把第 3 位的 B 越过 E 回到第 4 位；左压右，把第 5 位的 D 越过 F 回到第 6 位。",
+          "restored": "退回后，从左到右　A　C　E　B　F　D　G　H",
+          "order_before_reconstructed": "ACBEDFGH",
+          "step": 5,
+          "order": "ACEBFDGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "D",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "左压右，把第 3 位的 E 越过 B 回到第 4 位；左压右，把第 5 位的 F 越过 D 回到第 6 位。",
+          "restored": "退回后，从左到右　A　C　B　E　D　F　G　H",
+          "order_before_reconstructed": "ACEBFDGH",
+          "step": 4,
+          "order": "ACBEDFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "B",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "D",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 D 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　A　C　B　D　E　F　G　H",
+          "order_before_reconstructed": "ACBEDFGH",
+          "step": 3,
+          "order": "ACBDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "D",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 B 越过 C 回到第 2 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "ACBDEFGH",
+          "step": 2,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "C",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "按此候选略过。左对：未知；右对：未知。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "ABCDEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": []
+        }
+      ],
+      "2": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　B　A　E　D　C　G　H　F",
+          "order_before_reconstructed": "BAECDGHF",
+          "step": 9,
+          "order": "BAEDCGHF",
+          "reverse_crossings": [
+            {
+              "over": "D",
+              "under": "C",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 E 越过 D 回到第 4 位；左压右，把第 5 位的 C 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　A　D　E　G　C　H　F",
+          "order_before_reconstructed": "BAEDCGHF",
+          "step": 8,
+          "order": "BADEGCHF",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "D",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 G 越过 C 回到第 6 位；左压右，把第 7 位的 H 越过 F 回到第 8 位。",
+          "restored": "退回后，从左到右　B　A　D　E　C　G　F　H",
+          "order_before_reconstructed": "BADEGCHF",
+          "step": 7,
+          "order": "BADECGFH",
+          "reverse_crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　A　D　E　C　F　G　H",
+          "order_before_reconstructed": "BADECGFH",
+          "step": 6,
+          "order": "BADECFGH",
+          "reverse_crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "左压右，把第 3 位的 D 越过 E 回到第 4 位；左压右，把第 5 位的 C 越过 F 回到第 6 位。",
+          "restored": "退回后，从左到右　B　A　E　D　F　C　G　H",
+          "order_before_reconstructed": "BADECFGH",
+          "step": 5,
+          "order": "BAEDFCGH",
+          "reverse_crossings": [
+            {
+              "over": "D",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "左压右，把第 3 位的 E 越过 D 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　A　D　E　C　F　G　H",
+          "order_before_reconstructed": "BAEDFCGH",
+          "step": 4,
+          "order": "BADECFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "D",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BADECFGH",
+          "step": 3,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "按此候选略过。中间：未知。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": []
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ],
+      "3": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 A 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　C　A　E　G　H　F",
+          "order_before_reconstructed": "BDCEAGHF",
+          "step": 9,
+          "order": "BDCAEGHF",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 C 越过 A 回到第 4 位；左压右，把第 5 位的 E 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　C　G　E　H　F",
+          "order_before_reconstructed": "BDCAEGHF",
+          "step": 8,
+          "order": "BDACGEHF",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "E",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 G 越过 E 回到第 6 位；左压右，把第 7 位的 H 越过 F 回到第 8 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　G　F　H",
+          "order_before_reconstructed": "BDACGEHF",
+          "step": 7,
+          "order": "BDACEGFH",
+          "reverse_crossings": [
+            {
+              "over": "G",
+              "under": "E",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEGFH",
+          "step": 6,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "左压右，把第 3 位的 A 越过 C 回到第 4 位；左压右，把第 5 位的 E 越过 F 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　C　A　F　E　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 5,
+          "order": "BDCAFEGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "E",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "左压右，把第 3 位的 C 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 E 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDCAFEGH",
+          "step": 4,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "E",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "按此候选略过。中间：未知。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 3,
+          "order": "BDACEFGH",
+          "reverse_crossings": []
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ],
+      "4": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 E 越过 F 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　E　F　G　H　C",
+          "order_before_reconstructed": "BDAFEGHC",
+          "step": 9,
+          "order": "BDAEFGHC",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "F",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　G　F　H　C",
+          "order_before_reconstructed": "BDAEFGHC",
+          "step": 8,
+          "order": "BDEAGFHC",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 G 越过 F 回到第 6 位；左压右，把第 7 位的 H 越过 C 回到第 8 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　G　C　H",
+          "order_before_reconstructed": "BDEAGFHC",
+          "step": 7,
+          "order": "BDEAFGCH",
+          "reverse_crossings": [
+            {
+              "over": "G",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "C",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 C 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDEAFGCH",
+          "step": 6,
+          "order": "BDEAFCGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 5,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "按此候选略过。左对：未知；右对：未知。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 4,
+          "order": "BDAECFGH",
+          "reverse_crossings": []
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 3,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ],
+      "5": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 E 越过 F 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　E　F　G　H　C",
+          "order_before_reconstructed": "BDAFEGHC",
+          "step": 9,
+          "order": "BDAEFGHC",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "F",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　G　F　H　C",
+          "order_before_reconstructed": "BDAEFGHC",
+          "step": 8,
+          "order": "BDEAGFHC",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 G 越过 F 回到第 6 位；左压右，把第 7 位的 H 越过 C 回到第 8 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　G　C　H",
+          "order_before_reconstructed": "BDEAGFHC",
+          "step": 7,
+          "order": "BDEAFGCH",
+          "reverse_crossings": [
+            {
+              "over": "G",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "C",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 C 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDEAFGCH",
+          "step": 6,
+          "order": "BDEAFCGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "按此候选略过。左对：未知；右对：未知。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 5,
+          "order": "BDEAFCGH",
+          "reverse_crossings": []
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 4,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 3,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ],
+      "6": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 A 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　E　A　C　F　H　G",
+          "order_before_reconstructed": "BDECAFHG",
+          "step": 9,
+          "order": "BDEACFHG",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "C",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 C 越过 F 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　F　C　H　G",
+          "order_before_reconstructed": "BDEACFHG",
+          "step": 8,
+          "order": "BDAEFCHG",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 F 越过 C 回到第 6 位；左压右，把第 7 位的 H 越过 G 回到第 8 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDAEFCHG",
+          "step": 7,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "G",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "按此候选略过。中间：未知。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 6,
+          "order": "BDAECFGH",
+          "reverse_crossings": []
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 C 越过 F 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 5,
+          "order": "BDEAFCGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 4,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 3,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ],
+      "7": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 A 越过 G 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　E　A　G　C　F　H",
+          "order_before_reconstructed": "BDEGACFH",
+          "step": 9,
+          "order": "BDEAGCFH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "G",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 G 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　G　F　H",
+          "order_before_reconstructed": "BDEAGCFH",
+          "step": 8,
+          "order": "BDAECGFH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "G",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "按此候选略过。左对：未知；右对：未知。",
+          "restored": "退回后，从左到右　B　D　A　E　C　G　F　H",
+          "order_before_reconstructed": "BDAECGFH",
+          "step": 7,
+          "order": "BDAECGFH",
+          "reverse_crossings": []
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDAECGFH",
+          "step": 6,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 C 越过 F 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 5,
+          "order": "BDEAFCGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 4,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 3,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ],
+      "8": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 E 越过 G 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　E　G　C　H　F",
+          "order_before_reconstructed": "BDAGECHF",
+          "step": 9,
+          "order": "BDAEGCHF",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "G",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "按此候选略过。左对：未知；右对：未知。",
+          "restored": "退回后，从左到右　B　D　A　E　G　C　H　F",
+          "order_before_reconstructed": "BDAEGCHF",
+          "step": 8,
+          "order": "BDAEGCHF",
+          "reverse_crossings": []
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 G 越过 C 回到第 6 位；左压右，把第 7 位的 H 越过 F 回到第 8 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　G　F　H",
+          "order_before_reconstructed": "BDAEGCHF",
+          "step": 7,
+          "order": "BDAECGFH",
+          "reverse_crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDAECGFH",
+          "step": 6,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 C 越过 F 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 5,
+          "order": "BDEAFCGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 4,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 3,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ],
+      "9": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "按此候选略过。中间：未知。",
+          "restored": "退回后，从左到右　B　D　E　A　C　G　H　F",
+          "order_before_reconstructed": "BDEACGHF",
+          "step": 9,
+          "order": "BDEACGHF",
+          "reverse_crossings": []
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 C 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　G　C　H　F",
+          "order_before_reconstructed": "BDEACGHF",
+          "step": 8,
+          "order": "BDAEGCHF",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 G 越过 C 回到第 6 位；左压右，把第 7 位的 H 越过 F 回到第 8 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　G　F　H",
+          "order_before_reconstructed": "BDAEGCHF",
+          "step": 7,
+          "order": "BDAECGFH",
+          "reverse_crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDAECGFH",
+          "step": 6,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 C 越过 F 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 5,
+          "order": "BDEAFCGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 4,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 3,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    },
+    "counterfactual": [
+      {
+        "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+        "instruction": "右压左，把第 5 位的 E 越过 F 回到第 4 位。",
+        "restored": "退回后，从左到右　B　D　A　E　F　G　H　C",
+        "order_before_reconstructed": "BDAFEGHC",
+        "step": 9,
+        "order": "BDAEFGHC",
+        "reverse_crossings": [
+          {
+            "over": "E",
+            "under": "F",
+            "from": 5,
+            "to": 4
+          }
+        ]
+      },
+      {
+        "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+        "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 F 越过 G 回到第 6 位。",
+        "restored": "退回后，从左到右　B　D　E　A　G　F　H　C",
+        "order_before_reconstructed": "BDAEFGHC",
+        "step": 8,
+        "order": "BDEAGFHC",
+        "reverse_crossings": [
+          {
+            "over": "A",
+            "under": "E",
+            "from": 3,
+            "to": 4
+          },
+          {
+            "over": "F",
+            "under": "G",
+            "from": 5,
+            "to": 6
+          }
+        ]
+      },
+      {
+        "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+        "instruction": "左压右，把第 5 位的 G 越过 F 回到第 6 位；左压右，把第 7 位的 H 越过 C 回到第 8 位。",
+        "restored": "退回后，从左到右　B　D　E　A　F　G　C　H",
+        "order_before_reconstructed": "BDEAGFHC",
+        "step": 7,
+        "order": "BDEAFGCH",
+        "reverse_crossings": [
+          {
+            "over": "G",
+            "under": "F",
+            "from": 5,
+            "to": 6
+          },
+          {
+            "over": "H",
+            "under": "C",
+            "from": 7,
+            "to": 8
+          }
+        ]
+      },
+      {
+        "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+        "instruction": "右压左，把第 7 位的 C 越过 G 回到第 6 位。",
+        "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+        "order_before_reconstructed": "BDEAFGCH",
+        "step": 6,
+        "order": "BDEAFCGH",
+        "reverse_crossings": [
+          {
+            "over": "C",
+            "under": "G",
+            "from": 7,
+            "to": 6
+          }
+        ]
+      },
+      {
+        "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+        "instruction": "按此候选略过。左对：未知；右对：未知。",
+        "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+        "order_before_reconstructed": "BDEAFCGH",
+        "step": 5,
+        "order": "BDEAFCGH",
+        "reverse_crossings": []
+      },
+      {
+        "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+        "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+        "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+        "order_before_reconstructed": "BDEAFCGH",
+        "step": 4,
+        "order": "BDAECFGH",
+        "reverse_crossings": [
+          {
+            "over": "E",
+            "under": "A",
+            "from": 3,
+            "to": 4
+          },
+          {
+            "over": "F",
+            "under": "C",
+            "from": 5,
+            "to": 6
+          }
+        ]
+      },
+      {
+        "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+        "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+        "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+        "order_before_reconstructed": "BDAECFGH",
+        "step": 3,
+        "order": "BDACEFGH",
+        "reverse_crossings": [
+          {
+            "over": "C",
+            "under": "E",
+            "from": 5,
+            "to": 4
+          }
+        ]
+      },
+      {
+        "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+        "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+        "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+        "order_before_reconstructed": "BDACEFGH",
+        "step": 2,
+        "order": "BADCEFGH",
+        "reverse_crossings": [
+          {
+            "over": "A",
+            "under": "D",
+            "from": 3,
+            "to": 2
+          }
+        ]
+      },
+      {
+        "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+        "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+        "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+        "order_before_reconstructed": "BADCEFGH",
+        "step": 1,
+        "order": "ABCDEFGH",
+        "reverse_crossings": [
+          {
+            "over": "B",
+            "under": "A",
+            "from": 1,
+            "to": 2
+          },
+          {
+            "over": "D",
+            "under": "C",
+            "from": 3,
+            "to": 4
+          }
+        ]
+      }
+    ],
+    "occluded_reopened": {
+      "4": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 E 越过 F 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　E　F　G　H　C",
+          "order_before_reconstructed": "BDAFEGHC",
+          "step": 9,
+          "order": "BDAEFGHC",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "F",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　G　F　H　C",
+          "order_before_reconstructed": "BDAEFGHC",
+          "step": 8,
+          "order": "BDEAGFHC",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 G 越过 F 回到第 6 位；左压右，把第 7 位的 H 越过 C 回到第 8 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　G　C　H",
+          "order_before_reconstructed": "BDEAGFHC",
+          "step": 7,
+          "order": "BDEAFGCH",
+          "reverse_crossings": [
+            {
+              "over": "G",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "C",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 C 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDEAFGCH",
+          "step": 6,
+          "order": "BDEAFCGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 5,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "按此候选略过。左对：未知；右对：未知。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 4,
+          "order": "BDAECFGH",
+          "reverse_crossings": []
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 3,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ],
+      "5": [
+        {
+          "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+          "instruction": "右压左，把第 5 位的 E 越过 F 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　E　F　G　H　C",
+          "order_before_reconstructed": "BDAFEGHC",
+          "step": 9,
+          "order": "BDAEFGHC",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "F",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+          "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 F 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　G　F　H　C",
+          "order_before_reconstructed": "BDAEFGHC",
+          "step": 8,
+          "order": "BDEAGFHC",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+          "instruction": "左压右，把第 5 位的 G 越过 F 回到第 6 位；左压右，把第 7 位的 H 越过 C 回到第 8 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　G　C　H",
+          "order_before_reconstructed": "BDEAGFHC",
+          "step": 7,
+          "order": "BDEAFGCH",
+          "reverse_crossings": [
+            {
+              "over": "G",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "C",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+          "instruction": "右压左，把第 7 位的 C 越过 G 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDEAFGCH",
+          "step": 6,
+          "order": "BDEAFCGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+          "instruction": "按此候选略过。左对：未知；右对：未知。",
+          "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 5,
+          "order": "BDEAFCGH",
+          "reverse_crossings": []
+        },
+        {
+          "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+          "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+          "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+          "order_before_reconstructed": "BDEAFCGH",
+          "step": 4,
+          "order": "BDAECFGH",
+          "reverse_crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+          "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+          "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+          "order_before_reconstructed": "BDAECFGH",
+          "step": 3,
+          "order": "BDACEFGH",
+          "reverse_crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+          "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+          "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+          "order_before_reconstructed": "BDACEFGH",
+          "step": 2,
+          "order": "BADCEFGH",
+          "reverse_crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+          "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+          "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+          "order_before_reconstructed": "BADCEFGH",
+          "step": 1,
+          "order": "ABCDEFGH",
+          "reverse_crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    },
+    "resolved_reopened": [
+      {
+        "stepLabel": "回栏 · 第 2 动作 C（全谱 9）",
+        "instruction": "右压左，把第 5 位的 E 越过 F 回到第 4 位。",
+        "restored": "退回后，从左到右　B　D　A　E　F　G　H　C",
+        "order_before_reconstructed": "BDAFEGHC",
+        "step": 9,
+        "order": "BDAEFGHC",
+        "reverse_crossings": [
+          {
+            "over": "E",
+            "under": "F",
+            "from": 5,
+            "to": 4
+          }
+        ]
+      },
+      {
+        "stepLabel": "回栏 · 第 1 动作 T（全谱 8）",
+        "instruction": "左压右，把第 3 位的 A 越过 E 回到第 4 位；左压右，把第 5 位的 F 越过 G 回到第 6 位。",
+        "restored": "退回后，从左到右　B　D　E　A　G　F　H　C",
+        "order_before_reconstructed": "BDAEFGHC",
+        "step": 8,
+        "order": "BDEAGFHC",
+        "reverse_crossings": [
+          {
+            "over": "A",
+            "under": "E",
+            "from": 3,
+            "to": 4
+          },
+          {
+            "over": "F",
+            "under": "G",
+            "from": 5,
+            "to": 6
+          }
+        ]
+      },
+      {
+        "stepLabel": "出桥 · 第 2 动作 T（全谱 7）",
+        "instruction": "左压右，把第 5 位的 G 越过 F 回到第 6 位；左压右，把第 7 位的 H 越过 C 回到第 8 位。",
+        "restored": "退回后，从左到右　B　D　E　A　F　G　C　H",
+        "order_before_reconstructed": "BDEAGFHC",
+        "step": 7,
+        "order": "BDEAFGCH",
+        "reverse_crossings": [
+          {
+            "over": "G",
+            "under": "F",
+            "from": 5,
+            "to": 6
+          },
+          {
+            "over": "H",
+            "under": "C",
+            "from": 7,
+            "to": 8
+          }
+        ]
+      },
+      {
+        "stepLabel": "出桥 · 第 1 动作 C（全谱 6）",
+        "instruction": "右压左，把第 7 位的 C 越过 G 回到第 6 位。",
+        "restored": "退回后，从左到右　B　D　E　A　F　C　G　H",
+        "order_before_reconstructed": "BDEAFGCH",
+        "step": 6,
+        "order": "BDEAFCGH",
+        "reverse_crossings": [
+          {
+            "over": "C",
+            "under": "G",
+            "from": 7,
+            "to": 6
+          }
+        ]
+      },
+      {
+        "stepLabel": "夹页 · 第 3 动作 T（全谱 5）",
+        "instruction": "左压右，把第 3 位的 E 越过 A 回到第 4 位；左压右，把第 5 位的 F 越过 C 回到第 6 位。",
+        "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+        "order_before_reconstructed": "BDEAFCGH",
+        "step": 5,
+        "order": "BDAECFGH",
+        "reverse_crossings": [
+          {
+            "over": "E",
+            "under": "A",
+            "from": 3,
+            "to": 4
+          },
+          {
+            "over": "F",
+            "under": "C",
+            "from": 5,
+            "to": 6
+          }
+        ]
+      },
+      {
+        "stepLabel": "夹页 · 第 2 动作 T（全谱 4）",
+        "instruction": "按此候选略过。左对：已观察无交叉；右对：未知。",
+        "restored": "退回后，从左到右　B　D　A　E　C　F　G　H",
+        "order_before_reconstructed": "BDAECFGH",
+        "step": 4,
+        "order": "BDAECFGH",
+        "reverse_crossings": []
+      },
+      {
+        "stepLabel": "夹页 · 第 1 动作 C（全谱 3）",
+        "instruction": "右压左，把第 5 位的 C 越过 E 回到第 4 位。",
+        "restored": "退回后，从左到右　B　D　A　C　E　F　G　H",
+        "order_before_reconstructed": "BDAECFGH",
+        "step": 3,
+        "order": "BDACEFGH",
+        "reverse_crossings": [
+          {
+            "over": "C",
+            "under": "E",
+            "from": 5,
+            "to": 4
+          }
+        ]
+      },
+      {
+        "stepLabel": "入桥 · 第 2 动作 C（全谱 2）",
+        "instruction": "右压左，把第 3 位的 A 越过 D 回到第 2 位。",
+        "restored": "退回后，从左到右　B　A　D　C　E　F　G　H",
+        "order_before_reconstructed": "BDACEFGH",
+        "step": 2,
+        "order": "BADCEFGH",
+        "reverse_crossings": [
+          {
+            "over": "A",
+            "under": "D",
+            "from": 3,
+            "to": 2
+          }
+        ]
+      },
+      {
+        "stepLabel": "入桥 · 第 1 动作 T（全谱 1）",
+        "instruction": "左压右，把第 1 位的 B 越过 A 回到第 2 位；左压右，把第 3 位的 D 越过 C 回到第 4 位。",
+        "restored": "退回后，从左到右　A　B　C　D　E　F　G　H",
+        "order_before_reconstructed": "BADCEFGH",
+        "step": 1,
+        "order": "ABCDEFGH",
+        "reverse_crossings": [
+          {
+            "over": "B",
+            "under": "A",
+            "from": 1,
+            "to": 2
+          },
+          {
+            "over": "D",
+            "under": "C",
+            "from": 3,
+            "to": 4
+          }
+        ]
+      }
+    ]
+  },
+  "printed": {
+    "occluded": [
+      {
+        "page": 1,
+        "page_points": [
+          0.0,
+          0.0,
+          594.9599609375,
+          841.9199829101562
+        ],
+        "rows": [
+          {
+            "step": 9,
+            "printed": "步 9　C\n回栏 · 2\n右压左：E 从位 5 越 F 至位 4\n已录　位置/号　1=B　/　位置/色　3=松绿\nB D A E F G H C"
+          },
+          {
+            "step": 8,
+            "printed": "步 8　T\n回栏 · 1\n左压右：A 从位 3 越 E 至位 4　/　左压右：F 从位 5 越 G 至位 6\nB D E A G F H C"
+          },
+          {
+            "step": 7,
+            "printed": "步 7　T\n出桥 · 2\n左压右：G 从位 5 越 F 至位 6　/　左压右：H 从位 7 越 C 至位 8\nB D E A F G C H"
+          },
+          {
+            "step": 6,
+            "printed": "步 6　C\n出桥 · 1\n右压左：C 从位 7 越 G 至位 6\n已录　交叉/上层号　1=C\nB D E A F C G H"
+          },
+          {
+            "step": 5,
+            "printed": "步 5　T\n夹页 · 3\n左压右：E 从位 3 越 A 至位 4　/　左压右：F 从位 5 越 C 至位 6\nB D A E C F G H"
+          },
+          {
+            "step": 4,
+            "printed": "步 4　T\n夹页 · 2\n按此候选略过。左对：未知；右对：未知。\nB D A E C F G H"
+          },
+          {
+            "step": 3,
+            "printed": "步 3　C\n夹页 · 1\n右压左：C 从位 5 越 E 至位 4\nB D A C E F G H"
+          },
+          {
+            "step": 2,
+            "printed": "步 2　C\n入桥 · 2\n右压左：A 从位 3 越 D 至位 2\nB A D C E F G H"
+          }
+        ],
+        "heading_excerpt": "拆到哪一针　/　反向动作卡\n第 1 / 2 页\n三窗八轴·夹页遮挡（独立合成）\n漏第 4 步 T　·　候选预演 · 仍有 2 条历史相容　·　全谱 9 步　·　图段 2–9\n本页从步 9 的线序 B D A F E G H C 回看至步 1 的线序 B A D C E F G H。最后确认点　起线。\n段首线序\nB\nA\nD\nC\nE\nF\nG\nH\n入桥\n02 C\n"
+      },
+      {
+        "page": 2,
+        "page_points": [
+          0.0,
+          0.0,
+          594.9599609375,
+          841.9199829101562
+        ],
+        "rows": [
+          {
+            "step": 1,
+            "printed": "步 1　T\n入桥 · 1\n左压右：B 从位 1 越 A 至位 2　/　左压右：D 从位 3 越 C 至位 4\nA B C D E F G H"
+          }
+        ],
+        "heading_excerpt": "拆到哪一针　/　反向动作卡\n第 2 / 2 页\n三窗八轴·夹页遮挡（独立合成）\n漏第 4 步 T　·　候选预演 · 仍有 2 条历史相容　·　全谱 9 步　·　图段 1–1\n本页从步 1 的线序 B A D C E F G H 回看至步 0 的线序 A B C D E F G H。最后确认点　起线。\n起线\nA\nB\nC\nD\nE\nF\nG\nH\n入桥\n01 T\n"
+      }
+    ],
+    "resolved": [
+      {
+        "page": 1,
+        "page_points": [
+          0.0,
+          0.0,
+          594.9599609375,
+          841.9199829101562
+        ],
+        "rows": [
+          {
+            "step": 9,
+            "printed": "步 9　C\n回栏 · 2\n右压左：E 从位 5 越 F 至位 4\n已录　位置/号　1=B　/　位置/色　3=松绿\nB D A E F G H C"
+          },
+          {
+            "step": 8,
+            "printed": "步 8　T\n回栏 · 1\n左压右：A 从位 3 越 E 至位 4　/　左压右：F 从位 5 越 G 至位 6\nB D E A G F H C"
+          },
+          {
+            "step": 7,
+            "printed": "步 7　T\n出桥 · 2\n左压右：G 从位 5 越 F 至位 6　/　左压右：H 从位 7 越 C 至位 8\nB D E A F G C H"
+          },
+          {
+            "step": 6,
+            "printed": "步 6　C\n出桥 · 1\n右压左：C 从位 7 越 G 至位 6\n已录　交叉/上层号　1=C\nB D E A F C G H"
+          },
+          {
+            "step": 5,
+            "printed": "步 5　T\n夹页 · 3\n左压右：E 从位 3 越 A 至位 4　/　左压右：F 从位 5 越 C 至位 6\nB D A E C F G H"
+          },
+          {
+            "step": 4,
+            "printed": "步 4　T\n夹页 · 2\n按此候选略过。左对：已观察无交叉；右对：未知。\n已录　交叉/方向　1=无交叉\nB D A E C F G H"
+          },
+          {
+            "step": 3,
+            "printed": "步 3　C\n夹页 · 1\n右压左：C 从位 5 越 E 至位 4\nB D A C E F G H"
+          }
+        ],
+        "heading_excerpt": "拆到哪一针　/　反向动作卡\n第 1 / 2 页\n三窗八轴·夹页遮挡（独立合成）\n漏第 4 步 T　·　按已录观测，仅此历史相容　·　全谱 9 步　·　图段 3–9\n本页从步 9 的线序 B D A F E G H C 回看至步 2 的线序 B D A C E F G H。最后确认点　起线。\n段首线序\nB\nD\nA\nC\nE\nF\nG\nH\n夹页\n03 C\n04 T\n"
+      },
+      {
+        "page": 2,
+        "page_points": [
+          0.0,
+          0.0,
+          594.9599609375,
+          841.9199829101562
+        ],
+        "rows": [
+          {
+            "step": 2,
+            "printed": "步 2　C\n入桥 · 2\n右压左：A 从位 3 越 D 至位 2\nB A D C E F G H"
+          },
+          {
+            "step": 1,
+            "printed": "步 1　T\n入桥 · 1\n左压右：B 从位 1 越 A 至位 2　/　左压右：D 从位 3 越 C 至位 4\nA B C D E F G H"
+          }
+        ],
+        "heading_excerpt": "拆到哪一针　/　反向动作卡\n第 2 / 2 页\n三窗八轴·夹页遮挡（独立合成）\n漏第 4 步 T　·　按已录观测，仅此历史相容　·　全谱 9 步　·　图段 1–2\n本页从步 2 的线序 B D A C E F G H 回看至步 0 的线序 A B C D E F G H。最后确认点　起线。\n起线\nA\nB\nC\nD\nE\nF\nG\nH\n入桥\n01 T\n02 C\n"
+      }
+    ]
+  },
+  "card_provenance": {
+    "occluded": {
+      "basis": "候选预演 · 仍有 2 条历史相容。最后确认点为起线。逐步退到此处。",
+      "skipped_instruction": "按此候选略过。左对：未知；右对：未知。"
+    },
+    "resolved": {
+      "basis": "按已录观测，仅此历史相容。最后确认点为起线。逐步退到此处。",
+      "skipped_instruction": "按此候选略过。左对：已观察无交叉；右对：未知。"
+    }
+  },
+  "archive_roundtrip_equal": {
+    "occluded": true,
+    "open_unknown": true,
+    "resolved": true
+  }
+}
