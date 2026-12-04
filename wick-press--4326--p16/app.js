@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const names=["朱砂","琥珀","松石","天青","藤紫","月白"];
 const storageKey="wick-theatre/1";
 const blanks=()=>["","","",""];
-let log=Wick.fresh(1729), draft=blanks(), cursor=0, hintGuess="", archive=null, step=0;
+let log=Wick.fresh(1729), draft=blanks(), cursor=0, hintGuess="";
 const modal=$("modal");
 function announce(text){$("notice").textContent=text;}
 function persist(){
@@ -63,30 +63,51 @@ function submit(){
   render();persist();
 }
 function dialog(html){$("dialog-content").innerHTML=html;if(!modal.open)modal.showModal();}
-function showReplay(){
-  const t=archive.turns[step-1],n=archive.turns.length;
-  const history=archive.turns.slice(0,step);
-  const pool=Wick.candidates(history);
-  const finished=t?.exact===4 || step===Wick.limit;
+function openReplay(archive,step,opener){
+  const n=archive.turns.length;
   dialog(`
     <p class="eyebrow">VERIFIED REPLAY</p><h2>逐幕回看</h2>
     <p>场次 #${archive.seed} · 已核验 ${n} 幕</p>
-    <div class="analysis-box">
-      <strong>${step?"第 "+step+" 幕":"开场"}</strong>
-      <p>${t?beads(t.guess)+"　同位 "+t.exact+" / 异位 "+t.near:"六色四位，允许重复。"}</p>
-      <span>本幕之后剩 ${pool.length} 种</span>
-    </div>
-    <p><button id="prev" ${!step?"disabled":""}>上一幕</button>
-      <button id="next" ${step===n?"disabled":""}>下一幕</button>　${step} / ${n}</p>
-    ${finished?"":`<details id="try-branch"><summary>换一串会怎样？</summary>
+    <div class="analysis-box"></div>
+    <p><button id="prev">上一幕</button>
+      <button id="next">下一幕</button>　<span id="replay-position"></span></p>
+    <details id="try-branch"><summary>换一串会怎样？</summary>
       <p>只用截至本幕的线索，预演下一串可能收到的全部反馈。</p>
       <form id="branch-form"><label for="branch-code">试排四位珠序</label>
       <input id="branch-code" inputmode="numeric" maxlength="4" placeholder="例如 1122" autocomplete="off">
       <button type="submit">预演分支</button></form>
-      <div id="branch-result" role="status"></div></details>`}`);
-  $("prev").onclick=()=>{step--;showReplay();};
-  $("next").onclick=()=>{step++;showReplay();};
-  if(!finished) $("branch-form").onsubmit=e=>{
+      <div id="branch-result" role="status"></div></details>`);
+  const prev=$("prev"), next=$("next"), branch=$("try-branch");
+  let pool;
+  function showTurn(){
+    const t=archive.turns[step-1];
+    pool=Wick.candidates(archive.turns.slice(0,step));
+    modal.querySelector(".analysis-box").innerHTML=`<strong>${step?"第 "+step+" 幕":"开场"}</strong>
+      <p>${t?beads(t.guess)+"　同位 "+t.exact+" / 异位 "+t.near:"六色四位，允许重复。"}</p>
+      <span>本幕之后剩 ${pool.length} 种</span>`;
+    $("replay-position").textContent=step+" / "+n;
+    prev.disabled=step===0;
+    next.disabled=step===n;
+    branch.hidden=t?.exact===4||step===Wick.limit;
+    branch.open=false;
+    $("branch-form").reset();
+    $("branch-result").textContent="";
+  }
+  prev.onclick=()=>{
+    step--;
+    showTurn();
+    if(prev.disabled)next.focus();
+  };
+  next.onclick=()=>{
+    step++;
+    showTurn();
+    if(next.disabled)prev.focus();
+  };
+  showTurn();
+  const initial=prev.disabled?next:prev;
+  (initial.disabled?$("close"):initial).focus();
+  modal.addEventListener("close",()=>opener.focus({preventScroll:true}),{once:true});
+  $("branch-form").onsubmit=e=>{
     e.preventDefault();
     const guess=$("branch-code").value.trim();
     if(!/^[1-6]{4}$/.test(guess)){
@@ -122,7 +143,7 @@ $("new").onclick=()=>{
     log=Wick.fresh(Number(value));draft=blanks();cursor=0;hintGuess="";announce("新场已开。");render();persist();modal.close();
   };
 };
-$("replay").onclick=()=>{archive=Wick.verify(log);step=log.turns.length;showReplay();};
+$("replay").onclick=()=>{openReplay(Wick.verify(log),log.turns.length,$("replay"));};
 $("export").onclick=()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)+"\n"],{type:"application/json"}));
   const a=document.createElement("a");a.href=url;a.download="wick-"+log.seed+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -130,7 +151,7 @@ $("export").onclick=()=>{
 $("import").onclick=()=>$("file").click();
 $("file").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  try {if(f.size>16384)throw Error("文件超过 16 KiB。");archive=Wick.verify(JSON.parse(await f.text()));step=0;announce("已逐幕重算，回放通过核验。");showReplay();}
+  try {if(f.size>16384)throw Error("文件超过 16 KiB。");const archive=Wick.verify(JSON.parse(await f.text()));announce("已逐幕重算，回放通过核验。");openReplay(archive,0,$("import"));}
   catch(err){announce("回放验证失败，当前场次已保留。"+err.message);}
   e.target.value="";
 };
