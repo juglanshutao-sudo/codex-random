@@ -1,41 +1,108 @@
 """Native offline K17 document, Playwright Chromium. No human/sound-output inference."""
 from pathlib import Path
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 import hashlib
 import json
 import os
 import shutil
 import sys
 import tempfile
-from playwright.sync_api import expect,sync_playwright
+from playwright.sync_api import Error,expect,sync_playwright
+
+def prove_network_policy(context, standalone_url, report):
+    """Separate real loopback canary, never a resource or test field of K17."""
+    hits=[]; routed=[]
+    class Canary(BaseHTTPRequestHandler):
+        def log_message(self,*args):
+            pass
+        def do_GET(self):
+            hits.append(self.path)
+            self.send_response(200)
+            self.send_header("Content-Type","text/plain")
+            self.send_header("Cache-Control","no-store")
+            self.end_headers()
+            self.wfile.write(b"K17 TECH_ONLY independent loopback canary")
+    server=ThreadingHTTPServer(("127.0.0.1",0),Canary)
+    worker=Thread(target=server.serve_forever,daemon=True)
+    worker.start()
+    base=f"http://127.0.0.1:{server.server_port}"
+    def allowed(url):
+        return url==standalone_url or url.startswith(("data:","blob:"))
+    def route(r):
+        if allowed(r.request.url):
+            r.continue_()
+        else:
+            routed.append(r.request.url)
+            r.abort("blockedbyclient")
+    def expect_navigation_failure(page,destination,expected):
+        try:
+            page.goto(destination,timeout=8000)
+        except Error as e:
+            assert expected in str(e),str(e)
+            return expected
+        raise AssertionError(f"Canary should fail with {expected}")
+    probe=context.new_page()
+    try:
+        context.set_offline(False)
+        result=probe.goto(base+"/online-positive",timeout=8000)
+        assert result is not None and result.status==200
+        assert probe.locator("body").inner_text()=="K17 TECH_ONLY independent loopback canary"
+        assert "/online-positive" in hits, hits
+        before_offline=list(hits)
+        context.set_offline(True)
+        offline_error=expect_navigation_failure(probe,base+"/engine-offline-negative",
+                                                  "net::ERR_INTERNET_DISCONNECTED")
+        assert hits==before_offline,hits
+        # Prove our independent deny-by-default route actually intercepts an
+        # otherwise reachable HTTP request. This never loads the real subject.
+        context.set_offline(False)
+        context.route("**/*",route)
+        route_error=expect_navigation_failure(probe,base+"/route-negative",
+                                                "net::ERR_BLOCKED_BY_CLIENT")
+        assert hits==before_offline and routed==[base+"/route-negative"],(hits,routed)
+        routed.clear()
+        context.set_offline(True)
+        report["network_controls"]={"online_loopback_http_status":200,
+            "engine_offline_error":offline_error,"route_guard_error":route_error,
+            "server_received_negative_requests":False,
+            "offline_preserved_for_subject":True,"canary_is_not_subject_activity":True}
+    finally:
+        probe.close()
+        server.shutdown()
+        server.server_close()
+        worker.join()
+    return allowed,routed
+
 
 def main(source,out):
     expected=hashlib.sha256((source/"recording/night-shift.mp3").read_bytes()).hexdigest()
     report={"pass":False,"participant_responses":0,"scope":"actual standalone file URL, isolated from project; native transport and JSON only"}
     out.mkdir(parents=True,exist_ok=True)
+    technical=out/"TECH_ONLY"
+    technical.mkdir(exist_ok=False)
     try:
         with tempfile.TemporaryDirectory(prefix="K17-independent-") as tmp, sync_playwright() as p:
             standalone=Path(tmp)/"K17.html"
             shutil.copyfile(source/"K17.html",standalone)
             assert [x.name for x in standalone.parent.iterdir()]==["K17.html"]
             url=standalone.as_uri()
-            browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM"),args=[
+            browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None,args=[
                 "--no-sandbox","--disable-dev-shm-usage","--disable-background-networking",
-                "--host-resolver-rules=MAP * ~NOTFOUND"])
+                "--host-resolver-rules=MAP * ~NOTFOUND","--no-proxy-server"])
             report["chromium"]=browser.version
-            ctx=browser.new_context(viewport={"width":960,"height":930},accept_downloads=True)
-            ctx.set_offline(True)
-            requests=[];blocked=[];errors=[];downloads=[]
-            def allowed(u): return u==url or u.startswith(("data:","blob:"))
-            def route(r):
-                if allowed(r.request.url):r.continue_()
-                else:blocked.append(r.request.url);r.abort()
-            ctx.route("**/*",route)
+            ctx=browser.new_context(viewport={"width":960,"height":930},accept_downloads=True,
+                                    service_workers="block")
+            allowed,blocked=prove_network_policy(ctx,url,report)
+            requests=[];errors=[];downloads=[]
             page=ctx.new_page()
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.on("request",lambda r:requests.append(r.url.split(",",1)[0] if r.url.startswith("data:") else r.url))
             page.on("download",lambda d:downloads.append(d.suggested_filename))
             page.goto(url)
-            assert page.evaluate("location.protocol")=="file:" and not page.evaluate("navigator.onLine")
+            location=page.evaluate("({href:location.href,protocol:location.protocol,navigator_onLine:navigator.onLine})")
+            assert location["href"]==url and location["protocol"]=="file:",location
+            report["subject_location"]={"scheme":"file:","navigator_onLine_diagnostic":location["navigator_onLine"]}
             expect(page).to_have_title("试听单 K17")
             audio=page.locator("audio")
             page.wait_for_function("document.querySelector('audio').readyState>=1")
@@ -90,14 +157,14 @@ def main(source,out):
                 assert observed["note"]==label and abs(observed["second"]-fixture["t"])<.0011
             assert len(downloads)==1 and not errors and not blocked,(downloads,errors,blocked)
             assert all(allowed(req) for req in requests),requests
-            r.value.save_as(out/"TECH_ONLY-K17-listening.json")
-            page.screenshot(path=out/"TECH_ONLY-offline-report.png",full_page=True)
+            r.value.save_as(technical/"TECH_ONLY-K17-transport-fixture.json")
+            page.screenshot(path=technical/"TECH_ONLY-offline-report.png",full_page=True)
             report.update(pass_scope=True, requests=["file:///…/K17.html" if r==url else r for r in requests],
                           native_duration=duration,embedded_mp3_sha256=expected,native_played_intervals=third["intervals"],native_ended_events=1)
             report["pass"]=True
             ctx.close();browser.close()
     except Exception as e:
-        report["failure"]=str(e);raise
+        report["failure"]=str(e) or repr(e);raise
     finally:
         (out/"receipt.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":
