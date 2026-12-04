@@ -89,7 +89,7 @@ def main(source,out):
             url=standalone.as_uri()
             browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None,args=[
                 "--no-sandbox","--disable-dev-shm-usage","--disable-background-networking",
-                "--host-resolver-rules=MAP * ~NOTFOUND","--no-proxy-server"])
+                "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1","--no-proxy-server"])
             report["chromium"]=browser.version
             ctx=browser.new_context(viewport={"width":960,"height":930},accept_downloads=True,
                                     service_workers="block")
