@@ -1,0 +1,163 @@
+{
+  "instrument": "Surge XT VST3",
+  "build": "nightly 2026-11-29 5bc43b6",
+  "plugin_binary_sha256": "c6629329231e3bce75d9b7441662a78e450c0ecc9a07434126177d5c44dc5b4c",
+  "host": "Pedalboard 0.9.26",
+  "system": "Linux x86_64",
+  "python": "3.12.14",
+  "sample_rate": 48000,
+  "buffer_size": 128,
+  "note": "MIDI 69, velocity 100",
+  "source_bank_packed_sha256": "cef749c8f9dbc8a69b11f49549d5426e6463888cb87a29a474792f328f11663d",
+  "export_sha256": "0a8f40ef53a67b1caa6d940218cbed73b8adbe21eadebc7336f809af6c921d8c",
+  "reverse_control_sha256": "13f7a88ee176ed48b18195c2102fd65ce637af84893a8e39757204ce4282e38c",
+  "normal": {
+    "nearest_source_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "max_ratio_error": 0.007369353204484286,
+    "min_runner_up_distance": 0.02798674486447883,
+    "per_stop_max_ratio_error": [
+      0.0002779,
+      0.00030964,
+      0.0003484,
+      0.00039206,
+      0.00044446,
+      0.00055202,
+      0.00066027,
+      0.00056705,
+      0.00071594,
+      0.00111414,
+      0.0015405,
+      0.00199525,
+      0.00247768,
+      0.00200825,
+      0.00364887,
+      0.00560321,
+      0.00736935
+    ],
+    "render_peak_range": [
+      0.15714725852012634,
+      0.2869175970554352
+    ],
+    "H2_H3_H8_over_H1_at_demo_stops": [
+      [
+        0.0,
+        0.244959,
+        0.0
+      ],
+      [
+        0.080542,
+        0.478801,
+        0.0
+      ],
+      [
+        0.703628,
+        0.459969,
+        0.174841
+      ],
+      [
+        0.153349,
+        2.1e-05,
+        0.342118
+      ]
+    ]
+  },
+  "reversed": {
+    "nearest_source_frames": [
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "max_ratio_error": 0.007366879579974783,
+    "min_runner_up_distance": 0.02798282718185302,
+    "per_stop_max_ratio_error": [
+      0.00736688,
+      0.00560028,
+      0.00364583,
+      0.00201014,
+      0.00247674,
+      0.0019936,
+      0.00153896,
+      0.0011127,
+      0.00071459,
+      0.00057198,
+      0.00066095,
+      0.00054626,
+      0.00044627,
+      0.00039864,
+      0.00035432,
+      0.00031475,
+      0.00028182
+    ],
+    "render_peak_range": [
+      0.15714679658412933,
+      0.28691864013671875
+    ],
+    "H2_H3_H8_over_H1_at_demo_stops": [
+      [
+        0.15333,
+        0.0,
+        0.342126
+      ],
+      [
+        0.434224,
+        0.321124,
+        0.108702
+      ],
+      [
+        0.053458,
+        0.388755,
+        0.0
+      ],
+      [
+        2e-06,
+        0.244963,
+        0.0
+      ]
+    ]
+  },
+  "legacy_wav_plugin_diagnostic": "Currently, Surge XT only supports 16-bit PCM or 32-bit float mono WAV files. You have provided a 24-bit PCM 1-channel file.",
+  "audio": {
+    "file": "stops.flac",
+    "sha256": "805e0bf85e6b2553e8b404a03dfda6d11ceeea78321a42e0670c7c20c6f746f7",
+    "physical_frames": [
+      0,
+      6,
+      12,
+      16
+    ],
+    "seconds_each": 0.8,
+    "format": "left VST3 output, 48 kHz mono, PCM16, fixed unity gain"
+  }
+}
