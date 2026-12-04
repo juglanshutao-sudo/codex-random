@@ -15,7 +15,7 @@ printf 'scope\tproject\texit\n' > "$OUT/results.tsv"
 python3 -m venv "$WORK/venv"
 # shellcheck disable=SC1091
 source "$WORK/venv/bin/activate"
-python -m pip install 'playwright==1.62.0' 'wcwidth==0.2.13'
+python -m pip install 'playwright==1.62.0' 'wcwidth==0.9.4'
 python -m playwright install --with-deps chromium
 npm install --prefix "$WORK/node" --no-audit --no-fund --ignore-scripts playwright@1.62.0
 export NODE_PATH="$WORK/node/node_modules"
