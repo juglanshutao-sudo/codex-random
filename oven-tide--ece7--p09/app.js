@@ -1,19 +1,97 @@
 "use strict";
 const g=Oven, $=id=>document.getElementById(id);
-const SAVE="oven-tide.records.v1";
-let id=0, paths=g.shifts.map(()=>[]), s=g.start(), notice="";
-try {
-  const raw=localStorage.getItem(SAVE);
-  if(raw){
-    const data=JSON.parse(raw);
-    if(data.v!==1 || !Number.isInteger(data.id) || !g.shifts[data.id] || !Array.isArray(data.paths) || data.paths.length!==g.shifts.length) throw Error();
-    data.paths.forEach((path,i)=>g.replay(i,path));
-    id=data.id; paths=data.paths;
+const SAVE = "oven-tide.records.v1";
+const TAB_SHIFT = "oven-tide.selected-shift";
+let id = 0, paths = g.shifts.map(() => []), s = g.start(), notice = "";
+let memoryOnly = false;
+let pendingSaves = 0;
+
+function readRecord() {
+  const raw = localStorage.getItem(SAVE);
+  if (raw === null) return {v: 1, id: 0, paths: g.shifts.map(() => [])};
+  const record = JSON.parse(raw);
+  if (record?.v !== 1 || !Number.isInteger(record.id) || !g.shifts[record.id] ||
+      !Array.isArray(record.paths) || record.paths.length !== g.shifts.length) {
+    throw Error("无效的炉班存档");
   }
-}catch{notice="浏览器记录无法读取，本次从早班开始。";}
-function save(){
-  try{localStorage.setItem(SAVE,JSON.stringify({v:1,id,paths}));}
-  catch{notice="当前浏览器无法保存进度，可在本页继续游戏。";}
+  record.paths.forEach((actions, shift) => g.replay(shift, actions));
+  return record;
+}
+
+function readProgress() {
+  if (memoryOnly) return null;
+  try {
+    return readRecord();
+  } catch {
+    memoryOnly = true;
+    notice = "无法读取存档，本页进度只保存在内存中。可导出班记。";
+    return null;
+  }
+}
+
+const initial = readProgress();
+if (initial) {
+  paths = initial.paths;
+  id = initial.id;
+}
+try {
+  const selected = sessionStorage.getItem(TAB_SHIFT);
+  if (g.shifts.some((_, shift) => String(shift) === selected)) id = Number(selected);
+} catch { /* Shared progress can still work when tab preferences are unavailable. */ }
+
+function selectShift(shift) {
+  id = shift;
+  try { sessionStorage.setItem(TAB_SHIFT, String(shift)); } catch {}
+}
+
+// Pin the first displayed shift too, so another tab cannot redirect this tab on reload.
+selectShift(id);
+
+async function changeProgress(shift, expected, actions, takeOver = false) {
+  // Compare with the board the player acted on, including when a confirmation was open.
+  function apply() {
+    const record = readProgress();
+    const latest = record ? record.paths : paths;
+    if (JSON.stringify(latest[shift]) !== JSON.stringify(expected)) {
+      paths = latest;
+      notice = "「" + g.shifts[shift].name + "」已变更。已读回最新班记，本次操作未执行。";
+      return false;
+    }
+    const updated = latest.slice();
+    updated[shift] = actions;
+    if (!memoryOnly) {
+      try {
+        localStorage.setItem(SAVE, JSON.stringify({v: 1, id: shift, paths: updated}));
+        notice = "";
+      } catch {
+        memoryOnly = true;
+        notice = "当前浏览器无法写入，本页进度只保存在内存中。可导出班记。";
+      }
+    }
+    paths = updated;
+    return true;
+  }
+
+  let saved;
+  pendingSaves++;
+  document.body.setAttribute("aria-busy", "true");
+  $("saveNote").textContent = "正在保存本班进度…";
+  try {
+    // The lock covers the whole v1 record, since all three paths share one storage key.
+    saved = !memoryOnly && navigator.locks
+      ? await navigator.locks.request(SAVE, apply)
+      : apply();
+  } catch {
+    notice = "未取得存档写入权限，本次操作未执行。请再试一次。";
+    render();
+    return;
+  } finally {
+    if (--pendingSaves === 0) document.body.removeAttribute("aria-busy");
+  }
+  if (saved && takeOver) selectShift(shift);
+  render();
+  if (saved && takeOver) window.scrollTo(0,0);
+  else if (saved && id === shift && g.ended(s)) $("result").scrollIntoView({block:"nearest"});
 }
 function clock(t,shift=id){const mins=g.shifts[shift].start+t*5;return [Math.floor(mins/60),mins%60].map(n=>String(n).padStart(2,"0")).join(":");}
 function dish(i,shift=id){return g.recipes[g.shifts[shift].orders[i][0]];}
@@ -94,18 +172,24 @@ function render(){
   }
   if(a){const restored=document.querySelector('[data-action="'+a+'"]:enabled');(restored || (done?$("seeLog"):$("wait"))).focus({preventScroll:true});}
 }
-function switchTo(n){id=n;save();render();window.scrollTo(0,0);}
+function switchTo(shift) {
+  const record = readProgress();
+  if (record) paths = record.paths;
+  selectShift(shift);
+  render();
+  window.scrollTo(0,0);
+}
 function confirmReset(){
-  modal("重新开炉？","<p>这会清空本班的动作记录，回到开班时刻。其他班次的进度会保留。</p>",[["继续本班"],["重开",()=>{paths[id]=[];save();render();window.scrollTo(0,0);}]]);
+  const shift = id, expected = paths[shift];
+  modal("重新开炉？","<p>这会清空本班的动作记录，回到开班时刻。其他班次的进度会保留。</p>",[["继续本班"],["重开",()=>changeProgress(shift, expected, [])]]);
 }
 document.addEventListener("click",e=>{
   const el=e.target.closest("button[data-action]");
   if(!el || el.disabled || !g.legal(s).includes(el.dataset.action)) return;
-  paths[id].push(el.dataset.action);save();render();
-  if(g.ended(s)) $("result").scrollIntoView({block:"nearest"});
+  changeProgress(id, paths[id], [...paths[id], el.dataset.action]);
 });
 $("shift").onchange=e=>switchTo(Number(e.target.value));
-$("undo").onclick=()=>{paths[id].pop();save();render();};
+$("undo").onclick=()=>changeProgress(id, paths[id], paths[id].slice(0, -1));
 $("reset").onclick=confirmReset;
 $("help").onclick=()=>modal("炉班手册",'<p>把发酵好的面包在收班前全部烤好。阅读与思考时，游戏时钟停住。</p><ol><li><b>看单。</b>入炉时段含首尾时刻。超时仍在架上的面团会过发。</li><li><b>入炉。</b>实温恰好等于单上温度，且有空位，便可装入一单。一次动作推进五分钟。</li><li><b>控温。</b>选目标温度算一轮。先以本轮起始实温烘烤，再向目标升降 10°C。等待也会推进一轮。</li><li><b>出炉。</b>实温距配方 ±10°C 以内累计一轮，差距更大则暂停烘烤。烤满轮数自动交付，无需另行操作。</li></ol><p>每班独立自动保存。撤销可回到上一轮。</p>',[["回到工作台"]]);
 render();
@@ -113,7 +197,7 @@ render();
 // A replay preview operates on a copy. Writing a branch is a separate confirmed action.
 let archive=null, cursor=0, readRequest=0;
 function setPreview(shift,actions,position){
-  archive={id:shift,actions:[...actions]};
+  archive={id:shift,actions:[...actions],expected:paths[shift]};
   cursor=position;
   showFrame();
 }
@@ -172,10 +256,10 @@ $("importReplay").onchange=async e=>{
   }finally{if(request===readRequest) e.target.value="";}
 };
 $("branch").onclick=()=>{
-  const shift=archive.id, actions=archive.actions.slice(0,cursor);
+  const shift=archive.id, expected=archive.expected, actions=archive.actions.slice(0,cursor);
   $("archive").close();
   modal("从第 "+cursor+" 轮接班？","<p>「"+g.shifts[shift].name+"」的当前进度将替换为这一轮的局面。其他班次可照常继续。</p>",[
     ["返回回放",()=>$("archive").showModal()],
-    ["确认接班",()=>{paths[shift]=actions;switchTo(shift);}]
+    ["确认接班",()=>changeProgress(shift, expected, actions, true)]
   ]);
 };

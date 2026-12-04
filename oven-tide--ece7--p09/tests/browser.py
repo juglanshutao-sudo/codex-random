@@ -36,12 +36,17 @@ def configure(ctx):
     page.goto(origin)
     return page
 
+def wait_for_save(page):
+    page.locator("body:not([aria-busy=true])").wait_for()
+
 def click_action(page, text):
     page.locator(f'[data-action="{text}"]').click()
+    wait_for_save(page)
 
 def reset(page):
     page.locator("#reset").click()
     page.get_by_role("dialog").get_by_role("button", name="重开", exact=True).click()
+    wait_for_save(page)
 
 def play(page, seq):
     for action in seq:
@@ -66,6 +71,7 @@ with sync_playwright() as pw:
     click_action(page,"load:0")
     assert page.locator("#load").inner_text() == "2 / 2"
     page.locator("#undo").click()
+    wait_for_save(page)
     assert page.locator("#time").inner_text() == "06:05"
     page.locator("#shift").select_option("1")
     assert page.locator("#time").inner_text() == "07:20"
@@ -120,6 +126,7 @@ with sync_playwright() as pw:
     assert "未达标" in page.locator("#result").inner_text()
     assert "0 / 4" in page.locator("#result").inner_text()
     page.locator("#undo").click()
+    wait_for_save(page)
     assert page.locator("#wait").is_enabled()
     logs.append("first shift all waits lost 0/4; undo reopened last turn")
     reset(page)
@@ -150,6 +157,7 @@ with sync_playwright() as pw:
     assert page.evaluate("localStorage.getItem('oven-tide.records.v1')")==before
     page.locator("#branch").click()
     page.get_by_role("button",name="确认接班",exact=True).click()
+    wait_for_save(page)
     page.reload()
     assert page.locator("#time").inner_text()=="06:05"
     assert "盐卷" in page.locator("#racks").inner_text()
@@ -166,6 +174,7 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
     p.set_viewport_size({"width":390,"height":844})
     p.locator('[data-action="load:0"]').tap()
+    wait_for_save(p)
     assert p.locator("#time").inner_text()=="06:05"
     p.screenshot(path=evidence / "mobile.png", full_page=True)
     p.set_viewport_size({"width":320,"height":700})
