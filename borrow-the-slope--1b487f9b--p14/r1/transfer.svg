@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xml:lang="zh-CN" xmlns="http://www.w3.org/2000/svg" width="1252" height="986" viewBox="0 0 1252 986" role="img">
+  <title id="title">旧策略在联合扰动山谷中的适应表现</title>
+  <desc id="desc">在相同的 32 个起点，按种子和目标环境训练步数比较原策略、暖启动和冷启动的到顶数、截断数与含截断均步。两条量尺上的竖线标出顺速度规则的结果。</desc>
+  <rect x="0" y="0" width="1252" height="986" fill="#fcfcf8" />
+  <g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+    <text font-size="35" font-weight="700" text-anchor="start" x="42" y="55" fill="#152f36">旧策略在联合扰动山谷中的适应表现</text>
+    <text font-size="19" font-weight="400" text-anchor="start" x="42" y="94" fill="#495e63">加陡并加阻力的山谷  ·  每组从相同的 32 个位置静止出发。暖启动沿用标准山谷的权重，冷启动从零权重开始。</text>
+    <rect x="42" y="117" width="1168" height="60" fill="#e7eeea" />
+    <text font-size="22" font-weight="700" text-anchor="start" x="61" y="155" fill="#152f36">顺速度规则</text>
+    <text font-size="21" font-weight="400" text-anchor="start" x="211" y="155" fill="#152f36">到顶 29 / 截断 3</text>
+    <text font-size="21" font-weight="400" text-anchor="start" x="467" y="155" fill="#152f36">封顶均步 188.062</text>
+    <line stroke-width="2" x1="761" y1="136" x2="761" y2="157" stroke="#3e5056" />
+    <text font-size="17" font-weight="400" text-anchor="start" x="775" y="155" fill="#495e63">每条量尺的竖线均为此共同参照</text>
+    <text font-size="20" font-weight="700" text-anchor="start" x="42" y="236" fill="#152f36">目标环境</text>
+    <text font-size="20" font-weight="700" text-anchor="start" x="42" y="264" fill="#152f36">训练步数</text>
+    <text font-size="19" font-weight="400" text-anchor="start" x="166" y="264" fill="#495e63">策略</text>
+    <text font-size="26" font-weight="700" text-anchor="start" x="292" y="226" fill="#152f36">种子 11</text>
+    <line stroke-width="1" x1="292" y1="239" x2="555" y2="239" stroke="#acbcb9" />
+    <text font-size="18" font-weight="400" text-anchor="start" x="292" y="267" fill="#495e63">到顶 / 截断</text>
+    <text font-size="18" font-weight="400" text-anchor="start" x="449" y="267" fill="#495e63">封顶均步</text>
+    <text font-size="26" font-weight="700" text-anchor="start" x="608" y="226" fill="#152f36">种子 29</text>
+    <line stroke-width="1" x1="608" y1="239" x2="871" y2="239" stroke="#acbcb9" />
+    <text font-size="18" font-weight="400" text-anchor="start" x="608" y="267" fill="#495e63">到顶 / 截断</text>
+    <text font-size="18" font-weight="400" text-anchor="start" x="765" y="267" fill="#495e63">封顶均步</text>
+    <text font-size="26" font-weight="700" text-anchor="start" x="924" y="226" fill="#152f36">种子 47</text>
+    <line stroke-width="1" x1="924" y1="239" x2="1187" y2="239" stroke="#acbcb9" />
+    <text font-size="18" font-weight="400" text-anchor="start" x="924" y="267" fill="#495e63">到顶 / 截断</text>
+    <text font-size="18" font-weight="400" text-anchor="start" x="1081" y="267" fill="#495e63">封顶均步</text>
+    <line stroke-width="1.5" x1="42" y1="284" x2="1210" y2="284" stroke="#152f36" />
+    <text font-size="22" font-weight="700" text-anchor="start" x="42" y="329" fill="#152f36">零样本</text>
+    <text font-size="16" font-weight="400" text-anchor="start" x="42" y="355" fill="#495e63">额外训练 0 步</text>
+    <text font-size="20" font-weight="700" text-anchor="start" x="166" y="330" fill="#63518f">原策略</text>
+    <text font-size="21" font-weight="700" text-anchor="start" x="292" y="326" fill="#63518f">7 / 25</text>
+    <rect x="292" y="336.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="292" y="336.5" width="26.90625" height="5" fill="#63518f" />
+    <line stroke-width="1.5" x1="403.46875" y1="333" x2="403.46875" y2="345" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="449" y="326" fill="#63518f">198.125</text>
+    <line stroke-width="2" x1="449" y1="339" x2="555" y2="339" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="523.3643000000001" y1="333" x2="523.3643000000001" y2="345" stroke="#3e5056" />
+    <path d="M550.03125,333 l6,6 -6,6 -6,-6 Z" fill="#63518f" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="608" y="326" fill="#63518f">16 / 16</text>
+    <rect x="608" y="336.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="608" y="336.5" width="61.5" height="5" fill="#63518f" />
+    <line stroke-width="1.5" x1="719.46875" y1="333" x2="719.46875" y2="345" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="765" y="326" fill="#63518f">186.250</text>
+    <line stroke-width="2" x1="765" y1="339" x2="871" y2="339" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="839.3643000000001" y1="333" x2="839.3643000000001" y2="345" stroke="#3e5056" />
+    <path d="M834.5625,333 l6,6 -6,6 -6,-6 Z" fill="#63518f" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="924" y="326" fill="#63518f">20 / 12</text>
+    <rect x="924" y="336.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="924" y="336.5" width="76.875" height="5" fill="#63518f" />
+    <line stroke-width="1.5" x1="1035.46875" y1="333" x2="1035.46875" y2="345" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="1081" y="326" fill="#63518f">177.906</text>
+    <line stroke-width="2" x1="1081" y1="339" x2="1187" y2="339" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="1155.3643" y1="333" x2="1155.3643" y2="345" stroke="#3e5056" />
+    <path d="M1128.4509,333 l6,6 -6,6 -6,-6 Z" fill="#63518f" />
+    <line stroke-width="1.5" x1="42" y1="371" x2="1210" y2="371" stroke="#152f36" />
+    <text font-size="25" font-weight="700" text-anchor="start" x="42" y="434" fill="#152f36">0</text>
+    <text font-size="20" font-weight="700" text-anchor="start" x="166" y="410" fill="#006d72">暖启动</text>
+    <text font-size="21" font-weight="700" text-anchor="start" x="292" y="407" fill="#006d72">7 / 25</text>
+    <rect x="292" y="417.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="292" y="417.5" width="26.90625" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="403.46875" y1="414" x2="403.46875" y2="426" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="449" y="407" fill="#006d72">198.125</text>
+    <line stroke-width="2" x1="449" y1="420" x2="555" y2="420" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="523.3643000000001" y1="414" x2="523.3643000000001" y2="426" stroke="#3e5056" />
+    <circle cx="550.03125" cy="420" r="4.5" fill="#006d72" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="608" y="407" fill="#006d72">16 / 16</text>
+    <rect x="608" y="417.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="608" y="417.5" width="61.5" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="719.46875" y1="414" x2="719.46875" y2="426" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="765" y="407" fill="#006d72">186.250</text>
+    <line stroke-width="2" x1="765" y1="420" x2="871" y2="420" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="839.3643000000001" y1="414" x2="839.3643000000001" y2="426" stroke="#3e5056" />
+    <circle cx="834.5625" cy="420" r="4.5" fill="#006d72" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="924" y="407" fill="#006d72">20 / 12</text>
+    <rect x="924" y="417.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="924" y="417.5" width="76.875" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="1035.46875" y1="414" x2="1035.46875" y2="426" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="1081" y="407" fill="#006d72">177.906</text>
+    <line stroke-width="2" x1="1081" y1="420" x2="1187" y2="420" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="1155.3643" y1="414" x2="1155.3643" y2="426" stroke="#3e5056" />
+    <circle cx="1128.4509" cy="420" r="4.5" fill="#006d72" />
+    <text font-size="20" font-weight="700" text-anchor="start" x="166" y="457" fill="#a54b15">冷启动</text>
+    <text font-size="21" font-weight="700" text-anchor="start" x="292" y="454" fill="#a54b15">0 / 32</text>
+    <rect x="292" y="464.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="292" y="464.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="403.46875" y1="461" x2="403.46875" y2="473" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="449" y="454" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="449" y1="467" x2="555" y2="467" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="523.3643000000001" y1="461" x2="523.3643000000001" y2="473" stroke="#3e5056" />
+    <rect x="550.5" y="462.5" width="9" height="9" fill="#a54b15" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="608" y="454" fill="#a54b15">0 / 32</text>
+    <rect x="608" y="464.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="608" y="464.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="719.46875" y1="461" x2="719.46875" y2="473" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="765" y="454" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="765" y1="467" x2="871" y2="467" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="839.3643000000001" y1="461" x2="839.3643000000001" y2="473" stroke="#3e5056" />
+    <rect x="866.5" y="462.5" width="9" height="9" fill="#a54b15" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="924" y="454" fill="#a54b15">0 / 32</text>
+    <rect x="924" y="464.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="924" y="464.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="1035.46875" y1="461" x2="1035.46875" y2="473" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="1081" y="454" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="1081" y1="467" x2="1187" y2="467" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="1155.3643" y1="461" x2="1155.3643" y2="473" stroke="#3e5056" />
+    <rect x="1182.5" y="462.5" width="9" height="9" fill="#a54b15" />
+    <line stroke-width="1" x1="42" y1="483" x2="1210" y2="483" stroke="#b6c5c1" />
+    <rect x="33" y="483" width="1186" height="111" fill="#edf2ef" />
+    <text font-size="25" font-weight="700" text-anchor="start" x="42" y="545" fill="#152f36">2,000</text>
+    <text font-size="20" font-weight="700" text-anchor="start" x="166" y="521" fill="#006d72">暖启动</text>
+    <text font-size="21" font-weight="700" text-anchor="start" x="292" y="518" fill="#006d72">0 / 32</text>
+    <rect x="292" y="528.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="292" y="528.5" width="0.0" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="403.46875" y1="525" x2="403.46875" y2="537" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="449" y="518" fill="#006d72">200.000</text>
+    <line stroke-width="2" x1="449" y1="531" x2="555" y2="531" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="523.3643000000001" y1="525" x2="523.3643000000001" y2="537" stroke="#3e5056" />
+    <circle cx="555.0" cy="531" r="4.5" fill="#006d72" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="608" y="518" fill="#006d72">7 / 25</text>
+    <rect x="608" y="528.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="608" y="528.5" width="26.90625" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="719.46875" y1="525" x2="719.46875" y2="537" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="765" y="518" fill="#006d72">195.500</text>
+    <line stroke-width="2" x1="765" y1="531" x2="871" y2="531" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="839.3643000000001" y1="525" x2="839.3643000000001" y2="537" stroke="#3e5056" />
+    <circle cx="859.075" cy="531" r="4.5" fill="#006d72" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="924" y="518" fill="#006d72">0 / 32</text>
+    <rect x="924" y="528.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="924" y="528.5" width="0.0" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="1035.46875" y1="525" x2="1035.46875" y2="537" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="1081" y="518" fill="#006d72">200.000</text>
+    <line stroke-width="2" x1="1081" y1="531" x2="1187" y2="531" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="1155.3643" y1="525" x2="1155.3643" y2="537" stroke="#3e5056" />
+    <circle cx="1187.0" cy="531" r="4.5" fill="#006d72" />
+    <text font-size="20" font-weight="700" text-anchor="start" x="166" y="568" fill="#a54b15">冷启动</text>
+    <text font-size="21" font-weight="700" text-anchor="start" x="292" y="565" fill="#a54b15">0 / 32</text>
+    <rect x="292" y="575.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="292" y="575.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="403.46875" y1="572" x2="403.46875" y2="584" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="449" y="565" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="449" y1="578" x2="555" y2="578" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="523.3643000000001" y1="572" x2="523.3643000000001" y2="584" stroke="#3e5056" />
+    <rect x="550.5" y="573.5" width="9" height="9" fill="#a54b15" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="608" y="565" fill="#a54b15">0 / 32</text>
+    <rect x="608" y="575.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="608" y="575.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="719.46875" y1="572" x2="719.46875" y2="584" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="765" y="565" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="765" y1="578" x2="871" y2="578" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="839.3643000000001" y1="572" x2="839.3643000000001" y2="584" stroke="#3e5056" />
+    <rect x="866.5" y="573.5" width="9" height="9" fill="#a54b15" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="924" y="565" fill="#a54b15">0 / 32</text>
+    <rect x="924" y="575.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="924" y="575.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="1035.46875" y1="572" x2="1035.46875" y2="584" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="1081" y="565" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="1081" y1="578" x2="1187" y2="578" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="1155.3643" y1="572" x2="1155.3643" y2="584" stroke="#3e5056" />
+    <rect x="1182.5" y="573.5" width="9" height="9" fill="#a54b15" />
+    <line stroke-width="1" x1="42" y1="594" x2="1210" y2="594" stroke="#b6c5c1" />
+    <text font-size="25" font-weight="700" text-anchor="start" x="42" y="656" fill="#152f36">8,000</text>
+    <text font-size="20" font-weight="700" text-anchor="start" x="166" y="632" fill="#006d72">暖启动</text>
+    <text font-size="21" font-weight="700" text-anchor="start" x="292" y="629" fill="#006d72">0 / 32</text>
+    <rect x="292" y="639.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="292" y="639.5" width="0.0" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="403.46875" y1="636" x2="403.46875" y2="648" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="449" y="629" fill="#006d72">200.000</text>
+    <line stroke-width="2" x1="449" y1="642" x2="555" y2="642" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="523.3643000000001" y1="636" x2="523.3643000000001" y2="648" stroke="#3e5056" />
+    <circle cx="555.0" cy="642" r="4.5" fill="#006d72" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="608" y="629" fill="#006d72">25 / 7</text>
+    <rect x="608" y="639.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="608" y="639.5" width="96.09375" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="719.46875" y1="636" x2="719.46875" y2="648" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="765" y="629" fill="#006d72">182.688</text>
+    <line stroke-width="2" x1="765" y1="642" x2="871" y2="642" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="839.3643000000001" y1="636" x2="839.3643000000001" y2="648" stroke="#3e5056" />
+    <circle cx="825.1232" cy="642" r="4.5" fill="#006d72" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="924" y="629" fill="#006d72">0 / 32</text>
+    <rect x="924" y="639.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="924" y="639.5" width="0.0" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="1035.46875" y1="636" x2="1035.46875" y2="648" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="1081" y="629" fill="#006d72">200.000</text>
+    <line stroke-width="2" x1="1081" y1="642" x2="1187" y2="642" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="1155.3643" y1="636" x2="1155.3643" y2="648" stroke="#3e5056" />
+    <circle cx="1187.0" cy="642" r="4.5" fill="#006d72" />
+    <text font-size="20" font-weight="700" text-anchor="start" x="166" y="679" fill="#a54b15">冷启动</text>
+    <text font-size="21" font-weight="700" text-anchor="start" x="292" y="676" fill="#a54b15">0 / 32</text>
+    <rect x="292" y="686.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="292" y="686.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="403.46875" y1="683" x2="403.46875" y2="695" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="449" y="676" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="449" y1="689" x2="555" y2="689" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="523.3643000000001" y1="683" x2="523.3643000000001" y2="695" stroke="#3e5056" />
+    <rect x="550.5" y="684.5" width="9" height="9" fill="#a54b15" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="608" y="676" fill="#a54b15">0 / 32</text>
+    <rect x="608" y="686.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="608" y="686.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="719.46875" y1="683" x2="719.46875" y2="695" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="765" y="676" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="765" y1="689" x2="871" y2="689" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="839.3643000000001" y1="683" x2="839.3643000000001" y2="695" stroke="#3e5056" />
+    <rect x="866.5" y="684.5" width="9" height="9" fill="#a54b15" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="924" y="676" fill="#a54b15">0 / 32</text>
+    <rect x="924" y="686.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="924" y="686.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="1035.46875" y1="683" x2="1035.46875" y2="695" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="1081" y="676" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="1081" y1="689" x2="1187" y2="689" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="1155.3643" y1="683" x2="1155.3643" y2="695" stroke="#3e5056" />
+    <rect x="1182.5" y="684.5" width="9" height="9" fill="#a54b15" />
+    <line stroke-width="1" x1="42" y1="705" x2="1210" y2="705" stroke="#b6c5c1" />
+    <rect x="33" y="705" width="1186" height="111" fill="#edf2ef" />
+    <text font-size="25" font-weight="700" text-anchor="start" x="42" y="767" fill="#152f36">24,000</text>
+    <text font-size="20" font-weight="700" text-anchor="start" x="166" y="743" fill="#006d72">暖启动</text>
+    <text font-size="21" font-weight="700" text-anchor="start" x="292" y="740" fill="#006d72">26 / 6</text>
+    <rect x="292" y="750.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="292" y="750.5" width="99.9375" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="403.46875" y1="747" x2="403.46875" y2="759" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="449" y="740" fill="#006d72">161.812</text>
+    <line stroke-width="2" x1="449" y1="753" x2="555" y2="753" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="523.3643000000001" y1="747" x2="523.3643000000001" y2="759" stroke="#3e5056" />
+    <circle cx="453.8018" cy="753" r="4.5" fill="#006d72" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="608" y="740" fill="#006d72">7 / 25</text>
+    <rect x="608" y="750.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="608" y="750.5" width="26.90625" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="719.46875" y1="747" x2="719.46875" y2="759" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="765" y="740" fill="#006d72">192.688</text>
+    <line stroke-width="2" x1="765" y1="753" x2="871" y2="753" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="839.3643000000001" y1="747" x2="839.3643000000001" y2="759" stroke="#3e5056" />
+    <circle cx="851.6232" cy="753" r="4.5" fill="#006d72" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="924" y="740" fill="#006d72">30 / 2</text>
+    <rect x="924" y="750.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="924" y="750.5" width="115.3125" height="5" fill="#006d72" />
+    <line stroke-width="1.5" x1="1035.46875" y1="747" x2="1035.46875" y2="759" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="1081" y="740" fill="#006d72">171.406</text>
+    <line stroke-width="2" x1="1081" y1="753" x2="1187" y2="753" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="1155.3643" y1="747" x2="1155.3643" y2="759" stroke="#3e5056" />
+    <circle cx="1111.2259" cy="753" r="4.5" fill="#006d72" />
+    <text font-size="20" font-weight="700" text-anchor="start" x="166" y="790" fill="#a54b15">冷启动</text>
+    <text font-size="21" font-weight="700" text-anchor="start" x="292" y="787" fill="#a54b15">0 / 32</text>
+    <rect x="292" y="797.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="292" y="797.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="403.46875" y1="794" x2="403.46875" y2="806" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="449" y="787" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="449" y1="800" x2="555" y2="800" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="523.3643000000001" y1="794" x2="523.3643000000001" y2="806" stroke="#3e5056" />
+    <rect x="550.5" y="795.5" width="9" height="9" fill="#a54b15" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="608" y="787" fill="#a54b15">0 / 32</text>
+    <rect x="608" y="797.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="608" y="797.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="719.46875" y1="794" x2="719.46875" y2="806" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="765" y="787" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="765" y1="800" x2="871" y2="800" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="839.3643000000001" y1="794" x2="839.3643000000001" y2="806" stroke="#3e5056" />
+    <rect x="866.5" y="795.5" width="9" height="9" fill="#a54b15" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="924" y="787" fill="#a54b15">0 / 32</text>
+    <rect x="924" y="797.5" width="123" height="5" fill="#d5dedd" />
+    <rect x="924" y="797.5" width="0.0" height="5" fill="#a54b15" />
+    <line stroke-width="1.5" x1="1035.46875" y1="794" x2="1035.46875" y2="806" stroke="#3e5056" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="1081" y="787" fill="#a54b15">200.000</text>
+    <line stroke-width="2" x1="1081" y1="800" x2="1187" y2="800" stroke="#d5dedd" />
+    <line stroke-width="1.5" x1="1155.3643" y1="794" x2="1155.3643" y2="806" stroke="#3e5056" />
+    <rect x="1182.5" y="795.5" width="9" height="9" fill="#a54b15" />
+    <line stroke-width="1" x1="42" y1="816" x2="1210" y2="816" stroke="#b6c5c1" />
+    <text font-size="18" font-weight="400" text-anchor="start" x="42" y="858" fill="#495e63">色条为到顶数（满格 32），余下为截断数。封顶均步包含全部 32 局，每个截断计入 200 步。</text>
+    <text font-size="18" font-weight="400" text-anchor="start" x="42" y="886" fill="#495e63">均步量尺从 160 到 200 步，标记越靠左，平均用步越少。</text>
+    <rect x="42" y="909" width="1168" height="57" fill="#e3eeeb" />
+    <text font-size="21" font-weight="700" text-anchor="start" x="58" y="946" fill="#152f36">24,000 步暖启动</text>
+    <text font-size="21" font-weight="400" text-anchor="start" x="265" y="946" fill="#152f36">种子 47 到顶最多（30/32），种子 11 封顶均步最少（161.812 步）。</text>
+  </g>
+</svg>
