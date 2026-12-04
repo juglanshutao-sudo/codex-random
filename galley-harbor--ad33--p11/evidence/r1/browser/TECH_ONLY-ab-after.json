@@ -1,0 +1,266 @@
+{
+  "schema": 2,
+  "session": "4da7f2f6cc755d6269f2493e",
+  "order": "ab",
+  "sample_rate": 48000,
+  "locked_at": "2026-12-04T16:52:44.791Z",
+  "first_reveal": {
+    "cue": 1,
+    "at": "2026-12-04T16:52:44.808Z"
+  },
+  "playback": [
+    {
+      "seq": 1,
+      "playback_seq": 1,
+      "cue": 3,
+      "track": "B",
+      "source": "audio/windows/03/two.flac",
+      "source_sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3",
+      "after_reveal": false,
+      "after_any_reveal": false,
+      "received_sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3",
+      "source_verified": true,
+      "failure_reason": null,
+      "duration_seconds": 10.04,
+      "position_seconds": 0.540532,
+      "status": "interrupted",
+      "heard_seconds": 0.540532,
+      "start_frame": 3228000,
+      "frames": 481920,
+      "anchor_offset": 192000
+    },
+    {
+      "seq": 2,
+      "playback_seq": 2,
+      "cue": 1,
+      "track": "A",
+      "source": "audio/windows/01/one.flac",
+      "source_sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a",
+      "after_reveal": false,
+      "after_any_reveal": false,
+      "received_sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a",
+      "source_verified": true,
+      "failure_reason": null,
+      "duration_seconds": 10.38,
+      "position_seconds": 10.38,
+      "status": "ended",
+      "heard_seconds": 10.38,
+      "start_frame": 672000,
+      "frames": 498240,
+      "anchor_offset": 192000
+    },
+    {
+      "seq": 3,
+      "playback_seq": 3,
+      "cue": 1,
+      "track": "B",
+      "source": "audio/windows/01/two.flac",
+      "source_sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b",
+      "after_reveal": false,
+      "after_any_reveal": false,
+      "received_sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b",
+      "source_verified": true,
+      "failure_reason": null,
+      "duration_seconds": 10.38,
+      "position_seconds": 10.38,
+      "status": "ended",
+      "heard_seconds": 10.38,
+      "start_frame": 672000,
+      "frames": 498240,
+      "anchor_offset": 192000
+    },
+    {
+      "seq": 4,
+      "playback_seq": 4,
+      "cue": 1,
+      "track": "Dry",
+      "source": "audio/windows/01/dry.flac",
+      "source_sha256": "ac544cff54da58266b1d322e34a964c659b9b1773d8cbb32b6325f03dc34dba1",
+      "after_reveal": true,
+      "after_any_reveal": true,
+      "received_sha256": "ac544cff54da58266b1d322e34a964c659b9b1773d8cbb32b6325f03dc34dba1",
+      "source_verified": true,
+      "failure_reason": null,
+      "duration_seconds": 10.38,
+      "position_seconds": 0.532052,
+      "status": "interrupted",
+      "heard_seconds": 0.532052,
+      "start_frame": 672000,
+      "frames": 498240,
+      "anchor_offset": 192000
+    }
+  ],
+  "records": [
+    {
+      "cue": 1,
+      "A": "TECH_ONLY-ab FIRST_A",
+      "B": "TECH_ONLY-ab FIRST_B",
+      "common": "",
+      "revealed": true,
+      "post_reveal_note": "TECH_ONLY-ab POST_REVEAL",
+      "before_any_reveal": {
+        "A": "TECH_ONLY-ab FIRST_A",
+        "B": "TECH_ONLY-ab FIRST_B",
+        "common": ""
+      },
+      "pre_reveal": {
+        "A": "TECH_ONLY-ab FIRST_A",
+        "B": "TECH_ONLY-ab FIRST_B",
+        "common": ""
+      },
+      "plays": [
+        {
+          "seq": 2,
+          "playback_seq": 2,
+          "cue": 1,
+          "track": "A",
+          "source": "audio/windows/01/one.flac",
+          "source_sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a",
+          "after_reveal": false,
+          "after_any_reveal": false,
+          "received_sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a",
+          "source_verified": true,
+          "failure_reason": null,
+          "duration_seconds": 10.38,
+          "position_seconds": 10.38,
+          "status": "ended",
+          "heard_seconds": 10.38,
+          "start_frame": 672000,
+          "frames": 498240,
+          "anchor_offset": 192000
+        },
+        {
+          "seq": 3,
+          "playback_seq": 3,
+          "cue": 1,
+          "track": "B",
+          "source": "audio/windows/01/two.flac",
+          "source_sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b",
+          "after_reveal": false,
+          "after_any_reveal": false,
+          "received_sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b",
+          "source_verified": true,
+          "failure_reason": null,
+          "duration_seconds": 10.38,
+          "position_seconds": 10.38,
+          "status": "ended",
+          "heard_seconds": 10.38,
+          "start_frame": 672000,
+          "frames": 498240,
+          "anchor_offset": 192000
+        },
+        {
+          "seq": 4,
+          "playback_seq": 4,
+          "cue": 1,
+          "track": "Dry",
+          "source": "audio/windows/01/dry.flac",
+          "source_sha256": "ac544cff54da58266b1d322e34a964c659b9b1773d8cbb32b6325f03dc34dba1",
+          "after_reveal": true,
+          "after_any_reveal": true,
+          "received_sha256": "ac544cff54da58266b1d322e34a964c659b9b1773d8cbb32b6325f03dc34dba1",
+          "source_verified": true,
+          "failure_reason": null,
+          "duration_seconds": 10.38,
+          "position_seconds": 0.532052,
+          "status": "interrupted",
+          "heard_seconds": 0.532052,
+          "start_frame": 672000,
+          "frames": 498240,
+          "anchor_offset": 192000
+        }
+      ]
+    },
+    {
+      "cue": 2,
+      "A": "",
+      "B": "",
+      "common": "",
+      "revealed": false,
+      "post_reveal_note": "",
+      "before_any_reveal": {
+        "A": "",
+        "B": "",
+        "common": ""
+      },
+      "plays": []
+    },
+    {
+      "cue": 3,
+      "A": "",
+      "B": "TECH_ONLY-ab CROSS_CUE",
+      "common": "",
+      "revealed": false,
+      "post_reveal_note": "",
+      "before_any_reveal": {
+        "A": "",
+        "B": "TECH_ONLY-ab CROSS_CUE",
+        "common": ""
+      },
+      "plays": [
+        {
+          "seq": 1,
+          "playback_seq": 1,
+          "cue": 3,
+          "track": "B",
+          "source": "audio/windows/03/two.flac",
+          "source_sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3",
+          "after_reveal": false,
+          "after_any_reveal": false,
+          "received_sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3",
+          "source_verified": true,
+          "failure_reason": null,
+          "duration_seconds": 10.04,
+          "position_seconds": 0.540532,
+          "status": "interrupted",
+          "heard_seconds": 0.540532,
+          "start_frame": 3228000,
+          "frames": 481920,
+          "anchor_offset": 192000
+        }
+      ]
+    },
+    {
+      "cue": 4,
+      "A": "",
+      "B": "",
+      "common": "",
+      "revealed": false,
+      "post_reveal_note": "",
+      "before_any_reveal": {
+        "A": "",
+        "B": "",
+        "common": ""
+      },
+      "plays": []
+    },
+    {
+      "cue": 5,
+      "A": "",
+      "B": "",
+      "common": "",
+      "revealed": false,
+      "post_reveal_note": "",
+      "before_any_reveal": {
+        "A": "",
+        "B": "",
+        "common": ""
+      },
+      "plays": []
+    },
+    {
+      "cue": 6,
+      "A": "",
+      "B": "",
+      "common": "",
+      "revealed": false,
+      "post_reveal_note": "",
+      "before_any_reveal": {
+        "A": "",
+        "B": "",
+        "common": ""
+      },
+      "plays": []
+    }
+  ]
+}

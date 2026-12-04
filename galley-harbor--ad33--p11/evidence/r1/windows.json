@@ -1,0 +1,270 @@
+{
+  "kind": "TECH_ONLY_PCM_PROVENANCE",
+  "method": "lossless FLAC decode against rounded gain times score-derived PCM slices",
+  "rate_hz": 48000,
+  "bits": 16,
+  "channels": 1,
+  "sources": {
+    "harbor": {
+      "file": "audio/harbor.wav",
+      "wav_sha256": "3749d1969f175fc816d28d28112501bc97294239b6b8e32410cb30a3ee01c532",
+      "pcm_sha256": "5ff17d8aa936d23c3f665d8c15abe1da41d9f69c1fe64408f4ec8c78cd602f20",
+      "frames": 8352000,
+      "scene_minus_context_minus_shared_max_abs_lsb": 0
+    },
+    "galley": {
+      "file": "audio/galley.wav",
+      "wav_sha256": "8d3c9448d8e22c16bb81fcb634f7cc99db23f7247420326b3b72338465c83217",
+      "pcm_sha256": "d1688cd73d480160ec51aec8775aba946abf368860c976bd5e62f875ffa60560",
+      "frames": 8352000,
+      "scene_minus_context_minus_shared_max_abs_lsb": 0
+    }
+  },
+  "windows": [
+    {
+      "cue": 1,
+      "source_id": "01-braid",
+      "source_pcm_sha256": "b1bb94a8a2fd6a8a2e40dcb9f48fece24fc56e279ca4a348bc9babbe54fceba5",
+      "anchor_start_frame": 864000,
+      "source_frames": 114240,
+      "anchor_ends_exclusive": 978240,
+      "window_start_frame": 672000,
+      "window_end_exclusive": 1170240,
+      "anchor_offset_frames": 192000,
+      "tracks": {
+        "one": {
+          "asset": "audio/windows/01/one.flac",
+          "sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a",
+          "pcm_sha256": "a9874b7350e705f84e9325f6094af948aa442845fab3ea4055d9edf96f81e58f",
+          "master": "harbor",
+          "gain": 1.7159317101,
+          "frames": 498240,
+          "max_abs_error_lsb": 0
+        },
+        "two": {
+          "asset": "audio/windows/01/two.flac",
+          "sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b",
+          "pcm_sha256": "3d5d04c89b329b31f29d1356b733cb567b373d7a81715b2b5794856bb678d349",
+          "master": "galley",
+          "gain": 0.7186211584,
+          "frames": 498240,
+          "max_abs_error_lsb": 0
+        },
+        "dry": {
+          "asset": "audio/windows/01/dry.flac",
+          "sha256": "ac544cff54da58266b1d322e34a964c659b9b1773d8cbb32b6325f03dc34dba1",
+          "pcm_sha256": "b7cce84c628b48d1ca0981ee78b1f624c38442c59a388611e1b7d4208008b5a9",
+          "master": "shared source",
+          "gain": 1.2175869928,
+          "frames": 498240,
+          "max_abs_error_lsb": 0
+        }
+      }
+    },
+    {
+      "cue": 2,
+      "source_id": "02-lid",
+      "source_pcm_sha256": "9c6c6b0c7d64f4997ce266cea4f4403635cf828103ff36c8860c74141b11d393",
+      "anchor_start_frame": 2136000,
+      "source_frames": 79200,
+      "anchor_ends_exclusive": 2215200,
+      "window_start_frame": 1944000,
+      "window_end_exclusive": 2407200,
+      "anchor_offset_frames": 192000,
+      "tracks": {
+        "one": {
+          "asset": "audio/windows/02/one.flac",
+          "sha256": "04c1c47a74e78b83db7561a3d98a710cc1f0e7fbde15620badb23b127b8d6790",
+          "pcm_sha256": "bbefaed87b2dd38315ae244b1e2002d198d2ded98d007cd51b5e72a8ef27c8f3",
+          "master": "harbor",
+          "gain": 1.4256075936,
+          "frames": 463200,
+          "max_abs_error_lsb": 0
+        },
+        "two": {
+          "asset": "audio/windows/02/two.flac",
+          "sha256": "702dc2c5de5f30f3e933a3acb9bafb6854f452783e2c68ccd1c508f272de5978",
+          "pcm_sha256": "4f42586f4495484428a531e2b10b8a8ce2e8755553e8a6bd055c60536cc78450",
+          "master": "galley",
+          "gain": 0.8384940786,
+          "frames": 463200,
+          "max_abs_error_lsb": 0
+        },
+        "dry": {
+          "asset": "audio/windows/02/dry.flac",
+          "sha256": "d1058f05ea57c6392ff03a8cfbcff0ada58467a08ede2829d24c4e99eef5d412",
+          "pcm_sha256": "e3501efb77d39ef30935bdc4b7b4059425390a21feb8d630a6871e750a278255",
+          "master": "shared source",
+          "gain": 0.9332543008,
+          "frames": 463200,
+          "max_abs_error_lsb": 0
+        }
+      }
+    },
+    {
+      "cue": 3,
+      "source_id": "03-fold",
+      "source_pcm_sha256": "2fb3f2bdbefb02ae3b6707dba31c3e4ded4d6eb4e9bf429e81a727ea632480fc",
+      "anchor_start_frame": 3420000,
+      "source_frames": 97920,
+      "anchor_ends_exclusive": 3517920,
+      "window_start_frame": 3228000,
+      "window_end_exclusive": 3709920,
+      "anchor_offset_frames": 192000,
+      "tracks": {
+        "one": {
+          "asset": "audio/windows/03/one.flac",
+          "sha256": "e89032232a601c711a8a839f6177ca06616a65c6a9fc2a8a9da85d36a1b25a1d",
+          "pcm_sha256": "6ce188b185d2f76445eb26cc15d713a6aa818c734d5831f1b8493a5d7872b12b",
+          "master": "harbor",
+          "gain": 1.2545847379,
+          "frames": 481920,
+          "max_abs_error_lsb": 0
+        },
+        "two": {
+          "asset": "audio/windows/03/two.flac",
+          "sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3",
+          "pcm_sha256": "f601db5e3108cdc4d7fe534a4f69c3e19a9824abc6d6366ef631e789ff6e5625",
+          "master": "galley",
+          "gain": 0.9397233106,
+          "frames": 481920,
+          "max_abs_error_lsb": 0
+        },
+        "dry": {
+          "asset": "audio/windows/03/dry.flac",
+          "sha256": "36ae865ddbe840e3e0ae8b3a642661e3b978319869e8b6e22a37eb77efd1a51b",
+          "pcm_sha256": "7619edc725cee5c32e7afb26bc17292be4baeb153b16289b9e0d140368cd48a2",
+          "master": "shared source",
+          "gain": 0.8629785478,
+          "frames": 481920,
+          "max_abs_error_lsb": 0
+        }
+      }
+    },
+    {
+      "cue": 4,
+      "source_id": "04-wood",
+      "source_pcm_sha256": "642324713e65855995f7e23cb863b491cc9b95291231c92d4b76d97bf91b87e2",
+      "anchor_start_frame": 4644000,
+      "source_frames": 58080,
+      "anchor_ends_exclusive": 4702080,
+      "window_start_frame": 4452000,
+      "window_end_exclusive": 4894080,
+      "anchor_offset_frames": 192000,
+      "tracks": {
+        "one": {
+          "asset": "audio/windows/04/one.flac",
+          "sha256": "9623891f26e5a10e6b3fe2e5bc717ccdc8ab71149dcc8e7978363ee2a7e7872f",
+          "pcm_sha256": "a4b0b7977f60612f54e26ee447122e3200c99207ec1f8016a8124910b1ce851a",
+          "master": "harbor",
+          "gain": 1.4371430534,
+          "frames": 442080,
+          "max_abs_error_lsb": 0
+        },
+        "two": {
+          "asset": "audio/windows/04/two.flac",
+          "sha256": "1788d472d0fd96ea6974c5f6db6c6ca9ec33df22abf8e55ff3d056514ff1e30c",
+          "pcm_sha256": "ceda6926c37a70dcc8e2bb92b967a85f3e2ee852a265b7dbdace664be0d08767",
+          "master": "galley",
+          "gain": 0.8336811846,
+          "frames": 442080,
+          "max_abs_error_lsb": 0
+        },
+        "dry": {
+          "asset": "audio/windows/04/dry.flac",
+          "sha256": "824f9d893b9d86ce31fad2d192db56c68206c77c71a31560599e1fd7e3604c00",
+          "pcm_sha256": "881dbcf31e671bf04f58b97a5841d20b0e54edf538b5f442895911f0128afb8c",
+          "master": "shared source",
+          "gain": 1.8134266759,
+          "frames": 442080,
+          "max_abs_error_lsb": 0
+        }
+      }
+    },
+    {
+      "cue": 5,
+      "source_id": "05-sieve",
+      "source_pcm_sha256": "619690524a0c3db8f183b372b1e3600886c86d0d433e9585ad6d8313d60cdb58",
+      "anchor_start_frame": 6144000,
+      "source_frames": 143040,
+      "anchor_ends_exclusive": 6287040,
+      "window_start_frame": 5952000,
+      "window_end_exclusive": 6479040,
+      "anchor_offset_frames": 192000,
+      "tracks": {
+        "one": {
+          "asset": "audio/windows/05/one.flac",
+          "sha256": "2c9d11ce94c444c7d814084a66417bd38026f6a40ea4c026aa8d3e629ed41cb3",
+          "pcm_sha256": "bff378af60ff8f85c34fdc3bb2ef551e14cba3f3ef16cd126de805be747d6497",
+          "master": "harbor",
+          "gain": 0.9462371614,
+          "frames": 527040,
+          "max_abs_error_lsb": 0
+        },
+        "two": {
+          "asset": "audio/windows/05/two.flac",
+          "sha256": "b703db27f23f4429f5525f4c09e421b6a17d23ed9e7b82dd2d0c9d7c66f91dbc",
+          "pcm_sha256": "36f1e6cef449d5b9a0305f59298829b7e487f4f64a2ed99cd5c824354395ac7a",
+          "master": "galley",
+          "gain": 0.6095368972,
+          "frames": 527040,
+          "max_abs_error_lsb": 0
+        },
+        "dry": {
+          "asset": "audio/windows/05/dry.flac",
+          "sha256": "a7b8d35ffcf3aa3a5c8808401e25f18b76814d9e3bf16a069f84258e2db6661b",
+          "pcm_sha256": "f8176a2a1b17a4b513bb31f88e30acdda85ef417e9192ec34e74537ad783e221",
+          "master": "shared source",
+          "gain": 0.6404717816,
+          "frames": 527040,
+          "max_abs_error_lsb": 0
+        }
+      }
+    },
+    {
+      "cue": 6,
+      "source_id": "06-bowls",
+      "source_pcm_sha256": "2d6c69481f13f99d57da33cee1e0b39e2b09f2d56b3ab69befbf776488185bce",
+      "anchor_start_frame": 7992000,
+      "source_frames": 114240,
+      "anchor_ends_exclusive": 8106240,
+      "window_start_frame": 7800000,
+      "window_end_exclusive": 8298240,
+      "anchor_offset_frames": 192000,
+      "tracks": {
+        "one": {
+          "asset": "audio/windows/06/one.flac",
+          "sha256": "aa364ba86a5d7b1988bb27f802028e866a031debd528aba50b58e5c8485ed1fa",
+          "pcm_sha256": "7dd0b83b65586c4986b7cf5899b9d1bd71e93577933882081d5cee2fd73201cc",
+          "master": "harbor",
+          "gain": 1.5240527538,
+          "frames": 498240,
+          "max_abs_error_lsb": 0
+        },
+        "two": {
+          "asset": "audio/windows/06/two.flac",
+          "sha256": "30e8ee46c814146385e2ade6c045ba0b548d1dcf8a0280f0b0ed9a689d358d9f",
+          "pcm_sha256": "bca1a704a72a415c1f08b8e4561487eab4d748f5d95b0735e33061e298c948d3",
+          "master": "galley",
+          "gain": 0.9783629548,
+          "frames": 498240,
+          "max_abs_error_lsb": 0
+        },
+        "dry": {
+          "asset": "audio/windows/06/dry.flac",
+          "sha256": "07a5c1dc4f9ec8a76ef49a1827f5b6aac76403654ead2ae86887c31cf2866f1b",
+          "pcm_sha256": "a6a34d2c504377786b9214b454b385187f1c10309478b0b5abd88cb39622e475",
+          "master": "shared source",
+          "gain": 0.954992586,
+          "frames": 498240,
+          "max_abs_error_lsb": 0
+        }
+      }
+    }
+  ],
+  "shared_pcm_sha256": "75035af441c21a82572dd2a715108c5d926b185be78331f11de1e3e88aeb409e",
+  "total_window_clips": 18,
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "numpy": "2.3.5",
+  "python": "3.12.14"
+}

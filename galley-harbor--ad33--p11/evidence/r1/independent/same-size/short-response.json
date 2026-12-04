@@ -1,0 +1,32 @@
+{
+  "kind": "TECH_ONLY",
+  "mode": "same-size",
+  "browser": "156.0.8078.79",
+  "requests": [
+    {
+      "path": "audio/windows/04/two.flac",
+      "original_bytes": 353096,
+      "supplied_bytes": 353096
+    },
+    {
+      "path": "audio/windows/04/one.flac",
+      "original_bytes": 403706,
+      "supplied_bytes": 403706
+    }
+  ],
+  "screen": [
+    {
+      "track": "B",
+      "elapsed": 0.242,
+      "screen_status": "未能播放 B，文件与发行指纹不符，可再次点击重试",
+      "gate": false
+    },
+    {
+      "track": "A",
+      "elapsed": 0.405,
+      "screen_status": "未能播放 A，文件与发行指纹不符，可再次点击重试",
+      "gate": false
+    }
+  ],
+  "events": []
+}

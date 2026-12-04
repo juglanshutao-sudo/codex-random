@@ -1,0 +1,170 @@
+{
+  "observation": "TECH_ONLY; no human observation",
+  "browser": "156.0.8078.79",
+  "reports": [
+    {
+      "kind": "TECH_ONLY",
+      "order": "ab",
+      "viewport": {
+        "width": 1120,
+        "height": 900
+      },
+      "requests": [
+        "listen.html",
+        "blind-timing.js",
+        "blind-playback.js",
+        "blind-listen.js",
+        "audio/windows/02/one.flac",
+        "audio/windows/02/one.flac",
+        "audio/windows/04/two.flac",
+        "audio/windows/04/one.flac",
+        "blind-data.js",
+        "audio/windows/04/dry.flac"
+      ],
+      "page_errors": [],
+      "reveal_visible_by_cue": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "actual_playback": [
+        {
+          "seq": 1,
+          "playback_seq": null,
+          "cue": 2,
+          "track": "A",
+          "status": "failed",
+          "source": "audio/windows/02/one.flac",
+          "position_seconds": 0
+        },
+        {
+          "seq": 2,
+          "playback_seq": 1,
+          "cue": 2,
+          "track": "A",
+          "status": "interrupted",
+          "source": "audio/windows/02/one.flac",
+          "position_seconds": 0.669217
+        },
+        {
+          "seq": 3,
+          "playback_seq": 2,
+          "cue": 4,
+          "track": "B",
+          "status": "ended",
+          "source": "audio/windows/04/two.flac",
+          "position_seconds": 9.21
+        },
+        {
+          "seq": 4,
+          "playback_seq": 3,
+          "cue": 4,
+          "track": "A",
+          "status": "ended",
+          "source": "audio/windows/04/one.flac",
+          "position_seconds": 9.21
+        },
+        {
+          "seq": 5,
+          "playback_seq": 4,
+          "cue": 4,
+          "track": "Dry",
+          "status": "interrupted",
+          "source": "audio/windows/04/dry.flac",
+          "position_seconds": 0.51738
+        }
+      ],
+      "revealed_text": "A · 桩上三响，岸边接手\n\nB · 木勺沿盆，抖落面糊\n\n共同手势 · 轻、轻、重。原声在 4.0 秒 进入。",
+      "locked_at": "2026-12-04T16:52:29.107Z",
+      "first_reveal": {
+        "cue": 4,
+        "at": "2026-12-04T16:52:29.124Z"
+      }
+    },
+    {
+      "kind": "TECH_ONLY",
+      "order": "ba",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "requests": [
+        "listen.html",
+        "blind-timing.js",
+        "blind-playback.js",
+        "blind-listen.js",
+        "audio/windows/02/two.flac",
+        "audio/windows/02/two.flac",
+        "audio/windows/04/one.flac",
+        "audio/windows/04/two.flac",
+        "blind-data.js",
+        "audio/windows/04/dry.flac"
+      ],
+      "page_errors": [],
+      "reveal_visible_by_cue": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "actual_playback": [
+        {
+          "seq": 1,
+          "playback_seq": null,
+          "cue": 2,
+          "track": "A",
+          "status": "failed",
+          "source": "audio/windows/02/two.flac",
+          "position_seconds": 0
+        },
+        {
+          "seq": 2,
+          "playback_seq": 1,
+          "cue": 2,
+          "track": "A",
+          "status": "interrupted",
+          "source": "audio/windows/02/two.flac",
+          "position_seconds": 0.738349
+        },
+        {
+          "seq": 3,
+          "playback_seq": 2,
+          "cue": 4,
+          "track": "B",
+          "status": "ended",
+          "source": "audio/windows/04/one.flac",
+          "position_seconds": 9.21
+        },
+        {
+          "seq": 4,
+          "playback_seq": 3,
+          "cue": 4,
+          "track": "A",
+          "status": "ended",
+          "source": "audio/windows/04/two.flac",
+          "position_seconds": 9.21
+        },
+        {
+          "seq": 5,
+          "playback_seq": 4,
+          "cue": 4,
+          "track": "Dry",
+          "status": "interrupted",
+          "source": "audio/windows/04/dry.flac",
+          "position_seconds": 0.537198
+        }
+      ],
+      "revealed_text": "A · 木勺沿盆，抖落面糊\n\nB · 桩上三响，岸边接手\n\n共同手势 · 轻、轻、重。原声在 4.0 秒 进入。",
+      "locked_at": "2026-12-04T16:52:29.160Z",
+      "first_reveal": {
+        "cue": 4,
+        "at": "2026-12-04T16:52:29.169Z"
+      }
+    }
+  ]
+}

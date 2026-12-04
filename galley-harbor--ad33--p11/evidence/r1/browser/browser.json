@@ -1,0 +1,187 @@
+{
+  "fixture": "TECH_ONLY automated Chromium check. No human responses.",
+  "chromium": "156.0.8078.79",
+  "sessions": [
+    {
+      "order": "ab",
+      "viewport": [
+        1120,
+        900
+      ],
+      "cue": 1,
+      "natural_end_seconds": [
+        10.38,
+        10.38
+      ],
+      "window_frames": 498240,
+      "http": [
+        {
+          "path": "/listen.html",
+          "http": 200
+        },
+        {
+          "path": "/blind-playback.js",
+          "http": 200
+        },
+        {
+          "path": "/blind-listen.js",
+          "http": 200
+        },
+        {
+          "path": "/blind-timing.js",
+          "http": 200
+        },
+        {
+          "path": "/audio/windows/03/two.flac",
+          "http": 200
+        },
+        {
+          "path": "http://127.0.0.1:43427/3ec80f89-35bf-4032-b719-7618fea74f99",
+          "http": 206
+        },
+        {
+          "path": "/audio/windows/01/one.flac",
+          "http": 200
+        },
+        {
+          "path": "http://127.0.0.1:43427/253fbe17-7a39-4e8c-ae2c-293a1f6709b4",
+          "http": 206
+        },
+        {
+          "path": "/audio/windows/01/two.flac",
+          "http": 200
+        },
+        {
+          "path": "http://127.0.0.1:43427/40e19752-bc50-4c3a-bf97-633a196abc2d",
+          "http": 206
+        },
+        {
+          "path": "/blind-data.js",
+          "http": 200
+        },
+        {
+          "path": "/audio/windows/01/dry.flac",
+          "http": 200
+        },
+        {
+          "path": "http://127.0.0.1:43427/88be06df-f164-48e4-8615-0394aaeb4cfe",
+          "http": 206
+        }
+      ],
+      "attempts": 4,
+      "media_playing_events": 4,
+      "answer_script_requested_only_after_confirmation": true,
+      "cancel_preserved_blind_state": true,
+      "snapshot_and_readonly_verified": true,
+      "all_exported_source_hashes_and_frame_positions_verified": true,
+      "no_horizontal_overflow": true,
+      "page_errors": []
+    },
+    {
+      "order": "ba",
+      "viewport": [
+        360,
+        780
+      ],
+      "cue": 6,
+      "natural_end_seconds": [
+        10.38,
+        10.38
+      ],
+      "window_frames": 498240,
+      "http": [
+        {
+          "path": "/listen.html",
+          "http": 200
+        },
+        {
+          "path": "/blind-timing.js",
+          "http": 200
+        },
+        {
+          "path": "/blind-playback.js",
+          "http": 200
+        },
+        {
+          "path": "/blind-listen.js",
+          "http": 200
+        },
+        {
+          "path": "/audio/windows/03/one.flac",
+          "http": 200
+        },
+        {
+          "path": "http://127.0.0.1:43427/3ec9d071-dbb6-4fb9-8da4-dc9d53cf4288",
+          "http": 206
+        },
+        {
+          "path": "/audio/windows/06/two.flac",
+          "http": 404
+        },
+        {
+          "path": "/audio/windows/06/two.flac",
+          "http": 200
+        },
+        {
+          "path": "http://127.0.0.1:43427/56164923-95d6-4b44-9401-6ada6474fd09",
+          "http": 206
+        },
+        {
+          "path": "/audio/windows/06/one.flac",
+          "http": 200
+        },
+        {
+          "path": "http://127.0.0.1:43427/9fa0dd9a-1c4f-4b9c-99b6-0dd89bff516b",
+          "http": 206
+        },
+        {
+          "path": "/blind-data.js",
+          "http": 200
+        },
+        {
+          "path": "/audio/windows/06/dry.flac",
+          "http": 200
+        },
+        {
+          "path": "http://127.0.0.1:43427/0e2f0c1c-a32a-4942-adb5-6cbe06507359",
+          "http": 206
+        }
+      ],
+      "attempts": 5,
+      "media_playing_events": 4,
+      "answer_script_requested_only_after_confirmation": true,
+      "cancel_preserved_blind_state": true,
+      "snapshot_and_readonly_verified": true,
+      "all_exported_source_hashes_and_frame_positions_verified": true,
+      "no_horizontal_overflow": true,
+      "page_errors": []
+    }
+  ],
+  "integrity": {
+    "cue": 4,
+    "replacement_http_status": 200,
+    "failed_attempts": 3,
+    "received_lengths_bytes": [
+      30000,
+      30000,
+      353096
+    ],
+    "attempt_order": [
+      "A",
+      "B",
+      "A",
+      "B",
+      "A"
+    ],
+    "verified_playback_order": [
+      "B",
+      "A"
+    ],
+    "recovered_on_same_page": true,
+    "natural_end_seconds": [
+      9.21,
+      9.21
+    ]
+  },
+  "main_anchor_link": 5
+}
