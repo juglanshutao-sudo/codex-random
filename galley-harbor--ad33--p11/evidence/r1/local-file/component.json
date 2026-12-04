@@ -1,0 +1,53 @@
+{
+  "kind": "TECH_ONLY localhost File API component harness; file:// origin not exercised",
+  "response_fields": "all blank, no human collection",
+  "external_http_requests": [],
+  "http_media_requests": [],
+  "chromium": "156.0.8078.79",
+  "viewport": [
+    375,
+    780
+  ],
+  "order": "ba",
+  "cue": 4,
+  "native_observations": [
+    {
+      "event_ms": {
+        "playing": 678.9000000000233,
+        "ended": 9949.5
+      },
+      "blob": true,
+      "duration": 9.21,
+      "actual_sha256": "9623891f26e5a10e6b3fe2e5bc717ccdc8ab71149dcc8e7978363ee2a7e7872f"
+    },
+    {
+      "event_ms": {
+        "playing": 10232.5,
+        "ended": 19492.599999999977
+      },
+      "blob": true,
+      "duration": 9.21,
+      "actual_sha256": "1788d472d0fd96ea6974c5f6db6c6ca9ec33df22abf8e55ff3d056514ff1e30c"
+    }
+  ],
+  "requests_by_scheme": {
+    "http": 5,
+    "blob": 4
+  },
+  "source_page_scripts": [
+    "blind-timing.js",
+    "blind-playback.js",
+    "blind-listen.js",
+    "blind-data.js"
+  ],
+  "page_errors": [],
+  "playback_order": [
+    "B",
+    "A"
+  ],
+  "first_reveal": {
+    "cue": 4,
+    "at": "2026-12-04T16:54:04.619Z"
+  },
+  "downloaded": "TECH_ONLY-file-ba.json"
+}
