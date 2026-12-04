@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "semantics": "integer-closed/observe-then-act/v1",
+  "network_sha256": "c335f8cd43af70cd245e96aa657b989b147b341ed00cd0a2aa6dbdb3b93dc1d6",
+  "schedule_checks_required": 100,
+  "schedule_budget": 100000,
+  "game_budget": 60000,
+  "scenarios": [
+    {
+      "durations": {
+        "Proof": 1,
+        "Go": 2
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Cut": 2,
+        "Beat": 1,
+        "Proof": 1,
+        "Go": 2
+      },
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 5,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    },
+    {
+      "durations": {
+        "Proof": 1,
+        "Go": 3
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Cut": 3,
+        "Beat": 2,
+        "Proof": 1,
+        "Go": 3
+      },
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 5,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    },
+    {
+      "durations": {
+        "Proof": 2,
+        "Go": 2
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Cut": 2,
+        "Beat": 1,
+        "Proof": 2,
+        "Go": 2
+      },
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 10,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    },
+    {
+      "durations": {
+        "Proof": 2,
+        "Go": 3
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Cut": 3,
+        "Beat": 2,
+        "Proof": 2,
+        "Go": 3
+      },
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 10,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    }
+  ],
+  "scenario_count": 4,
+  "every_scenario_feasible": true,
+  "status": "UNCONTROLLABLE",
+  "counterstrategy": {
+    "tick": 0,
+    "observe": [],
+    "possible_worlds": 4,
+    "every_action_loses": [
+      {
+        "action": [],
+        "then": {
+          "tick": 1,
+          "observe": [],
+          "possible_worlds": 2,
+          "every_action_loses": [
+            {
+              "action": [],
+              "no_completion_in": {
+                "Proof": 2,
+                "Go": 2
+              },
+              "feasible_actions_in_that_world": [
+                [
+                  "Beat"
+                ]
+              ]
+            },
+            {
+              "action": [
+                "Beat"
+              ],
+              "no_completion_in": {
+                "Proof": 2,
+                "Go": 3
+              },
+              "feasible_actions_in_that_world": [
+                []
+              ]
+            },
+            {
+              "action": [
+                "Cut"
+              ],
+              "no_completion_in": {
+                "Proof": 2,
+                "Go": 2
+              },
+              "feasible_actions_in_that_world": [
+                [
+                  "Beat"
+                ]
+              ]
+            },
+            {
+              "action": [
+                "Beat",
+                "Cut"
+              ],
+              "no_completion_in": {
+                "Proof": 2,
+                "Go": 2
+              },
+              "feasible_actions_in_that_world": [
+                [
+                  "Beat"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "action": [
+          "Beat"
+        ],
+        "no_completion_in": {
+          "Proof": 1,
+          "Go": 2
+        },
+        "feasible_actions_in_that_world": [
+          []
+        ]
+      },
+      {
+        "action": [
+          "Cut"
+        ],
+        "no_completion_in": {
+          "Proof": 1,
+          "Go": 2
+        },
+        "feasible_actions_in_that_world": [
+          []
+        ]
+      },
+      {
+        "action": [
+          "Beat",
+          "Cut"
+        ],
+        "no_completion_in": {
+          "Proof": 1,
+          "Go": 2
+        },
+        "feasible_actions_in_that_world": [
+          []
+        ]
+      }
+    ]
+  },
+  "game_work_units": 10
+}

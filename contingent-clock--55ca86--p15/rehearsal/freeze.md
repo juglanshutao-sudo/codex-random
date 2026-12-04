@@ -4,7 +4,7 @@
 
 ## 可查的真实操作
 
-OBS Studio 官方指南的 **Studio Mode** 一节描述左右两幅画面。操作员可以在 Preview 准备下一场景，让当前场景继续出现在 Program，再按 Transition 把准备好的场景切到节目画面。**Scene Transitions** 一节列出 Cut 和 Fade 等转换形式。排练只用开场卡、题签卡两幅预制静止画面、Studio Mode 和 Cut。这里演练的是做决定的时机，程序读口令、输出行动，不连接 OBS。 [OBS Studio Overview Guide · Studio Mode](https://obsproject.com/kb/obs-studio-overview#studio-mode) · [Scene Transitions](https://obsproject.com/kb/obs-studio-overview#scene-transitions)
+OBS Studio 官方指南的 **Studio Mode** 一节描述左右两幅画面。操作员可以在 Preview 准备下一场景，让当前场景继续出现在 Program，再按 Transition 把准备好的场景切到节目画面。**Scene Transitions** 一节列出 Cut 和 Fade 等转换形式。排练只用开场卡、题签卡两幅预制静止画面、Studio Mode 和 Cut。这里演练的是做决定的时机，程序读口令、输出行动，不连接 OBS。 [OBS Studio Overview Guide · Studio Mode](https://obsproject.com/kb/obs-studio-overview#studio-mode)（同一节下的 Scene Transitions）
 
 ## 这次排练自行规定的条件
 

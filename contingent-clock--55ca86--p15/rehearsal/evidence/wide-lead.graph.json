@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "semantics": "integer-closed/observe-then-act/v1",
+  "status": "CONTROLLABLE",
+  "network_sha256": "7504dc9fbba5ce0ed3949db1053d724d51b3ab81ab046769862e973eed418f60",
+  "policy_graph": {
+    "root": 7,
+    "nodes": [
+      {
+        "done": true
+      },
+      {
+        "tick": 4,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 0
+          }
+        ]
+      },
+      {
+        "tick": 3,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 1
+          }
+        ]
+      },
+      {
+        "tick": 3,
+        "branches": [
+          {
+            "observe": [
+              "Go"
+            ],
+            "act": [
+              "Cut"
+            ],
+            "next": 1
+          }
+        ]
+      },
+      {
+        "tick": 2,
+        "branches": [
+          {
+            "observe": [
+              "Go",
+              "Proof"
+            ],
+            "act": [
+              "Cut"
+            ],
+            "next": 2
+          },
+          {
+            "observe": [
+              "Proof"
+            ],
+            "act": [],
+            "next": 3
+          }
+        ]
+      },
+      {
+        "tick": 2,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 3
+          },
+          {
+            "observe": [
+              "Go"
+            ],
+            "act": [
+              "Cut"
+            ],
+            "next": 2
+          }
+        ]
+      },
+      {
+        "tick": 1,
+        "branches": [
+          {
+            "observe": [],
+            "act": [
+              "Beat"
+            ],
+            "next": 4
+          },
+          {
+            "observe": [
+              "Proof"
+            ],
+            "act": [
+              "Beat"
+            ],
+            "next": 5
+          }
+        ]
+      },
+      {
+        "tick": 0,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 6
+          }
+        ]
+      }
+    ]
+  },
+  "compression": {
+    "tree_nodes_including_terminals": 16,
+    "graph_nodes_including_terminal": 8
+  }
+}
