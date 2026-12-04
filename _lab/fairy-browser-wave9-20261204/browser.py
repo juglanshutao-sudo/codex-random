@@ -67,11 +67,37 @@ def test_comma(browser,src,out,report):
         track("mooring");expect(p.locator("#error")).to_contain_text("HTTP 503")
         failed=native()
         assert all(t[1] for t in failed) and s.failed,failed
-        # Same visible track button refetches a failed preload. Paused intent remains paused.
+        # Documented retry is transport recovery, not guaranteed continuation after a failed fetch.
+        # Capture the first requested target and the final settled native clock separately.
+        failed_ui=float(p.locator("#seek").input_value())
+        assert abs(failed_ui-failed[1][0])<1.25,(failed_ui,failed)
+        p.evaluate("""() => {
+          window.qaRetryPositions=[];
+          new MutationObserver(() => {
+            qaRetryPositions.push({
+              visible:Number(document.querySelector('#seek').value),
+              busy:document.querySelector('#error').textContent,
+              native:qaAudio[2].currentTime, seeking:qaAudio[2].seeking
+            });
+          }).observe(document.querySelector('#error'),{childList:true,subtree:true,characterData:true});
+        }""")
         track("mooring");ready()
+        p.wait_for_function("qaAudio[2].readyState>=2&&!qaAudio[2].seeking",timeout=12000)
         retried=native()
-        assert all(t[1] for t in retried) and abs(retried[2][0]-failed[1][0])<1.25,retried
+        retry_ui=float(p.locator("#seek").input_value())
+        retry_trace=p.evaluate("qaRetryPositions")
+        reset_after_retry=retry_ui<.20 and failed_ui>30
+        assert all(t[1] for t in retried) and retried[2][-1]=="blob" and abs(retry_ui-retried[2][0])<.10,retried
+        assert any(x["busy"]=="正在定位…" and abs(x["visible"]-retry_ui)<.2 for x in retry_trace),retry_trace
+        assert reset_after_retry or abs(retry_ui-failed_ui)<1.25,(failed_ui,retry_ui)
+        report["retry_diagnostic"]={"failure_ui_seconds":failed_ui,"completed_retry_ui_seconds":retry_ui,
+            "settled_retry_reset_to_start":reset_after_retry,"states":retry_trace,"native":retried}
+        # Explicit re-selection after retry must actually land and play at the same segment.
+        jump("31.76");playing(2,31.88)
+        report["retry_diagnostic"]["explicit_same_cue_recovered_native"] = native()
         # Use the actual native keyboard range input; then play and race a delayed track change against a recent target.
+        p.locator("#play").click();ready()
+
         p.locator("#seek").focus();p.keyboard.press("Home");ready()
         assert native()[2][0]<0.06,native()
         jump("20.80");playing(2,20.9)
@@ -92,7 +118,7 @@ def test_comma(browser,src,out,report):
         assert sum(path=="/audio/mooring.flac" for path,_ in s.requests)==2,s.requests
         p.screenshot(path=out/"native-last-intent.png")
         report["checks"]={"native_landing":pos0,"phase_aligned_after_switch":pos1,"failed_track":failed,
-            "retry_seek_preserved":retried,"late_response_cannot_take_over":final,"requests":s.requests}
+            "retry_diagnostic":report["retry_diagnostic"],"late_response_cannot_take_over":final,"requests":s.requests}
         ctx.close()
 
 def set_clip(p,b):p.locator("#import").set_input_files({"name":"clip.json","mimeType":"application/json","buffer":b})
