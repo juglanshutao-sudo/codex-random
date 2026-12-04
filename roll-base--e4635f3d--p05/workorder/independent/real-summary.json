@@ -1,0 +1,383 @@
+{
+  "zip_sha256": "07b2ab7e81cb2e4397cde501cff4ec18652a67210829a24fa149d40e5b773684",
+  "density_span": 1.4,
+  "sample_medians_u16": {
+    "base_a": [
+      4103.5,
+      9851.5,
+      4338.5
+    ],
+    "base_b": [
+      4231.0,
+      10171.0,
+      4600.0
+    ],
+    "neutral": [
+      1348.0,
+      2243.0,
+      997.0
+    ]
+  },
+  "base_delta_od": [
+    0.013288587572029538,
+    0.013861292634389639,
+    0.02541822989374894
+  ],
+  "base_u16": [
+    4167.25,
+    10011.25,
+    4469.25
+  ],
+  "neutral_proxy_od": [
+    0.4901596630608707,
+    0.6496590330881431,
+    0.6515394905048311
+  ],
+  "channel_gains": [
+    1.3254028881757756,
+    1.0,
+    0.9971138243435852
+  ],
+  "frames": [
+    {
+      "film_frame": 13,
+      "tiff_sha256": "7d3bc13b5181f721ba08cf233fae32e41474bbaaad6fe98d597041f8828a5e67",
+      "sources": [
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame13/frame13-red-UPS03914.ARW",
+          "sha256": "1c4a55099b5df9fc5f5788a26bdf376b146e4bcdc62d078f8b8940b59b45b56e",
+          "exposure": [
+            1,
+            250
+          ],
+          "crop_max": 2427,
+          "sites_at_camera_white_in_crop": 0,
+          "sites_at_raw_white_in_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame13/frame13-green-UPS03915.ARW",
+          "sha256": "0ae91902d7c3d0f40e52e296e9fe7c0649e870ff18b110a8b77b705e25bc6f6d",
+          "exposure": [
+            1,
+            60
+          ],
+          "crop_max": 5603,
+          "sites_at_camera_white_in_crop": 0,
+          "sites_at_raw_white_in_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame13/frame13-blue-UPS03913.ARW",
+          "sha256": "ddf4082699eaaf0d7b01bf43d1312094b436f3d55ea424cd6dfe39f4f8ce7f3f",
+          "exposure": [
+            1,
+            90
+          ],
+          "crop_max": 3935,
+          "sites_at_camera_white_in_crop": 0,
+          "sites_at_raw_white_in_crop": 0
+        }
+      ],
+      "equal_rgb_elements": 1534752,
+      "exposure_border_xywh": [
+        110,
+        2,
+        30,
+        4
+      ],
+      "edge_gains_rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "check_delta_od": [
+        0.007003859406554034,
+        0.006170237260069477,
+        0.0038937424453256097
+      ],
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          14339,
+          17942,
+          21578
+        ],
+        "output_white": [
+          1,
+          0,
+          33
+        ],
+        "output_black": [
+          21209,
+          25016,
+          30346
+        ]
+      },
+      "first_source_xy_tiff_code": {
+        "above_base:R": [
+          494,
+          170,
+          4424
+        ],
+        "above_base:G": [
+          515,
+          170,
+          10427
+        ],
+        "above_base:B": [
+          529,
+          162,
+          4669
+        ],
+        "output_white:R": [
+          459,
+          276,
+          316
+        ],
+        "output_white:B": [
+          651,
+          190,
+          173
+        ],
+        "output_black:R": [
+          489,
+          168,
+          4239
+        ],
+        "output_black:G": [
+          522,
+          165,
+          10037
+        ],
+        "output_black:B": [
+          521,
+          157,
+          4470
+        ]
+      }
+    },
+    {
+      "film_frame": 17,
+      "tiff_sha256": "be8b3a43fbdc9526cc6b508b6ef91ac7fb82ca2ac8f99ec8b7baf820d551d685",
+      "sources": [
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame17/frame17-red-UPS03927.ARW",
+          "sha256": "edfb2ea13c3d5e429077d31c615cac62d5c2be3b4a7204cd3ce75bad9b2839e1",
+          "exposure": [
+            1,
+            250
+          ],
+          "crop_max": 2150,
+          "sites_at_camera_white_in_crop": 0,
+          "sites_at_raw_white_in_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame17/frame17-green-UPS03925.ARW",
+          "sha256": "a08994e8dcbe90f4aeed85f5b02fd861c4a51317b8a4d1e8e952ec8ea557713b",
+          "exposure": [
+            1,
+            90
+          ],
+          "crop_max": 4816,
+          "sites_at_camera_white_in_crop": 0,
+          "sites_at_raw_white_in_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame17/frame17-blue-UPS03926.ARW",
+          "sha256": "1ee67cf4b52bdfdba60a5a37c1f71c86d75e410cb6ae473cebb5a52b3c520b19",
+          "exposure": [
+            1,
+            200
+          ],
+          "crop_max": 2285,
+          "sites_at_camera_white_in_crop": 0,
+          "sites_at_raw_white_in_crop": 0
+        }
+      ],
+      "equal_rgb_elements": 1534752,
+      "exposure_border_xywh": [
+        110,
+        2,
+        30,
+        4
+      ],
+      "edge_gains_rgb": [
+        1.0671872380176772,
+        0.7774758838892315,
+        0.9383842651909605
+      ],
+      "check_delta_od": [
+        0.004587249767384988,
+        0.0017209663169039128,
+        0.002446735947087378
+      ],
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          530,
+          5871,
+          38966
+        ],
+        "output_white": [
+          0,
+          0,
+          0
+        ],
+        "output_black": [
+          1756,
+          9238,
+          54385
+        ]
+      },
+      "first_source_xy_tiff_code": {
+        "above_base:R": [
+          545,
+          195,
+          4401
+        ],
+        "above_base:G": [
+          540,
+          183,
+          10936
+        ],
+        "above_base:B": [
+          488,
+          36,
+          4670
+        ],
+        "output_black:R": [
+          534,
+          185,
+          4187
+        ],
+        "output_black:G": [
+          540,
+          183,
+          10936
+        ],
+        "output_black:B": [
+          505,
+          18,
+          4518
+        ]
+      }
+    },
+    {
+      "film_frame": 18,
+      "tiff_sha256": "d171902965e0bb3a8033c23685ca5b6526d574f0a90c0a9a10ea5611aa5d4597",
+      "sources": [
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame18/frame18-red-UPS03928.ARW",
+          "sha256": "843dc6ca2b2faad399512b9ebc9951e3696e233fc2c3b33d1b73601f3aec4811",
+          "exposure": [
+            1,
+            350
+          ],
+          "crop_max": 1808,
+          "sites_at_camera_white_in_crop": 0,
+          "sites_at_raw_white_in_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame18/frame18-green-UPS03929.ARW",
+          "sha256": "7caca610057674d868e01bbe1cbd739908ac03082f2bf76a62d9c382f8f6db93",
+          "exposure": [
+            1,
+            90
+          ],
+          "crop_max": 3585,
+          "sites_at_camera_white_in_crop": 0,
+          "sites_at_raw_white_in_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame18/frame18-blue-UPS03930.ARW",
+          "sha256": "6c57b2bebd98deb24b5c6263c5cf2bedda506366fb44bd155542a33d35226cc0",
+          "exposure": [
+            1,
+            60
+          ],
+          "crop_max": 4092,
+          "sites_at_camera_white_in_crop": 0,
+          "sites_at_raw_white_in_crop": 0
+        }
+      ],
+      "equal_rgb_elements": 1534752,
+      "exposure_border_xywh": [
+        110,
+        2,
+        30,
+        4
+      ],
+      "edge_gains_rgb": [
+        0.792575541411245,
+        0.9574960082534459,
+        1.1158573943148338
+      ],
+      "check_delta_od": [
+        0.0072601559509668425,
+        0.007088791633227804,
+        0.0006069126478963935
+      ],
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          0,
+          1,
+          0
+        ],
+        "output_white": [
+          0,
+          0,
+          1435
+        ],
+        "output_black": [
+          0,
+          40,
+          0
+        ]
+      },
+      "first_source_xy_tiff_code": {
+        "above_base:G": [
+          495,
+          256,
+          10484
+        ],
+        "output_white:B": [
+          603,
+          52,
+          176
+        ],
+        "output_black:G": [
+          488,
+          253,
+          10261
+        ]
+      }
+    }
+  ]
+}

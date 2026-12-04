@@ -1,0 +1,247 @@
+{
+  "flag_bits": {
+    "sensor_dark": 1,
+    "sensor_light": 2,
+    "above_base": 4,
+    "output_white": 8,
+    "output_black": 16
+  },
+  "frames": [
+    {
+      "frame": "01",
+      "source": "13.tif",
+      "source_sha256": "7d3bc13b5181f721ba08cf233fae32e41474bbaaad6fe98d597041f8828a5e67",
+      "crop_in_source": [
+        35,
+        18,
+        805,
+        536
+      ],
+      "source_state": "verified",
+      "observed_sha256": "7d3bc13b5181f721ba08cf233fae32e41474bbaaad6fe98d597041f8828a5e67",
+      "status": "CHECK",
+      "issues": [
+        "output_black GB",
+        "above_base RGB"
+      ],
+      "guidance": "Check film base, crop and scan exposure",
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          14339,
+          17942,
+          21578
+        ],
+        "output_white": [
+          1,
+          0,
+          33
+        ],
+        "output_black": [
+          21209,
+          25016,
+          30346
+        ]
+      },
+      "border": {
+        "rect": [
+          5,
+          260,
+          8,
+          24
+        ],
+        "valid": 192,
+        "seen": 192,
+        "median": [
+          0.06462195773250935,
+          0.15494773785000382,
+          0.06881055924315252
+        ],
+        "spread_OD": [
+          0.0149598158202224,
+          0.012693493470433267,
+          0.017101803045661636
+        ],
+        "clipped_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_OD": [
+          0.007003859406554128,
+          0.006170237260069477,
+          0.0038937424453256097
+        ],
+        "issue": ""
+      },
+      "positive": "positive-01.tif",
+      "flags": "flags-01.tif"
+    },
+    {
+      "frame": "02",
+      "source": "17.tif",
+      "source_sha256": "be8b3a43fbdc9526cc6b508b6ef91ac7fb82ca2ac8f99ec8b7baf820d551d685",
+      "crop_in_source": [
+        35,
+        18,
+        805,
+        536
+      ],
+      "source_state": "verified",
+      "observed_sha256": "be8b3a43fbdc9526cc6b508b6ef91ac7fb82ca2ac8f99ec8b7baf820d551d685",
+      "status": "CHECK",
+      "issues": [
+        "output_black B",
+        "above_base RGB"
+      ],
+      "guidance": "Check film base, crop and scan exposure",
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          530,
+          5871,
+          38966
+        ],
+        "output_white": [
+          0,
+          0,
+          0
+        ],
+        "output_black": [
+          1756,
+          9238,
+          54385
+        ]
+      },
+      "border": {
+        "rect": [
+          5,
+          260,
+          8,
+          24
+        ],
+        "valid": 192,
+        "seen": 192,
+        "median": [
+          0.06426337071793697,
+          0.15336842908369575,
+          0.06858167391470207
+        ],
+        "spread_OD": [
+          0.015496804427891963,
+          0.011920173441288404,
+          0.022343534157670607
+        ],
+        "clipped_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_OD": [
+          0.004587249767384988,
+          0.0017209663169039128,
+          0.002446735947087378
+        ],
+        "issue": ""
+      },
+      "positive": "positive-02.tif",
+      "flags": "flags-02.tif"
+    },
+    {
+      "frame": "03",
+      "source": "18.tif",
+      "source_sha256": "d171902965e0bb3a8033c23685ca5b6526d574f0a90c0a9a10ea5611aa5d4597",
+      "crop_in_source": [
+        35,
+        18,
+        805,
+        536
+      ],
+      "source_state": "verified",
+      "observed_sha256": "d171902965e0bb3a8033c23685ca5b6526d574f0a90c0a9a10ea5611aa5d4597",
+      "status": "CHECK",
+      "issues": [
+        "output_white B"
+      ],
+      "guidance": "Try a wider density span with the trial command",
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          0,
+          1,
+          0
+        ],
+        "output_white": [
+          0,
+          0,
+          1435
+        ],
+        "output_black": [
+          0,
+          40,
+          0
+        ]
+      },
+      "border": {
+        "rect": [
+          5,
+          260,
+          8,
+          24
+        ],
+        "valid": 192,
+        "seen": 192,
+        "median": [
+          0.0646601052872511,
+          0.1552758068207828,
+          0.06829175249866483
+        ],
+        "spread_OD": [
+          0.016031674624327006,
+          0.013906118396147887,
+          0.015412833844734946
+        ],
+        "clipped_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_OD": [
+          0.007260155950966937,
+          0.007088791633227804,
+          0.0006069126478962971
+        ],
+        "issue": ""
+      },
+      "positive": "positive-03.tif",
+      "flags": "flags-03.tif"
+    }
+  ]
+}

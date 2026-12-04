@@ -1,0 +1,235 @@
+{
+  "source_sha256": {
+    "13.tif": "7d3bc13b5181f721ba08cf233fae32e41474bbaaad6fe98d597041f8828a5e67",
+    "17.tif": "be8b3a43fbdc9526cc6b508b6ef91ac7fb82ca2ac8f99ec8b7baf820d551d685",
+    "18.tif": "d171902965e0bb3a8033c23685ca5b6526d574f0a90c0a9a10ea5611aa5d4597"
+  },
+  "baseline": {
+    "01": {
+      "status": "CHECK",
+      "issues": [
+        "output_black GB",
+        "above_base RGB"
+      ],
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          14339,
+          17942,
+          21578
+        ],
+        "output_white": [
+          1,
+          0,
+          33
+        ],
+        "output_black": [
+          21209,
+          25016,
+          30346
+        ]
+      }
+    },
+    "02": {
+      "status": "CHECK",
+      "issues": [
+        "output_black B",
+        "above_base RGB"
+      ],
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          530,
+          5871,
+          38966
+        ],
+        "output_white": [
+          0,
+          0,
+          0
+        ],
+        "output_black": [
+          1756,
+          9238,
+          54385
+        ]
+      }
+    },
+    "03": {
+      "status": "CHECK",
+      "issues": [
+        "output_white B"
+      ],
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          0,
+          1,
+          0
+        ],
+        "output_white": [
+          0,
+          0,
+          1435
+        ],
+        "output_black": [
+          0,
+          40,
+          0
+        ]
+      }
+    }
+  },
+  "manual_frame_18": {
+    "shared_span_OD": 1.4,
+    "trial_span_OD": 1.8,
+    "white_RGB_before": [
+      0,
+      0,
+      1435
+    ],
+    "white_RGB_after": [
+      0,
+      0,
+      0
+    ],
+    "changed_pixels": 431480,
+    "unchanged_positives": [
+      "13",
+      "17"
+    ],
+    "rolled_back": "entire proof byte-identical"
+  },
+  "bypass_frame_17": "operator withholds intact scan for black-end review; 13/18 unchanged",
+  "copy_fault_frame_17": {
+    "fault": "deliberately truncated copy, unrelated to original film condition",
+    "expected_sha256": "be8b3a43fbdc9526cc6b508b6ef91ac7fb82ca2ac8f99ec8b7baf820d551d685",
+    "injected_sha256": "53d85b8e0e5f18a337ec72a0525b5eb964a7779e3bfc63ba10351fe1797f3f6e",
+    "active_rejection": "Roll Base: 02 source changed: 17.tif. Restore the indexed TIFF.",
+    "bypass_report": {
+      "frame": "02",
+      "source": "17.tif",
+      "source_sha256": "be8b3a43fbdc9526cc6b508b6ef91ac7fb82ca2ac8f99ec8b7baf820d551d685",
+      "crop_in_source": [
+        35,
+        18,
+        805,
+        536
+      ],
+      "source_state": "changed",
+      "observed_sha256": "53d85b8e0e5f18a337ec72a0525b5eb964a7779e3bfc63ba10351fe1797f3f6e",
+      "status": "BYPASS",
+      "issues": [
+        "Source changed / no pixel measurements"
+      ],
+      "guidance": "Restore indexed TIFF; set --bypass off, lock and export.",
+      "diagnostic": "02 source changed: 17.tif. Restore the indexed TIFF.",
+      "counts": null,
+      "border": null,
+      "positive": null,
+      "flags": null
+    },
+    "restored": "all three positives, report, contact sheet and CSV match originals"
+  },
+  "coordinate_oracle": {
+    "original": {
+      "rows": 17,
+      "mask_and_counts": "matched for every frame, pixel and channel",
+      "coordinates": "zero-based, top left of source linear TIFF (before recipe crop)",
+      "sample_rows": [
+        [
+          "03",
+          "output_white",
+          "B",
+          1435,
+          603,
+          52
+        ]
+      ]
+    },
+    "adjusted": {
+      "rows": 16,
+      "mask_and_counts": "matched for every frame, pixel and channel",
+      "coordinates": "zero-based, top left of source linear TIFF (before recipe crop)",
+      "sample_rows": []
+    },
+    "withheld_readable": {
+      "rows": 17,
+      "mask_and_counts": "matched for every frame, pixel and channel",
+      "coordinates": "zero-based, top left of source linear TIFF (before recipe crop)",
+      "sample_rows": [
+        [
+          "03",
+          "output_white",
+          "B",
+          1435,
+          603,
+          52
+        ]
+      ]
+    }
+  },
+  "unmodified_source_and_original_proof": true,
+  "identical_reopened_proofs": [
+    "original",
+    "adjusted",
+    "withheld",
+    "fault/isolated"
+  ],
+  "original_artifact_sha256": {
+    "contact.jpg": "26c1a67a3d0265e335d4ba7f5c9fe10ef96bd61ab0e9ad4dac6f06827f5d84bd",
+    "flags-01.tif": "1f44be44d63a4a2c09a3953af109ca2c98f69f2ba09ed52f760f74e679f2381f",
+    "flags-02.tif": "562c09db341fd70561219c9bc0d22efb858b9460639160ab2f98cc9c0bcad515",
+    "flags-03.tif": "5f47b389e2b2d1ef573776d625ad80e2fe9bee3710c4c0fdf4d3ee57428fcc1b",
+    "locations.csv": "39fc43bb3a8866fc9f9995554a66895f366673b7dbc60f446bf54b49f96c49f3",
+    "positive-01.tif": "be37944388d5fa1701758250515b316374a2e8598e822fc898c81cffca896764",
+    "positive-02.tif": "f65b639076e4683cf010b083a282c3025180bf37bd232fb4fe14c4f8f8dc262b",
+    "positive-03.tif": "4df1bfb2e1a1c2699e4890ba25dc6846d91539447b3055164cedfebbe72ecf91",
+    "recipe.json": "cac51e3d0aa845dbcdc988194b04b86076bf0e2947ebea6ca0499908ea64d749",
+    "report.json": "5503a95a24a44ff4481d32c549cfd18f13b065d1aa3dc78339fe13cb8ad3bfdf",
+    "rescan.csv": "9073c5d7610a58dcbf1b97a7ed43507a3eaeb9b8e2623bcc362f2a38c8a2596a"
+  },
+  "recipe_hash_scope": "temporary original/ proof; relative source paths are sealed per destination",
+  "rollbase_py_sha256": "c438c69b07b81bba260b08f34031cfbafd611799c93c8bd67062ebfc16e73cce",
+  "delivered_proof_sha256": {
+    "contact.jpg": "26c1a67a3d0265e335d4ba7f5c9fe10ef96bd61ab0e9ad4dac6f06827f5d84bd",
+    "flags-01.tif": "1f44be44d63a4a2c09a3953af109ca2c98f69f2ba09ed52f760f74e679f2381f",
+    "flags-02.tif": "562c09db341fd70561219c9bc0d22efb858b9460639160ab2f98cc9c0bcad515",
+    "flags-03.tif": "5f47b389e2b2d1ef573776d625ad80e2fe9bee3710c4c0fdf4d3ee57428fcc1b",
+    "locations.csv": "39fc43bb3a8866fc9f9995554a66895f366673b7dbc60f446bf54b49f96c49f3",
+    "positive-01.tif": "be37944388d5fa1701758250515b316374a2e8598e822fc898c81cffca896764",
+    "positive-02.tif": "f65b639076e4683cf010b083a282c3025180bf37bd232fb4fe14c4f8f8dc262b",
+    "positive-03.tif": "4df1bfb2e1a1c2699e4890ba25dc6846d91539447b3055164cedfebbe72ecf91",
+    "recipe.json": "5ad6ad52f6f98e314f7eabb3cd85a2930f56a322064b1f37b3ec40f24d2f3278",
+    "report.json": "5503a95a24a44ff4481d32c549cfd18f13b065d1aa3dc78339fe13cb8ad3bfdf",
+    "rescan.csv": "9073c5d7610a58dcbf1b97a7ed43507a3eaeb9b8e2623bcc362f2a38c8a2596a"
+  },
+  "nested_reopen": "all media, masks, CSV and report byte-identical; calibration, resolved source paths and settings identical"
+}

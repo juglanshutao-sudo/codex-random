@@ -1,0 +1,41 @@
+# From project root, set WORK to a fresh output directory and SOURCE to workorder/gold200.
+# Python creates working directories, copies edit recipes and injects a temporary fault between these CLI calls.
+python -B rollbase.py init "$SOURCE/linear" "$WORK/fresh.json" --linear
+python -B rollbase.py set "$WORK/fresh.json" 01 --base-a 5 120 8 30
+python -B rollbase.py set "$WORK/fresh.json" 01 --base-b 865 125 6 24
+python -B rollbase.py set "$WORK/fresh.json" 01 --neutral 113 141 36 23
+python -B rollbase.py set "$WORK/fresh.json" 01 --crop 35 18 805 536 --check 5 260 8 24
+python -B rollbase.py map "$WORK/fresh.json" 01 "$WORK/maps/source-01.png"
+python -B rollbase.py set "$WORK/fresh.json" 02 --crop 35 18 805 536 --check 5 260 8 24
+python -B rollbase.py map "$WORK/fresh.json" 02 "$WORK/maps/source-02.png"
+python -B rollbase.py set "$WORK/fresh.json" 03 --crop 35 18 805 536 --check 5 260 8 24
+python -B rollbase.py map "$WORK/fresh.json" 03 "$WORK/maps/source-03.png"
+python -B rollbase.py lock "$WORK/fresh.json"
+python -B rollbase.py export "$WORK/fresh.json" "$WORK/original"
+python -B rollbase.py export "$WORK/original/recipe.json" "$WORK/original-reopened"
+python -B rollbase.py trial "$WORK/original/recipe.json" 03 "$WORK/trial-18" --span 1.8
+python -B rollbase.py export "$WORK/trial-18/recipe.json" "$WORK/adjusted"
+python -B rollbase.py export "$WORK/adjusted/recipe.json" "$WORK/adjusted-reopened"
+python -B rollbase.py set "$WORK/rollback-edit/recipe.json" 03 --shared-span
+python -B rollbase.py lock "$WORK/rollback-edit/recipe.json"
+python -B rollbase.py export "$WORK/rollback-edit/recipe.json" "$WORK/rolled-back"
+python -B rollbase.py set "$WORK/bypass-edit/recipe.json" 02 --bypass on
+python -B rollbase.py lock "$WORK/bypass-edit/recipe.json"
+python -B rollbase.py export "$WORK/bypass-edit/recipe.json" "$WORK/withheld"
+python -B rollbase.py export "$WORK/withheld/recipe.json" "$WORK/withheld-reopened"
+python -B rollbase.py init "$WORK/fault/inputs" "$WORK/fault/recipe.json" --linear
+python -B rollbase.py set "$WORK/fault/recipe.json" 01 --base-a 5 120 8 30
+python -B rollbase.py set "$WORK/fault/recipe.json" 01 --base-b 865 125 6 24
+python -B rollbase.py set "$WORK/fault/recipe.json" 01 --neutral 113 141 36 23
+python -B rollbase.py set "$WORK/fault/recipe.json" 01 --crop 35 18 805 536 --check 5 260 8 24
+python -B rollbase.py set "$WORK/fault/recipe.json" 02 --crop 35 18 805 536 --check 5 260 8 24
+python -B rollbase.py set "$WORK/fault/recipe.json" 03 --crop 35 18 805 536 --check 5 260 8 24
+python -B rollbase.py lock "$WORK/fault/recipe.json"
+python -B rollbase.py export "$WORK/fault/recipe.json" "$WORK/fault/must-not-publish"
+python -B rollbase.py set "$WORK/fault/recipe.json" 02 --bypass on
+python -B rollbase.py lock "$WORK/fault/recipe.json"
+python -B rollbase.py export "$WORK/fault/recipe.json" "$WORK/fault/isolated"
+python -B rollbase.py export "$WORK/fault/isolated/recipe.json" "$WORK/fault/isolated-reopened"
+python -B rollbase.py set "$WORK/fault/recipe.json" 02 --bypass off
+python -B rollbase.py lock "$WORK/fault/recipe.json"
+python -B rollbase.py export "$WORK/fault/recipe.json" "$WORK/fault/recovered"
