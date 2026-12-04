@@ -5,31 +5,49 @@
   const directions={NE:"Northeast",SE:"Southeast",NW:"Northwest",SW:"Southwest"};
   const bearing=w=>'<i class="needle '+w+'" aria-hidden="true"></i>';
   const pad=n=>String(n).padStart(2,"0");
-  let saved={active:0,runs:{},best:{},last:{}}, storageProblem="";
-  try {
-    const raw=JSON.parse(localStorage.getItem(key) || "null");
+  let storageProblem="";
+  function readSaved() {
+    const record={active:0,runs:{},best:{},last:{}};
+    const bytes=localStorage.getItem(key);
+    let raw;
+    try { raw=JSON.parse(bytes || "null"); }
+    catch { storageProblem="Storage unreadable. A new patrol can still be saved."; return record; }
     if(raw) {
       for(const field of ["runs","best","last"]) {
         for(const l of levels) {
-          let trial=null;
-  const moves=raw[field]?.[l.id];
+          const moves=raw[field]?.[l.id];
           if(!moves) continue;
           try {
             const r=E.result(l,E.replay(l,moves));
-            if(field==="runs" || (field==="last"?r.ended:r.won)) saved[field][l.id]=moves;
+            if(field==="runs" || (field==="last"?r.ended:r.won)) record[field][l.id]=moves;
           } catch { storageProblem="An unreadable patrol was skipped."; }
         }
       }
-      if(levels[raw.active] && Number.isInteger(raw.active)) saved.active=raw.active;
+      if(levels[raw.active] && Number.isInteger(raw.active)) record.active=raw.active;
     }
-  } catch { storageProblem="Storage unavailable or unreadable. You can play this session."; }
+    return record;
+  }
+  let saved={active:0,runs:{},best:{},last:{}};
+  try { saved=readSaved(); }
+  catch { storageProblem="Storage unavailable or unreadable. You can play this session."; }
   let level=levels[saved.active], pending=null, replayMoves=null, cursor=0, focusSquare=0, message=storageProblem;
   let trial=null;
   const moves=()=>saved.runs[level.id] || [];
   const state=()=>E.replay(level,trial!==null?trial:replayMoves===null?moves():replayMoves.slice(0,cursor));
-  function persist() {
-    try { localStorage.setItem(key,JSON.stringify(saved)); }
-    catch { storageProblem="Browser storage unavailable. This patrol is session-only."; }
+  function persist(fields=[]) {
+    try {
+      const latest=readSaved();
+      latest.active=saved.active;
+      for(const field of fields) {
+        const value=saved[field][level.id];
+        if(!value) continue;
+        const prior=latest[field][level.id];
+        if(field==="best" && prior && E.result(level,E.replay(level,prior)).score >= E.result(level,E.replay(level,value)).score) continue;
+        latest[field][level.id]=value;
+      }
+      localStorage.setItem(key,JSON.stringify(latest));
+      saved=latest;
+    } catch { storageProblem="Browser storage unavailable or unreadable. This patrol is session-only."; }
   }
   const unlocked=i=>i===0 || !!saved.best[levels[i-1].id];
   function switchTo(i) {
@@ -54,7 +72,7 @@
       const best=saved.best[level.id];
       if(r.won && (!best || r.score>E.result(level,E.replay(level,best)).score)) saved.best[level.id]=path;
     }
-    persist();render();
+    persist(r.ended?["runs","last","best"]:["runs"]);render();
     ($("advance") || $("watch")).focus({preventScroll:true});
   }
   function selectSquare(i){
@@ -171,7 +189,7 @@
     if(!$("dialog").open)$("dialog").showModal();
   }
   function restart(){
-    saved.runs[level.id]=[];pending=null;replayMoves=null;trial=null;message="New patrol started.";persist();render();
+    saved.runs[level.id]=[];pending=null;replayMoves=null;trial=null;message="New patrol started.";persist(["runs"]);render();
   }
   function log(){
     const replaying=replayMoves!==null;
