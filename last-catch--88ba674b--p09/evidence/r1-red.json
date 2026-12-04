@@ -1,0 +1,101 @@
+{
+  "game_blob": "4e70b28f742f022b0d6915707e48aaf65a868417",
+  "reduced_motion": true,
+  "cases": {
+    "idle_close": {
+      "before": {
+        "phase": "record",
+        "tick": 0,
+        "paused": false,
+        "windows": [
+          [
+            0,
+            98
+          ]
+        ],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "after_stale_close": {
+        "phase": "ready",
+        "tick": 0,
+        "paused": false,
+        "windows": [],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "fresh_action": "开始排练Space",
+      "result": "fail",
+      "reason": "untouched tab B replaced the recording on close"
+    },
+    "queued_notification": {
+      "before": {
+        "phase": "record",
+        "tick": 0,
+        "paused": false,
+        "windows": [
+          [
+            0,
+            98
+          ]
+        ],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "after_stale_input": {
+        "phase": "record",
+        "tick": 0,
+        "paused": false,
+        "windows": [],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "result": "fail",
+      "reason": "stale input replaced an edit saved before storage event delivery"
+    },
+    "show_and_replay": {
+      "before": {
+        "phase": "curtain",
+        "tick": 700,
+        "paused": false,
+        "windows": [
+          [
+            180,
+            278
+          ]
+        ],
+        "drops": [
+          120,
+          600
+        ],
+        "history": 4,
+        "programme": 4
+      },
+      "after_replay_step": {
+        "phase": "ready",
+        "tick": 0,
+        "paused": false,
+        "windows": [],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "after_close": {
+        "phase": "ready",
+        "tick": 0,
+        "paused": false,
+        "windows": [],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "result": "fail",
+      "reason": "stepping a replay wrote over the recorded show"
+    }
+  },
+  "chromium": "156.0.8078.79"
+}

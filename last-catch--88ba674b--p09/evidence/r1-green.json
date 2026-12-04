@@ -1,0 +1,146 @@
+{
+  "game_blob": "4e30b53f97b00bcdd282696a8360f1580a166e00",
+  "reduced_motion": true,
+  "cases": {
+    "idle_close": {
+      "before": {
+        "phase": "record",
+        "tick": 0,
+        "paused": false,
+        "windows": [
+          [
+            0,
+            98
+          ]
+        ],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "after_stale_close": {
+        "phase": "record",
+        "tick": 0,
+        "paused": false,
+        "windows": [
+          [
+            0,
+            98
+          ]
+        ],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "fresh_action": "继续排练P",
+      "continued": {
+        "phase": "record",
+        "tick": 120,
+        "paused": false,
+        "windows": [
+          [
+            0,
+            98
+          ]
+        ],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "result": "pass"
+    },
+    "queued_notification": {
+      "before": {
+        "phase": "record",
+        "tick": 0,
+        "paused": false,
+        "windows": [
+          [
+            0,
+            98
+          ]
+        ],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "after_stale_input": {
+        "phase": "record",
+        "tick": 0,
+        "paused": false,
+        "windows": [
+          [
+            0,
+            98
+          ]
+        ],
+        "drops": [],
+        "history": 0,
+        "programme": 0
+      },
+      "result": "pass"
+    },
+    "show_and_replay": {
+      "before": {
+        "phase": "curtain",
+        "tick": 700,
+        "paused": false,
+        "windows": [
+          [
+            180,
+            278
+          ]
+        ],
+        "drops": [
+          120,
+          600
+        ],
+        "history": 4,
+        "programme": 4
+      },
+      "after_replay_step": {
+        "phase": "curtain",
+        "tick": 700,
+        "paused": false,
+        "windows": [
+          [
+            180,
+            278
+          ]
+        ],
+        "drops": [
+          120,
+          600
+        ],
+        "history": 4,
+        "programme": 4
+      },
+      "after_close": {
+        "phase": "curtain",
+        "tick": 700,
+        "paused": false,
+        "windows": [
+          [
+            180,
+            278
+          ]
+        ],
+        "drops": [
+          120,
+          600
+        ],
+        "history": 4,
+        "programme": 4
+      },
+      "exported_last_act": 4,
+      "exported_acts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "imported_replay": "4/4",
+      "result": "pass"
+    }
+  },
+  "chromium": "156.0.8078.79"
+}
