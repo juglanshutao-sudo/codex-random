@@ -1,0 +1,100 @@
+{
+  "host": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+  "input_xlsx_sha256": "051d4e6c9adedb6d7af90f58b0595c107394c960eba24ca72ea172e89fb34045",
+  "handoff_sha256": "e89e4bb5846b352a00333a5e26d7404db990cbc208c6d9d371ea52944ccf1e33",
+  "holder": {
+    "cli_pid": 16344,
+    "launched_ns": 52661609591105,
+    "queue_seconds": 60,
+    "native": {
+      "oosplash": {
+        "pid": 16347,
+        "profile": "-env:UserInstallation=file:///tmp/p06-r3-owner/release/holder/tmp/reel-calc-u8ee201n/export/1/profile",
+        "tmp_directory_fds": [
+          {
+            "fd": 3,
+            "path": "/tmp/archive-reel-ruler-calc-1000",
+            "device": 27,
+            "inode": 1181998
+          }
+        ]
+      },
+      "soffice.bin": {
+        "pid": 16360,
+        "profile": "-env:UserInstallation=file:///tmp/p06-r3-owner/release/holder/tmp/reel-calc-u8ee201n/export/1/profile",
+        "tmp_directory_fds": [
+          {
+            "fd": 3,
+            "path": "/tmp/archive-reel-ruler-calc-1000",
+            "device": 27,
+            "inode": 1181998
+          }
+        ]
+      }
+    },
+    "native_observed_ns": 52661707815542,
+    "exit": -9,
+    "ended_ns": 52662330101381,
+    "stdout": "",
+    "stderr": "",
+    "published": false,
+    "launches": [],
+    "after_kill_states": {
+      "16347": "S",
+      "16360": "R"
+    },
+    "pidfd_exit_ns": {
+      "soffice.bin": 52678161845422,
+      "oosplash": 52678162853819
+    }
+  },
+  "queue_directory": {
+    "path": "/tmp/archive-reel-ruler-calc-1000",
+    "device": 27,
+    "inode": 1181998
+  },
+  "timeout": {
+    "cli_pid": 16361,
+    "launched_ns": 52661712629469,
+    "queue_seconds": 0.5,
+    "exit": 2,
+    "ended_ns": 52662328107899,
+    "stdout": "",
+    "stderr": "另一项胶片卷尺交接正在使用 Calc，等待队列。\n交接失败：等待胶片卷尺的 Calc 队列超时（0.5 秒），本次未启动转换。可稍后重试，或在子命令前指定 --queue-timeout 秒数。",
+    "published": false,
+    "launches": []
+  },
+  "successor": {
+    "cli_pid": 16389,
+    "launched_ns": 52662330818388,
+    "queue_seconds": 60,
+    "old_native_after_cli_launch": "R",
+    "exit": 0,
+    "ended_ns": 52689508427799,
+    "stdout": "核对通过：5 卷，6 个情景。 已保存 /tmp/p06-r3-owner/release/successor/returned.csv",
+    "stderr": "另一项胶片卷尺交接正在使用 Calc，等待队列。",
+    "published": true,
+    "launches": [
+      {
+        "before_exec_ns": 52678264180827,
+        "pid": 16432,
+        "old_process_states": {
+          "16347": "Z",
+          "16360": null
+        }
+      }
+    ],
+    "csv": {
+      "equal_fields": 120,
+      "reel_id": "000123",
+      "pack_hi": "6.40",
+      "basis": "模拟交接 A, 北架「乙」；卡片写作 \"6.40\"；层厚单位 µm"
+    },
+    "verify": {
+      "exit": 0,
+      "stdout": "核对通过：5 卷，6 个情景。",
+      "stderr": ""
+    }
+  },
+  "passed": true
+}
