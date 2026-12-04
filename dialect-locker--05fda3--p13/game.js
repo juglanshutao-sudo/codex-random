@@ -56,15 +56,31 @@ function ledgerQuestion(f, p) {
   if (p.stage === 'proof') return '哪些证据足以重现登记条件和祖形？';
   return '核对三埠词牌与归档祖形。';
 }
+function renderArchiveStatus() {
+  for (const button of $('files').children) {
+    const archived = book.pages[button.dataset.file]?.archived;
+    const badge = button.querySelector('em');
+    if (archived && !badge) button.insertAdjacentHTML('beforeend','<em aria-label="已结案">✓</em>');
+    else if (!archived) badge?.remove();
+  }
+  $('progress').textContent = '已归档 '+L.cases.filter(c=>book.pages[c.id]?.archived).length+' / 3';
+}
+window.addEventListener('storage', ({key}) => {
+  const other = L.cases.find(f=>f.id!==book.file && key===caseKey(f.id));
+  if (!other) return;
+  const wasArchived = Boolean(book.pages[other.id]?.archived);
+  restoreCase(other);
+  if (wasArchived !== Boolean(book.pages[other.id]?.archived)) renderArchiveStatus();
+});
 function renderStatic() {
   const f = file(), p = page();
-  $('files').innerHTML = L.cases.map(c => '<button data-file="'+c.id+'" aria-current="'+(c.id===f.id?'page':'false')+'"><i>'+c.number+'</i><span>'+c.name+'</span>'+(book.pages[c.id]?.archived?'<em aria-label="已结案">✓</em>':'')+'</button>').join('');
+  $('files').innerHTML = L.cases.map(c => '<button data-file="'+c.id+'" aria-current="'+(c.id===f.id?'page':'false')+'"><i>'+c.number+'</i><span>'+c.name+'</span></button>').join('');
   $('hero').innerHTML = '<div class="specimen"><div class="hero-copy"><div class="hero-meta"><span>失物档案 / '+f.number+'</span><i></i>'+f.group+'</div><h1>'+f.name+'</h1><p>'+f.detail+'</p></div><figure><img alt="'+f.name+'物证描图" src="art/'+f.id+'.svg"><figcaption>'+f.material+' <span>／</span> '+f.location+'</figcaption></figure></div>';
   $('ledger').innerHTML = '<div class="section-kicker">FIELD REGISTER</div><div class="heading-line"><h2>三埠对音簿</h2><span>同源词 '+f.rows.length+' 组</span></div><div class="ledger-note"><p>'+ledgerQuestion(f,p)+'</p><small>'+f.item+'词牌 · 北埠 '+mono(f.seen[0])+' ／ 芦汊 '+mono(f.seen[1])+'</small></div>'+
   '<div class="ledger-table"><table><thead><tr><th scope="col">失物</th><th scope="col" class="comparison">旧标签</th>'+L.ports.map((port,i)=>'<th scope="col" class="'+(i===1?'comparison':'')+'">'+port+'</th>').join('')+'</tr></thead><tbody>'+
   f.rows.map(([name,root,observed])=>'<tr><th scope="row">'+name+'</th><td class="old">*'+root+'</td>'+observed.map((x,i)=>'<td class="'+(i===1?'reed':'')+'">'+x+'</td>').join('')+'</tr>').join('')+
   '</tbody></table></div><div class="rulebook"><h3>寄存所已核实的变读</h3><div><span>北埠</span>'+fullRule(f.rules[0])+'</div><div><span>盐湾</span>'+fullRule(f.rules[2])+'</div><p>* 标记祖形。只变首声母；其他音保持原样。</p></div><a class="mobile-link" href="#work">去填鉴定单 ↓</a>';
-  $('progress').textContent = '已归档 '+L.cases.filter(c=>book.pages[c.id]?.archived).length+' / 3';
+  renderArchiveStatus();
 }
 const stepIndex = stage => stage==='condition'?0:['roots','witness','refine'].includes(stage)?1:stage==='seal'?2:3;
 function stageNav(stage) {
