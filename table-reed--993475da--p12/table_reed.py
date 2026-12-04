@@ -166,7 +166,7 @@ def read_audio(path):
     return rate, x
 
 
-def cue_size(path, total):
+def cue_body(path):
     with path.open("rb") as f:
         if f.read(4) != b"RIFF":
             raise ValueError("specify --size for WAV without little-endian RIFF cue points")
@@ -183,14 +183,18 @@ def cue_size(path, total):
             body = f.read(n)
             if len(body) != n:
                 break
-            count = struct.unpack_from("<I", body)[0]
-            if count < 1 or n != 4 + 24 * count:
-                break
-            marks = list(struct.iter_unpack("<II4sIII", body[4:]))
-            offsets = [m[-1] for m in marks if m[2:5] == (b"data", 0, 0)]
-            if total % count == 0 and offsets == list(range(0, total, total // count)):
-                return bounded(total // count, "input cycle size", 8, MAX_INPUT_SIZE, True)
-            break
+            return body
+    raise ValueError("no regular cycle cue points; specify --size in samples (one full cycle)")
+
+
+def cue_size(path, total):
+    body = cue_body(path)
+    count = struct.unpack_from("<I", body)[0]
+    if count and len(body) == 4 + 24 * count and total % count == 0:
+        offsets = [offset for _, _, kind, block, start, offset in struct.iter_unpack("<II4sIII", body[4:])
+                   if (kind, block, start) == (b"data", 0, 0)]
+        if offsets == list(range(0, total, total // count)):
+            return bounded(total // count, "input cycle size", 8, MAX_INPUT_SIZE, True)
     raise ValueError("no regular cycle cue points; specify --size in samples (one full cycle)")
 
 
@@ -323,6 +327,25 @@ def open_bank(bank):
     return info, data
 
 
+def export_surge(bank, output):
+    """Write a separate Surge wavetable using the bank's decoded, quantized samples."""
+    info, frames = open_bank(bank)
+    rate = 48000  # open_bank checks the rate of the packed file and every cycle
+    size = info["size"]
+    # Surge reads the cue interval before srge. A lone cue has no interval.
+    cues = chunk(b"cue ", cue_body(bank / "packed.wav")) if len(frames) > 1 else b""
+    payload = b"".join((
+        chunk(b"fmt ", struct.pack("<HHIIHHH", 3, 1, rate, rate * 4, 4, 32, 0)),
+        chunk(b"fact", struct.pack("<I", frames.size)),
+        cues,
+        chunk(b"srge", struct.pack("<II", 1, size)),
+        chunk(b"data", frames.astype("<f4").tobytes(order="C")),
+    ))
+    wav = b"RIFF" + struct.pack("<I", 4 + len(payload)) + b"WAVE" + payload
+    fresh_file(output, lambda path: path.write_bytes(wav))
+    return f"{output} | Surge Float32 | {len(frames)} frames × {size} samples"
+
+
 def recover(path, output, size, floor_db, target_size=None):
     _, samples = read_audio(path)
     size = cue_size(path, len(samples)) if size is None else bounded(size, "input cycle size", 8, MAX_INPUT_SIZE, True)
@@ -414,6 +437,9 @@ def run():
                       help="target maximum interpolation RMS in dBFS before common gain (default -72)")
     audit = commands.add_parser("audit", help="reopen and compare frames, packed WAV, hashes and recipe")
     audit.add_argument("bank", type=Path)
+    surge = commands.add_parser("export-surge", help="export a separate Surge XT Float32 wavetable with frame length")
+    surge.add_argument("bank", type=Path, help="existing Table Reed bank directory")
+    surge.add_argument("output", type=Path, help="new WAV filename")
     render = commands.add_parser("scan", help="audition a bank as a pitched WAV")
     render.add_argument("bank", type=Path)
     render.add_argument("output", type=Path)
@@ -434,6 +460,8 @@ def run():
         return build(a.recipe, a.bank, a.frames, a.max_frames, a.tolerance_db)
     if a.cmd == "import-wave":
         return recover(a.wav, a.output, a.size, a.floor_db, a.target_size)
+    if a.cmd == "export-surge":
+        return export_surge(a.bank, a.output)
     info, data = open_bank(a.bank)
     if a.cmd == "audit":
         return f"{info['name']} | verified {info['count']} frames × {info['size']} samples | packed peak {np.max(abs(data)):.6f}"
