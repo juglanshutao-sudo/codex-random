@@ -3,30 +3,47 @@ const G=Loans, $=id=>document.getElementById(id), slotNames=G.keys;
 const STORE='museum-of-loans.993475da.v1';
 let s, choice=0, pos=null, storageNote='Saved on this device', lastMessage='';
 const cityNames={Flora:'Botanical studies',Form:'Objects in profile',Place:'Views from afar',Ensemble:'The ensemble'};
-const urlSeed=new URLSearchParams(location.search).get('seed');
+let urlSeed=new URLSearchParams(location.search).get('seed');
 function signed(value){return value>=0?'+'+value:String(value);}
 function showMonth(turn){return G.months[(turn-1)%12]+(turn>12?' next year':'');}
 function shortMonth(turn){return G.months[(turn-1)%12].slice(0,3)+(turn>12?' +1y':'');}
+function readSeason(){
+  const text=localStorage.getItem(STORE);
+  if(!text)return null;
+  try{
+    const data=JSON.parse(text);
+    return {state:G.restore(data.season),choice:data.choice,pos:data.pos};
+  }catch{return null;}
+}
 function load(){
   try{
-    const text=localStorage.getItem(STORE);
-    if(text){
-      const data=JSON.parse(text);
-      if(urlSeed===null||Number(urlSeed)===data.season.seed){
-        s=G.restore(data.season);
-        const menu=G.offers(s);
-        if(data.choice===null||Number.isInteger(data.choice)&&menu[data.choice])choice=data.choice;
-        if(choice!==null&&Number.isInteger(data.pos)&&data.pos>=0&&data.pos<6)pos=data.pos;
-        return;
-      }
+    const data=readSeason();
+    if(data&&(urlSeed===null||Number(urlSeed)===data.state.seed)){
+      s=data.state;
+      const menu=G.offers(s);
+      if(data.choice===null||Number.isInteger(data.choice)&&menu[data.choice])choice=data.choice;
+      if(choice!==null&&Number.isInteger(data.pos)&&data.pos>=0&&data.pos<6)pos=data.pos;
+      return;
     }
-  }catch{storageNote='Previous save unavailable';}
+    if(data)storageNote='Another edition is saved · use New edition to replace it';
+  }catch{storageNote='Device storage unavailable · session only';}
   const seed=urlSeed!==null&&/^\d{1,6}$/.test(urlSeed)?Number(urlSeed):1847;
   s=G.initial(seed);
 }
-function save(){
-  try{localStorage.setItem(STORE,JSON.stringify({season:G.pack(s),choice,pos}));storageNote='Saved on this device';}
-  catch{storageNote='Device storage unavailable · session only';}
+// Equal move counts are not equal seasons: drafts refer to exact seeded offers.
+function sameSeason(a,b){return JSON.stringify(G.pack(a))===JSON.stringify(G.pack(b));}
+function writeSeason(prior,next,draft,position,{replace=false}={}){
+  try{
+    const latest=readSeason();
+    if(!replace&&(latest?!sameSeason(latest.state,prior):G.pack(prior).moves.length!==0)){
+      storageNote='Another tab changed the saved season · reload before saving';
+      return false;
+    }
+    const season=G.pack(!replace&&latest&&next===prior?latest.state:next);
+    localStorage.setItem(STORE,JSON.stringify({season,choice:draft,pos:position}));
+    storageNote='Saved on this device';
+  }catch{storageNote='Device storage unavailable · session only';}
+  return true;
 }
 function art(o){const w=G.works[o.work];return '<img src="assets/'+w.art+'.webp" alt="">';}
 function desc(o){const w=G.works[o.work];return w.title+', '+w.family+', '+o.base+' prestige per month, due '+showMonth(o.due);}
@@ -90,7 +107,7 @@ function render(){
   link.href='#desk';
 }
 function changeDraft(newChoice,newPos){
-  choice=newChoice;pos=newPos;save();render();
+  choice=newChoice;pos=newPos;writeSeason(s,s,choice,pos);render();
 }
 function openDialog(label,html){
   $('dialog-label').textContent=label;
@@ -131,8 +148,9 @@ function edition(replay=false){
   openDialog('Season editions',replay?'<h2>Replay edition '+s.seed+'?</h2><p>Return to January with the same opening wall and seeded offers. This replaces the current season register.</p><div class="modal-actions"><button class="primary" id="replay-confirm">Start replay →</button><button data-dismiss>Keep register</button></div>':'<h2>Open a new edition</h2><p>Each edition changes the loan offers. Starting again replaces this device’s current register.</p><form id="new-form"><label for="new-seed">Edition number (0–999999)</label><input id="new-seed" inputmode="numeric" required type="number" min="0" max="999999" step="1" value="'+Math.floor(Math.random()*1000000)+'"><div class="modal-actions"><button class="primary" type="submit">Start season →</button><button type="button" data-dismiss>Keep current season</button></div></form>');
 }
 function start(seed){
-  s=G.initial(seed);choice=0;pos=null;lastMessage='';save();
-  if(urlSeed!==null){const u=new URL(location.href);u.searchParams.set('seed',seed);try{history.replaceState(null,'',u);}catch{}}
+  const next=G.initial(seed);writeSeason(s,next,0,null,{replace:true});
+  s=next;choice=0;pos=null;lastMessage='';
+  if(urlSeed!==null){const u=new URL(location.href);u.searchParams.set('seed',seed);try{history.replaceState(null,'',u);urlSeed=String(seed);}catch{}}
   $('dialog').close();render();window.scrollTo(0,0);
 }
 const openers={rules,ledger,edition,forecast};
@@ -162,8 +180,9 @@ document.addEventListener('click',event=>{
   }
   if(el.id==='commit'){
     if(s.turn>12)return edition(true);
-    s=G.close(s,choice,pos);
-    choice=0;pos=null;lastMessage='';save();render();
+    const next=G.close(s,choice,pos);
+    if(!writeSeason(s,next,0,null)){render();return;}
+    s=next;choice=0;pos=null;lastMessage='';render();
     document.querySelector('#month-name').scrollIntoView({block:'nearest'});
     if(s.turn<=12)document.querySelector('.offer')?.focus({preventScroll:true});
   }
@@ -177,4 +196,4 @@ function placeConfirmation(){
   anchor.after(document.querySelector('.dispatch'));
 }
 phoneLayout.addEventListener('change',placeConfirmation);
-placeConfirmation();load();save();render();
+placeConfirmation();load();render();
