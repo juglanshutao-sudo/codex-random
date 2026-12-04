@@ -34,6 +34,7 @@ def configure(ctx):
     page = ctx.new_page()
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto(origin)
+    wait_for_save(page)
     return page
 
 def wait_for_save(page):
@@ -74,11 +75,14 @@ with sync_playwright() as pw:
     wait_for_save(page)
     assert page.locator("#time").inner_text() == "06:05"
     page.locator("#shift").select_option("1")
+    wait_for_save(page)
     assert page.locator("#time").inner_text() == "07:20"
     click_action(page, "load:0")
     page.reload()
+    wait_for_save(page)
     assert page.locator("#time").inner_text() == "07:25"
     page.locator("#shift").select_option("0")
+    wait_for_save(page)
     assert page.locator("#time").inner_text() == "06:05"
     assert "芝麻圆包" in page.locator("#racks").inner_text()
     logs.append("keyboard help and Esc; two occupied slots; undo, cross-shift resume and page reload passed")
@@ -86,6 +90,7 @@ with sync_playwright() as pw:
     exports.mkdir(exist_ok=True)
     for demo in solutions:
         page.locator("#shift").select_option(str(demo["id"]))
+        wait_for_save(page)
         if page.locator("#reset").is_enabled():
             reset(page)
         play(page, demo["actions"])
@@ -120,6 +125,7 @@ with sync_playwright() as pw:
         if demo["id"]==2:
             page.screenshot(path=evidence / "win.png", full_page=True)
     page.locator("#shift").select_option("0")
+    wait_for_save(page)
     reset(page)
     while page.locator("#wait").is_enabled():
         click_action(page, "wait")
@@ -159,14 +165,23 @@ with sync_playwright() as pw:
     page.get_by_role("button",name="确认接班",exact=True).click()
     wait_for_save(page)
     page.reload()
+    wait_for_save(page)
     assert page.locator("#time").inner_text()=="06:05"
     assert "盐卷" in page.locator("#racks").inner_text()
     assert json.loads(page.evaluate("localStorage.getItem('oven-tide.records.v1')"))["paths"][1:]==json.loads(before)["paths"][1:]
     logs.append("bad JSON, oversized, illegal action and unknown version rejected without overwrite; legacy recording loaded; cancel preserved save; confirmed branching restored turn 1 after reload and preserved other shifts")
     page.evaluate("localStorage.setItem('oven-tide.records.v1','{')")
     page.reload()
-    assert page.locator("#time").inner_text() == "06:00" and page.locator("#saveNote").inner_text()
-    logs.append("malformed save recovered to 06:00 with visible notice")
+    wait_for_save(page)
+    assert page.locator("#time").inner_text() == "06:05"
+    assert page.evaluate("localStorage.getItem('oven-tide.records.v1')") == "{"
+    damaged = configure(browser.new_context())
+    damaged.evaluate("localStorage.setItem('oven-tide.records.v1','{')")
+    damaged.reload()
+    wait_for_save(damaged)
+    assert damaged.locator("#time").inner_text() == "06:00" and damaged.locator("#saveNote").inner_text()
+    assert damaged.evaluate("localStorage.getItem('oven-tide.records.v1')") == "{"
+    logs.append("damaged legacy mirror left intact; transaction record restored; damaged original without a transaction record opened at 06:00 with a warning")
     mobile = browser.new_context(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True,reduced_motion="reduce")
     p = configure(mobile)
     for width in [320,390,768,1280]:

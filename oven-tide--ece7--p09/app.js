@@ -1,97 +1,66 @@
 "use strict";
 const g=Oven, $=id=>document.getElementById(id);
-const SAVE = "oven-tide.records.v1";
 const TAB_SHIFT = "oven-tide.selected-shift";
 let id = 0, paths = g.shifts.map(() => []), s = g.start(), notice = "";
-let memoryOnly = false;
-let pendingSaves = 0;
-
-function readRecord() {
-  const raw = localStorage.getItem(SAVE);
-  if (raw === null) return {v: 1, id: 0, paths: g.shifts.map(() => [])};
-  const record = JSON.parse(raw);
-  if (record?.v !== 1 || !Number.isInteger(record.id) || !g.shifts[record.id] ||
-      !Array.isArray(record.paths) || record.paths.length !== g.shifts.length) {
-    throw Error("无效的炉班存档");
-  }
-  record.paths.forEach((actions, shift) => g.replay(shift, actions));
-  return record;
-}
-
-function readProgress() {
-  if (memoryOnly) return null;
-  try {
-    return readRecord();
-  } catch {
-    memoryOnly = true;
-    notice = "无法读取存档，本页进度只保存在内存中。可导出班记。";
-    return null;
-  }
-}
-
-const initial = readProgress();
-if (initial) {
-  paths = initial.paths;
-  id = initial.id;
-}
-try {
-  const selected = sessionStorage.getItem(TAB_SHIFT);
-  if (g.shifts.some((_, shift) => String(shift) === selected)) id = Number(selected);
-} catch { /* Shared progress can still work when tab preferences are unavailable. */ }
+let db = null;
+let pending = 0;
+let queue = Promise.resolve();
 
 function selectShift(shift) {
   id = shift;
   try { sessionStorage.setItem(TAB_SHIFT, String(shift)); } catch {}
 }
 
-// Pin the first displayed shift too, so another tab cannot redirect this tab on reload.
-selectShift(id);
-
-async function changeProgress(shift, expected, actions, takeOver = false) {
-  // Compare with the board the player acted on, including when a confirmation was open.
-  function apply() {
-    const record = readProgress();
-    const latest = record ? record.paths : paths;
-    if (JSON.stringify(latest[shift]) !== JSON.stringify(expected)) {
-      paths = latest;
-      notice = "「" + g.shifts[shift].name + "」已变更。已读回最新班记，本次操作未执行。";
-      return false;
-    }
-    const updated = latest.slice();
-    updated[shift] = actions;
-    if (!memoryOnly) {
-      try {
-        localStorage.setItem(SAVE, JSON.stringify({v: 1, id: shift, paths: updated}));
-        notice = "";
-      } catch {
-        memoryOnly = true;
-        notice = "当前浏览器无法写入，本页进度只保存在内存中。可导出班记。";
-      }
-    }
-    paths = updated;
-    return true;
-  }
-
-  let saved;
-  pendingSaves++;
+// Keep UI operations issued by one tab in order. Other tabs have separate queues.
+function enqueue(operation) {
+  pending++;
   document.body.setAttribute("aria-busy", "true");
-  $("saveNote").textContent = "正在保存本班进度…";
-  try {
-    // The lock covers the whole v1 record, since all three paths share one storage key.
-    saved = !memoryOnly && navigator.locks
-      ? await navigator.locks.request(SAVE, apply)
-      : apply();
-  } catch {
-    notice = "未取得存档写入权限，本次操作未执行。请再试一次。";
+  queue = queue.then(operation).catch(() => {
+    notice = "无法完成存档操作，本次操作未执行。请重试或刷新后查看。";
     render();
-    return;
-  } finally {
-    if (--pendingSaves === 0) document.body.removeAttribute("aria-busy");
+  }).finally(() => {
+    if (--pending === 0) document.body.removeAttribute("aria-busy");
+  });
+}
+
+async function restore() {
+  let record;
+  try {
+    db = await OvenProgress.open();
+    record = (await OvenProgress.read(db)).record;
+  } catch {
+    if (db) db.close();
+    db = null;
+    try { record = OvenProgress.readLegacy(); } catch { /* Keep the damaged source intact. */ }
+    notice = "无法打开可靠的存档，本页只在内存中游玩。可导出班记。";
   }
-  if (saved && takeOver) selectShift(shift);
+  if (record) { paths = record.paths; id = record.id; }
+  try {
+    const selected = sessionStorage.getItem(TAB_SHIFT);
+    if (g.shifts.some((_, shift) => String(shift) === selected)) id = Number(selected);
+  } catch { /* Tab preferences are optional. */ }
+  selectShift(id);
   render();
-  if (saved && takeOver) window.scrollTo(0,0);
-  else if (saved && id === shift && g.ended(s)) $("result").scrollIntoView({block:"nearest"});
+  document.body.inert = false;
+}
+
+function changeProgress(shift, expected, actions, takeOver = false) {
+  const change = {shift, expected, actions};
+  enqueue(async () => {
+    $("saveNote").textContent = "正在保存本班进度…";
+    const result = db ? await OvenProgress.write(db, change)
+                      : OvenProgress.edit({v: 1, id, paths}, change);
+    paths = result.record.paths;
+    if (!result.changed) {
+      notice = "「" + g.shifts[shift].name + "」已变更。已读回最新班记，本次操作未执行。";
+    } else if (db) {
+      notice = result.mirrorFailed ? "本班已保存。浏览器未能更新旧版兼容副本。" : "";
+    }
+    if (result.changed && takeOver) selectShift(shift);
+    render();
+    if (result.changed && takeOver) window.scrollTo(0,0);
+    else if (result.changed && id === shift && g.ended(s)) $("result").scrollIntoView({block:"nearest"});
+  });
 }
 function clock(t,shift=id){const mins=g.shifts[shift].start+t*5;return [Math.floor(mins/60),mins%60].map(n=>String(n).padStart(2,"0")).join(":");}
 function dish(i,shift=id){return g.recipes[g.shifts[shift].orders[i][0]];}
@@ -173,11 +142,12 @@ function render(){
   if(a){const restored=document.querySelector('[data-action="'+a+'"]:enabled');(restored || (done?$("seeLog"):$("wait"))).focus({preventScroll:true});}
 }
 function switchTo(shift) {
-  const record = readProgress();
-  if (record) paths = record.paths;
-  selectShift(shift);
-  render();
-  window.scrollTo(0,0);
+  enqueue(async () => {
+    if (db) paths = (await OvenProgress.read(db)).record.paths;
+    selectShift(shift);
+    render();
+    window.scrollTo(0,0);
+  });
 }
 function confirmReset(){
   const shift = id, expected = paths[shift];
@@ -192,7 +162,8 @@ $("shift").onchange=e=>switchTo(Number(e.target.value));
 $("undo").onclick=()=>changeProgress(id, paths[id], paths[id].slice(0, -1));
 $("reset").onclick=confirmReset;
 $("help").onclick=()=>modal("炉班手册",'<p>把发酵好的面包在收班前全部烤好。阅读与思考时，游戏时钟停住。</p><ol><li><b>看单。</b>入炉时段含首尾时刻。超时仍在架上的面团会过发。</li><li><b>入炉。</b>实温恰好等于单上温度，且有空位，便可装入一单。一次动作推进五分钟。</li><li><b>控温。</b>选目标温度算一轮。先以本轮起始实温烘烤，再向目标升降 10°C。等待也会推进一轮。</li><li><b>出炉。</b>实温距配方 ±10°C 以内累计一轮，差距更大则暂停烘烤。烤满轮数自动交付，无需另行操作。</li></ol><p>每班独立自动保存。撤销可回到上一轮。</p>',[["回到工作台"]]);
-render();
+document.body.inert = true;
+enqueue(restore);
 
 // A replay preview operates on a copy. Writing a branch is a separate confirmed action.
 let archive=null, cursor=0, readRequest=0;
