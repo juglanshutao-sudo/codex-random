@@ -82,15 +82,35 @@ def take():
     node,r=wait_label("Narration",{"toggle button"},"a11y-footer")
     stamp("activate-Narration-toggle",r)
     activate(node,r)
-    # Author's MediaOverlayBox has 0.75, 1.25 preset buttons; native TTS has a speed slider
-    # and pitch instead. Both presets and absence of pitch are prerequisites before clicking.
-    pad={"toggle button","radio button","push button"}
-    wait_label("0.75",pad,"a11y-narration")
-    wait_label("1.25",pad,"a11y-narration")
-    assert not any("Pitch" in (r["name"],r["description"]) for _,r in snap("a11y-mo")), "TTS UI present"
-    node,r=wait_label("Play/Pause",roles,"a11y-play")
-    stamp("activate-Media-overlay-Play/Pause",r)
-    activate(node,r)
+    # The 3.1.1 GTK build flattens the verified native popover into the
+    # Narration toggle's accessible name. First confirm exact semantic controls.
+    for _ in range(15):
+        rows=snap("a11y-narration")
+        views=[r for _,r in rows if r["role"]=="toggle button" and r["description"]=="Narration"
+               and all(x in r["name"] for x in ("0.75","1.25","Play/Pause","Stop")) and "Pitch" not in r["name"]]
+        if len(views)==1: break
+        time.sleep(.25)
+    assert len(views)==1 and not any("Pitch" in r["name"] for _,r in rows),views
+    focus()
+    # Independently match the exact popover's visible blue circular play control,
+    # observed in the prior sandboxed native capture, not a blind click.
+    x0,y0,w,h=1077,619,64,64
+    pixels=subprocess.check_output(["ffmpeg","-v","error","-f","x11grab","-video_size",f"{w}x{h}",
+        "-i",f"{__import__('os').environ['DISPLAY']}.0+{x0},{y0}","-frames:v","1","-pix_fmt","rgb24","-f","rawvideo","-"],timeout=5)
+    assert len(pixels)==w*h*3
+    colors=[tuple(pixels[i:i+3]) for i in range(0,len(pixels),3)]
+    blue=[(i%w,i//w) for i,(r,g,b) in enumerate(colors) if r<95 and 85<g<170 and b>180 and b-g>55]
+    assert 850<=len(blue)<=1800,len(blue)
+    l,t=min(x for x,y in blue), min(y for x,y in blue)
+    rr,bb=max(x for x,y in blue), max(y for x,y in blue)
+    assert 37<=rr-l<=50 and 37<=bb-t<=50 and 24<=(l+rr)//2<=40 and 24<=(t+bb)//2<=40, (l,t,rr,bb)
+    cx,cy=(l+rr)//2,(t+bb)//2
+    white=sum(min(colors[y*w+x])>235 for y in range(cy-7,cy+8) for x in range(cx-7,cx+8))
+    assert white>=20,white
+    stamp("click-verified-native-Media-overlay-Play",{"toggle":views[0],"play":[x0+cx,y0+cy],"blue":len(blue),"white":white})
+    x("mousemove","--sync",x0+cx,y0+cy)
+    focus()
+    x("click",1)
     time.sleep(15)
     snap("a11y-after")
     stamp("capture-control-done")
