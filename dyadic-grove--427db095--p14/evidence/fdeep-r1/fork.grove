@@ -1,0 +1,9 @@
+{
+  "format": "grove/1",
+  "ground": "ground",
+  "edges": [
+    {"id": "trunk", "u": "ground", "v": "joint", "color": "B"},
+    {"id": "bud",   "u": "joint",  "v": "blue_tip", "color": "B"},
+    {"id": "leaf",  "u": "joint",  "v": "red_tip", "color": "R"}
+  ]
+}

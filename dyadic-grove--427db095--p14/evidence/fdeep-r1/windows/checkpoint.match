@@ -1,0 +1,44 @@
+{
+  "format": "grove-match/1",
+  "board": {
+    "format": "grove/1",
+    "ground": "ground",
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "ground",
+        "v": "joint",
+        "color": "B"
+      },
+      {
+        "id": "bud",
+        "u": "joint",
+        "v": "blue_tip",
+        "color": "B"
+      },
+      {
+        "id": "leaf",
+        "u": "joint",
+        "v": "red_tip",
+        "color": "R"
+      }
+    ]
+  },
+  "first": "B",
+  "moves": [
+    {
+      "side": "B",
+      "cut": "bud",
+      "fell": [],
+      "before": "1",
+      "after": "1/2"
+    },
+    {
+      "side": "R",
+      "cut": "leaf",
+      "fell": [],
+      "before": "1/2",
+      "after": "1"
+    }
+  ]
+}

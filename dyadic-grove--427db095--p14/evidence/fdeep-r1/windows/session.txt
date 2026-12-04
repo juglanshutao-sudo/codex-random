@@ -1,0 +1,24 @@
+Graphical terminal session, captured 2026-12-04T15:18:15+00:00
+Display :84 (Xorg dummy display, xfwm4, two xfce4-terminal windows).
+Commands entered through X11 keyboard events. Screenshots capture the root window.
+Both CLI processes were alive for both screenshots.
+CLI /workspace/fdeep-427-p14/dyadic-grove--427db095--p14/cli.py
+CLI working directory /workspace/fdeep-427-p14/dyadic-grove--427db095--p14/evidence/fdeep-r1/windows
+
+1. Dyadic Grove | Save
+X11 window 0x600003, terminal process 1467, CLI PID 1474, TTY /dev/pts/0
+argv: /usr/bin/python3 -B /workspace/fdeep-427-p14/dyadic-grove--427db095--p14/cli.py play ../fork.grove
+WM_NAME(STRING) = "1. Dyadic Grove | Save"
+_NET_WM_PID(CARDINAL) = 1467
+
+2. Dyadic Grove | Resume
+X11 window 0x800003, terminal process 1481, CLI PID 1488, TTY /dev/pts/1
+argv: /usr/bin/python3 -B /workspace/fdeep-427-p14/dyadic-grove--427db095--p14/cli.py play checkpoint.match
+WM_NAME(STRING) = "2. Dyadic Grove | Resume"
+_NET_WM_PID(CARDINAL) = 1481
+
+Window 1 input: cut bud | cut leaf | save checkpoint.match
+Window 2 input after resume.png: cut trunk
+win.png captures window 2 after the third cut.
+fork.grove SHA256 fdb6cc82d7284b9b95db76435cedfd23a9f5f7ad262b3a69b7487d71fc6552e2
+checkpoint.match SHA256 0d0608c1fc62e1327213b6c6cc6bee974fd12f98cd1f33d9c050e989e932800c
