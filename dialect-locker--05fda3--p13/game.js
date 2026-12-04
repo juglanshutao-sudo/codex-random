@@ -6,27 +6,39 @@ const saveKey = 'dialect-locker-v1';
 const choices = ['*','a','i','u','iu'];
 const normalStage = ['condition','roots','witness','refine','seal','proof','done'];
 const initial = () => ({stage:'condition', choice:null, selected:[], opened:[], evidence:[], archived:false, word:''});
-let book = {file:'key', pages:{}};
+const lastFileKey = saveKey + ':file';
+const caseKey = id => saveKey + ':case:' + id;
+function readStored(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+function writeStored(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+}
+const legacy = readStored(saveKey);
+const lastFile = readStored(lastFileKey) ?? legacy?.file;
+const book = {file:L.cases.some(f=>f.id===lastFile)?lastFile:'key', pages:{}};
+const unsaved = new Set();
 let notice = null;
-try {
-  const value = JSON.parse(localStorage.getItem(saveKey));
-  if (value && L.cases.some(f => f.id === value.file)) {
-    book.file = value.file;
-    for (const f of L.cases) {
-      const p = value.pages?.[f.id];
-      if (!p || !normalStage.includes(p.stage)) continue;
-      const opened = [...new Set((Array.isArray(p.opened)?p.opened:[]).filter(i => Number.isInteger(i) && f.witnesses?.[i]))];
-      if ((p.stage === 'witness' || p.stage === 'refine') && !f.witnesses) continue;
-      if (p.stage !== 'condition' && p.choice !== f.rules[1][2]) continue;
-      if (['seal','proof','done','refine'].includes(p.stage) && L.guesses(f,opened).length !== 1) continue;
-      book.pages[f.id] = {stage:p.stage, choice:choices.includes(p.choice)?p.choice:null,
-        selected:L.allRoots(f).filter(r => Array.isArray(p.selected) && p.selected.includes(r)),
-        opened, evidence:Proof.build(f,opened).cards.map(c=>c.id).filter(id=>Array.isArray(p.evidence)&&p.evidence.includes(id)),
-        archived:p.stage==='done'||(p.stage==='proof'&&p.archived===true), word:typeof p.word === 'string'?p.word.slice(0,16):''};
-    }
-  }
-} catch { /* Private sessions can still finish a case in memory. */ }
-function save() {try {localStorage.setItem(saveKey, JSON.stringify(book));} catch {}}
+
+function restoreCase(f) {
+  // Quota or privacy settings may leave the newest draft only in this tab.
+  if (unsaved.has(f.id)) return;
+  const p = readStored(caseKey(f.id)) ?? legacy?.pages?.[f.id];
+  if (!p || !normalStage.includes(p.stage)) return;
+  const opened = [...new Set((Array.isArray(p.opened)?p.opened:[]).filter(i => Number.isInteger(i) && f.witnesses?.[i]))];
+  if ((p.stage === 'witness' || p.stage === 'refine') && !f.witnesses) return;
+  if (p.stage !== 'condition' && p.choice !== f.rules[1][2]) return;
+  if (['seal','proof','done','refine'].includes(p.stage) && L.guesses(f,opened).length !== 1) return;
+  book.pages[f.id] = {stage:p.stage, choice:choices.includes(p.choice)?p.choice:null,
+    selected:L.allRoots(f).filter(r => Array.isArray(p.selected) && p.selected.includes(r)),
+    opened, evidence:Proof.build(f,opened).cards.map(c=>c.id).filter(id=>Array.isArray(p.evidence)&&p.evidence.includes(id)),
+    archived:p.stage==='done'||(p.stage==='proof'&&p.archived===true), word:typeof p.word === 'string'?p.word.slice(0,16):''};
+}
+L.cases.forEach(restoreCase);
+function save() {
+  if (writeStored(caseKey(book.file), book.pages[book.file])) unsaved.delete(book.file);
+  else unsaved.add(book.file);
+}
 const file = () => L.cases.find(f => f.id === book.file);
 const page = () => book.pages[book.file] ??= initial();
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -44,15 +56,31 @@ function ledgerQuestion(f, p) {
   if (p.stage === 'proof') return '哪些证据足以重现登记条件和祖形？';
   return '核对三埠词牌与归档祖形。';
 }
+function renderArchiveStatus() {
+  for (const button of $('files').children) {
+    const archived = book.pages[button.dataset.file]?.archived;
+    const badge = button.querySelector('em');
+    if (archived && !badge) button.insertAdjacentHTML('beforeend','<em aria-label="已结案">✓</em>');
+    else if (!archived) badge?.remove();
+  }
+  $('progress').textContent = '已归档 '+L.cases.filter(c=>book.pages[c.id]?.archived).length+' / 3';
+}
+window.addEventListener('storage', ({key}) => {
+  const other = L.cases.find(f=>f.id!==book.file && key===caseKey(f.id));
+  if (!other) return;
+  const wasArchived = Boolean(book.pages[other.id]?.archived);
+  restoreCase(other);
+  if (wasArchived !== Boolean(book.pages[other.id]?.archived)) renderArchiveStatus();
+});
 function renderStatic() {
   const f = file(), p = page();
-  $('files').innerHTML = L.cases.map(c => '<button data-file="'+c.id+'" aria-current="'+(c.id===f.id?'page':'false')+'"><i>'+c.number+'</i><span>'+c.name+'</span>'+(book.pages[c.id]?.archived?'<em aria-label="已结案">✓</em>':'')+'</button>').join('');
+  $('files').innerHTML = L.cases.map(c => '<button data-file="'+c.id+'" aria-current="'+(c.id===f.id?'page':'false')+'"><i>'+c.number+'</i><span>'+c.name+'</span></button>').join('');
   $('hero').innerHTML = '<div class="specimen"><div class="hero-copy"><div class="hero-meta"><span>失物档案 / '+f.number+'</span><i></i>'+f.group+'</div><h1>'+f.name+'</h1><p>'+f.detail+'</p></div><figure><img alt="'+f.name+'物证描图" src="art/'+f.id+'.svg"><figcaption>'+f.material+' <span>／</span> '+f.location+'</figcaption></figure></div>';
   $('ledger').innerHTML = '<div class="section-kicker">FIELD REGISTER</div><div class="heading-line"><h2>三埠对音簿</h2><span>同源词 '+f.rows.length+' 组</span></div><div class="ledger-note"><p>'+ledgerQuestion(f,p)+'</p><small>'+f.item+'词牌 · 北埠 '+mono(f.seen[0])+' ／ 芦汊 '+mono(f.seen[1])+'</small></div>'+
   '<div class="ledger-table"><table><thead><tr><th scope="col">失物</th><th scope="col" class="comparison">旧标签</th>'+L.ports.map((port,i)=>'<th scope="col" class="'+(i===1?'comparison':'')+'">'+port+'</th>').join('')+'</tr></thead><tbody>'+
   f.rows.map(([name,root,observed])=>'<tr><th scope="row">'+name+'</th><td class="old">*'+root+'</td>'+observed.map((x,i)=>'<td class="'+(i===1?'reed':'')+'">'+x+'</td>').join('')+'</tr>').join('')+
   '</tbody></table></div><div class="rulebook"><h3>寄存所已核实的变读</h3><div><span>北埠</span>'+fullRule(f.rules[0])+'</div><div><span>盐湾</span>'+fullRule(f.rules[2])+'</div><p>* 标记祖形。只变首声母；其他音保持原样。</p></div><a class="mobile-link" href="#work">去填鉴定单 ↓</a>';
-  $('progress').textContent = '已归档 '+L.cases.filter(c=>book.pages[c.id]?.archived).length+' / 3';
+  renderArchiveStatus();
 }
 const stepIndex = stage => stage==='condition'?0:['roots','witness','refine'].includes(stage)?1:stage==='seal'?2:3;
 function stageNav(stage) {
@@ -135,7 +163,11 @@ function respond(message, good = false, focus = null) {
 }
 function changeFile(id) {
   if (book.file === id) return;
-  book.file=id; respond(null); document.querySelector('[data-file="'+id+'"]').focus({preventScroll:true});
+  book.file=id; notice=null;
+  writeStored(lastFileKey,id);
+  L.cases.forEach(restoreCase);
+  render();
+  document.querySelector('[data-file="'+id+'"]').focus({preventScroll:true});
   window.scrollTo({top:0,behavior:'instant'});
 }
 $('files').addEventListener('click',e=>{const b=e.target.closest('[data-file]');if (b) changeFile(b.dataset.file);});

@@ -1,0 +1,50 @@
+$ python -B tests/v0.py
+钥 roots ['pum'] seal options ['pum'] north-only first pum predicts pum actual pum
+梭 roots ['kim', 'gim'] seal options ['gim', 'him'] north-only first kim predicts him actual gim
+砣 roots ['sun', 'zun'] seal options ['sun'] north-only first sun predicts sun actual sun
+北埠配件 ('kan', 'kan') distinguishes False
+芦汊配件 ('kan', 'gan') distinguishes True
+北埠抄本 ('kim', 'kim') distinguishes False
+
+$ node tests/engine.test.js
+✔ 24 distinct original calibration labels exclude each sealed root in its own file (1.159608ms)
+✔ public condition menu admits one condition per ledger, each error has a concrete row (0.583835ms)
+✔ all 72 manually transcribed observations agree with forward derivation (2.260158ms)
+✔ northern merger and reed contrast uniquely recover key (0.281366ms)
+✔ shuttle allows two roots with different withheld predictions (0.230512ms)
+✔ only reed accessory changes feasible roots; probe order and repetitions preserve evidence (0.368846ms)
+✔ irreducibly equivalent old forms give a common prediction (0.408836ms)
+✔ seals are separate literals and match every final candidate (0.192565ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12.345955
+
+$ node tests/proof.test.js
+oracle key opened [] subsets 1024 survivors [ [ 'i', 'pum' ] ] minimum 2 bases [ [ 'r0', 'p1' ], [ 'r2', 'p1' ], [ 'r6', 'p1' ] ]
+oracle shuttle opened [ 1 ] subsets 2048 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]
+oracle shuttle opened [ 0, 1 ] subsets 4096 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]
+oracle shuttle opened [ 2, 1 ] subsets 4096 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]
+oracle shuttle opened [ 2, 0, 1 ] subsets 8192 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]
+oracle weight opened [] subsets 1024 survivors [ [ 'u', 'sun' ], [ 'u', 'zun' ] ] minimum 2 bases [ [ 'r1', 'r3' ], [ 'r3', 'r5' ], [ 'r3', 'r7' ] ]
+✔ key opened  agrees with independent exhaustive oracle (44.412161ms)
+✔ shuttle opened 1 agrees with independent exhaustive oracle (27.616691ms)
+✔ shuttle opened 0,1 agrees with independent exhaustive oracle (27.619525ms)
+✔ shuttle opened 2,1 agrees with independent exhaustive oracle (17.523823ms)
+✔ shuttle opened 2,0,1 agrees with independent exhaustive oracle (44.933122ms)
+✔ weight opened  agrees with independent exhaustive oracle (4.620192ms)
+✔ an unopened slip and the withheld seal cannot serve as evidence (1.184404ms)
+✔ duplicate selected IDs do not count a card twice (0.138005ms)
+✔ a deletion-minimal set need not have the fewest cards (0.328407ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.148527
