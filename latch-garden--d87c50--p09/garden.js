@@ -29,17 +29,35 @@ function restoreRoute(i,path) {
   for(const d of path) {if(reached(i,s))return null;const n=step(i,s,d);if(!n)return null;states.push(s);s=n;}
   return {s,states};
 }
-function persist() {try{localStorage.setItem(key,JSON.stringify({stage,route,best}));}catch{/* Private or full storage still allows this session to play. */}}
+function savedBests(data) {
+  const valid=Array(CHAMBERS.length).fill(null);
+  for(let i=0;i<valid.length;i++){
+    const candidate=data?.best?.[i],replay=restoreRoute(i,candidate);
+    if(!replay||!reached(i,replay.s))break;
+    valid[i]=candidate;
+  }
+  return valid;
+}
+function persist(navigate=false) {
+  try{
+    const raw=localStorage.getItem(key);let data;
+    try{data=JSON.parse(raw);}catch{/* A new save can replace malformed JSON. */}
+    const current=savedBests(data);
+    const merged=best.map((route,i)=>!route?current[i]:current[i] && current[i].length<=route.length?current[i]:route);
+    const refreshed=merged.some((route,i)=>route!==best[i]);
+    best=merged;
+    const keepOther=!navigate && Number.isInteger(data?.stage) && data.stage!==stage &&
+      data.stage>=0 && data.stage<best.length && unlocked(data.stage) && restoreRoute(data.stage,data.route);
+    localStorage.setItem(key,JSON.stringify({stage:keepOther?data.stage:stage,route:keepOther?data.route:route,best}));
+    if(refreshed)renderPath();
+  }catch{/* Private or full storage still allows this session to play. */}
+}
 function unlocked(i){return i===0||Boolean(best[i-1]);}
 function load() {
   state=startOf(0);
   try {
     const data=JSON.parse(localStorage.getItem(key));if(!data)return;
-    for(let i=0;i<best.length;i++) {
-      const candidate=data.best?.[i], replay=restoreRoute(i,candidate);
-      if(!unlocked(i)||!replay||!reached(i,replay.s))break;
-      best[i]=candidate;
-    }
+    best=savedBests(data);
     if(Number.isInteger(data.stage)&&data.stage>=0&&data.stage<best.length&&unlocked(data.stage)){
       stage=data.stage;state=startOf(stage);
       const progress=restoreRoute(stage,data.route);if(progress) {state=progress.s;history=progress.states;route=data.route;}
@@ -109,7 +127,7 @@ function renderPath() {
 }
 function choose(i,fresh=false) {
   if(!unlocked(i))return;closeDialog();
-  if(i!==stage||fresh){stage=i;route='';history=[];state=startOf(i);persist();}
+  if(i!==stage||fresh){stage=i;route='';history=[];state=startOf(i);persist(true);}
   stageInfo();board.focus({preventScroll:true});
 }
 function move(dir) {
