@@ -113,7 +113,8 @@ def portrait(pw,src,out,report):
                   v.addEventListener('seeked',done,{once:true});v.currentTime=t;
                   setTimeout(()=>reject(Error('native seek timeout '+t)),7000);})''',t)
                 img=base64.b64decode(result.pop('rgb')); direct=ref[n]
-                assert len(img)==len(direct) and result['ready']>=2 and result['paused'] and not result['ended'],result
+                assert len(img)==len(direct) and result['ready']>=2 and result['paused'],result
+                assert is_final_frame or not result['ended'],result
                 assert abs(t-result['t'])<=0.016,result
                 delta=sum(abs(a-b) for a,b in zip(img,direct,strict=True))/len(img)
                 assert delta<=10,(name,n,delta)
