@@ -58,7 +58,8 @@ def dialect(pw,src,out,report):
             root(p,"zun");choose(p,"act","roots")
             p.locator("#word").fill("sun");p.locator("#word").press("Enter")
             choose(p,"evidence","r3");choose(p,"act","certify")
-            expect(p.locator("#work")).to_contain_text("4 个解释")
+            # r3 excludes *, i and iu; r3 alone retains a/u for each root, two more than full evidence.
+            expect(p.get_by_role("status")).to_contain_text("另有 2 个解释")
             choose(p,"evidence","r5");choose(p,"act","certify")
             expect(p.locator(".proof-receipt")).to_contain_text("最小充分证据 · 2 张")
             expect(p.locator("#progress")).to_have_text("已归档 1 / 3")
