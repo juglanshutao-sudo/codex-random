@@ -7,6 +7,7 @@ const reward = {cross:'过线 +1',nest:'套线 +1',apart:'双方 +0'};
 const initial = {sample:[[1,3],[2,8]],ending:[[1,2],[3,4]],gift:[[1,3]],blank:[]};
 const titles = {sample:'两针示范',ending:'四孔残局',gift:'送分保和',blank:'空白绣条',branch:'改针试局'};
 const key = 'arc-rivals-game.v1';
+const selectionKey = key + '.selection';
 const letter = i => 'ABCD'[i];
 const fmt = p => p.join('–');
 const sign = n => n > 0 ? '+'+n : String(n);
@@ -16,19 +17,35 @@ function fresh(opening='sample', mode='local', human=0) {
   const prefix=G.replay(initial[opening]);
   return {opening,mode,human,round:1,previous:null,prefix,history:prefix};
 }
+function readStoredBook(){
+  const raw=localStorage.getItem(key);
+  if(!raw)return null;
+  const data=JSON.parse(raw);
+  const stored=ArcBook.read(data);
+  const revision=data.storageRevision || 'legacy';
+  const [savedRevision,index]=(localStorage.getItem(selectionKey)||'').split(':');
+  if(savedRevision===revision && /^\d+$/.test(index) && stored.lines[Number(index)]){
+    stored.active=Number(index);
+  }
+  return {book:stored,revision};
+}
 function restore(){
   try {
-    const raw=localStorage.getItem(key);
-    return raw ? ArcBook.read(JSON.parse(raw)) : ArcBook.start(fresh());
+    return readStoredBook()?.book ?? ArcBook.start(fresh());
   }catch{savedWarning='无法读取上局，已打开两针示范。';return ArcBook.start(fresh());}
 }
 let book=restore(), game=book.lines[book.active].state;
+let unsavedContent=false;
 let selected=[],cursor=null,forecast=null,timer=0,epoch=0;
 const visible=()=>cursor===null?game.history:game.history.slice(0,cursor);
 const isCPU=()=>game.mode==='cpu'&&game.history.length<4&&game.history.length%2!==game.human;
 function persist(){
-  try{localStorage.setItem(key,JSON.stringify(book));savedWarning='';}
-  catch{savedWarning='本机无法保存，此页仍可打完本局。';}
+  try{
+    // Bind navigation bookmarks to this content write, including replacements by import.
+    const storageRevision=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+    localStorage.setItem(key,JSON.stringify({...book,storageRevision}));
+    unsavedContent=false;savedWarning='';
+  }catch{unsavedContent=true;savedWarning='本机无法保存，此页仍可打完本局。';}
 }
 function occupant(index) {
   if(game.mode==='cpu')return game.human===index?'我':'电脑';
@@ -185,9 +202,24 @@ function renderLines(){
   get('lineStatus').textContent=parent===null?'当前查看实局。线路菜单可打开已保留的变体。':
     '从'+lineName(parent)+'的第 '+depth+' 针后分出；双方的棋谱和比分分别保留。';
 }
-function switchLine(i){
+function showLine(i){
   resetView();book.active=i;game=book.lines[i].state;
-  get('audit').open=game.history.length===4;saveRender();
+  get('audit').open=game.history.length===4;render();queueCPU();
+}
+function switchLine(i){
+  if(!unsavedContent){
+    try{
+      const stored=readStoredBook();
+      if(stored){
+        book=stored.book;
+        if(!book.lines[i])i=book.active;
+        // A reader may have missed new variations. Only publish the selected index.
+        localStorage.setItem(selectionKey,stored.revision+':'+i);
+        savedWarning='';
+      }
+    }catch{savedWarning='本机无法同步当前选谱。';}
+  }
+  showLine(i);
 }
 get('lineSelect').onchange=e=>switchLine(Number(e.target.value));
 get('sourceLine').onclick=()=>switchLine(book.lines[book.active].parent);
@@ -203,7 +235,7 @@ get('importBook').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   try{
     const incoming=ArcBook.read(JSON.parse(await file.text()));
-    book=incoming;switchLine(incoming.active);
+    book=incoming;persist();showLine(incoming.active);
     get('fileStatus').textContent='已载入 '+book.lines.length+' 条线路。';
   }catch{get('fileStatus').textContent='载入失败，当前绣谱已保留。请检查文件格式、孔号与分支来源。';}
   e.target.value='';
