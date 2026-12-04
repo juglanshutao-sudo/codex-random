@@ -1,0 +1,10 @@
+Chromium 156.0.8078.79
+Control (B reloads before navigating): [{'type': 'jump', 'to': 12}]
+A jump / B navigation / fresh C: {"after_jump": [{"type": "jump", "to": 12}], "after_stale_navigation": [], "fresh_tab_after_reload": "D4", "fresh_tab_actions": []}
+Traceback (most recent call last):
+  File "/tmp/n46-p09-final-red.YWkLjBBp/tests/navigation_tabs.py", line 129, in <module>
+    run(browser, f"http://127.0.0.1:{server.server_port}/")
+  File "/tmp/n46-p09-final-red.YWkLjBBp/tests/navigation_tabs.py", line 65, in run
+    assert after_nav == jump and observed["fresh_tab_after_reload"] == "D2" and observed["fresh_tab_actions"] == jump, observed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'after_jump': [{'type': 'jump', 'to': 12}], 'after_stale_navigation': [], 'fresh_tab_after_reload': 'D4', 'fresh_tab_actions': []}

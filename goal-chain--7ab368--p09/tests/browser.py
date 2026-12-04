@@ -8,6 +8,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+from navigation_tabs import run as verify_navigation
+
 ROOT = Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -83,6 +85,7 @@ def run(capture=False):
                 assert not errors,errors
                 results.append({"viewport":[width,height],"firstGoal":"I5","derbyGoal":"I4","exportMatches":True,"reloadedAt":"F2","badImportPreserved":True,"keyboardLanding":"F2","frameEnterCount":6,"branchesChecked":["B6:miss","F2:east"],"pageErrors":errors})
                 ctx.close()
+            verify_navigation(browser, url, log=lambda *args: None)
             browser.close()
     finally:
         http.shutdown()

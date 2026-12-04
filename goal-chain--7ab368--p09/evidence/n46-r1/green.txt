@@ -1,0 +1,6 @@
+Chromium 156.0.8078.79
+Control (B reloads before navigating): [{'type': 'jump', 'to': 12}]
+A jump / B navigation / fresh C: {"after_jump": [{"type": "jump", "to": 12}], "after_stale_navigation": [{"type": "jump", "to": 12}], "fresh_tab_after_reload": "D2", "fresh_tab_actions": [{"type": "jump", "to": 12}]}
+Replay including exit: 0 storage writes; after A undid D2, live ball D4; duel F4 retained.
+Confirmed restart + reload: switchback empty at D4; duel F4 survives its own reload.
+Legacy book: resumed duel F4, remembered retreat, selected switchback D2; records unchanged.
