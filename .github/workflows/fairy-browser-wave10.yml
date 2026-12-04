@@ -1,0 +1,36 @@
+name: Fairy independent browser coverage wave 10
+on:
+  push:
+    branches: [dot/fairy-browser-wave10-20261204]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-browser-wave10-20261204
+      - uses: actions/checkout@v4
+        with:
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject
+          persist-credentials: false
+          sparse-checkout: night-shift-duet--4e21931763--p10
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned browser runner
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise physical-file-origin standalone offline behavior
+        run: bash _lab/fairy-browser-wave10-20261204/run-pinned.sh "$GITHUB_WORKSPACE/subject" "$RUNNER_TEMP/wave10-receipts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave10-k17-tech-only
+          path: ${{ runner.temp }}/wave10-receipts
+          if-no-files-found: warn
