@@ -1,0 +1,46 @@
+name: Fairy Chimes technical browser diagnostic
+on:
+  push:
+    branches: [dot/fairy-chimes-diagnostic-20261204]
+permissions:
+  contents: read
+jobs:
+  chimes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-chimes-browser-diagnostic-20261204
+      - uses: actions/checkout@v4
+        with:
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: three-door-chimes--2c70a828--p15
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser setup
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Verify pinned subject and run isolated technical diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          project=three-door-chimes--2c70a828--p15
+          test "$(git -C subject rev-parse HEAD)" = 2cb25abb990d5c673b575d37a2c48078cc350a00
+          test "$(git -C subject rev-parse "HEAD:$project")" = cc0d14747dadb06a5c8dfa4b6ebdf01a32f212e3
+          mkdir -p "$RUNNER_TEMP/chimes-browser-receipt"
+          env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 \
+            python _lab/fairy-chimes-browser-diagnostic-20261204/chimes-range.py \
+            "subject/$project" "$RUNNER_TEMP/chimes-browser-receipt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chimes-browser-receipt
+          path: ${{ runner.temp }}/chimes-browser-receipt
+          if-no-files-found: warn
