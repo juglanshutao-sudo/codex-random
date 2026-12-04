@@ -2,11 +2,38 @@ const E=Induction, $=id=>document.getElementById(id);
 const storage='orrery.induction.line.1', roman=['I','II','III'], sig=['☼','☾','✧'];
 const numSeed=n=>String(n).padStart(6,'0');
 let game=E.create(417), selected=4, cursor=0;
+let savedTurn=null;
+// A draft belongs to one saved position. A rule picker never writes the game record.
+const draftKey=turn=>storage+'.rule.'+(turn ?? 'opening');
 try {
-  const saved=JSON.parse(localStorage.getItem(storage));
+  savedTurn=localStorage.getItem(storage);
+  const saved=JSON.parse(savedTurn);
   if(saved && saved.format===1){game=E.replay(saved.seed,saved.actions); if(E.all.includes(saved.selected))selected=saved.selected;}
+  const draft=JSON.parse(localStorage.getItem(draftKey(savedTurn)));
+  if(E.all.includes(draft))selected=draft;
 } catch {}
-function save(){try{localStorage.setItem(storage,JSON.stringify({format:1,seed:game.seed,actions:game.actions,selected}));}catch{}}
+function save(){
+  const next=JSON.stringify({format:1,seed:game.seed,actions:game.actions,selected});
+  try {
+    // An explicit deal may return to exactly the same seed and empty history.
+    localStorage.removeItem(draftKey(next));
+    localStorage.setItem(storage,next);
+    if(next!==savedTurn)localStorage.removeItem(draftKey(savedTurn));
+    savedTurn=next;
+  } catch {}
+}
+function chooseRule(rule){
+  try {
+    if(localStorage.getItem(storage)!==savedTurn){
+      location.reload();
+      return;
+    }
+    localStorage.setItem(draftKey(savedTurn),String(rule));
+  } catch {}
+  selected=rule;
+  $('rule').value=selected;
+  $('ruletext').textContent=E.rules[selected][1];
+}
 function card(c){
   return '<div class="card s'+E.suit(c)+'"><div class="frame"><span class="roman">'+roman[E.rank(c)-1]+'</span><canvas class="art" data-suit="'+E.suit(c)+'" aria-hidden="true"></canvas><span class="cardname">'+E.name(c)+'</span></div></div>';
 }
@@ -72,7 +99,7 @@ function openLedger(){
     const bad=game.evidence.find(e=>!E.agrees(i,e));
     return '<details><summary>'+r[0]+' <small>· '+(bad?'已见反证':'与记录相容')+'</small></summary><p>'+r[1]+'</p><p>'+(bad?'反证：'+desc(bad):'目前观测皆符合。')+'</p>'+(game.status==='open'?'<button class="action choose" data-r="'+i+'">记为我的假说</button>':'')+'</details>';
   }).join(''));
-  document.querySelectorAll('.choose').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.r);save();$('dialog').close();draw();$('claim').focus();});
+  document.querySelectorAll('.choose').forEach(b=>b.onclick=()=>{$('dialog').close();chooseRule(Number(b.dataset.r));$('claim').focus();});
 }
 const names=pool=>pool.map(r=>E.rules[r][0]).join('、')||'无';
 function splitView(groups) {
@@ -141,7 +168,7 @@ function openDeal(){
   };
 }
 $('rule').innerHTML=E.rules.map((r,i)=>'<option value="'+i+'">'+r[0]+'</option>').join('');
-$('rule').onchange=()=>{selected=Number($('rule').value);$('ruletext').textContent=E.rules[selected][1];save();};
+$('rule').onchange=()=>chooseRule(Number($('rule').value));
 $('hand').innerHTML=E.suits.map((s,i)=>'<div class="house">'+[1,2,3].map(n=>'<button class="handcard s'+i+'" data-card="'+(i*3+n-1)+'" aria-label="试出 '+s+' '+n+'"><span aria-hidden="true" class="sig">'+sig[i]+'</span><strong>'+n+'</strong><small>'+s+'</small></button>').join('')+'</div>').join('');
 document.querySelectorAll('.handcard').forEach(b=>b.onclick=()=>finishMove('test',Number(b.dataset.card)));
 $('close').onclick=()=>$('dialog').close();
