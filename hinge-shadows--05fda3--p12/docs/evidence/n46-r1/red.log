@@ -1,0 +1,13 @@
+Chromium 156.0.8078.79, two tabs, origin http://127.0.0.1:3412/
+{"step": "both open", "A": {"act": "第一场", "angles": [45, -45], "moves": 0}, "B": {"act": "第一场", "angles": [45, -45], "moves": 0}, "storage": {}}
+{"step": "A folds Act 1", "A": {"act": "第一场", "angles": [-90, -45], "moves": 1}, "B": {"act": "第一场", "angles": [45, -45], "moves": 0}, "storage": {"tide-mail-play-v1": {"index": 0, "games": [{"angles": [-90, -45], "completed": false, "moves": 1}, {"angles": [45, 45, -45], "completed": false, "moves": 0}, {"angles": [45, -45, 45, -45], "completed": false, "moves": 0}]}}}
+{"step": "B only browses to Act 2", "A": {"act": "第一场", "angles": [-90, -45], "moves": 1}, "B": {"act": "第二场", "angles": [45, 45, -45], "moves": 0}, "storage": {"tide-mail-play-v1": {"index": 1, "games": [{"angles": [45, -45], "completed": false, "moves": 0}, {"angles": [45, 45, -45], "completed": false, "moves": 0}, {"angles": [45, -45, 45, -45], "completed": false, "moves": 0}]}}}
+{"step": "both refreshed", "A": {"act": "第二场", "angles": [45, 45, -45], "moves": 0}, "B": {"act": "第二场", "angles": [45, 45, -45], "moves": 0}, "storage": {"tide-mail-play-v1": {"index": 1, "games": [{"angles": [45, -45], "completed": false, "moves": 0}, {"angles": [45, 45, -45], "completed": false, "moves": 0}, {"angles": [45, -45, 45, -45], "completed": false, "moves": 0}]}}}
+{"step": "both revisit Act 1", "A": {"act": "第一场", "angles": [45, -45], "moves": 0}, "B": {"act": "第一场", "angles": [45, -45], "moves": 0}, "storage": {"tide-mail-play-v1": {"index": 0, "games": [{"angles": [45, -45], "completed": false, "moves": 0}, {"angles": [45, 45, -45], "completed": false, "moves": 0}, {"angles": [45, -45, 45, -45], "completed": false, "moves": 0}]}}}
+Traceback (most recent call last):
+  File "/tmp/n46-p12-i9mr5jho/base/tests/shared_tabs.py", line 118, in <module>
+    verify(parser.parse_args().screenshot)
+  File "/tmp/n46-p12-i9mr5jho/base/tests/shared_tabs.py", line 86, in verify
+    assert state(a) == state(b) == moved, "Act 1 lost after B's navigation and refresh"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Act 1 lost after B's navigation and refresh

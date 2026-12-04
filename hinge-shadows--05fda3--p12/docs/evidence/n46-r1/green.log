@@ -1,0 +1,9 @@
+Chromium 156.0.8078.79, two tabs, origin http://127.0.0.1:3412/
+{"step": "both open", "A": {"act": "第一场", "angles": [45, -45], "moves": 0}, "B": {"act": "第一场", "angles": [45, -45], "moves": 0}, "storage": {}}
+{"step": "A folds Act 1", "A": {"act": "第一场", "angles": [-90, -45], "moves": 1}, "B": {"act": "第一场", "angles": [45, -45], "moves": 0}, "storage": {"tide-mail-play-v1:act:0": {"angles": [-90, -45], "completed": false, "moves": 1}}}
+{"step": "B only browses to Act 2", "A": {"act": "第一场", "angles": [-90, -45], "moves": 1}, "B": {"act": "第二场", "angles": [45, 45, -45], "moves": 0}, "storage": {"tide-mail-play-v1:act:0": {"angles": [-90, -45], "completed": false, "moves": 1}, "tide-mail-play-v1:index": 1}}
+{"step": "both refreshed", "A": {"act": "第二场", "angles": [45, 45, -45], "moves": 0}, "B": {"act": "第二场", "angles": [45, 45, -45], "moves": 0}, "storage": {"tide-mail-play-v1:act:0": {"angles": [-90, -45], "completed": false, "moves": 1}, "tide-mail-play-v1:index": 1}}
+{"step": "both revisit Act 1", "A": {"act": "第一场", "angles": [-90, -45], "moves": 1}, "B": {"act": "第一场", "angles": [-90, -45], "moves": 1}, "storage": {"tide-mail-play-v1:act:0": {"angles": [-90, -45], "completed": false, "moves": 1}, "tide-mail-play-v1:index": 0}}
+{"step": "fold, undo across navigation, restart; Act 2 kept its move", "A": {"act": "第一场", "angles": [45, -45], "moves": 0}, "B": {"act": "第一场", "angles": [45, -45], "moves": 0}, "storage": {"tide-mail-play-v1:act:0": {"angles": [45, -45], "completed": false, "moves": 0}, "tide-mail-play-v1:act:1": {"angles": [0, 45, -45], "completed": false, "moves": 1}, "tide-mail-play-v1:index": 0}}
+B revisited Act 1 without reloading and read A's latest fold.
+Legacy save: last act, both poses and completion restored; Act 1 restart survives reload while untouched Act 2 still has eight moves.

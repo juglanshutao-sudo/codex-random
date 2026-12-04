@@ -14,22 +14,30 @@ const makeButton=(label,props,fn)=>{
 };
 const storeKey='tide-mail-play-v1';
 const compact=matchMedia("(max-width:590px)");
-let index=0,joint=0,notes='',selectedHint=false;
+// The original record supplies legacy progress. Each act now owns its writable key.
+const navigationKey=storeKey+':index';
+const actKey=i=>storeKey+':act:'+i;
+function read(key){try{return JSON.parse(localStorage.getItem(key));}catch{return null;}}
+function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}
+const legacy=read(storeKey);
+const lastAct=read(navigationKey) ?? legacy?.index;
+let index=Number.isInteger(lastAct)&&acts[lastAct]?lastAct:0;
+let joint=0,notes='',selectedHint=false;
 const game=acts.map(a=>({angles:[...a.start],history:[],completed:false,moves:0}));
-try{
-  const stored=JSON.parse(localStorage.getItem(storeKey));
-  if(stored && Array.isArray(stored.games)){
-    if(Number.isInteger(stored.index)&&acts[stored.index])index=stored.index;
-    acts.forEach((a,i)=>{
-      const s=stored.games[i];
-      if(!s || !Array.isArray(s.angles) || s.angles.length!==a.start.length ||
-         !s.angles.every(n=>stops.includes(n)) || collision(pose(a.panels,s.angles)))return;
-      game[i].angles=s.angles;game[i].completed=s.completed===true;
-      game[i].moves=Number.isSafeInteger(s.moves)&&s.moves>=0?s.moves:0;
-    });
-  }
-}catch{}
-function save(){try{localStorage.setItem(storeKey,JSON.stringify({index,games:game.map(({angles,completed,moves})=>({angles,completed,moves}))}));}catch{}}
+function restoreAct(i,s){
+  const a=acts[i],g=game[i];
+  if(!Array.isArray(s?.angles) || s.angles.length!==a.start.length ||
+     !s.angles.every(n=>stops.includes(n)) || collision(pose(a.panels,s.angles)))return;
+  const moves=Number.isSafeInteger(s.moves)&&s.moves>=0?s.moves:0;
+  if(moves!==g.moves || s.angles.some((n,j)=>n!==g.angles[j]))g.history=[];
+  g.angles=s.angles;g.moves=moves;g.completed=s.completed===true;
+}
+acts.forEach((_,i)=>restoreAct(i,read(actKey(i)) ?? legacy?.games?.[i]));
+function commitAct(){
+  render();
+  const {angles,completed,moves}=game[index];
+  write(actKey(index),{angles,completed,moves});
+}
 const targets=acts.map(a=>shadows(a.panels,a.target));
 function screen(current,target,score,side,act,zoom=false){
   const all=[...current,...target].flat(2);
@@ -68,20 +76,25 @@ function model(frames){
   }).join('');
   return `<svg viewBox="0 0 410 153" role="img" aria-label="轴测折屏，当前选择折线${joint+1}"><defs><pattern id="grid" width="28" height="13" patternUnits="userSpaceOnUse"><path d="M-14 0l28 13 28-13M0-6.5l28 13L14 13" fill="none" stroke="#7f9c86" opacity=".22" stroke-width=".6"/></pattern></defs><path d="M5 91l128-65h142l127 65-128 54H137z" fill="url(#grid)"/>${drawn}${folds}</svg>`;
 }
-function switchAct(i){index=i;joint=0;notes='';selectedHint=false;save();render();}
+function switchAct(i){
+  index=i;joint=0;notes='';selectedHint=false;
+  write(navigationKey,index);
+  restoreAct(i,read(actKey(i)));
+  render();
+}
 function setAngle(value){
   const s=game[index],a=acts[index]; if(value===s.angles[joint])return;
   const {hit,next}=turn(a.panels,s.angles,joint,value);
   if(hit){notes='这次转动会让「'+a.panels[hit[0]].name+'」碰到「'+a.panels[hit[1]].name+'」。先挪开另一折。';render();return;}
   s.history.push([...s.angles]);s.angles=next;s.moves++;
-  notes='';selectedHint=false;save();render();
+  notes='';selectedHint=false;commitAct();
 }
-function restart(){const s=game[index];s.angles=[...acts[index].start];s.history=[];s.moves=0;joint=0;notes='已回到本场开头。';selectedHint=false;save();render();}
+function restart(){const s=game[index];s.angles=[...acts[index].start];s.history=[];s.moves=0;joint=0;notes='已回到本场开头。';selectedHint=false;commitAct();}
 function render(){
   const a=acts[index],s=game[index],frames=pose(a.panels,s.angles);
   const actual=shadows(a.panels,s.angles),goal=targets[index];
   const scores=actual.map((p,i)=>compare(p.ink,goal[i].ink)),won=scores.every(v=>v.equal);
-  if(won && !s.completed){s.completed=true;save();}
+  if(won)s.completed=true;
   $('acts').replaceChildren(...acts.map((item,i)=>makeButton((game[i].completed?'✓ ':'')+['启航','过潮','归信'][i],{'aria-current':i===index},()=>switchAct(i))));
   $('actno').textContent='第'+labels[index]+'场';$('acttitle').textContent=a.title;$('story').textContent=a.line;
   $('screens').innerHTML=actual.map((p,i)=>screen(p.polygons,goal[i].polygons,scores[i],i,a)).join('');
@@ -103,7 +116,7 @@ function render(){
   }
   $('paperlink').href='patterns/act-'+(index+1)+'.svg';$('paperlink').download='潮汐邮路-'+a.title+'.svg';
 }
-$('undo').addEventListener('click',()=>{const s=game[index];if(s.history.length){s.angles=s.history.pop();s.moves=Math.max(0,s.moves-1);notes='已撤回一折。';selectedHint=false;save();render();}});
+$('undo').addEventListener('click',()=>{const s=game[index];if(s.history.length){s.angles=s.history.pop();s.moves=Math.max(0,s.moves-1);notes='已撤回一折。';selectedHint=false;commitAct();}});
 $('restart').addEventListener('click',restart);
 $('hint').addEventListener('click',()=>{
   selectedHint=!selectedHint;notes='';
