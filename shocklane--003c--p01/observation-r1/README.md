@@ -51,7 +51,7 @@
 
 本轮固定 16 个非周期请求，全部方法使用同一时间表。两个新移动初值、一个驻波的界面起点在两种网格上均落于单元内部，另有平坦对照。参照解直接积分分段线性累积质量函数，用有理数获得单元平均，在与数值解比较时才转双精度。传感器定位为坐标所在整格。以驻波坐标 1/128 为例，网格 96 与 192 的解析读数分别为 37/64、11/32，主阈值标签随网格而变。细化会改变有效测量宽度；此实验不把同一物理坐标的单格平均当作固定孔径传感器。
 
-交通守恒通量、Godunov 及两种耗散通量沿用原项目。常见积分器也会在内部步跨过输出时刻后插值。本轮对比的是明确的读数发布约定。若允许用起点已知的斜率作前向预测，其可用时间需另行评估。对常系数耗散通量的一阶显式更新，从同一左端状态走一个分数步可与端点间直线相符；连续多次切步会改变后续推进的起点，经典 LF 的耗散系数还随实际步长而变。[交通流解析例](https://www.clawpack.org/riemann_book/html/Traffic_flow.html) · [SUNDIALS 输出时刻与插值说明](https://computing.llnl.gov/projects/sundials/usage-notes) · [Droniou 有限体积讲义 §2.2](https://math.univ-cotedazur.fr/u/nkonga/Cours/FDFV/poly_jaca_droniou.cr.pdf)
+交通守恒通量、Godunov 及两种耗散通量沿用原项目。常见积分器也会在内部步跨过输出时刻后插值。本轮对比的是明确的读数发布约定。若允许用起点已知的斜率作前向预测，其可用时间需另行评估。对于空间算子不随时间步长改变的一阶显式更新（本例中的 Godunov 与固定波速 Rusanov），从同一左端状态走一个分数步可与端点间直线相符；连续多次切步会改变后续推进的起点，经典 LF 的耗散系数还随实际步长而变。[交通流解析例](https://www.clawpack.org/riemann_book/html/Traffic_flow.html) · [SUNDIALS 输出时刻与插值说明](https://computing.llnl.gov/projects/sundials/usage-notes) · [Droniou 有限体积讲义 §2.2](https://math.univ-cotedazur.fr/u/nkonga/Cours/FDFV/poly_jaca_droniou.cr.pdf)
 
 全场误差与局部报警并非毫无数学联系。对于任一目标时刻、单元宽 h，单元的绝对值误差至多为当时的 E₁/h。如果这个上界小于测点解析读数到判定分界的距离，便可保证该测点分类正确。本轮比较采用跨时刻的平均 E₁ 和离散阈值；其中一个排序不足以推出另一个排序。
 
@@ -77,3 +77,16 @@ cmp evidence/cadence.csv "$work/cadence.csv"
 [冻结输入与阈值](protocol.json) · [独立单元积分](../observation_exact.py) · [三条推进轨迹与五种读法](../observe_r1.py) · [指标及等成本配对实现](../analyze_r1.py)
 
 图使用 Matplotlib 3.10.8 的无窗口后端生成。执行 `python3 -B plot_r1.py --data "$work/raw" --summary "$work/summary" --output "$work/selected-reversal.svg"` 可重绘所选反例。
+
+
+## 给 Fairy 的独立复核记录
+
+三名评审均未参与实现。三人核对的完整候选提交为 `5f16dc4433ed67cd30a7d0a87a9a1bdcb7f56b2c`，对应 P01 树 `2ab8ea87f69a141ad52dc47526257d24e44addfa`。之后附入评审材料及本页说明。分支为 `fdeep/003cd6c1-p01-r1`。
+
+| 独立角色 | 复核工作及结果 |
+| --- | --- |
+| [问题与已有工作 · r1_question](reviews/01-question.md) | 对照原 V3 和六项资料，核算精确标签、传感器孔径与发布时间，确认新增结论的适用范围。 |
+| [方法与实现 · r1_method](reviews/02-method.md) | 独立构造 Riemann 通量、邻居差分和精确空间投影，核对全部时间、测点、质量收支和汇总，20,736 个解析单元值完全一致。 |
+| [复现与反例 · r1_reproduce](reviews/03-reproduction.md) | 从冻结 Git 对象复跑，六份 R1 表、六份 V3 表与新图逐字节一致。改用点探头作为真值时，反转数由 21/96 变为 14/96；另验了逾期时保持屏幕上次显示值的策略。 |
+
+在项目目录执行 `python3 -B observation-r1/reviews/verify-observation-method.py .` 可用标准库独立重算轨迹与判定，并与归档逐项对照。[独立计算程序](reviews/verify-observation-method.py)
