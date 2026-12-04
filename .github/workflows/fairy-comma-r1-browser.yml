@@ -1,0 +1,40 @@
+name: Fairy Comma Tide independent R1 differential
+on:
+  push:
+    branches: [dot/fairy-comma-r1-browser-20261204]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-comma-r1-browser-20261204
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject-base
+          sparse-checkout: comma-tide--4870ed28--p10
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 034dca0342b6ac25d74f8008b125e7e21390513f
+          path: subject-candidate
+          sparse-checkout: comma-tide--4870ed28--p10
+      - name: Run native isolated browser differential
+        run: |
+          python -m venv "$RUNNER_TEMP/pw"
+          source "$RUNNER_TEMP/pw/bin/activate"
+          python -m pip install "playwright==1.62.0"
+          python -m playwright install --with-deps chromium
+          bash _lab/fairy-comma-r1-browser-20261204/run-pinned.sh "$GITHUB_WORKSPACE/subject-base" "$RUNNER_TEMP/comma-r1-receipts" "$GITHUB_WORKSPACE/subject-candidate"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comma-r1-browser-receipts
+          path: ${{ runner.temp }}/comma-r1-receipts
+          if-no-files-found: error
