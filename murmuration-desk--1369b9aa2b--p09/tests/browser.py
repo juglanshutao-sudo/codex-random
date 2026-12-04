@@ -6,7 +6,7 @@ from pathlib import Path
 from threading import Thread
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 root = Path(__file__).resolve().parents[1]
 out = root / "evidence"
@@ -46,6 +46,9 @@ with sync_playwright() as p:
             for turn,action in enumerate(row["witness"]):
                 page.locator("#actions button").nth(action).click()
                 page.locator("#advance").press("Enter")
+                # Sample after the confirmed turn, so both values belong to that turn.
+                turn_label = "航程结束" if turn+1==len(row["winds"]) else f"第 {turn+2} / {len(row['winds'])} 拍"
+                expect(page.locator("#turn")).to_have_text(turn_label)
                 if i==0 and turn==1:
                     before=page.locator("#tally").inner_text(),page.locator("#stock").inner_text()
                     page.reload()
@@ -74,14 +77,14 @@ with sync_playwright() as p:
         assert "归巢 9 / 目标 8" in content and "归巢数会从 9 变为 0" in content
         page.locator("#next").click()
         for _ in routes[2]["winds"]: page.locator("#advance").click()
-        assert page.locator("#outcome").inner_text()=="未达归巢目标"
+        expect(page.locator("#outcome")).to_have_text("未达归巢目标")
         assert "2 只偏低 1 格" in page.locator("#gatesReport").inner_text()
         assert "第 6 拍" in page.locator("#decision").inner_text()
         page.screenshot(path=out/f"{prefix}-finish-{'mobile' if mobile else 'desktop'}.png",full_page=True)
         page.locator("#altTrack").click()
         assert "累计 8 只归巢" in page.locator("#frameText").inner_text()
         page.locator("#undo").click()
-        assert not page.locator("#review").is_visible()
+        expect(page.locator("#review")).to_be_hidden()
         assert "第 7 拍" in page.locator("#targetLine").inner_text()
         assert not errors,errors
         print(viewport,"three perfect clears, all-wait loss, both replay tracks, first/last frames, real-vs-alternate score, gate gaps, export, keyboard, undo, reload and viewport checks passed")
