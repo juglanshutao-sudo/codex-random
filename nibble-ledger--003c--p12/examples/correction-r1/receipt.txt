@@ -1,0 +1,10 @@
+decode before.bin -> decoded.csv: exit 0 (decode: 4 record(s))
+encode corrected.csv -> after.bin: exit 0 (encode: 4 record(s))
+decode after.bin -> reopened.csv: exit 0 (decode: 4 record(s))
+amount -109.48 -> -118.48 (delta -9.00), units 152
+bytes changed (zero-based): 27 17->18, 28 84->74; 46 other bytes identical
+amount signs A D B E; units signs F F F F; R02 remains -0.00
+encode invalid.csv -> after.bin: exit 2 (nibble-ledger: record 4, field amount: value requires more than 2 fractional digits)
+rejected edit preserved the complete previous output
+before.bin SHA-256 6aefaea02aecda281013ec7c341adfa9094e347a9f73cd3f0496fdb6b4508639
+after.bin  SHA-256 234f1ec7585c644951cb57945ab13c90a7abbaaa8f1492725a5b8b2293293da3
