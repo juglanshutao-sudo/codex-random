@@ -111,7 +111,7 @@ def take():
     x("mousemove","--sync",x0+cx,y0+cy)
     focus()
     x("click",1)
-    time.sleep(15)
+    time.sleep(44)
     snap("a11y-after")
     stamp("capture-control-done")
 

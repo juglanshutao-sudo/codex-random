@@ -1,4 +1,4 @@
-name: Fairy Foliate shared-source vs physically split clips
+name: Fairy Foliate exact product candidate native review
 on:
   push:
     branches: [dot/fairy-foliate-gap-ab-20261204]
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          ref: 0deb966e8d096ba48030851aedbf20ed51ca870e
           path: subject
           sparse-checkout: overlay-retake--7ab368--p06
       - name: Stage official Ubuntu packages
@@ -28,6 +28,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: overlay-retake-foliate-gap-ab-receipts
+          name: overlay-retake-foliate-product-r1-receipts
           path: ${{ runner.temp }}/foliate-qa
           if-no-files-found: warn

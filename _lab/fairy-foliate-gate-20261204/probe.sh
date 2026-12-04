@@ -70,7 +70,7 @@ PY
   sleep 1
   kill -0 "$rec" || { echo BLOCKED_recorder_exited; exit 4; }
   rc=0
-  timeout --kill-after=5 48 /usr/bin/python3 "$controls" "$reader" "$wid" "$out" > controls.log 2>&1 || rc=$?
+  timeout --kill-after=5 70 /usr/bin/python3 "$controls" "$reader" "$wid" "$out" > controls.log 2>&1 || rc=$?
   kill -INT "$rec"; wait "$rec" || true
   unset rec
   ffprobe -v error -show_format -show_streams -of json capture.mkv > capture.ffprobe.json
@@ -97,6 +97,7 @@ case "$mode" in
  complete) sha=d152917a75cf13074bb905857f23ecca717b1b99b4d3cfa926ca153b1e330764 ;;
  partial) sha=3257c045d59915fafd67734667e8450ddd3d81a12faa161aa0fb6722328172dc ;;
  separated) [[ $separated_sha =~ ^[0-9a-f]{64}$ ]] || exit 4; sha=$separated_sha ;;
+ full) sha=663383c9557cd611efdaef4ccccb58bcf2f20376de426cc0d6e9caafd4896f73 ;;
  *) exit 2 ;;
 esac
 epub="$fixtures/$mode.epub"
