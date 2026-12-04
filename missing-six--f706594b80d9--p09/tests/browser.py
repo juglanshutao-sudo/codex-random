@@ -53,7 +53,7 @@ try:
             page.click(f'[data-answer="{answer}"]')
             if i==1:
                 page.screenshot(path=str(shots/'study.png'))
-            assert page.locator('#nextLesson').is_visible()
+            page.locator('#nextLesson').wait_for(state='visible')
             page.click('#nextLesson')
         assert page.locator('#roll').is_visible()
         # Supply a repeatable physical-die sequence through the browser entropy interface.
