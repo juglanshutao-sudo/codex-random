@@ -1,0 +1,128 @@
+name: Dot V4 six independent scoped browser receipts
+on:
+  push:
+    branches:
+      - dot/v4-receipts-chromium-qa-20261204
+permissions:
+  contents: read
+jobs:
+  salt-cairn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            _lab/dot-receipts-qa-20261204
+            salt-cairn--68f0cdf3--p11
+          filter: blob:none
+          persist-credentials: false
+      - name: Run exact read-only project acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          python -B _lab/dot-receipts-qa-20261204/a.py "$GITHUB_WORKSPACE" --case salt-cairn
+  button-ice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            _lab/dot-receipts-qa-20261204
+            projects/button-ice--a77c75db--p09
+          filter: blob:none
+          persist-credentials: false
+      - name: Run exact read-only project acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          python -B _lab/dot-receipts-qa-20261204/a.py "$GITHUB_WORKSPACE" --case button-ice
+  bearoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            _lab/dot-receipts-qa-20261204
+            bearoff-club--deda--p09
+          filter: blob:none
+          persist-credentials: false
+      - name: Run exact read-only project acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          python -B _lab/dot-receipts-qa-20261204/a.py "$GITHUB_WORKSPACE" --case bearoff
+  terrace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            _lab/dot-receipts-qa-20261204
+            terrace-herd--ef739a--p10
+          filter: blob:none
+          persist-credentials: false
+      - name: Run exact read-only project acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          python -B _lab/dot-receipts-qa-20261204/b.py --root "$GITHUB_WORKSPACE" --scope terrace
+  isotope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            _lab/dot-receipts-qa-20261204
+            isotope-urn--5abd1a--p10
+          filter: blob:none
+          persist-credentials: false
+      - name: Run exact read-only project acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          python -B _lab/dot-receipts-qa-20261204/b.py --root "$GITHUB_WORKSPACE" --scope isotope
+  tidal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            _lab/dot-receipts-qa-20261204
+            tidal-cache--891262b57f--p12
+          filter: blob:none
+          persist-credentials: false
+      - name: Run exact read-only project acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          python -B _lab/dot-receipts-qa-20261204/b.py --root "$GITHUB_WORKSPACE" --scope tidal
