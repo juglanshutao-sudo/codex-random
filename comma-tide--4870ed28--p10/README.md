@@ -64,6 +64,12 @@ python -B verify.py --play --excerpt
 python -B evidence/check_player.py
 ```
 
+### 切轨下载失败后继续
+
+切轨遇到下载错误时，页面保留发出切轨指令时的位置。再点同一声轨会回到该处并保持暂停，点「播放」才继续。也可以拖动进度条或按 Home 从零开始；选择标有 ▶ 的落点仍会从那个落点播放。
+
+在项目目录运行 `python -B evidence/check_retry_position.py`，可用真实 Chromium 和随附 FLAC 复验一次 HTTP 503 后的重试、主动归零、延迟到达的旧响应。脚本同时检查滑块、媒体时钟、暂停状态与各轨的播放事件。[基线与候选实测记录](evidence/retry-position.txt) · [初次发现问题的独立 CI](https://github.com/juglanshutao-sudo/codex-random/actions/runs/47408327576)
+
 ## 三项创作参照
 
 - John Baez 通过四个纯五度与两个八度加一个纯大三度的比值导出 81/80，并讨论如何在五度中分担误差。本作用同一推导构造不摊薄的三次落点，误差集中留给尾声处理。[The Mathematics of Tuning Systems](https://math.ucr.edu/home/baez/tuning_book/index.html)
