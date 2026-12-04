@@ -16,7 +16,11 @@ function normalized(data){
   try{return newGame(decode(encode(data.moves)),data.level,data.human,data.mode);}catch{return null;}
 }
 let match=normalized(read(liveKey,null))??newGame(), live=replay(match.moves), viewing=null, task=0, busy=false, selected=null;
-let archive=read(shelfKey,[]);archive=Array.isArray(archive)?archive.map(normalized).filter(Boolean).slice(0,12):[];
+function freshShelf(fallback=[]){
+  const saved=read(shelfKey,null);
+  return Array.isArray(saved)?saved.map(normalized).filter(Boolean).slice(0,12):fallback;
+}
+let archive=freshShelf();
 const viewed=()=>viewing?replay(viewing.game.moves.slice(0,viewing.cursor)):live;
 const currentGame=()=>viewing?.game??match;
 const isHuman=(state,game)=>game.mode==='local'||side(state.count+1)===game.human;
@@ -101,7 +105,7 @@ function save(){
   write(liveKey,match);
   if(live.outcome){
     const code=encode(match.moves);
-    archive=[structuredClone(match),...archive.filter(g=>encode(g.moves)!==code)].slice(0,12);write(shelfKey,archive);
+    archive=[structuredClone(match),...freshShelf(archive).filter(g=>encode(g.moves)!==code)].slice(0,12);write(shelfKey,archive);
   }
 }
 async function play(lane){
@@ -173,6 +177,7 @@ $('challenge').onclick=()=>{
   $('branchForm').onsubmit=e=>{e.preventDefault();start(newGame(prefix,viewing.game.level,color));$('dialog').close();document.querySelector('.table').scrollIntoView({block:'nearest'});};
 };
 $('shelf').onclick=()=>{
+  archive=freshShelf(archive);
   modal('Replay shelf','<p>'+ (storageFailed?'Browser storage is unavailable. Keep a replay code to save this match.':archive.length?'Completed matches on this device.':'Completed matches will appear here.')+'</p><div id="savedGames"></div><div class="shelftools"><label for="shareCode">Current match code</label><input id="shareCode" class="codebox" readonly><form id="loadForm"><label for="loadCode">Open a replay code</label><input id="loadCode" class="codebox" spellcheck="false" placeholder="QF1-…"><button class="primary">Open replay</button><p class="error" id="loadError" role="alert"></p></form></div>');
   $('shareCode').value=encode(currentGame().moves);$('shareCode').onclick=e=>e.currentTarget.select();
   for(const game of archive){const el=document.createElement('button');el.className='shelfitem';el.textContent=resultText(replay(game.moves))+' · '+game.moves.length+' moves ↗';el.onclick=()=>{$('dialog').close();review(game,game.moves.length);};$('savedGames').append(el);}
