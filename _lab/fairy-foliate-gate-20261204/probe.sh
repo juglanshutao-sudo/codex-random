@@ -65,13 +65,10 @@ PY
     -thread_queue_size 1024 -f pulse -i qa_sink.monitor -c:v libx264 -preset ultrafast -crf 18 -c:a flac \
     capture.mkv >capture.out 2>capture.err &
   rec=$!
-  ok=0
-  for ((i=0;i<10;i++)); do
-    kill -0 "$rec" || exit 4
-    if [[ -s capture.mkv ]]; then ok=1; break; fi
-    sleep 1
-  done
-  [[ $ok == 1 ]]
+  # Matroska can buffer initial clusters while the sink is silent. Check live
+  # recorder before using the native UI, and validate the real file after flush.
+  sleep 1
+  kill -0 "$rec" || { echo BLOCKED_recorder_exited; exit 4; }
   rc=0
   timeout --kill-after=5 48 /usr/bin/python3 "$controls" "$reader" "$wid" "$out" > controls.log 2>&1 || rc=$?
   kill -INT "$rec"; wait "$rec" || true
