@@ -1,0 +1,33 @@
+name: Fairy native Foliate supplemental gate
+on:
+  push:
+    branches: [dot/fairy-foliate-gate-20261204]
+permissions:
+  contents: read
+jobs:
+  offline-foliate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-foliate-gate-20261204
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject
+          sparse-checkout: overlay-retake--7ab368--p06
+      - name: Stage official Ubuntu packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends 'foliate=4.~really3.1.1-1' bubblewrap at-spi2-core python3-pyatspi gstreamer1.0-plugins-good xvfb xauth xdotool dbus-x11 iproute2 pulseaudio pulseaudio-utils ffmpeg
+      - name: Capture actual native Foliate in isolated namespace
+        run: bash _lab/fairy-foliate-gate-20261204/ci-stage-foliate.sh "$GITHUB_WORKSPACE/subject" "$RUNNER_TEMP/foliate-qa"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overlay-retake-native-foliate-receipts
+          path: ${{ runner.temp }}/foliate-qa
+          if-no-files-found: warn
