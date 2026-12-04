@@ -1,0 +1,137 @@
+name: Dot V4 storage independent Chromium checks
+on:
+  push:
+    branches:
+      - dot/v4-storage-chromium-qa-20261204
+permissions:
+  contents: read
+jobs:
+  quarterfall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _lab/dot-browser-qa-20261204
+          filter: blob:none
+          persist-credentials: false
+      - name: Archive exact baseline and candidate project paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/v4-source"
+          mkdir -p "$source_dir" "$RUNNER_TEMP/baseline" "$RUNNER_TEMP/candidate"
+          cd "$source_dir"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd af0de7a7e7fb67505e0c43858192f39cce8cae5e
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd quarterfall--55f5--p09 | tar -x -C "$RUNNER_TEMP/baseline"
+          git archive af0de7a7e7fb67505e0c43858192f39cce8cae5e quarterfall--55f5--p09 | tar -x -C "$RUNNER_TEMP/candidate"
+      - name: Compare actual Chromium behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/v4-browser-venv"
+          source "$RUNNER_TEMP/v4-browser-venv/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          python -B _lab/dot-browser-qa-20261204/quarterfall.py --baseline "$RUNNER_TEMP/baseline/quarterfall--55f5--p09" --candidate "$RUNNER_TEMP/candidate/quarterfall--55f5--p09"
+  die-atelier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _lab/dot-browser-qa-20261204
+          filter: blob:none
+          persist-credentials: false
+      - name: Archive exact baseline and candidate project paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/v4-source"
+          mkdir -p "$source_dir" "$RUNNER_TEMP/baseline" "$RUNNER_TEMP/candidate"
+          cd "$source_dir"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd f775ef6e5d65ae43c240967fad1699fd2d923c5b
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd die-atelier--3bac--p13 | tar -x -C "$RUNNER_TEMP/baseline"
+          git archive f775ef6e5d65ae43c240967fad1699fd2d923c5b die-atelier--3bac--p13 | tar -x -C "$RUNNER_TEMP/candidate"
+      - name: Compare actual Chromium behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/v4-browser-venv"
+          source "$RUNNER_TEMP/v4-browser-venv/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          python -B _lab/dot-browser-qa-20261204/die.py --site "$RUNNER_TEMP/baseline/die-atelier--3bac--p13" --expect baseline
+          python -B _lab/dot-browser-qa-20261204/die.py --site "$RUNNER_TEMP/candidate/die-atelier--3bac--p13" --expect candidate
+  lantern-nono:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _lab/dot-browser-qa-20261204
+          filter: blob:none
+          persist-credentials: false
+      - name: Archive exact baseline and candidate project paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/v4-source"
+          mkdir -p "$source_dir" "$RUNNER_TEMP/baseline" "$RUNNER_TEMP/candidate"
+          cd "$source_dir"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd 9b117a18f99eaf7c64b9ecf49a594561210a9fb6
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd lantern-nono--1cb6--p09 | tar -x -C "$RUNNER_TEMP/baseline"
+          git archive 9b117a18f99eaf7c64b9ecf49a594561210a9fb6 lantern-nono--1cb6--p09 | tar -x -C "$RUNNER_TEMP/candidate"
+      - name: Compare actual Chromium behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/v4-browser-venv"
+          source "$RUNNER_TEMP/v4-browser-venv/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          if python -B _lab/dot-browser-qa-20261204/nono.py "$RUNNER_TEMP/baseline/lantern-nono--1cb6--p09" >"$RUNNER_TEMP/nono-baseline.log" 2>&1; then
+            cat "$RUNNER_TEMP/nono-baseline.log"; echo "Baseline unexpectedly passed"; exit 1
+          fi
+          cat "$RUNNER_TEMP/nono-baseline.log"
+          grep -q 'AssertionError: stale tool selection erased newer paint' "$RUNNER_TEMP/nono-baseline.log"
+          python -B _lab/dot-browser-qa-20261204/nono.py "$RUNNER_TEMP/candidate/lantern-nono--1cb6--p09"
+  bell-and-emberline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _lab/dot-browser-qa-20261204
+          filter: blob:none
+          persist-credentials: false
+      - name: Archive exact baseline and candidate project paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/v4-source"
+          mkdir -p "$source_dir" "$RUNNER_TEMP/baseline" "$RUNNER_TEMP/candidate"
+          cd "$source_dir"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd d673304c1815a49ae2052096f481c45a0128a16d aa0e949c4d9df9fb319229dd6f3f383995800f08
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd bell-orchard--e903cee0--p05 | tar -x -C "$RUNNER_TEMP/baseline"
+          git archive d673304c1815a49ae2052096f481c45a0128a16d bell-orchard--e903cee0--p05 | tar -x -C "$RUNNER_TEMP/candidate"
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd emberline--003c--p15 | tar -x -C "$RUNNER_TEMP/baseline"
+          git archive aa0e949c4d9df9fb319229dd6f3f383995800f08 emberline--003c--p15 | tar -x -C "$RUNNER_TEMP/candidate"
+      - name: Compare actual Chromium behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/v4-browser-venv"
+          source "$RUNNER_TEMP/v4-browser-venv/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          npm install --no-audit --no-fund --no-save --prefix _lab/dot-browser-qa-20261204 'playwright@1.62.0'
+          node _lab/dot-browser-qa-20261204/bell-ember.mjs "$RUNNER_TEMP/baseline/bell-orchard--e903cee0--p05" "$RUNNER_TEMP/candidate/bell-orchard--e903cee0--p05" "$RUNNER_TEMP/baseline/emberline--003c--p15" "$RUNNER_TEMP/candidate/emberline--003c--p15"
