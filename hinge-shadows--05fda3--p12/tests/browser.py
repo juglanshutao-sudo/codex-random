@@ -96,9 +96,14 @@ def verify():
                 if expected==3:assert (step[1],step[2])==("3","+90")
                 p.locator("#angles").get_by_role("button",name=degree(int(step[2])),exact=True).click()
             assert p.locator("#finish").is_visible()
-            p.evaluate("localStorage.setItem('tide-mail-play-v1','oops')")
+            p.evaluate("""() => {
+                localStorage.setItem('tide-mail-play-v1:index', 'oops');
+                localStorage.setItem('tide-mail-play-v1:act:0', 'oops');
+            }""")
             p.reload();p.locator("#angles button").last.wait_for()
             assert p.locator("#acttitle").inner_text()=="港口点灯"
+            assert p.locator("#moves").inner_text()=="0 次折动"
+            assert p.locator("#joints button").first.inner_text()=="折 1 · +45°"
             p.keyboard.press("Tab");assert p.locator("#guide").evaluate("e=>e.matches(':focus-visible')")
             log["views"][name]={"viewport":v,"firstMove":first,"allThreeSolved":True,"singleLampFalseAcceptPrevented":True,"download":True,"reload":True,"restartReplay":True,"selfContactRejected":True,"corruptSaveFallback":True,"keyboardFocus":True,"reportedPoseHintSolved":True,"zoom":True,"nearLampControlsAndExport":True}
             ctx.close()
