@@ -56,4 +56,6 @@ python tests/browser_check.py
 
 使用 Node 24.22.3、Python 3.12.14、PyMuPDF 1.26.6、Playwright 1.62.0、Chromium 156。桌面和小屏实拍见 [桌面](evidence/desktop.png)、[390 px](evidence/mobile.png)、[改动后的印样](evidence/edited-sheet.png)。印张实图见 [从 PDF 栅格化的输出](evidence/print.png)。
 
+[潮读巷双楼制版复验](evidence/fdeep-r1/README.md)保存了独立新建的两栋楼、从空白会话重开的工程和 A4 印样。直接打印独立 SVG 时，使用 A4 横向、100% 比例，预览确认单页，落纸后量取 50 mm 标尺。
+
 [V0 预设判据](evidence/V0.md) · [V0 原始运行](evidence/V0-run.txt) · [四个界面方向](evidence/design.md) · [阶段和限制](evidence/versions.md) · [刚体与拒绝用例](evidence/core.tap) · [独立纸张检验](evidence/sheet-check.txt) · [浏览器运行](evidence/browser-check.txt)

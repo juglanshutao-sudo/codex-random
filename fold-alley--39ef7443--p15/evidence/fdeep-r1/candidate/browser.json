@@ -1,0 +1,149 @@
+{
+  "runtime_sha256": {
+    "index.html": "dbdfae9b3340079402f447fb8e4c5a012e15a0c8381c174def7a5d0700db8123",
+    "core.js": "7a03626285360950f07bb03b430d9a1ee3f160691071301c8c864dfffa8dcefb",
+    "studio.js": "8c058afe7a3c08ca0fe6a2fd2313049c1b06e731c03928195690cbe5e8571745",
+    "studio.css": "8d6b95ee460708c2af109d505661500437f72b9ae956fd6a053ea9d36cceefbe",
+    "model.js": "55b599deb8a2c826b649e2ad252a0a57b0f3c82c1c5665d5ce99934c344e2e7a",
+    "section.js": "d283a055d121a6f4cf6e9405e856d2aaefbbb91650657f460d11c71a1209399b"
+  },
+  "browser_version": "156.0.8078.79",
+  "rejections": [
+    {
+      "field": "x",
+      "input": 7,
+      "restored": 8,
+      "message": "Leave an 8 mm margin on both ends of the street.",
+      "blocked_export": true,
+      "persisted_state_unchanged": true,
+      "downloads_during_rejection": []
+    },
+    {
+      "field": "h",
+      "input": 64,
+      "restored": 63,
+      "message": "Height + depth must be 97 mm or less to fit the closed card.",
+      "blocked_export": true,
+      "persisted_state_unchanged": true,
+      "downloads_during_rejection": []
+    },
+    {
+      "field": "x",
+      "input": 60,
+      "restored": 64,
+      "message": "Leave 3 mm of paper between Tide Archive and Ferry Glasshouse.",
+      "blocked_export": true,
+      "persisted_state_unchanged": true,
+      "downloads_during_rejection": []
+    },
+    {
+      "field": "x",
+      "input": 63,
+      "restored": 64,
+      "message": "Leave 3 mm of paper between Tide Archive and Ferry Glasshouse.",
+      "blocked_export": true,
+      "persisted_state_unchanged": true,
+      "downloads_during_rejection": []
+    },
+    {
+      "field": "x",
+      "input": 247,
+      "restored": 246,
+      "message": "Leave an 8 mm margin on both ends of the street.",
+      "blocked_export": true,
+      "persisted_state_unchanged": true,
+      "downloads_during_rejection": []
+    }
+  ],
+  "before_ui": {
+    "title": "潮读巷 · Tide Ledger",
+    "angle": 113,
+    "buildings": [
+      {
+        "id": "bay1",
+        "name": "Tide Archive",
+        "type": "warehouse",
+        "x": 8,
+        "w": 53,
+        "h": 63,
+        "d": 34
+      },
+      {
+        "id": "bay2",
+        "name": "Ferry Glasshouse",
+        "type": "conservatory",
+        "x": 64,
+        "w": 43,
+        "h": 28,
+        "d": 40
+      }
+    ]
+  },
+  "before": {
+    "street.fold.json": {
+      "filename": "tide-ledger.fold.json",
+      "bytes": 398,
+      "sha256": "bf9ff27447e640e4d340764a2a925a1667cf9f5c90cef39dc6684ed2a862e52b"
+    },
+    "sheet.pdf": {
+      "filename": "tide-ledger.pdf",
+      "bytes": 17188,
+      "sha256": "7cbdbaefa236eccdac28fb819820997441d7d094ea05a643ea87405f4e984144"
+    },
+    "sheet.svg": {
+      "filename": "tide-ledger.svg",
+      "bytes": 12807,
+      "sha256": "8367e922637974db7147a08e4b9dbd2fd879f5fa38d25eadf9521e78692bc16d"
+    }
+  },
+  "clean_reopen": {
+    "new_browser_process": true,
+    "same_http_origin": true,
+    "startup_title": "Mercer Lane",
+    "startup_count": 5,
+    "startup_storage": null
+  },
+  "reopened_ui": {
+    "title": "潮读巷 · Tide Ledger",
+    "angle": 113,
+    "buildings": [
+      {
+        "id": "bay1",
+        "name": "Tide Archive",
+        "type": "warehouse",
+        "x": 8,
+        "w": 53,
+        "h": 63,
+        "d": 34
+      },
+      {
+        "id": "bay2",
+        "name": "Ferry Glasshouse",
+        "type": "conservatory",
+        "x": 64,
+        "w": 43,
+        "h": 28,
+        "d": 40
+      }
+    ]
+  },
+  "reopened": {
+    "street.fold.json": {
+      "filename": "tide-ledger.fold.json",
+      "bytes": 398,
+      "sha256": "bf9ff27447e640e4d340764a2a925a1667cf9f5c90cef39dc6684ed2a862e52b"
+    },
+    "sheet.pdf": {
+      "filename": "tide-ledger.pdf",
+      "bytes": 17188,
+      "sha256": "7cbdbaefa236eccdac28fb819820997441d7d094ea05a643ea87405f4e984144"
+    },
+    "sheet.svg": {
+      "filename": "tide-ledger.svg",
+      "bytes": 12807,
+      "sha256": "8367e922637974db7147a08e4b9dbd2fd879f5fa38d25eadf9521e78692bc16d"
+    }
+  },
+  "uncaught_page_errors": [],
+  "all_downloads_byte_identical": true
+}
