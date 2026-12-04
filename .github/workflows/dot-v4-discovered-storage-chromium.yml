@@ -1,0 +1,71 @@
+name: Dot V4 four newly discovered storage issues
+on:
+  push:
+    branches:
+      - dot/v4-discovered-storage-chromium-qa-20261204
+permissions:
+  contents: read
+jobs:
+  cantilever-museum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _lab/dot-discovered-qa-20261204
+          filter: blob:none
+          persist-credentials: false
+      - name: Archive exact production and candidate project paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/baseline" "$RUNNER_TEMP/candidate"
+          cd "$RUNNER_TEMP/source"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --depth=1 --filter=blob:none --no-tags origin 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd a6bd909b05e7b634da915c317de7618cd3e6441a c3114d2a1d0f0e31114510c3825c9aca1eb7f0e4
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd cantilever-club--f33702--p11 | tar -x -C "$RUNNER_TEMP/baseline"
+          git archive a6bd909b05e7b634da915c317de7618cd3e6441a cantilever-club--f33702--p11 | tar -x -C "$RUNNER_TEMP/candidate"
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd museum-of-loans--993475da--p09 | tar -x -C "$RUNNER_TEMP/baseline"
+          git archive c3114d2a1d0f0e31114510c3825c9aca1eb7f0e4 museum-of-loans--993475da--p09 | tar -x -C "$RUNNER_TEMP/candidate"
+      - name: Run independent Chromium red and green cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          python -B _lab/dot-discovered-qa-20261204/a.py "$RUNNER_TEMP/baseline" --expect red
+          python -B _lab/dot-discovered-qa-20261204/a.py "$RUNNER_TEMP/candidate" --expect green
+  kiln-latch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _lab/dot-discovered-qa-20261204
+          filter: blob:none
+          persist-credentials: false
+      - name: Archive exact production and candidate project paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/baseline" "$RUNNER_TEMP/candidate"
+          cd "$RUNNER_TEMP/source"
+          git init -q
+          git remote add origin https://github.com/juglanshutao-sudo/codex-random.git
+          git -c protocol.version=2 fetch --depth=1 --filter=blob:none --no-tags origin 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd e985110702fb0d69ed3468558caead1c98562c5c c57789270d72e1dc1ebcc853f032c2156ef4d0af
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd projects/kiln-shelf-cards--cedar9ac7--p15 | tar -x -C "$RUNNER_TEMP/baseline"
+          git archive e985110702fb0d69ed3468558caead1c98562c5c projects/kiln-shelf-cards--cedar9ac7--p15 | tar -x -C "$RUNNER_TEMP/candidate"
+          git archive 31e5b6a7eee0b1b39a03ba3d593f84126575c5fd latch-garden--d87c50--p09 | tar -x -C "$RUNNER_TEMP/baseline"
+          git archive c57789270d72e1dc1ebcc853f032c2156ef4d0af latch-garden--d87c50--p09 | tar -x -C "$RUNNER_TEMP/candidate"
+      - name: Run independent Chromium red and green cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/playwright"
+          source "$RUNNER_TEMP/playwright/bin/activate"
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+          python -B _lab/dot-discovered-qa-20261204/b.py --kiln-base "$RUNNER_TEMP/baseline/projects/kiln-shelf-cards--cedar9ac7--p15" --kiln-fix "$RUNNER_TEMP/candidate/projects/kiln-shelf-cards--cedar9ac7--p15" --latch-base "$RUNNER_TEMP/baseline/latch-garden--d87c50--p09" --latch-fix "$RUNNER_TEMP/candidate/latch-garden--d87c50--p09"
