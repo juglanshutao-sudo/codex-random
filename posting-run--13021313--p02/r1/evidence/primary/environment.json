@@ -1,0 +1,50 @@
+{
+  "allowed_cpus": [
+    2
+  ],
+  "architecture": "x86_64",
+  "balance": "6x6 Williams rows per query per block; final partial block has per-slot imbalance at most one. Both row/label assignments and query order are seeded.",
+  "cgroup": {
+    "cpu.max": "400000 100000",
+    "memory.max": "17179869184"
+  },
+  "clock": {
+    "adjustable": false,
+    "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+    "monotonic": true,
+    "resolution": 1e-09
+  },
+  "codecs": [
+    "gap",
+    "fill",
+    "raw"
+  ],
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "documents": 1948,
+  "filesystem_mount": "overlay /tmp",
+  "implementation_sha256": {
+    "bench.py": "98c791f3486eeed728623fde3550a934fdb4c5dba4a6b172d743c145a1c70eed",
+    "posting.py": "aaff8dada179b9250b890fabb7fbb719a7874b48c3919ce80256ee0a885a0ed9"
+  },
+  "input_sha256": {
+    "answers.json": "512e9ebf99352eb74462e62f98e5574a7a11ba533fb6cca3819bc47de1fd8fc5",
+    "docs.jsonl": "4612d602652a02e23800727414d3af6ce41540d966f6375a6d15d0c08d60a211",
+    "queries.json": "3379d4df7c9c32352b4bad6b0203ae317f57dfb3261bdefe2da1fb4064c7e88a",
+    "vocabulary.json": "b6eb0b8ca80541abdc55e69a92d7e2df3d7ce9f8304e3d420124467b90f15d75"
+  },
+  "kernel": "6.18.64",
+  "logical_bytes": "decoder payload touches exclude PR01 header and offset table; file_bytes counts complete serialized lengths per operand, not disk I/O",
+  "logical_cpus": 5,
+  "outside_timing": "frozen query/term-to-file resolution, cache preparation/verification, fault snapshots, exact answer checking and CSV serialization",
+  "page_bytes": 4096,
+  "page_state": "files fsynced at creation; cold = DONTNEED for full files, then mincore all nonresident; hot = pread one byte per page, then mincore all resident; cache prep closes before timing. Directory metadata and device caches are uncontrolled.",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "queries": 16,
+  "rounds": 15,
+  "seed": 13021313,
+  "timed_boundary": "fresh opens, read-only mmap, PR01 index and directory validation, full list decode, ordered AND, result list materialization, close maps/files",
+  "unicode_version": "15.0.0",
+  "universe": 1948,
+  "vocabulary_size": 3992,
+  "width_docids": 1024
+}
