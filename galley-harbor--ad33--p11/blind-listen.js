@@ -38,15 +38,37 @@
     for (const track of buttons) element("play" + track).setAttribute("aria-pressed", String(track === activeTrack));
   }
 
+  // Chromium requires an explicit file selection to read bytes on file://.
+  const localMode = location.protocol === "file:";
+  const localClips = new Map();
+  element("localFiles").hidden = !localMode;
+  element("localFolder").onchange = () => {
+    localClips.clear();
+    for (const file of element("localFolder").files) {
+      const relative = file.webkitRelativePath.split("/").slice(1).join("/");
+      if (/^0[1-6]\/(one|two|dry)\.flac$/.test(relative)) localClips.set("audio/windows/" + relative, file);
+    }
+    element("localHint").textContent = localClips.size ? "已选中 " + localClips.size + " 个片段。播放前会逐个核对文件。" : "没有找到片段，请选择包含 01 至 06 子目录的 windows 文件夹。";
+    show();
+  };
+
   const audio = new BlindPlayback({
-    onState(state, track) {
+    readSource: localMode ? async source => {
+      const file = localClips.get(source);
+      if (!file) throw new Error("local_file_missing");
+      return file.arrayBuffer();
+    } : undefined,
+    onState(state, track, reason) {
       const name = track === "Dry" ? "原声" : track;
       const messages = {
         loading: "载入中", playing: "播放中 · " + name,
         ended: name + " 已播完，可原位重听", failed: "未能播放 " + name + "，可再次点击重试"
       };
       markButton(state === "loading" || state === "playing" ? track : null);
-      element("status").textContent = messages[state];
+      let message = messages[state];
+      if (state === "failed" && reason === "hash_mismatch") message = "未能播放 " + name + "，文件与发行指纹不符，可再次点击重试";
+      if (state === "failed" && !globalThis.crypto?.subtle) message = "请通过本机服务或 HTTPS 打开，以校验音频文件";
+      element("status").textContent = message;
     },
     onProgress: progress,
     onComplete(cue, track) {
@@ -77,6 +99,10 @@
 
   function show() {
     const record = records[index];
+    for (const track of buttons) {
+      const path = "audio/windows/" + String(index + 1).padStart(2, "0") + "/" + sources[track] + ".flac";
+      element("play" + track).disabled = localMode && !localClips.has(path);
+    }
     element("windowTitle").textContent = "第 " + (index + 1) + " 段";
     for (const [id, key] of Object.entries(fields)) {
       element(id).value = record[key];
@@ -155,7 +181,7 @@
     if (track === "Dry" && !records[index].revealed) return;
     const row = timing[index];
     const source = "audio/windows/" + String(index + 1).padStart(2, "0") + "/" + sources[track] + ".flac";
-    audio.play({cue: index + 1, track, source, after_reveal: records[index].revealed,
+    audio.play({cue: index + 1, track, source, source_sha256: row.source_sha256[sources[track]], after_reveal: records[index].revealed,
       after_any_reveal: firstReveal !== null}, row.frames / rate);
   };
   element("stop").onclick = () => stop("已停止");
@@ -181,8 +207,7 @@
   element("save").onclick = () => {
     const playback = audio.snapshot().map(entry => {
       const row = timing[entry.cue - 1];
-      return {...entry, source_sha256: row.source_sha256[sources[entry.track]],
-        start_frame: row.start_frame, frames: row.frames, anchor_offset: row.anchor_offset};
+      return {...entry, start_frame: row.start_frame, frames: row.frames, anchor_offset: row.anchor_offset};
     });
     const data = {schema: 2, session, order: reverse ? "ba" : "ab", sample_rate: rate,
       locked_at: lockedAt, first_reveal: firstReveal, playback,
