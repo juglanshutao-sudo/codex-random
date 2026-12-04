@@ -63,34 +63,34 @@ def stamp(label, info=None):
     with (out/"controls.utc.tsv").open("a") as f:
         f.write(datetime.now(timezone.utc).isoformat()+"\t"+label+"\t"+json.dumps(info or {})+"\n")
 
-def click(row):
+def activate(node, row):
+    # GTK exposes a logical toggle and a wrapper with the same name and 0,0 extents.
+    # Use the native AT-SPI action of the uniquely named control; never coordinate-guess.
     focus()
-    x0,y0,w,h=row["extents"]
-    geometry = x("getwindowgeometry","--shell",win)
-    xy = {k:int(v) for line in geometry.splitlines() if "=" in line
-          for k,v in [line.split("=",1)] if k in {"X","Y","WIDTH","HEIGHT"}}
-    cx,cy=x0+w//2,y0+h//2
-    assert xy["X"]<=cx<xy["X"]+xy["WIDTH"] and xy["Y"]<=cy<xy["Y"]+xy["HEIGHT"], row
-    x("mousemove","--sync",cx,cy)
-    focus()
-    x("click",1)
+    assert node.get_process_id()==pid, row
+    acts=node.queryAction()
+    found=[(i,acts.getName(i).lower()) for i in range(acts.nActions)
+           if acts.getName(i).lower() in {"click","toggle","activate","press"}]
+    assert len(found)==1, (row,found)
+    assert acts.doAction(found[0][0]), (row,found)
+
 
 def take():
     focus()
     x("mousemove","--window",win,600,730)
     roles={"push button","toggle button","menu","menu item","push button menu","menu button"}
-    _,r=wait_label("Narration",roles,"a11y-footer")
-    stamp("click-Narration",r)
-    click(r)
+    node,r=wait_label("Narration",{"toggle button"},"a11y-footer")
+    stamp("activate-Narration-toggle",r)
+    activate(node,r)
     # Author's MediaOverlayBox has 0.75, 1.25 preset buttons; native TTS has a speed slider
     # and pitch instead. Both presets and absence of pitch are prerequisites before clicking.
     pad={"toggle button","radio button","push button"}
     wait_label("0.75",pad,"a11y-narration")
     wait_label("1.25",pad,"a11y-narration")
     assert not any("Pitch" in (r["name"],r["description"]) for _,r in snap("a11y-mo")), "TTS UI present"
-    _,r=wait_label("Play/Pause",roles,"a11y-play")
-    stamp("click-Media-overlay-Play/Pause",r)
-    click(r)
+    node,r=wait_label("Play/Pause",roles,"a11y-play")
+    stamp("activate-Media-overlay-Play/Pause",r)
+    activate(node,r)
     time.sleep(15)
     snap("a11y-after")
     stamp("capture-control-done")
