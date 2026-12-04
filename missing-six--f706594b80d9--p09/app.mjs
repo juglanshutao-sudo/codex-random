@@ -5,20 +5,40 @@ import {lessons} from './lessons.mjs';
 const $ = id => document.getElementById(id);
 const storeKey='missing-six.match.v1', resultKey='missing-six.lessons.v1';
 let match=fresh(), mode='play', selected=null, cursor=12, viewed=null, step=0;
-let lesson=0, stage='move', lessonState, lessonMessage='', solved=[];
+let lesson=0, stage='move', lessonState, lessonMessage='';
 let notice='', saveWarning='', variation=null;
 const branchKey='missing-six.branch.v1';
+const solved=new Set(readSolvedLessons());
 try {
   const saved=localStorage.getItem(storeKey);
   if(saved){const parsed=JSON.parse(saved);replay(parsed);match=parsed;}
-  const old=JSON.parse(localStorage.getItem(resultKey)||'[]');
-  if(Array.isArray(old)) solved=old.filter(i=>Number.isInteger(i)&&i>=0&&i<lessons.length);
 } catch { notice='本机记录无法读取，已打开初始棋桌。'; }
 try {
   const saved=localStorage.getItem(branchKey);
   if(saved)variation=readVariation(JSON.parse(saved));
   if(variation&&localStorage.getItem('missing-six.active')==='branch')mode='branch';
 }catch {notice='保存的变例无法读取。';}
+function readSolvedLessons(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(resultKey));
+    return Array.isArray(saved)?saved.filter(id=>Number.isInteger(id)&&id>=0&&id<lessons.length):[];
+  }catch{return [];}
+}
+async function completeLesson(id){
+  solved.add(id);
+  function mergeAndSave(){
+    for(const completed of readSolvedLessons()) solved.add(completed);
+    try{localStorage.setItem(resultKey,JSON.stringify([...solved].sort((a,b)=>a-b)));}catch{}
+  }
+  // Serialize the read and write when two tabs submit at the same time.
+  try{
+    if(navigator.locks){
+      await navigator.locks.request(resultKey,mergeAndSave);
+      return;
+    }
+  }catch{}
+  mergeAndSave();
+}
 function markMode(){
   try{localStorage.setItem('missing-six.active',mode);}catch{}
 }
@@ -124,12 +144,15 @@ function lessonPanel(){
   $('action').innerHTML=titleLine('训练 '+(lesson+1)+' / 3',running?'走棋':finished?'已完成':'预测')+'<div class="turn-head"><h2>'+l.name+'</h2>'+dieArt(l.roll,l.state.side)+'</div><p>'+prompt+'</p>'+answers+(lessonMessage?'<p class="statusline">'+lessonMessage+'</p>':'')+
      (finished?button('nextLesson',lesson===2?'回到棋桌 →':'下一课 →','primary big'):'')+'<div class="panel-links">'+button('retry','重练本课','text-button')+'</div>';
   $('extra').innerHTML=stage==='quiz'?matrix(l.state,l.state.side,null,'落子前的行动骰面'):matrix(lessonState,l.state.side,running?l.roll:null,finished?'落子后的行动骰面':'行动骰面');
-  $('lower').innerHTML='<section class="lower-card"><h3>三个训练残局</h3><div class="lesson-list">'+lessons.map((a,i)=>'<button class="lesson-pick" data-lesson="'+i+'" '+(lesson===i?'aria-current="step"':'')+'><span>0'+(i+1)+'</span>'+a.name+'<small>'+(solved.includes(i)?'已解':'')+'</small></button>').join('')+'</div></section>';
+  $('lower').innerHTML='<section class="lower-card"><h3>三个训练残局</h3><div class="lesson-list">'+lessons.map((a,i)=>'<button class="lesson-pick" data-lesson="'+i+'" '+(lesson===i?'aria-current="step"':'')+'><span>0'+(i+1)+'</span>'+a.name+'<small>'+(solved.has(i)?'已解':'')+'</small></button>').join('')+'</div></section>';
   listen('retry',()=>switchTo('learn',lesson));listen('nextLesson',()=>lesson===2?switchTo('play'):switchTo('learn',lesson+1));
   document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>switchTo('learn',Number(b.dataset.lesson)));
-  document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
-    if(Number(b.dataset.answer)===l.answer){stage='done';lessonMessage='';if(!solved.includes(lesson))solved.push(lesson);try{localStorage.setItem(resultKey,JSON.stringify(solved));}catch{}}
-    else lessonMessage=lesson===2?'只剩一枚棋时无需掷骰。再看 A2 到 A1 的距离。':'参照落子前的行动图，找出被收回棋子的相邻存活号，再试一次。';
+  document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=async()=>{
+    if(Number(b.dataset.answer)===l.answer){
+      await completeLesson(lesson);
+      if(!b.isConnected)return;
+      stage='done';lessonMessage='';
+    }else lessonMessage=lesson===2?'只剩一枚棋时无需掷骰。再看 A2 到 A1 的距离。':'参照落子前的行动图，找出被收回棋子的相邻存活号，再试一次。';
     show();say(stage==='done'?l.explanation:lessonMessage);
   });
 }
