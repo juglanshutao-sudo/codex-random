@@ -1,0 +1,41 @@
+name: Fairy independent browser coverage (7 projects)
+on:
+  push:
+    branches: [dot/fairy-browser-coverage-20261204]
+permissions:
+  contents: read
+jobs:
+  scoped-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-browser-coverage-20261204
+      - uses: actions/checkout@v4
+        with:
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            afterimage-darkroom
+            cue-measure--8fd9--p05
+            custos-desk--7cefd08fc5--p12
+            cutback-room
+            flip-service--6e2fc8--p11
+            hex-courier--c714--p15
+            pinlight-ferry--e4635f3d--p09
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify pinned tools and run projects independently
+        shell: bash
+        run: bash _lab/fairy-browser-coverage-20261204/run.sh "$GITHUB_WORKSPACE/subject" "$RUNNER_TEMP/browser-receipts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-browser-receipts
+          path: ${{ runner.temp }}/browser-receipts
+          if-no-files-found: warn
