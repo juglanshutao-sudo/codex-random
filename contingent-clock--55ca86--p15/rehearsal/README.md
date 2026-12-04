@@ -51,3 +51,5 @@ python3 -B rehearsal/check_delivery.py
 两种正案各有四个走向。核对程序通过管道每次只送一拍观测，收到行动后才送下一拍，分别重开树和图，并交换同拍两个口令的输入次序。结果还覆盖预算恰够和少一单位的两侧，以及反证篡改。以上是软件与排练约定的验证；人工反应时间、OBS 设备时延、丢失口令及实际录屏质量均未测量。
 
 批次 `20261202-55ca865826` · P15《不确定时钟》· 续做单 `FDEEP-55CA86-P15-R1`。原 127 个小网络及 V3 校验仍见[项目说明](../README.md)。
+
+[独立复验报告与原始运行记录](review/README.md) · [被审候选提交](https://github.com/juglanshutao-sudo/codex-random/commit/446443e29cd7426c993ef5b731f40455b41ff4c4)
