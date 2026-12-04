@@ -98,6 +98,9 @@ def portrait(pw,src,out,report):
             assert meta==[sh[0],sh[1],sh[2]/16,True,True],meta
             witnesses=[]
             for n in frames:
+                # At its final presentation frame Chromium can mark a paused seek
+                # ended. Assert the native pixel/time there, and test end by actual play separately.
+                is_final_frame=n==sh[2]-1
                 t=(n+0.30)/16
                 result=v.evaluate('''(v,t)=>new Promise((resolve,reject)=>{
                   let done=()=>{try {
