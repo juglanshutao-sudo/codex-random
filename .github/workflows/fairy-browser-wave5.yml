@@ -1,0 +1,39 @@
+name: Fairy independent browser coverage wave 5
+on:
+  push:
+    branches: [dot/fairy-browser-wave5-20261204]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-browser-wave5-20261204
+      - uses: actions/checkout@v4
+        with:
+          ref: 7344ae0bbfc2320144e2e2e4c1c3a69cadd90085
+          path: tessera-subject
+          persist-credentials: false
+          sparse-checkout: tessera-ledger
+      - uses: actions/checkout@v4
+        with:
+          ref: 91fd06b07fb2e63b6831924ab5b732bb3ecbb2f3
+          path: bobbin-subject
+          persist-credentials: false
+          sparse-checkout: bobbin-backtrack--b32bae--p09
+      - name: Install local CJK PDF fallback fonts
+        shell: bash
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - name: Verify commits and run Chromium journeys
+        shell: bash
+        run: bash _lab/fairy-browser-wave5-20261204/run.sh "$GITHUB_WORKSPACE/tessera-subject" "$GITHUB_WORKSPACE/bobbin-subject" "$RUNNER_TEMP/wave5-receipts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave5-browser-receipts
+          path: ${{ runner.temp }}/wave5-receipts
+          if-no-files-found: warn
