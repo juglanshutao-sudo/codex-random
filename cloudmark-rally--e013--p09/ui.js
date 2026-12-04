@@ -1,6 +1,7 @@
 "use strict";
 const G=Rally, $=id=>document.getElementById(id);
 const STORE="cloudmark.rally.flight.v1";
+const FORECAST_STORE="cloudmark.rally.forecast.v1";
 const pad=n=>String(n).padStart(2,"0");
 let c=G.course(9),actions=[],states=[G.initial(c)],showForecast=true,replayAt=null,best={};
 let practice=null;
@@ -27,6 +28,13 @@ function restore(){
   } catch { /* A corrupt or unavailable local store starts a fresh flight. */ }
 }
 function save(){try{localStorage.setItem(STORE,JSON.stringify({seed:c.seed,actions,forecast:showForecast,best,practice:practice?{from:practice.from,suffix:practice.actions.slice(practice.from)}:null}));}catch{}}
+function restoreForecast(){
+  // With no separate preference, keep the value restored from the v1 flight.
+  try {
+    const value=localStorage.getItem(FORECAST_STORE);
+    if(value==="true" || value==="false")showForecast=value==="true";
+  } catch { /* Storage can be unavailable; the in-memory preference still works. */ }
+}
 const state=()=>replayAt===null ? flightStates().at(-1) : states[replayAt];
 const position=i=>{const [x,y]=G.coord(i);return [59+84*x+42*(y%2),63+77*y];};
 const tag=(i)=>i===c.home?"机场":i===c.marks[0]?"A 标":i===c.marks[1]?"B 标":"";
@@ -193,10 +201,14 @@ document.addEventListener("keydown",e=>{
   if(e.code==="Space" && !e.target.closest('button,[role="button"]')){e.preventDefault();if(replayAt===null)fly(6);}
 });
 $("circle").onclick=()=>{if(replayAt!==null){if(replayAt<actions.length)replayAt++;render();}else if(state().outcome!=="flying")replayToggle();else fly(6);};
-$("forecast").onclick=()=>{showForecast=!showForecast;save();render();};
+$("forecast").onclick=()=>{
+  showForecast=!showForecast;
+  try {localStorage.setItem(FORECAST_STORE,String(showForecast));} catch {}
+  render();
+};
 $("replay").onclick=replayToggle;
 $("reset").onclick=()=>{if(practice){startPractice(practice.from);return;}if(replayAt!==null){replayAt=Math.max(0,replayAt-1);render();return;}modal('<h2>重飞这张航图？</h2><p>本次航迹将清空。本图最佳成绩会保留。</p><button id="confirm" class="primary">重新起飞</button>');$("confirm").onclick=()=>start(c.seed);};
 $("close").onclick=()=>$("dialog").close();
 $("help").onclick=()=>modal('<h2>飞行手册</h2><ol><li>每拍可向相邻亮点滑翔一格，消耗 100 米。顺序抵达 A、B，最后返回 H。</li><li>在绿色热泡中盘升，获得 100–300 米，上限 1000 米。热泡会移向邻格、衰减、消散后再形成。虚线预报下一拍位置。</li><li>空中高度归零就迫降。完成最后一格时可以零高度抵达。28 拍日落，拍数越少成绩越好。</li></ol><p>键盘用 Q / E / D / C / Z / A 依次操控西北、东北、东、东南、西南、西。空格盘升。也可用 Tab 选择按钮后回车。</p><p>本机自动续飞。回放中可从仍在空中的一拍开始试飞，比较每拍的高度、打卡和轨迹。试飞独立保存，返回时恢复正式航迹与成绩。</p>');
 $("courses").onclick=()=>{modal('<h2>选择赛程</h2><p>96 张航图各有固定的热泡轨迹。换图会开始新的飞行。</p><form id="courseform"><label>航图编号（1–96） <input id="seed" type="number" required min="1" max="96" step="1" value="'+c.seed+'"></label><button class="primary">按编号起飞</button></form><div class="tools"><button id="random">抽取另一张航图</button></div>');$("courseform").onsubmit=e=>{e.preventDefault();start(Number($("seed").value));};$("random").onclick=()=>start((c.seed-1+1+Math.floor(Math.random()*95))%96+1);};
-restore();render();
+restore();restoreForecast();render();

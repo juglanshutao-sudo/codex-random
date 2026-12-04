@@ -1,0 +1,10 @@
+Chromium 156.0.8078.79 | ui.js Git blob e2b52cf9a6a854be02be137097f62d1d04bacc86
+{"A before toggle": {"flight": {"seed": 9, "actions": [6], "practice": null, "best": {}}, "beat": "01 拍", "status": "飞行中", "forecast": true}, "C new": {"flight": {"seed": 9, "actions": [6], "practice": null, "best": {}}, "beat": "01 拍", "status": "飞行中", "forecast": false}, "A reload": {"flight": {"seed": 9, "actions": [6], "practice": null, "best": {}}, "beat": "01 拍", "status": "飞行中", "forecast": false}, "flight record byte-identical": true}
+PASS official
+{"A before toggle": {"flight": {"seed": 9, "actions": [1, 6, 6, 1, 1, 2, 3, 3, 4, 5, 5, 5], "practice": {"from": 1, "suffix": [5]}, "best": {"9": 12}}, "beat": "02 拍", "status": "试飞 · 飞行中", "forecast": true}, "C new": {"flight": {"seed": 9, "actions": [1, 6, 6, 1, 1, 2, 3, 3, 4, 5, 5, 5], "practice": {"from": 1, "suffix": [5]}, "best": {"9": 12}}, "beat": "02 拍", "status": "试飞 · 飞行中", "forecast": false}, "A reload": {"flight": {"seed": 9, "actions": [1, 6, 6, 1, 1, 2, 3, 3, 4, 5, 5, 5], "practice": {"from": 1, "suffix": [5]}, "best": {"9": 12}}, "beat": "02 拍", "status": "试飞 · 飞行中", "forecast": false}, "flight record byte-identical": true}
+PASS practice and best
+{"C after toggle": {"flight": null, "beat": "00 拍", "status": "飞行中", "forecast": false}, "C after A flies": {"flight": {"seed": 9, "actions": [6], "practice": null, "best": {}}, "beat": "01 拍", "status": "飞行中", "forecast": false}}
+PASS preference first, then flight
+{"legacy after move, reload and re-enable": {"flight": {"seed": 9, "actions": [6, 6], "practice": null, "best": {}}, "beat": "02 拍", "status": "飞行中", "forecast": true}}
+PASS v1 save and ordinary reload
+4/4 passed
