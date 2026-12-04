@@ -117,11 +117,20 @@ def portrait(pw,src,out,report):
                 witnesses.append({'frame':n,'seconds':result['t'],'mean_rgb_abs_error':round(delta,4),'canvas_sha256':hashlib.sha256(img).hexdigest()})
             assert len(set(w['canvas_sha256'] for w in witnesses))>=4,witnesses
             # Genuine play / natural end check at the tail; no audio sink or human claim.
+            report['media'][name]={'duration':meta[2],'native_seek_ffmpeg_compare':witnesses,'native_tail_ended':False}
+            tail=v.evaluate("""v=>new Promise((resolve,reject)=>{
+                const goal=v.duration-1.3;
+                v.addEventListener('seeked',()=>resolve(v.currentTime),{once:true});
+                v.currentTime=goal;
+                setTimeout(()=>reject(Error('tail seek timeout')),5000);
+            })""")
+            assert abs(tail-(meta[2]-1.3))<0.02,tail
             v.evaluate('v=>{v.muted=true;return v.play()}')
             page.wait_for_function('i=>document.querySelectorAll("video")[i].ended',arg=i,timeout=8000)
-            assert v.evaluate('v=>v.error===null && v.paused && v.ended')
+            fin=v.evaluate('v=>({time:v.currentTime,clean:v.error===null && v.paused && v.ended})')
+            assert fin['clean'] and fin['time']-tail>1.2,fin
             v.screenshot(path=out/(name+'.png'))
-            report['media'][name]={'duration':meta[2],'native_seek_ffmpeg_compare':witnesses,'native_tail_ended':True}
+            report['media'][name].update(native_tail_ended=True, tail_start_seconds=tail,tail_end_seconds=fin['time'])
         ctx.close();browser.close()
     for name in names:
         hits=[r for r in traffic if r[0]=='/film/'+name and 'HeadlessChrome' in r[-1]]
