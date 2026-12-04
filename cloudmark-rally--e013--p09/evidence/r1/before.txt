@@ -1,0 +1,10 @@
+Chromium 156.0.8078.79 | ui.js Git blob ed4840bc45dc77c03ee0a29a82b0985efd5a97c7
+{"A before toggle": {"flight": {"seed": 9, "actions": [6], "practice": null, "best": {}}, "beat": "01 拍", "status": "飞行中", "forecast": true}, "C new": {"flight": {"seed": 9, "actions": [], "practice": null, "best": {}}, "beat": "00 拍", "status": "飞行中", "forecast": false}, "A reload": {"flight": {"seed": 9, "actions": [], "practice": null, "best": {}}, "beat": "00 拍", "status": "飞行中", "forecast": false}, "flight record byte-identical": false}
+FAIL official stale B toggled forecast; fresh/reloaded flight differs
+{"A before toggle": {"flight": {"seed": 9, "actions": [1, 6, 6, 1, 1, 2, 3, 3, 4, 5, 5, 5], "practice": {"from": 1, "suffix": [5]}, "best": {"9": 12}}, "beat": "02 拍", "status": "试飞 · 飞行中", "forecast": true}, "C new": {"flight": {"seed": 9, "actions": [], "practice": null, "best": {}}, "beat": "00 拍", "status": "飞行中", "forecast": false}, "A reload": {"flight": {"seed": 9, "actions": [], "practice": null, "best": {}}, "beat": "00 拍", "status": "飞行中", "forecast": false}, "flight record byte-identical": false}
+FAIL practice and best stale B toggled forecast; fresh/reloaded flight differs
+{"C after toggle": {"flight": {"seed": 9, "actions": [], "practice": null, "best": {}}, "beat": "00 拍", "status": "飞行中", "forecast": false}, "C after A flies": {"flight": {"seed": 9, "actions": [6], "practice": null, "best": {}}, "beat": "01 拍", "status": "飞行中", "forecast": true}}
+FAIL preference first, then flight flight save reverted the preference
+{"legacy after move, reload and re-enable": {"flight": {"seed": 9, "actions": [6, 6], "practice": null, "best": {}}, "beat": "02 拍", "status": "飞行中", "forecast": true}}
+PASS v1 save and ordinary reload
+1/4 passed
