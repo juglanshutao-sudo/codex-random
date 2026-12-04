@@ -1,0 +1,250 @@
+[
+  {
+    "id": "term-01",
+    "family": "term",
+    "terms": [
+      "visage"
+    ],
+    "source": {
+      "key": "😀",
+      "doc_id": 349,
+      "field": "tts",
+      "raw_query": "visage rieur",
+      "query_text": "visage",
+      "intent": "Rassembler les expressions faciales par leur nom commun."
+    }
+  },
+  {
+    "id": "term-02",
+    "family": "term",
+    "terms": [
+      "cœur"
+    ],
+    "source": {
+      "key": "❤",
+      "doc_id": 492,
+      "field": "tts",
+      "raw_query": "cœur rouge",
+      "query_text": "cœur",
+      "intent": "Chercher le motif du cœur et garder la ligature française."
+    }
+  },
+  {
+    "id": "term-03",
+    "family": "term",
+    "terms": [
+      "étoile"
+    ],
+    "source": {
+      "key": "⭐",
+      "doc_id": 1325,
+      "field": "tts",
+      "raw_query": "étoile",
+      "query_text": "étoile",
+      "intent": "Trouver les symboles nommés pour une étoile."
+    }
+  },
+  {
+    "id": "term-04",
+    "family": "term",
+    "terms": [
+      "train"
+    ],
+    "source": {
+      "key": "🚆",
+      "doc_id": 1207,
+      "field": "tts",
+      "raw_query": "train",
+      "query_text": "train",
+      "intent": "Trouver le train dans les transports."
+    }
+  },
+  {
+    "id": "term-05",
+    "family": "term",
+    "terms": [
+      "chat"
+    ],
+    "source": {
+      "key": "🐈",
+      "doc_id": 860,
+      "field": "tts",
+      "raw_query": "chat",
+      "query_text": "chat",
+      "intent": "Chercher le nom usuel du chat."
+    }
+  },
+  {
+    "id": "term-06",
+    "family": "term",
+    "terms": [
+      "violon"
+    ],
+    "source": {
+      "key": "🎻",
+      "doc_id": 1510,
+      "field": "tts",
+      "raw_query": "violon",
+      "query_text": "violon",
+      "intent": "Retrouver un instrument précis, le violon."
+    }
+  },
+  {
+    "id": "term-07",
+    "family": "term",
+    "terms": [
+      "vélo"
+    ],
+    "source": {
+      "key": "🚲",
+      "doc_id": 1238,
+      "field": "tts",
+      "raw_query": "vélo",
+      "query_text": "vélo",
+      "intent": "Chercher le vélo à partir de son nom français."
+    }
+  },
+  {
+    "id": "term-08",
+    "family": "term",
+    "terms": [
+      "cactus"
+    ],
+    "source": {
+      "key": "🌵",
+      "doc_id": 994,
+      "field": "tts",
+      "raw_query": "cactus",
+      "query_text": "cactus",
+      "intent": "Retrouver une plante précise, le cactus."
+    }
+  },
+  {
+    "id": "and-01",
+    "family": "and",
+    "terms": [
+      "cœur",
+      "battant"
+    ],
+    "source": {
+      "key": "💓",
+      "doc_id": 484,
+      "field": "tts",
+      "raw_query": "cœur battant",
+      "query_text": "cœur battant",
+      "intent": "Qualifier le motif du cœur par son mouvement."
+    }
+  },
+  {
+    "id": "and-02",
+    "family": "and",
+    "terms": [
+      "pomme",
+      "verte"
+    ],
+    "source": {
+      "key": "🍏",
+      "doc_id": 1016,
+      "field": "tts",
+      "raw_query": "pomme verte",
+      "query_text": "pomme verte",
+      "intent": "Choisir un fruit par son type et sa couleur."
+    }
+  },
+  {
+    "id": "and-03",
+    "family": "and",
+    "terms": [
+      "ours",
+      "polaire"
+    ],
+    "source": {
+      "key": "🐻‍❄",
+      "doc_id": 904,
+      "field": "tts",
+      "raw_query": "ours polaire",
+      "query_text": "ours polaire",
+      "intent": "Retrouver un ours avec sa qualification polaire."
+    }
+  },
+  {
+    "id": "and-04",
+    "family": "and",
+    "terms": [
+      "chaussons",
+      "danse"
+    ],
+    "source": {
+      "key": "🩰",
+      "doc_id": 1473,
+      "field": "tts",
+      "raw_query": "chaussons de danse",
+      "query_text": "chaussons danse",
+      "intent": "Identifier les chaussures associées à la danse."
+    }
+  },
+  {
+    "id": "and-05",
+    "family": "and",
+    "terms": [
+      "brosse",
+      "dents"
+    ],
+    "source": {
+      "key": "🪥",
+      "doc_id": 1691,
+      "field": "tts",
+      "raw_query": "brosse à dents",
+      "query_text": "brosse dents",
+      "intent": "Chercher une brosse par sa partie du corps cible."
+    }
+  },
+  {
+    "id": "and-06",
+    "family": "and",
+    "terms": [
+      "boîte",
+      "levé"
+    ],
+    "source": {
+      "key": "📬",
+      "doc_id": 1589,
+      "field": "tts",
+      "raw_query": "boîte aux lettres ouverte drapeau levé",
+      "query_text": "boîte levé",
+      "intent": "Discriminer une boîte aux lettres par son état."
+    }
+  },
+  {
+    "id": "and-07",
+    "family": "and",
+    "terms": [
+      "camion",
+      "pompier"
+    ],
+    "source": {
+      "key": "🚒",
+      "doc_id": 1220,
+      "field": "tts",
+      "raw_query": "camion de pompier",
+      "query_text": "camion pompier",
+      "intent": "Chercher un véhicule par son service de secours."
+    }
+  },
+  {
+    "id": "and-08",
+    "family": "and",
+    "terms": [
+      "pleine",
+      "lune"
+    ],
+    "source": {
+      "key": "🌕",
+      "doc_id": 1312,
+      "field": "tts",
+      "raw_query": "pleine lune",
+      "query_text": "pleine lune",
+      "intent": "Chercher une phase de la lune."
+    }
+  }
+]
