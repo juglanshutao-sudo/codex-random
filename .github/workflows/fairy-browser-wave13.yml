@@ -1,0 +1,40 @@
+name: Fairy browser supplemental wave 13
+on:
+  push:
+    branches: [dot/fairy-browser-wave13-20261204]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-browser-wave13-20261204
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject
+          sparse-checkout: |
+            portrait-in-the-lift--48b7b984--p10
+            fold-alley--39ef7443--p15
+      - name: Check exact frames, local media seeking, and keyboard draft transactions
+        run: |
+          if ! command -v ffmpeg; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          python -m venv "$RUNNER_TEMP/pw"
+          source "$RUNNER_TEMP/pw/bin/activate"
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          bash _lab/fairy-browser-wave13-20261204/run-pinned.sh "$GITHUB_WORKSPACE/subject" "$RUNNER_TEMP/wave13-receipts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave13-portrait-fold-receipts
+          path: ${{ runner.temp }}/wave13-receipts
+          if-no-files-found: error
