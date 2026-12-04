@@ -1,7 +1,7 @@
-name: Fairy native Foliate supplemental gate
+name: Fairy Foliate shared-source vs physically split clips
 on:
   push:
-    branches: [dot/fairy-foliate-gate-20261204]
+    branches: [dot/fairy-foliate-gap-ab-20261204]
 permissions:
   contents: read
 jobs:
@@ -28,6 +28,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: overlay-retake-native-foliate-receipts
+          name: overlay-retake-foliate-gap-ab-receipts
           path: ${{ runner.temp }}/foliate-qa
           if-no-files-found: warn
