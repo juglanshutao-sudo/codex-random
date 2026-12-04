@@ -15,21 +15,41 @@
   function validBoard(data,p) {
     return Array.isArray(data) && data.length===p.size*p.size && data.every(v => [-1,0,1,2].includes(v)) && p.printed.every(id=>data[id]===Number(p.rows.join("")[id]));
   }
-  function read() {
+  function loadSave() {
+    const raw=localStorage.getItem(storageKey);
     let saved;
-    try {saved=JSON.parse(localStorage.getItem(storageKey))} catch { saved=null; }
-    records=puzzleBook.map((p,i)=>{
-      const rec=saved?.records?.[i];
-      if (!validBoard(rec?.board,p)) return newRecord(p);
-      return {board:rec.board,history:Array.isArray(rec.history)?rec.history.filter(b=>validBoard(b,p)).slice(-120):[],collected:rec.collected===true};
+    try { saved=JSON.parse(raw) } catch { saved=null; }
+    const entries=puzzleBook.map((p,i)=>{
+      const item=saved?.records?.[i];
+      if (!validBoard(item?.board,p)) return newRecord(p);
+      return {board:item.board,history:Array.isArray(item.history)?item.history.filter(b=>validBoard(b,p)).slice(-120):[],collected:item.collected===true};
     });
     const index=saved?.active;
-    if (Number.isInteger(index) && puzzleBook[index] && unlocked(index)) active=index;
-    if ([0,1,2].includes(saved?.tool)) tool=saved.tool;
+    return {
+      active:Number.isInteger(index) && puzzleBook[index] && (index===0 || entries[index-1].collected)?index:0,
+      tool:[0,1,2].includes(saved?.tool)?saved.tool:1,
+      records:entries
+    };
   }
-  function save() {
-    try {localStorage.setItem(storageKey,JSON.stringify({active,tool,records}));storageOK=true}
-    catch {storageOK=false}
+  function read() {
+    try { ({active,tool,records}=loadSave()); }
+    catch { records=puzzleBook.map(newRecord); }
+  }
+  // Each action saves only the fields it owns; a background tab may have an older board.
+  function save({ink=false,plate=false,index=null}={}) {
+    try {
+      const latest=loadSave();
+      if(ink)latest.tool=tool;
+      if(index!==null) {
+        const local=records[index];
+        latest.records[index]={...local,collected:local.collected || latest.records[index].collected};
+      }
+      if(plate)latest.active=active;
+      localStorage.setItem(storageKey,JSON.stringify(latest));
+      if(index!==null)records[index].collected=latest.records[index].collected;
+      if(plate)records=latest.records;
+      storageOK=true;
+    } catch {storageOK=false}
     $("#save-state").innerHTML=storageOK?"<i></i>本机已存":"本次暂存";
   }
   const puzzle=()=>puzzleBook[active], rec=()=>records[active];
@@ -108,8 +128,8 @@
     markTool(tool); notes();
   }
   function cleanHint() { pending=null; displayedHint=null; message=""; }
-  function setActive(i) {
-    active=i;selected=0;proofLine=0;proofPage=0;stroke=null;cleanHint();dialog.close();build();save();
+  function setActive(i,index=null) {
+    active=i;selected=0;proofLine=0;proofPage=0;stroke=null;cleanHint();dialog.close();save({plate:true,index});build();
   }
   function setPosition(i,focus=false) {
     selected=i;
@@ -135,13 +155,13 @@
     if (old.some((v,i)=>rec().board[i]!==v)) {
       rec().history.push(old);if(rec().history.length>120)rec().history.shift();
       const solved=finished();if(solved)rec().collected=true;
-      save();refresh();if(solved)victory();
+      save({index:active});refresh();if(solved)victory();
     } else refresh();
   }
   function undo() {
     commit();
     const before=rec().history.pop();if(!before)return;
-    rec().board=before;cleanHint();message="已撤销上一笔。";save();refresh();
+    rec().board=before;cleanHint();message="已撤销上一笔。";save({index:active});refresh();
   }
   boardEl.addEventListener("pointerdown",e=>{
     const target=e.target.closest(".cell");if (!target||e.button>2||e.button===1||stroke)return;
@@ -178,9 +198,9 @@
     if(dialog.open || e.altKey || e.isComposing)return;
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!e.shiftKey){e.preventDefault();undo();return}
     if(e.ctrlKey||e.metaKey)return;
-    if(["1","2","3"].includes(e.key)){markTool([1,2,0][+e.key-1]);save()}
+    if(["1","2","3"].includes(e.key)){markTool([1,2,0][+e.key-1]);save({ink:true})}
   });
-  document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{markTool(+b.dataset.tool);save()});
+  document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{markTool(+b.dataset.tool);save({ink:true})});
   $("#undo").onclick=undo;
   function hint() {
     const p=puzzle(), h=InkLogic.explain(p.lines,rec().board);
@@ -262,7 +282,7 @@
       case "album":album();break;
       case "resume":setActive(+btn.dataset.index);break;
       case "replay":confirmReplay(+btn.dataset.index);break;
-      case "reset":{const i=+btn.dataset.index;const collected=records[i].collected;records[i]=newRecord(puzzleBook[i]);records[i].collected=collected;setActive(i);break}
+      case "reset":{const i=+btn.dataset.index;const collected=records[i].collected;records[i]=newRecord(puzzleBook[i]);records[i].collected=collected;setActive(i,i);break}
       case "apply":{if(pending){const h=pending;if(begin(h.id,h.value))commit()}break}
     }
   });
