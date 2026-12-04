@@ -1,0 +1,30 @@
+Regenerate with `python3 enumerate_game.py`.
+T=blue trunk, U=blue bud, L=red leaf, A=independent grounded red edge.
+A dash is the empty board or an empty list of cuts. B=Blue, R=Red.
+Each turn column gives the winner and all outcome-optimal first cuts.
+When defeat is forced every legal cut ties. With no legal cut the mover loses.
+The first column identifies which fixtures can reach that board.
+Reaching TU from TULA would require two consecutive Red turns to cut L and A.
+With alternating play and either starter, 5 boards are reachable from the original
+and 9 from the balanced fixture.
+
+boards   state  value  Blue starts  Red starts
+both     -         0  R -          B -
+both     T         1  B T          B -
+both     TL      1/2  B T          B L
+original TU        2  B T,U        B -
+both     TUL       1  B T,U        B L
+balanced A        -1  R -          R A
+balanced TA        0  R T          B A
+balanced TLA    -1/2  R T          R L
+balanced TUA       1  B U          B A
+balanced TULA      0  R T,U        B L,A
+
+Value proof
+{Blue options | Red options} gives the simplest separating dyadic.
+empty=0, T={0|}=1, TU={0,1|}=2, TL={0|1}=1/2.
+TUL={0,1/2|2}=1. Blue wins moving first (T or U), and wins after Red's forced L.
+A={|0}=-1. A shares only ground with TUL, so TULA=TUL+A=0.
+At TULA, Blue's T gives -1 and U gives -1/2. Red's L and A each give +1.
+Thus the second player wins at TULA. At TUL, U has higher option value than T,
+but both force a Blue win. The table ranks options by win/loss only.

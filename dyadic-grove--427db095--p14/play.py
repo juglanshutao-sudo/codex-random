@@ -173,7 +173,14 @@ def replay(game):
     display(check)
 
 
+def print_rules():
+    print('Take turns. Blue cuts a B edge, Red cuts an R edge.')
+    print('After each cut, all edges with no path to the ground fall.')
+    print('If your turn starts with no legal cut, you lose.')
+
+
 def interact(game):
+    print_rules()
     print('Use cut ID.  hint / auto / undo')
     print('save FILE / replay / workshop / help')
     display(game)
@@ -193,6 +200,7 @@ def interact(game):
             if cmd == 'quit' and not args:
                 return
             if cmd == 'help' and not args:
+                print_rules()
                 print('cut ID / hint / auto / undo / board')
                 print('save FILE / replay / reset B|R / quit')
                 print('workshop: make, sum, balance and load')
