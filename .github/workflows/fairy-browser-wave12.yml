@@ -1,0 +1,36 @@
+name: Fairy browser supplemental wave 12
+on:
+  push:
+    branches: [dot/fairy-browser-wave12-20261204]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-browser-wave12-20261204
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject
+          sparse-checkout: |
+            inkphase-discs--4e21931763--p15
+            thumbstage--2ead--p15
+      - name: Check exact trees in local Chromium only
+        run: |
+          python -m venv "$RUNNER_TEMP/pw"
+          source "$RUNNER_TEMP/pw/bin/activate"
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          bash _lab/fairy-browser-wave12-20261204/run-pinned.sh "$GITHUB_WORKSPACE/subject" "$RUNNER_TEMP/wave12-receipts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave12-ink-thumb-receipts
+          path: ${{ runner.temp }}/wave12-receipts
+          if-no-files-found: error
