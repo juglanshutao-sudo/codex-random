@@ -101,7 +101,7 @@ python table_reed.py export-surge examples/estuary-bank Estuary.wav
 
 原生读取器实测固定到 [1.3.4 的 f7b97c6](https://github.com/surge-synthesizer/surge/tree/f7b97c682ade0b87da85ca5968b63d5c7c98e68d) 和 [nightly 的 5bc43b6](https://github.com/surge-synthesizer/surge/tree/5bc43b6a4abaa4d132c71df3b7ea89b80777a14b)。独立的插件实测在 Linux 的 Pedalboard VST3 宿主中向两个官方插件发送 MIDI，并采集振荡器输出。两版的 17 个 Morph 位置均按频谱匹配到原帧 0–16；将帧顺序倒置后，均匹配到 16–0。可试听真实插件在四个关键位置的录音。[1.3.4 录音](evidence/surge-host/stable/stops.flac) · [nightly 录音](evidence/surge-host/nightly/stops.flac)
 
-两种检查的命令、对照和适用范围分别记录在下列入口。[原生读取器复现](evidence/surge-native/README.md) · [VST3 渲染、测量与录音](evidence/surge-host/README.md) · [原有接口回归](evidence/surge-contract/README.md)
+两种检查的命令、对照和适用范围分别记录在下列入口。[原生读取器复现](evidence/surge-native/README.md) · [VST3 渲染、测量与录音](evidence/surge-host/README.md) · [原有接口回归](evidence/surge-contract/README.md) · [R1 独立验收](reviews/FDEEP-993475DA-P12-R1.md)
 
 ### 验证与设计依据
 
