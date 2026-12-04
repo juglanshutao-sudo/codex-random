@@ -5,7 +5,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from play import Quiet, ROOT
 
 
@@ -63,6 +63,43 @@ def test_pair(browser, url, edit):
         assert kept_word and kept_slip and kept_root, 'An edit or navigation overwrote another case'
 
 
+def test_live_badge(browser, url):
+    with browser.new_context() as context:
+        editor, clerk = context.new_page(), context.new_page()
+        editor.goto(url)
+        pick(editor, 'choice', 'i')
+        pick(editor, 'act', 'rule')
+        pick(editor, 'root', 'pum')
+        pick(editor, 'act', 'roots')
+        draft = editor.locator('#word')
+        draft.fill('pu')
+
+        clerk.goto(url)
+        case(clerk, 'weight')
+        pick(clerk, 'choice', 'u')
+        pick(clerk, 'act', 'rule')
+        for root in ('sun', 'zun'):
+            pick(clerk, 'root', root)
+        pick(clerk, 'act', 'roots')
+        clerk.locator('#word').fill('sun')
+        clerk.locator('#word').press('Enter')
+        for card in ('r3', 'r5'):
+            pick(clerk, 'evidence', card)
+        pick(clerk, 'act', 'certify')
+        expect(clerk.locator('.proof-receipt')).to_be_visible()
+
+        badge = editor.locator('[data-file="weight"] em')
+        expect(badge).to_be_visible(timeout=3000)
+        expect(editor.locator('#progress')).to_have_text('已归档 1 / 3')
+        expect(draft).to_have_value('pu')
+        expect(draft).to_be_focused()
+        pick(clerk, 'act', 'reset')
+        expect(badge).to_have_count(0)
+        expect(editor.locator('#progress')).to_have_text('已归档 0 / 3')
+        expect(draft).to_have_value('pu')
+        expect(draft).to_be_focused()
+
+
 def main(root):
     failures = []
     with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=root)) as host:
@@ -79,6 +116,12 @@ def main(root):
                     except AssertionError as ex:
                         failures.append(str(ex))
                         print('FAIL:', ex)
+                try:
+                    test_live_badge(browser, f'http://127.0.0.1:{host.server_port}/')
+                    print('PASS: other case archived and reopened; live count, badge and focused draft agree')
+                except AssertionError as ex:
+                    failures.append(str(ex))
+                    print('FAIL: live archive status:', ex)
                 browser.close()
         finally:
             host.shutdown()
