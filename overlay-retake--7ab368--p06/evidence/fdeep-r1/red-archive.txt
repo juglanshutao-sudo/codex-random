@@ -1,0 +1,87 @@
+{
+  "epub": "3257c045d59915fafd67734667e8450ddd3d81a12faa161aa0fb6722328172dc",
+  "kind": "decoded archive",
+  "edition": "partial",
+  "bytes": 66119,
+  "anchors": [
+    [
+      "heading",
+      1.0
+    ],
+    [
+      "retake-segment-2",
+      1.0
+    ],
+    [
+      "bell2",
+      1.0
+    ],
+    [
+      "fog",
+      1.0
+    ],
+    [
+      "end",
+      1.0
+    ],
+    [
+      "heading",
+      1.0
+    ],
+    [
+      "signal",
+      1.0
+    ],
+    [
+      "done",
+      1.0
+    ]
+  ],
+  "durations": {
+    "#retake-overlay": "6.315",
+    "#retake-overlay1": "3.230",
+    "": "9.545"
+  },
+  "original_ch1_asset_present": true,
+  "withdrawn_ms": [
+    [
+      2445,
+      4825
+    ],
+    [
+      5980,
+      8120
+    ],
+    [
+      9785,
+      11625
+    ]
+  ],
+  "withdrawn_peak_ncc": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "audio_members": [
+    "EPUB/retake-audio.mp3",
+    "EPUB/retake-audio1.mp3"
+  ],
+  "navigation": [
+    [
+      "Pier",
+      "EPUB/revised-1.xhtml"
+    ],
+    [
+      "Cabin",
+      "EPUB/revised-2.xhtml"
+    ]
+  ]
+}
+Traceback (most recent call last):
+  File "/workspace/workorder-fdeep-7ab368-p06-r1/overlay-retake--7ab368--p06/tests/foliate_audio.py", line 267, in <module>
+    verify(args.epub, args.edition, args.capture, args.expect_baseline_gaps)
+  File "/workspace/workorder-fdeep-7ab368-p06-r1/overlay-retake--7ab368--p06/tests/foliate_audio.py", line 247, in verify
+    assert not original_in_zip and max(gap_scores) < 0.70, "withdrawn old speech remains in archive"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: withdrawn old speech remains in archive
+process exit 1
