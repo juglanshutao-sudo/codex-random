@@ -14,21 +14,37 @@
   "inputs_outputs": "同卷线性 RGB 16 位 TIFF、裁切区、片基与中性区 → 正片 TIFF、带帧号的接触表、重扫清单与可重开的配方。",
   "research": false,
   "demand_driven": true,
-  "status": "已通过独立复验",
+  "status": "已通过工单独立复验，隔离分支待 Fairy 整合",
   "references": "charter.json",
-  "version": "V3",
-  "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
-  "run": "python rollbase.py trial examples/field.json 01 new-trial",
-  "demo": "evidence/field-trial/comparison.jpg",
-  "review": "../_lab/batches/20261202-e4635f3d/reviews/P05-acceptance.md",
+  "version": "V3-R1",
+  "verified_code": "d2910be2950cdccb1ad1dc2e188c3e6bbd2ec07a",
+  "run": "python -B workorder/real_workflow.py real-roll-run",
+  "demo": "workorder/run/proof/contact.jpg",
+  "review": "workorder/HANDOFF.md",
   "acceptances": [
     {
       "reviewer": "/root/bench",
-      "role": "独立操作与终验",
-      "file": "../_lab/batches/20261202-e4635f3d/reviews/P05-practical-final.md",
-      "code": "26a2456f76a60113415d645fff4a5237a22bb2b0"
+      "role": "真实同卷原始数据、取样与公开工作流复验",
+      "file": "workorder/independent/real-review.md",
+      "code": "d2910be2950cdccb1ad1dc2e188c3e6bbd2ec07a"
+    },
+    {
+      "reviewer": "/root/rollreview",
+      "role": "配方损坏、坐标、隔离及向后兼容独立复验",
+      "file": "workorder/independent/fault-review.md",
+      "code": "d2910be2950cdccb1ad1dc2e188c3e6bbd2ec07a"
     }
   ],
-  "scope": "从两处片基锁定整卷参考，定位异常通道，以逐帧试调和可重开配方交付 RGB16 正片。",
-  "limits": "公开实拍只有一帧，跨帧隔离用控制样本验证；没有实拍整卷的绝对色准测量。"
+  "scope": "真实同卷三帧线性 TIFF 共用两处片基和近中性代理，支持逐帧试调、手工回退、坏源旁路与配方重开。已核对原始九份分色 ARW、裁切前坐标、隔离动作和恢复后的输出。",
+  "limits": "实拍为同卷三帧。分色曝光差异经顶边归一，墙面仅作近中性代理。未经色卡表征、整卷测量或绝对色准验证。",
+  "work_order": {
+    "id": "FDEEP-E4635F3D-P05-R1",
+    "base": "2cb25abb990d5c673b575d37a2c48078cc350a00",
+    "base_project_tree": "5561690dc5d58613ac973a720a37e9caf4b2138c",
+    "branch": "fdeep/e4635f3d-p05-r1",
+    "code_commit": "e171f13982eb4cc41f4d932457717a0f3388976a",
+    "reviewed_project_tree": "1597eee806c6aae85e172216798a11796cd5ecbe",
+    "handoff_to": "Fairy",
+    "integration": "project branch only"
+  }
 }

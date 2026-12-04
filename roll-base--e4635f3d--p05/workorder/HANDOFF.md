@@ -2,6 +2,15 @@
 
 项目为 20261202-e4635f3d / P05 / 整卷同底。隔离分支为 `fdeep/e4635f3d-p05-r1`，起点为 `2cb25abb990d5c673b575d37a2c48078cc350a00`，原项目目录树为 `5561690dc5d58613ac973a720a37e9caf4b2138c`。本单工作目录为 `roll-base--e4635f3d--p05/`。
 
+## 冻结版本与签发
+
+两位评审均从 Git 冻结提交 `d2910be2950cdccb1ad1dc2e188c3e6bbd2ec07a` 解包，受审 P05 目录树为 `1597eee806c6aae85e172216798a11796cd5ecbe`。程序修复提交为 `e171f13982eb4cc41f4d932457717a0f3388976a`。后继交接提交仅补入评审回执及项目说明。工单状态为隔离分支已复验，交 Fairy 整合。
+
+| 独立任务 | 已验内容 | 回执 |
+|---|---|---|
+| /root/bench | 九份原始相机文件独立解码，真实取样、走卷、原图坐标、回退和重新导出 | [真实同卷终验](independent/real-review.md) · [逐帧数据](independent/real-summary.json) |
+| /root/rollreview | 独立模拟真值、原版与新配方、不可读旁路与可追踪恢复 | [故障与兼容终验](independent/fault-review.md) · [机器摘要](independent/fault-summary.json) |
+
 ## 从真实底片开始
 
 打开[三帧接触表](run/proof/contact.jpg)，可见谷仓、向日葵和剑兰。打开[第 18 帧手工试调](run/frame-18-trial.jpg)，可看到蓝通道白端越界的位置。三个输入由同卷九次分色 RAW 曝光重建，随附的线性 RGB16 TIFF 可离线使用。[原始照片、授权与下载摘要](gold200/SOURCE.md) · [完整走卷记录](run/README.md)
