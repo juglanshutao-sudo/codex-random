@@ -1,0 +1,33 @@
+name: Fairy native EPUB viewer supplemental gate
+on:
+  push:
+    branches: [dot/fairy-thorium-gate-20261204]
+permissions:
+  contents: read
+jobs:
+  offline-reader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-thorium-gate-20261204
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject
+          sparse-checkout: overlay-retake--7ab368--p06
+      - name: Prepare ephemeral native tooling from Ubuntu repositories
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth xdotool dbus-x11 iproute2 pulseaudio pulseaudio-utils ffmpeg
+      - name: Capture actual reader in isolated local network namespace
+        run: bash _lab/fairy-thorium-gate-20261204/ci-stage.sh "$GITHUB_WORKSPACE/subject" "$RUNNER_TEMP/thorium-qa"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overlay-retake-native-thorium-receipts
+          path: ${{ runner.temp }}/thorium-qa
+          if-no-files-found: warn
