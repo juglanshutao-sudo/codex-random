@@ -10,9 +10,12 @@ function tracks(x){
     &&Array.isArray(x.drops)&&x.drops.length<=80&&x.drops.every(t=>bounded(t,0,1200));
 }
 function validRun(x){return x&&bounded(x.act,0,3)&&tracks(x);}
-function read(){
+function readStored(){
+  try{return localStorage.getItem(KEY);}catch{return null;}
+}
+function restore(raw){
   try{
-    const x=JSON.parse(localStorage.getItem(KEY));
+    const x=JSON.parse(raw);
     if(!validRun(x)||x.version!==1||!bounded(x.tick,0,E.acts[x.act].end)||!bounded(x.falls,0,3)
       ||!['ready','record','prepared','fly','miss','won','over','curtain'].includes(x.phase)
       ||!['live','slow','step'].includes(x.mode)||!Array.isArray(x.history)||!Array.isArray(x.programme)
@@ -21,9 +24,28 @@ function read(){
     return x;
   }catch{return fresh();}
 }
-let g=read(), s, coaching=null, review=null, dialogPaused=false, frac=0,lastFrame=0, saved=true;
+let stored=readStored(), g=restore(stored);
+// Resuming pauses this tab locally. A load or a replay is not an edit to the show.
+let checkpoint=JSON.stringify(g), s, coaching=null, review=null, dialogPaused=false, frac=0,lastFrame=0, saved=true;
 const act=()=>E.acts[g.act];
-function save(){try{localStorage.setItem(KEY,JSON.stringify(g));saved=true;}catch{saved=false;} }
+function loadNewer(raw){
+  if(raw===stored)return false;
+  stored=raw;g=restore(raw);checkpoint=JSON.stringify(g);
+  frac=0;rebuild();ui();
+  return true;
+}
+function save(){
+  const next=JSON.stringify(g);
+  if(next===checkpoint)return;
+  try{
+    // A storage event can still be queued when a background tab is leaving.
+    if(loadNewer(localStorage.getItem(KEY))){
+      speak('已接续另一标签页保存的进度。');return;
+    }
+    localStorage.setItem(KEY,next);
+    stored=checkpoint=next;saved=true;
+  }catch{saved=false;}
+}
 function rebuild(){
   s=E.perform(act(),g.windows,g.drops,g.phase==='record'?0:g.tick);
   coaching=TrapezeCoach.diagnose(act(),g.windows,g.drops,s);
@@ -149,7 +171,8 @@ function advance(n){
   draw();
 }
 function stepBeat(){
-  const t=review?review.s.tick:g.tick;advance(E.BEAT-(t%E.BEAT));save();
+  const t=review?review.s.tick:g.tick;advance(E.BEAT-(t%E.BEAT));
+  if(!review)save();
 }
 function togglePause(){
   if(!running()||review?.finished)return;
@@ -357,6 +380,9 @@ function frame(now){
   lastFrame=now;requestAnimationFrame(frame);
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running()&&!paused())togglePause();lastFrame=0;});
+window.addEventListener('storage',event=>{
+  if((event.key===KEY||event.key===null)&&event.storageArea===localStorage)loadNewer(readStored());
+});
 window.addEventListener('pagehide',save);window.addEventListener('resize',draw);
 rebuild();ui();requestAnimationFrame(frame);
 })();
