@@ -12,6 +12,11 @@ mkdir -p "$out"
 printf '%s\t%s\t%s\n' "$pin" "$tree" "$project" > "$out/subject.tsv"
 work=$(mktemp -d)
 python3 -B "$qa/prepare_inputs.py" "$repo/$project" "$work/fixtures"
+python3 -B "$qa/build-gap-ab.py" "$work/fixtures/partial.epub" "$work/split"
+cp "$work/split/receipt.json" "$out/fixture-generation.json"
+ffmpeg -version > "$out/ffmpeg-version.txt"
+cp "$work/split/qa-only-separated-partial.epub" "$work/fixtures/separated.epub"
+separated_sha=$(sha256sum "$work/fixtures/separated.epub" | cut -d" " -f1)
 sudo -n true
 ns="foliate-qa-$$"; qauser="foliateqa"
 ! id "$qauser" >/dev/null 2>&1
@@ -22,7 +27,7 @@ trap cleanup EXIT
 sudo chgrp "$qauser" "$stage"; sudo chmod 0750 "$stage"
 sudo install -o root -g "$qauser" -m 0550 "$qa/probe.sh" "$stage/probe.sh"
 sudo install -o root -g "$qauser" -m 0440 "$qa/controls.py" "$stage/controls.py"
-for mode in complete partial; do
+for mode in partial separated; do
   sudo install -o root -g "$qauser" -m 0440 "$work/fixtures/$mode.epub" "$stage/$mode.epub"
 done
 sudo install -d -o "$qauser" -g "$qauser" -m 0700 "$stage/evidence"
@@ -32,7 +37,7 @@ expected=$(sudo ip netns exec "$ns" readlink /proc/self/ns/net)
 [[ $expected != "$(readlink /proc/self/ns/net)" ]]
 result=0
 printf 'mode\texit\n' > "$out/results.tsv"
-for mode in complete partial; do
+for mode in partial separated; do
   mkdir "$out/$mode"
   rc=0
   sudo ip netns exec "$ns" unshare --mount --propagation private /bin/bash -ceu '
@@ -44,8 +49,8 @@ for mode in complete partial; do
     exec setpriv --reuid "$2" --regid "$2" --clear-groups --reset-env \
       env -i PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
       timeout --signal=TERM --kill-after=10 125 \
-      /usr/bin/bash "$1/probe.sh" "$3" "$1" "$4" "$1/evidence/$4" "$1/controls.py"
-  ' gate "$stage" "$qauser" "$expected" "$mode" > "$out/$mode/launcher.log" 2>&1 || rc=$?
+      /usr/bin/bash "$1/probe.sh" "$3" "$1" "$4" "$1/evidence/$4" "$1/controls.py" "$5"
+  ' gate "$stage" "$qauser" "$expected" "$mode" "$separated_sha" > "$out/$mode/launcher.log" 2>&1 || rc=$?
   for f in network.txt versions.tsv hashes.txt reader.out reader.err controls.utc.tsv window-title.txt renderer-security.json sinks.tsv sources.tsv capture.out capture.err capture-start.utc capture.ffprobe.json gate.status capture.mkv controls.log a11y-footer.json a11y-narration.json a11y-mo.json a11y-play.json a11y-after.json; do
     source="$stage/evidence/$mode/$f"
     # Stage regular files only, owned by the isolated uid; do not copy symlinks/hard links.
