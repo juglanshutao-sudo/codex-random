@@ -1,0 +1,13 @@
+Linux stat snapshot of the primary run index files after the benchmark.
+Run this Python program from the bench.py --out directory.
+
+from pathlib import Path
+for group in sorted(Path('indexes').iterdir()):
+    sizes = [p.stat() for p in group.glob('*.pr01')]
+    print(group.name, len(sizes), sum(s.st_size for s in sizes),
+          sum(s.st_blocks for s in sizes), sum(s.st_blocks * 512 for s in sizes))
+
+Columns: codec files apparent_bytes st_blocks_512 allocated_file_bytes
+fill 3992 141528 31936 16351232
+gap 3992 129603 31936 16351232
+raw 3992 1085824 31936 16351232

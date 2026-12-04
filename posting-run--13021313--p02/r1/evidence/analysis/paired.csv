@@ -1,0 +1,33 @@
+query,family,terms,hits,cache,paired,fill_faster_votes,gap_faster_votes,ties,median_fill_over_gap,latency_direction,smaller_operands,fewer_logical_bytes,latency_vs_space,latency_vs_logical
+term-01,term,visage,146,hot,15,0,15,0,1.25081558,gap,fill,fill,opposite,opposite
+term-01,term,visage,146,cold,15,2,13,0,1.09695294,unresolved,fill,fill,unresolved,unresolved
+term-02,term,cœur,34,hot,15,2,13,0,1.22710462,gap,fill,fill,opposite,opposite
+term-02,term,cœur,34,cold,15,5,10,0,1.10188658,unresolved,fill,fill,unresolved,unresolved
+term-03,term,étoile,13,hot,15,1,14,0,1.40956034,gap,gap,gap,same,same
+term-03,term,étoile,13,cold,15,8,7,0,0.9769175,unresolved,gap,gap,unresolved,unresolved
+term-04,term,train,9,hot,15,1,14,0,1.26601752,gap,gap,gap,same,same
+term-04,term,train,9,cold,15,10,5,0,0.88892349,unresolved,gap,gap,unresolved,unresolved
+term-05,term,chat,12,hot,15,1,14,0,1.13991591,gap,fill,fill,opposite,opposite
+term-05,term,chat,12,cold,15,3,12,0,1.1511825,gap,fill,fill,opposite,opposite
+term-06,term,violon,1,hot,15,1,14,0,1.13856247,gap,gap,gap,same,same
+term-06,term,violon,1,cold,15,8,7,0,0.97789183,unresolved,gap,gap,unresolved,unresolved
+term-07,term,vélo,8,hot,15,2,13,0,1.20126607,gap,gap,gap,same,same
+term-07,term,vélo,8,cold,15,8,7,0,0.96002329,unresolved,gap,gap,unresolved,unresolved
+term-08,term,cactus,1,hot,15,4,11,0,1.08354529,unresolved,gap,gap,unresolved,unresolved
+term-08,term,cactus,1,cold,15,6,9,0,1.02508823,unresolved,gap,gap,unresolved,unresolved
+and-01,and,cœur AND battant,2,hot,15,2,13,0,1.14691194,gap,fill,fill,opposite,opposite
+and-01,and,cœur AND battant,2,cold,15,8,7,0,0.99319574,unresolved,fill,fill,unresolved,unresolved
+and-02,and,pomme AND verte,1,hot,15,3,12,0,1.15166117,gap,gap,gap,same,same
+and-02,and,pomme AND verte,1,cold,15,6,9,0,1.04733976,unresolved,gap,gap,unresolved,unresolved
+and-03,and,ours AND polaire,1,hot,15,3,12,0,1.10534631,gap,gap,gap,same,same
+and-03,and,ours AND polaire,1,cold,15,3,12,0,1.06611213,unresolved,gap,gap,unresolved,unresolved
+and-04,and,chaussons AND danse,1,hot,15,0,15,0,1.14025151,gap,gap,gap,same,same
+and-04,and,chaussons AND danse,1,cold,15,8,7,0,0.9908915,unresolved,gap,gap,unresolved,unresolved
+and-05,and,brosse AND dents,1,hot,15,1,14,0,1.1231125,gap,gap,gap,same,same
+and-05,and,brosse AND dents,1,cold,15,5,10,0,1.07048983,unresolved,gap,gap,unresolved,unresolved
+and-06,and,boîte AND levé,2,hot,15,1,14,0,1.28969026,gap,gap,gap,same,same
+and-06,and,boîte AND levé,2,cold,15,7,8,0,1.0014037,unresolved,gap,gap,unresolved,unresolved
+and-07,and,camion AND pompier,4,hot,15,3,12,0,1.12411454,gap,gap,gap,same,same
+and-07,and,camion AND pompier,4,cold,15,4,11,0,1.0722756,unresolved,gap,gap,unresolved,unresolved
+and-08,and,pleine AND lune,2,hot,15,0,15,0,1.21801819,gap,gap,gap,same,same
+and-08,and,pleine AND lune,2,cold,15,5,10,0,1.07552445,unresolved,gap,gap,unresolved,unresolved
