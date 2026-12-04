@@ -34,4 +34,6 @@ python3 -B -m unittest -v
 - 全列文本的[工作簿](owner/text.xlsx)和[导回 CSV](owner/text.csv)
 - 通用格式的[工作簿](owner/general.xlsx)和[导回 CSV](owner/general.csv)
 
+独立评审从提交 `4fed96894b2ede8043747208c0c5e65b25e9942e` 导出干净副本，重新生成两组工作簿。文本组的 115 个非空数据格均为字符串，5 个空格在导回后仍为空。评审另用 Calc 打开并重新保存文本组 XLSX，交回后 120 个字段仍逐项相同。[独立评审回执与实跑记录](independent/README.md)
+
 指定基线提交为 `2cb25abb990d5c673b575d37a2c48078cc350a00`，P06 项目树为 `21301375237c810e1e68b819feda75470a312482`。估算和原校验器均在 `ruler.py`，其 Git blob 为 `fa5a5ec28457ff56fd5acbaf3b4bd73ffa93231e`。
