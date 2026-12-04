@@ -1,0 +1,32 @@
+name: Fairy independent browser coverage wave 4
+on:
+  push:
+    branches: [dot/fairy-browser-wave4-20261204]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-browser-wave4-20261204
+      - uses: actions/checkout@v4
+        with:
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject
+          persist-credentials: false
+          sparse-checkout: |
+            turnleaf-folio--5fb1bc7f--p13
+            sewing-stations--1b487f9b--p12
+      - name: Verify pinned sources and run Chromium suites
+        shell: bash
+        run: bash _lab/fairy-browser-wave4-20261204/run.sh "$GITHUB_WORKSPACE/subject" "$RUNNER_TEMP/wave4-receipts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave4-browser-receipts
+          path: ${{ runner.temp }}/wave4-receipts
+          if-no-files-found: warn
