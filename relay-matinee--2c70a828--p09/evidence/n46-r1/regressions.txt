@@ -1,0 +1,39 @@
+$ node verify.cjs
+{"reel":1,"record":"ULL","live":"WWRRRR","liveBeats":6,"solo":"unreachable","singleFixedPlate":"not applicable"}
+{"reel":2,"record":"DDDRRR","live":"WWWRRRRRRR","liveBeats":10,"solo":"unreachable","singleFixedPlate":"not applicable"}
+{"reel":3,"record":"UULLRRRR","live":"WWWRRWWRRRR","liveBeats":11,"solo":"unreachable","singleFixedPlate":"unreachable"}
+{"reel":4,"record":"UULLRRRRLLLL","live":"WWWRRWWRRWWRRR","liveBeats":14,"solo":"unreachable","singleFixedPlate":"unreachable"}
+{"reel":5,"record":"UURRLLLLRRRR","live":"WWWRRRRRDWWWDLL","liveBeats":15,"solo":"unreachable","singleFixedPlate":"unreachable"}
+Missing the timed plate window changes the final route. A replay whose echo vanishes at reel end cannot solve reel one with a delayed start.
+Door timing, standing in a closing gate, malformed tapes, all reels and saved reel verified.
+Cue sheet: first reel beat 3 blocked at A and opens A for next beat; beat 4 crosses. Final B/A/B entries at 5/9/13 verified.
+exit 0
+
+$ python -B browser_check.py
+Reel 1: keyboard recording ULL, live WWRRRR, won
+Reel 2: keyboard recording DDDRRR, live WWWRRRRRRR, won
+Reel 3: keyboard recording UULLRRRR, live WWWRRWWRRRR, won
+Reel 4: keyboard recording UULLRRRRLLLL, live WWWRRWWRRWWRRR, won
+Reel 5: keyboard recording UURRLLLLRRRR, live WWWRRRRRDWWWDLL, won
+Mid-run reload, 5/5 completion, undo, playback/scrub, export/import, invalid-file recovery, reload verified.
+Replay events: desktop final A crossing at beat 9 and B at 13. Mobile first reel blocked and A opens after 3, crosses on 4 with echo held.
+390px touch playthrough won; no horizontal overflow or page errors.
+exit 0
+
+$ python -B review_check.py
+Click Up then Space: UW restored after refresh
+Space on native handoff button: 第二班 · 现场
+Tape tail cell: '驻'
+Final reel t=8, gate A: right arrow=0, 下一步可过 A 门。
+Final reel t=12, gate B: right arrow=0, 下一步可过 B 门。
+exit 0
+
+$ python -B mixed_input.py
+32/32 tight tap-Up then Space pairs recorded exactly UW, immediately and 120 ms later.
+Native Enter moves once. Held Space waits once. Touch wait and ArrowDown each act once.
+Native Space sealed the reel on the handoff button; downloaded JSON and reload matched UWUWWD.
+Chromium 156.0.8078.79
+exit 0
+
+Supplementary temporary-profile quota check
+Real Chromium storage quota reached at 5242874 filler characters. Unsaved U survived switching; freeing space, editing to UL, and reloading restored UL.
