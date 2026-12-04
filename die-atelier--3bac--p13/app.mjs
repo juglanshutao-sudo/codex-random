@@ -5,7 +5,9 @@ const sym=f=>'<span aria-hidden="true" class="sym '+f+'">'+({b:'✹',bb:'✹',g:
 const percent=p=>p===0?'0%':p===1?'100%':(100*p).toFixed(1)+'%';
 const btn=(action,label,style='',attrs='')=>'<button data-action="'+action+'" class="'+style+'" '+attrs+'>'+label+'</button>';
 let live=start('GILD-24'), view=null, step=0, slot=0, pick='bb', alertText='', storageOK=true;
-try{const saved=localStorage.getItem(STORAGE);if(saved)live=decode(saved);}catch{alertText='Local run could not be restored. A fresh bench is ready.';}
+let saved;
+try{saved=localStorage.getItem(STORAGE);}catch{storageOK=false;alertText='Local run could not be restored. A fresh bench is ready.';}
+if(saved)try{live=decode(saved);}catch{alertText='Local run could not be restored. A fresh bench is ready.';}
 const state=()=>view||live;
 const narrate=(before,e)=>{
   const [t,i,m]=e;
