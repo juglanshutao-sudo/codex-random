@@ -107,8 +107,8 @@ def run(browser, url, width, height, capture):
     assert p.evaluate('document.documentElement.scrollWidth')==width
     assert not errors, errors
     print(f'{width}x{height} weight: two roots, one prediction; three archives survive reload; case-only reset confirmed; browser errors {errors}')
-    # A V1 archive had no proof IDs. Supplement it without losing the archive count.
-    p.evaluate('''localStorage.setItem("dialect-locker-v1",JSON.stringify({file:"key",pages:{key:{stage:"done",choice:"i",selected:["pum"],opened:[],word:"pum"}}}))''')
+    # Start with only the V1 archive, as on a first launch after upgrading.
+    p.evaluate('''localStorage.clear(); localStorage.setItem("dialect-locker-v1",JSON.stringify({file:"key",pages:{key:{stage:"done",choice:"i",selected:["pum"],opened:[],word:"pum"}}}))''')
     p.reload();says('补装最小证据页');act('append');says('装订最小证据页')
     assert '1 / 3' in p.locator('#progress').inner_text()
     select_evidence('r2');select_evidence('p1');act('certify');says('已归档')

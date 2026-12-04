@@ -6,27 +6,39 @@ const saveKey = 'dialect-locker-v1';
 const choices = ['*','a','i','u','iu'];
 const normalStage = ['condition','roots','witness','refine','seal','proof','done'];
 const initial = () => ({stage:'condition', choice:null, selected:[], opened:[], evidence:[], archived:false, word:''});
-let book = {file:'key', pages:{}};
+const lastFileKey = saveKey + ':file';
+const caseKey = id => saveKey + ':case:' + id;
+function readStored(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+function writeStored(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+}
+const legacy = readStored(saveKey);
+const lastFile = readStored(lastFileKey) ?? legacy?.file;
+const book = {file:L.cases.some(f=>f.id===lastFile)?lastFile:'key', pages:{}};
+const unsaved = new Set();
 let notice = null;
-try {
-  const value = JSON.parse(localStorage.getItem(saveKey));
-  if (value && L.cases.some(f => f.id === value.file)) {
-    book.file = value.file;
-    for (const f of L.cases) {
-      const p = value.pages?.[f.id];
-      if (!p || !normalStage.includes(p.stage)) continue;
-      const opened = [...new Set((Array.isArray(p.opened)?p.opened:[]).filter(i => Number.isInteger(i) && f.witnesses?.[i]))];
-      if ((p.stage === 'witness' || p.stage === 'refine') && !f.witnesses) continue;
-      if (p.stage !== 'condition' && p.choice !== f.rules[1][2]) continue;
-      if (['seal','proof','done','refine'].includes(p.stage) && L.guesses(f,opened).length !== 1) continue;
-      book.pages[f.id] = {stage:p.stage, choice:choices.includes(p.choice)?p.choice:null,
-        selected:L.allRoots(f).filter(r => Array.isArray(p.selected) && p.selected.includes(r)),
-        opened, evidence:Proof.build(f,opened).cards.map(c=>c.id).filter(id=>Array.isArray(p.evidence)&&p.evidence.includes(id)),
-        archived:p.stage==='done'||(p.stage==='proof'&&p.archived===true), word:typeof p.word === 'string'?p.word.slice(0,16):''};
-    }
-  }
-} catch { /* Private sessions can still finish a case in memory. */ }
-function save() {try {localStorage.setItem(saveKey, JSON.stringify(book));} catch {}}
+
+function restoreCase(f) {
+  // Quota or privacy settings may leave the newest draft only in this tab.
+  if (unsaved.has(f.id)) return;
+  const p = readStored(caseKey(f.id)) ?? legacy?.pages?.[f.id];
+  if (!p || !normalStage.includes(p.stage)) return;
+  const opened = [...new Set((Array.isArray(p.opened)?p.opened:[]).filter(i => Number.isInteger(i) && f.witnesses?.[i]))];
+  if ((p.stage === 'witness' || p.stage === 'refine') && !f.witnesses) return;
+  if (p.stage !== 'condition' && p.choice !== f.rules[1][2]) return;
+  if (['seal','proof','done','refine'].includes(p.stage) && L.guesses(f,opened).length !== 1) return;
+  book.pages[f.id] = {stage:p.stage, choice:choices.includes(p.choice)?p.choice:null,
+    selected:L.allRoots(f).filter(r => Array.isArray(p.selected) && p.selected.includes(r)),
+    opened, evidence:Proof.build(f,opened).cards.map(c=>c.id).filter(id=>Array.isArray(p.evidence)&&p.evidence.includes(id)),
+    archived:p.stage==='done'||(p.stage==='proof'&&p.archived===true), word:typeof p.word === 'string'?p.word.slice(0,16):''};
+}
+L.cases.forEach(restoreCase);
+function save() {
+  if (writeStored(caseKey(book.file), book.pages[book.file])) unsaved.delete(book.file);
+  else unsaved.add(book.file);
+}
 const file = () => L.cases.find(f => f.id === book.file);
 const page = () => book.pages[book.file] ??= initial();
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -135,7 +147,11 @@ function respond(message, good = false, focus = null) {
 }
 function changeFile(id) {
   if (book.file === id) return;
-  book.file=id; respond(null); document.querySelector('[data-file="'+id+'"]').focus({preventScroll:true});
+  book.file=id; notice=null;
+  writeStored(lastFileKey,id);
+  L.cases.forEach(restoreCase);
+  render();
+  document.querySelector('[data-file="'+id+'"]').focus({preventScroll:true});
   window.scrollTo({top:0,behavior:'instant'});
 }
 $('files').addEventListener('click',e=>{const b=e.target.closest('[data-file]');if (b) changeFile(b.dataset.file);});
