@@ -28,12 +28,45 @@ try {
     }
     session.sound=data.sound===true;
   }
-} catch { /* Storage may be unavailable or have an older, malformed value. */ }
+} catch { /* Storage may be unavailable or have an older, malformed value. */
+  try { readDisk(); } catch {storageOK=false;}
+}
 function accessible(i) {return i===0 || GROVES.slice(0,i).every((g,j)=>session.wins[j]);}
-function save() {
-  try { localStorage.setItem(KEY,JSON.stringify(session)); }
-  catch {storageOK=false}
+function readDisk() {
+  const bytes=localStorage.getItem(KEY);
+  try {
+    const data=JSON.parse(bytes);
+    return data && typeof data==="object" && !Array.isArray(data)?data:{};
+  } catch { return {}; }
+}
+function savedLabel() {
   $("saved").textContent=storageOK?"Saved on this device":"Playing without local storage";
+}
+function save(update) {
+  try {
+    // Only write fields owned by this action, preserving other tabs' progress.
+    const latest=readDisk();
+    update(latest);
+    localStorage.setItem(KEY,JSON.stringify(latest));
+    storageOK=true;
+  } catch {storageOK=false}
+  savedLabel();
+}
+function persistDraft() {
+  if(session.mode==="wild") {
+    const seed=grove.seed, draft=[...slots];
+    save(latest=>{
+      latest.wildDrafts={...latest.wildDrafts,[seed]:draft};
+      // Another tab may now be playing a different seed.
+      if(latest.wild?.seed===seed)latest.wild={seed,slots:draft};
+    });
+  } else {
+    const i=session.level, draft=[...slots];
+    save(latest=>{
+      latest.drafts={...latest.drafts,[i]:draft};
+      if(completed())latest.wins={...latest.wins,[i]:draft};
+    });
+  }
 }
 let grove,slots,undos=[],suggested=-1,beat=-1,timer=null,ctx=null,sequenceScore;
 function tone(p,volume=.13) {
@@ -51,23 +84,43 @@ function tone(p,volume=.13) {
       osc.connect(env).connect(ctx.destination); osc.start(); osc.stop(now+decay+.01);
       osc.onended=()=>{osc.disconnect();env.disconnect()};
     }
-  } catch {session.sound=false; soundLabel();save();}
+  } catch {session.sound=false; soundLabel();save(data=>{data.sound=false;});}
 }
 function status(text="",style="") {
   $("message").className="feedback "+style;
   $("message").textContent=text;
 }
 function soundLabel(){ $("sound").textContent=session.sound?"Sound on":"Sound off"; $("sound").setAttribute("aria-pressed",String(session.sound)); }
-function loadGrove(i) {
+function loadGrove(i,{persist=true}={}) {
   stop(); session.mode="campaign";session.level=i; grove=GROVES[i];
+  if(persist) {
+    save(latest=>{
+      const savedDraft=latest.drafts?.[i];
+      const savedWin=latest.wins?.[i];
+      if(valid(savedDraft,grove.n))session.drafts[i]=savedDraft;
+      if(valid(savedWin,grove.n) && equalScore(renderScore(savedWin),grove.target))session.wins[i]=savedWin;
+      latest.mode="campaign";latest.level=i;
+    });
+  }
   slots=[...(session.drafts[i]??session.wins[i]??Array(grove.n).fill(EMPTY))];
   $("chapter").textContent="GROVE "+String(i+1).padStart(2,"0")+" / "+String(GROVES.length).padStart(2,"0");
   showGrove();
 }
-function loadWild(seed,{fresh=false}={}) {
+function loadWild(seed,{fresh=false,persist=true}={}) {
   stop();grove=wildGrove(seed);session.mode="wild";
   const prior=session.wild?.seed===seed?session.wild.slots:session.wildDrafts[seed];
-  const draft=!fresh && valid(prior,grove.n)?prior:Array(grove.n).fill(EMPTY);
+  let draft=!fresh && valid(prior,grove.n)?prior:Array(grove.n).fill(EMPTY);
+  if(persist) {
+    save(latest=>{
+      const stored=latest.wildDrafts?.[seed]??(latest.wild?.seed===seed?latest.wild.slots:null);
+      draft=!fresh && valid(stored,grove.n)?stored:Array(grove.n).fill(EMPTY);
+      if(fresh) {
+        latest.wildDrafts={...latest.wildDrafts};
+        delete latest.wildDrafts[seed];
+      }
+      latest.mode="wild";latest.wild={seed,slots:[...draft]};
+    });
+  }
   session.wild={seed,slots:[...draft]};
   if(fresh)delete session.wildDrafts[seed];
   slots=[...session.wild.slots];
@@ -84,7 +137,7 @@ function rememberDraft() {
 function showGrove() {
   undos=[]; suggested=-1;
   $("title").textContent=grove.name;
-  status(); drawBells(); updateBellDetail(); draw(); save();
+  status(); drawBells(); updateBellDetail(); draw(); savedLabel();
 }
 function drawBells() {
   $("bells").innerHTML=BELLS.map((b,i)=>'<button class="bell '+(session.selected===i?'selected':'')+'" data-id="'+i+'" aria-pressed="'+(session.selected===i)+'" aria-label="Choose '+b.name+', strike '+PITCHES[b.direct]+', echo '+PITCHES[b.echo]+' after '+b.delay+' beats, repeat every '+b.gap+' beats"><i class="rope"></i>'+bellArt(b,i)+'<span class="tab"><span class="name"><span class="selected-mark">✓ </span>'+b.name+'</span><span class="rule">'+PITCHES[b.direct]+' → '+PITCHES[b.echo]+' (+'+b.delay+')</span></span></button>').join("");
@@ -101,7 +154,7 @@ function chooseBell(i) {
   }
   const b=BELLS[i];
   status(b.name+" plays "+PITCHES[b.direct]+" now, then "+PITCHES[b.echo]+" after "+b.delay+" beat"+(b.delay===1?"":"s")+". Repeat every "+b.gap+" beats.");
-  tone(b.direct);save();
+  tone(b.direct);save(data=>{data.selected=i;});
 }
 function noteMarks(actual,wanted) {
   let html="";
@@ -158,12 +211,12 @@ function change(t,remove=false) {
   rememberDraft();
   status((id===EMPTY?"Removed "+BELLS[old].name:"Placed "+BELLS[id].name)+" on beat "+(t+1)+".");
   if(id!==EMPTY)tone(BELLS[id].direct);
-  draw();save();
+  draw();persistDraft();
 }
 function undo() {
   if(!undos.length)return;
   stop();slots=undos.pop();rememberDraft();suggested=-1;
-  status("Undid the last edit.");draw();save();
+  status("Undid the last edit.");draw();persistDraft();
 }
 function showHint() {
   stop();const next=hint(grove.target,slots);
@@ -214,7 +267,7 @@ function openGuide() {
 $("bells").onclick=e=>{const b=e.target.closest("button");if(b)chooseBell(Number(b.dataset.id));};
 $("grid").onclick=e=>{const b=e.target.closest(".slot");if(b){const t=Number(b.dataset.t);change(t);$("grid").querySelector('.slot[data-t="'+t+'"]').focus({preventScroll:true});}};
 $("undo").onclick=undo;$("hint").onclick=showHint;$("play").onclick=play;
-$("sound").onclick=()=>{session.sound=!session.sound;soundLabel();save();if(session.sound)tone(1)};
+$("sound").onclick=()=>{session.sound=!session.sound;soundLabel();save(data=>{data.sound=session.sound;});if(session.sound)tone(1)};
 $("groves").onclick=openGroves;$("guide").onclick=openGuide;$("close").onclick=()=>$("panel").close();
 $("panel").onclick=e=>{const b=e.target.closest("[data-level]");if(b){$("panel").close();loadGrove(Number(b.dataset.level));}};
 window.addEventListener("keydown",e=>{
@@ -230,4 +283,4 @@ window.addEventListener("keydown",e=>{
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 soundLabel();
-if(session.mode==="wild")loadWild(session.wild.seed);else loadGrove(session.level);
+if(session.mode==="wild")loadWild(session.wild.seed,{persist:false});else loadGrove(session.level,{persist:false});
