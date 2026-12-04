@@ -3,24 +3,57 @@ const E=Yard, $=id=>document.getElementById(id);
 const pauseKey='cantilever.club.session.1', medalsKey='cantilever.club.stamps.1';
 let state=E.first(), move=[0,8,-1], stamps={}, saveOK=true, tab='support', cursor=null, replayData=null;
 let selectedJoint=null,compareBallast=false;
-let stored;
-try {
-  stored=JSON.parse(localStorage.getItem(pauseKey));
+function readPause(){
+  const text=localStorage.getItem(pauseKey);
+  try{
+    const data=JSON.parse(text);
+    return data?{state:E.replay(data.record),move:data.move}:null;
+  }catch{return null;}
+}
+function readStamps(){
+  const text=localStorage.getItem(medalsKey);
+  let raw;
+  try{raw=JSON.parse(text)||{};}catch{raw={};}
+  const out={};
+  for(const [stamp,value] of Object.entries(raw))
+    if(/^\d+:\d+$/.test(stamp)&&Number.isInteger(value)&&value>0)out[stamp]=value;
+  return out;
+}
+try{
+  const stored=readPause();
   if(stored){
-    state=E.replay(stored.record);
+    state=stored.state;
     try{E.candidate(state,stored.move);move=stored.move;}catch{}
   }
-  const raw=JSON.parse(localStorage.getItem(medalsKey)) || {};
-  for(const [key,value] of Object.entries(raw)) if(/^\d+:\d+$/.test(key)&&Number.isInteger(value)&&value>0) stamps[key]=value;
-}catch{state=E.first();move=[0,8,-1];}
+  stamps=readStamps();
+}catch{saveOK=false;}
 const sign=n=>(n>0?'+':'')+(Number.isInteger(n)?n:n.toFixed(1));
 const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(2).replace(/0$/,'');
 const score=E.points;
 const key=s=>s.site+':'+s.seed;
-function save(){
-  try{localStorage.setItem(pauseKey,JSON.stringify({record:E.record(state),move}));localStorage.setItem(medalsKey,JSON.stringify(stamps));saveOK=true;}
-  catch{saveOK=false;}
+// A preview is meaningful only for the exact lift history it was planned on.
+function sameRun(a,b){return JSON.stringify(E.record(a))===JSON.stringify(E.record(b));}
+function writePause(prior,next,draft,{replace=false}={}){
+  try{
+    const latest=readPause();
+    if(!replace && (latest?!sameRun(latest.state,prior):prior.moves.length!==0))return false;
+    const record=E.record(!replace && latest && next===prior?latest.state:next);
+    localStorage.setItem(pauseKey,JSON.stringify({record,move:draft}));
+    saveOK=true;
+  }catch{saveOK=false;}
+  return true;
 }
+function award(s){
+  const id=key(s), points=score(s);
+  stamps[id]=Math.max(stamps[id]||0,points);
+  try{
+    const latest=readStamps();
+    latest[id]=Math.max(latest[id]||0,points);
+    localStorage.setItem(medalsKey,JSON.stringify(latest));
+    stamps=latest;
+  }catch{saveOK=false;}
+}
+const conflict='Another tab changed this run. Reload it before saving or lowering a beam.';
 function ping(s){$('announce').textContent=s;}
 function dialog(kicker,html){$('modalKicker').textContent=kicker;$('dialogBody').innerHTML=html;if(!$('modal').open)$('modal').showModal();}
 function closeDialog(){$('modal').close();}
@@ -47,7 +80,8 @@ function contracts(){
  document.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{
    const site=Number(b.dataset.site),seed=$('seed').value===''?E.sites[site].seed:Number($('seed').value);
    if(!$('seed').checkValidity()||!Number.isInteger(seed)){ $('choiceError').textContent='Enter a whole seed from 0 to 999999.';return;}
-   selectedJoint=null;state=E.first(site,seed);move=[0,8,-1];cursor=null;replayData=null;tab='support';save();closeDialog();render();ping('Opened '+E.sites[site].name);
+   const next=E.first(site,seed),draft=[0,8,-1];writePause(state,next,draft,{replace:true});
+   selectedJoint=null;state=next;move=draft;cursor=null;replayData=null;tab='support';closeDialog();render();ping('Opened '+E.sites[site].name);
  });
  $('file').onchange=async e=>{try{
    const f=e.target.files[0];if(!f)return;if(f.size>16384)throw Error();
@@ -56,7 +90,7 @@ function contracts(){
  }catch{ $('choiceError').textContent='Invalid replay. Choose a Cantilever Club JSON lift record.';}};
 }
 $('contracts').onclick=contracts;
-$('restart').onclick=()=>{dialog('SAME CONTRACT · SAME SEED','<h2>Restart this run?</h2><p>The lift log will clear. Your best completed score stays on this device.</p><div class="dialog-actions"><button id="again">Restart contract</button><button id="cancel">Keep playing</button></div>');$('again').onclick=()=>{selectedJoint=null;state=E.first(state.site,state.seed);move=[0,8,-1];cursor=null;replayData=null;tab='support';save();closeDialog();render();ping('Contract restarted');};$('cancel').onclick=closeDialog;};
+$('restart').onclick=()=>{dialog('SAME CONTRACT · SAME SEED','<h2>Restart this run?</h2><p>The lift log will clear. Your best completed score stays on this device.</p><div class="dialog-actions"><button id="again">Restart contract</button><button id="cancel">Keep playing</button></div>');$('again').onclick=()=>{const next=E.first(state.site,state.seed),draft=[0,8,-1];if(!writePause(state,next,draft)){closeDialog();ping(conflict);return;}selectedJoint=null;state=next;move=draft;cursor=null;replayData=null;tab='support';closeDialog();render();ping('Contract restarted');};$('cancel').onclick=closeDialog;};
 function startReplay(data,frame=0){compareBallast=false;selectedJoint=null;replayData=data;cursor=frame;tab='log';render();ping('Replay opened');}
 function exportLog(data,forces=false){
  const blob=new Blob([forces?E.forceCSV(data):JSON.stringify(data,null,2)+'\n'],{type:forces?'text/csv':'application/json'});
@@ -64,14 +98,17 @@ function exportLog(data,forces=false){
 }
 function previewMove(m){
  if(cursor!==null || state.status!=='playing')return;
- selectedJoint=null;move=m;save();render();
+ selectedJoint=null;move=m;const persisted=writePause(state,state,m);render();
+ if(!persisted)ping(conflict);
 }
 function place(){
  if(cursor!==null)return;
  if(state.status!=='playing'){startReplay(E.record(state));return;}
- selectedJoint=null;state=E.place(state,move);
- if(state.status==='won')stamps[key(state)]=Math.max(stamps[key(state)]||0,score(state));
- move=[move[0],4,-1];save();render();
+ const next=E.place(state,move),draft=[move[0],4,-1];
+ if(!writePause(state,next,draft)){ping(conflict);return;}
+ selectedJoint=null;state=next;move=draft;
+ if(state.status==='won')award(state);
+ render();
  const s=state.status==='playing'?'Lift settled. '+state.best+' cm standing reach.':({won:'Contract met.',tipped:'Stack tipped.',out:'Lift budget spent.'})[state.status];ping(s);
 }
 $('left').onclick=()=>previewMove([move[0],Math.max(-20,move[1]-2),move[2]]);
@@ -149,4 +186,4 @@ function render(){
  $('save').textContent=saveOK?'Saved on this device':'Device storage unavailable · use a replay file';
 }
 function exitReplay(){compareBallast=false;selectedJoint=null;cursor=null;replayData=null;render();ping('Returned to your run');}
-matchMedia('(max-width:720px)').addEventListener('change',render);save();render();
+matchMedia('(max-width:720px)').addEventListener('change',render);render();
