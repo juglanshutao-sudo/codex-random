@@ -72,4 +72,4 @@ python3 -B tests/contrast.py
 
 [方案、参照与阶段记录](evidence/process.md) · [核心搜索原始结果](evidence/v0.ndjson) · [规则与回放实测](evidence/rules.txt) · [浏览器实测](evidence/browser.txt) · [项目状态](project.json)
 
-[独立审查、受审版本与复现记录](REVIEW.md)
+[标签页存档修复的红绿结果与复现命令](evidence/save-r1/README.md) · [独立审查、受审版本与复现记录](REVIEW.md)
