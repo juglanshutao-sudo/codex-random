@@ -1,34 +1,72 @@
 import {W,H,LIMIT,scenarios,start,name,leaps,solve,apply,record,validate,goal,continuations} from './engine.mjs';
 const $ = id=>document.getElementById(id);
 const KEY = 'endline.club.1';
+const NAV_KEY = KEY + '.navigation';
 let book={selected:'switchback', chapter:'switchback', records:{}}, storageOK=true, warning='';
-try {
+let pendingRecords={};
+
+function checkNavigation({selected,chapter}) {
+  start(selected);
+  if(!scenarios.slice(0,-1).some(s=>s.id===chapter)) throw Error('未知战术章。');
+}
+function readBook() {
   const raw=localStorage.getItem(KEY);
-  if(raw) {
-    const parsed=JSON.parse(raw);
-    for (const [id,rec] of Object.entries(parsed.records)) {
-      if(rec.id!==id) throw Error();
-      validate(rec);
-    }
-    start(parsed.selected);
-    if(!scenarios.slice(0,-1).some(s=>s.id===parsed.chapter)) throw Error();
-    book=parsed;
+  if(!raw)return null;
+  const parsed=JSON.parse(raw);
+  checkNavigation(parsed);
+  for(const [id,rec] of Object.entries(parsed.records)){
+    if(rec.id!==id)throw Error('局谱与章节不符。');
+    validate(rec);
+  }
+  return parsed;
+}
+try {
+  book=readBook()??book;
+  // Existing endline.club.1 saves supply the selection until the first navigation.
+  const raw=localStorage.getItem(NAV_KEY);
+  if(raw){
+    const nav=JSON.parse(raw);
+    checkNavigation(nav);
+    book.selected=nav.selected;book.chapter=nav.chapter;
   }
 } catch {warning='本地存档无法读取，已打开新场。';}
 let current,states,cursor=null,source=null,hint=null,focusCell, placeOnly=false;
 const config=()=>scenarios.find(x=>x.id===current.id);
 const state=()=>states[cursor??states.length-1];
+function refreshRecords() {
+  try {
+    const latest=readBook();
+    if(latest)book.records={...latest.records,...pendingRecords};
+  } catch {storageOK=false;}
+}
+function saveNavigation() {
+  try {
+    localStorage.setItem(NAV_KEY,JSON.stringify({selected:book.selected,chapter:book.chapter}));
+  } catch {storageOK=false;}
+}
 function persist() {
+  refreshRecords();
   book.records[current.id]=current;
-  try{localStorage.setItem(KEY,JSON.stringify(book)); storageOK=true;}
-  catch{storageOK=false;}
+  try{
+    localStorage.setItem(KEY,JSON.stringify(book));
+    pendingRecords={};
+    storageOK=true;
+    saveNavigation();
+  }catch{pendingRecords[current.id]=current;storageOK=false;}
+}
+function showGame(rec) {
+  cursor=null;source=null;hint=null;placeOnly=false;
+  current=rec;states=validate(current);focusCell=state().ball;
+  draw();
 }
 function enter(id) {
-  cursor=null;source=null;hint=null;placeOnly=false;
-  current=book.records[id]??record(id);states=validate(current);
+  refreshRecords();
+  showGame(book.records[id]??record(id));
+}
+function navigate(id) {
   book.selected=id;if(id!=='duel')book.chapter=id;
-  focusCell=state().ball;
-  persist();draw();
+  saveNavigation();
+  enter(id);
 }
 function act(action) {
   try {
@@ -47,7 +85,7 @@ function modal(title,...children) {
 }
 function textEl(tag,content) {const e=document.createElement(tag);e.textContent=content;return e;}
 function retry() {
-  const fresh=()=>{book.records[current.id]=record(current.id);warning='';enter(current.id);};
+  const fresh=()=>{warning='';current=record(current.id);persist();showGame(current);};
   if(!current.actions.length){fresh();return;}
   modal('重置这一局？',textEl('p','当前局谱将从开局重新开始。需要保留的走法可先导出。'),makeButton('重新开场','resetConfirm',()=>{$('dialog').close();fresh();},{primary:true}));
 }
@@ -169,7 +207,7 @@ function draw() {
       const done=saved&&validate(saved).at(-1).result===v.team;
       o.textContent='第 '+(i+1)+' 章　'+v.title+(done?'　✓ 已攻破':'');sel.append(o);
     });
-    sel.value=current.id;sel.onchange=()=>{warning='';enter(sel.value);$('grid').querySelector('[tabindex="0"]').focus();};ch.append(sel);
+    sel.value=current.id;sel.onchange=()=>{warning='';navigate(sel.value);$('grid').querySelector('[tabindex="0"]').focus();};ch.append(sel);
   }
   const liveText=duel?(s.chain.length?'可继续跳，或停球交给对方。':'点内场空格放桥，或点虚线圆环跳球。'):'点虚线圆环跳球，一手内攻入'+side(s.team)+'门。';
   $('status').textContent=warning||verdict(s)||(replaying?'按步查看球与桥子的变化。':liveText);
@@ -184,7 +222,7 @@ function draw() {
     if(duel && !s.result && !s.chain.length && leaps(s.ball,s.bridges).some(h=>!goal(h.to))) add(placeOnly?'取消放桥':'只放桥','placeMode',()=>{placeOnly=!placeOnly;warning=placeOnly?'放桥模式：选择内场空格，含虚线圈。':'';draw();},{primary:placeOnly});
     if(!s.result && duel && s.chain.length)add('停球换手','stop',()=>act({type:'stop'}),{primary:true});
     if(!duel && !s.result) add('提示','hint',assist);
-    if(!duel && s.result===cfg.team && scenarios.indexOf(cfg)<3) add('下一章','advance',()=>enter(scenarios[scenarios.indexOf(cfg)+1].id),{primary:true});
+    if(!duel && s.result===cfg.team && scenarios.indexOf(cfg)<3) add('下一章','advance',()=>navigate(scenarios[scenarios.indexOf(cfg)+1].id),{primary:true});
     add('撤回','undo',undo,{disabled:!current.actions.length});add('重开','restart',retry);
   }
   $('replay').disabled=replaying||!current.actions.length;
@@ -208,8 +246,8 @@ $('rules').onclick=()=>{
   ['球可沿横、竖、斜共八向越过连续的桥子，落在紧接的第一个空格。橙色虚线圈标出此刻可跳的格。','每段跨过的桥子立刻移走。可用剩余桥子再次起跳、转向；球不能跳出场。','战术章限一次持球，攻入目标端的任意一格即完成。点击提示查看从当前局面出发的一段最短解。','双人每手在 B–H 列的空格放一枚公共桥子，或跳球后选择停球换手。落在虚线圈时优先跳球；若要在该格放桥，请使用放桥模式。','A 列是西门，I 列是东门。橙方攻东，蓝方攻西，乌龙球计给对方。第 36 手结束仍未进球则平局。','方向键选格，回车或空格行动；Tab 可进入操作按钮。可逐步导入、回放和导出局谱。'].forEach(t=>list.append(textEl('li',t)));
   modal('场边规则',list);
 };
-$('tactics').onclick=()=>{warning='';enter(book.chapter);};
-$('duel').onclick=()=>{warning='';enter('duel');};
+$('tactics').onclick=()=>{warning='';navigate(book.chapter);};
+$('duel').onclick=()=>{warning='';navigate('duel');};
 $('changeChapter').onclick=()=>$('chapterSelect')?.focus();
 $('replay').onclick=()=>{startReplay(current,false);$('next').focus();};
 $('save').onclick=()=>{
@@ -223,4 +261,4 @@ $('file').onchange=async e=>{
   catch(err){$('status').textContent='导入失败。'+err.message;}
   e.target.value='';
 };
-enter(book.selected);
+showGame(book.records[book.selected]??record(book.selected));
