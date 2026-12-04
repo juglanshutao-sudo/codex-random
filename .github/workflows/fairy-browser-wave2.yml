@@ -1,0 +1,41 @@
+name: Fairy independent browser coverage wave 2
+on:
+  push:
+    branches: [dot/fairy-browser-wave2-20261204]
+permissions:
+  contents: read
+jobs:
+  scoped-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: _lab/fairy-browser-wave2-20261204
+      - uses: actions/checkout@v4
+        with:
+          ref: 2cb25abb990d5c673b575d37a2c48078cc350a00
+          path: subject
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            sunset-chaser
+            chladni-sand-lab
+            flag-description-desk--c42c47--p07
+            rack-and-reckon--789b--p09
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned browser test dependencies and run wave 2
+        shell: bash
+        run: bash _lab/fairy-browser-wave2-20261204/run.sh "$GITHUB_WORKSPACE/subject" "$RUNNER_TEMP/wave2-browser-receipts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave2-browser-receipts
+          path: ${{ runner.temp }}/wave2-browser-receipts
+          if-no-files-found: warn
