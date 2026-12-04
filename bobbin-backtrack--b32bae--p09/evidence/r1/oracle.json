@@ -1,0 +1,3395 @@
+{
+  "license": "CC0-1.0",
+  "source": "observations.json",
+  "missing_step_key": "0 means all actions executed; 1–9 mean one whole action omitted",
+  "stages": {
+    "blank": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "tail_id": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "tail_color": [
+      4,
+      5,
+      8
+    ],
+    "crossing": [
+      4,
+      5
+    ],
+    "occluded": [
+      4,
+      5
+    ],
+    "opened_unknown": [
+      4,
+      5
+    ],
+    "opened_none": [
+      4
+    ],
+    "opened_right": [
+      5
+    ]
+  },
+  "visible_partitions": [
+    {
+      "check": {
+        "step": 6,
+        "slot": 1,
+        "record": "crossing_over_id"
+      },
+      "groups": {
+        "C": [
+          4,
+          5
+        ]
+      },
+      "largest_group_size": 2
+    },
+    {
+      "check": {
+        "step": 9,
+        "slot": 1,
+        "record": "crossing_direction"
+      },
+      "groups": {
+        "left-over-right": [
+          4,
+          5
+        ]
+      },
+      "largest_group_size": 2
+    },
+    {
+      "check": {
+        "step": 4,
+        "slot": 1,
+        "record": "crossing_direction"
+      },
+      "groups": {
+        "none": [
+          4
+        ],
+        "right-over-left": [
+          5
+        ]
+      },
+      "largest_group_size": 1
+    }
+  ],
+  "occluded_counterexample": {
+    "histories": [
+      4,
+      5
+    ],
+    "hidden_steps": [
+      4,
+      5
+    ],
+    "same_complete_orders_and_crossings_at": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "common_tail": "BDAFEGHC"
+  },
+  "histories": {
+    "0": {
+      "tail": "BDECAGHF",
+      "forward": [
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 4,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 2,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECGFH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 6,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAEGCHF",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 8,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEACGHF",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "C",
+              "under": "G",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "order": "BDECAGHF",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "C",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        }
+      ],
+      "reverse": [
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDECAGHF",
+          "after_undo": "BDEACGHF",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "C",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEACGHF",
+          "after_undo": "BDAEGCHF",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAEGCHF",
+          "after_undo": "BDAECGFH",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECGFH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEAFCGH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDACEFGH",
+          "after_undo": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADCEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    },
+    "1": {
+      "tail": "ACEDBGHF",
+      "forward": [
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": true,
+          "order": "ABCDEFGH",
+          "crossings": []
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "order": "ACBDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "C",
+              "from": 2,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "order": "ACBEDFGH",
+          "crossings": [
+            {
+              "over": "D",
+              "under": "E",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "ACEBFDGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "B",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "D",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "ACBEDFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "E",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "D",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "order": "ACBEDGFH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 6,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "order": "ACBEGDHF",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "D",
+              "from": 6,
+              "to": 5
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 8,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "order": "ACEBDGHF",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "B",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "D",
+              "under": "G",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "order": "ACEDBGHF",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "D",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        }
+      ],
+      "reverse": [
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "ACEDBGHF",
+          "after_undo": "ACEBDGHF",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "D",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "ACEBDGHF",
+          "after_undo": "ACBEGDHF",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "B",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "D",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "ACBEGDHF",
+          "after_undo": "ACBEDGFH",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "D",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "ACBEDGFH",
+          "after_undo": "ACBEDFGH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "ACBEDFGH",
+          "after_undo": "ACEBFDGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "D",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "ACEBFDGH",
+          "after_undo": "ACBEDFGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "B",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "D",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "ACBEDFGH",
+          "after_undo": "ACBDEFGH",
+          "crossings": [
+            {
+              "over": "D",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "ACBDEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "C",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": true,
+          "before_undo": "ABCDEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": []
+        }
+      ]
+    },
+    "2": {
+      "tail": "BAECDGHF",
+      "forward": [
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 4,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": true,
+          "order": "BADCEFGH",
+          "crossings": []
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "order": "BADECFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BAEDFCGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "D",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BADECFGH",
+          "crossings": [
+            {
+              "over": "D",
+              "under": "E",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BADECGFH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 6,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BADEGCHF",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 8,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "order": "BAEDCGHF",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "D",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "C",
+              "under": "G",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "order": "BAECDGHF",
+          "crossings": [
+            {
+              "over": "D",
+              "under": "C",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        }
+      ],
+      "reverse": [
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BAECDGHF",
+          "after_undo": "BAEDCGHF",
+          "crossings": [
+            {
+              "over": "D",
+              "under": "C",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BAEDCGHF",
+          "after_undo": "BADEGCHF",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "D",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADEGCHF",
+          "after_undo": "BADECGFH",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BADECGFH",
+          "after_undo": "BADECFGH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADECFGH",
+          "after_undo": "BAEDFCGH",
+          "crossings": [
+            {
+              "over": "D",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BAEDFCGH",
+          "after_undo": "BADECFGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "D",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BADECFGH",
+          "after_undo": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": true,
+          "before_undo": "BADCEFGH",
+          "after_undo": "BADCEFGH",
+          "crossings": []
+        },
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADCEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "tail": "BDCEAGHF",
+      "forward": [
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 4,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 2,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": true,
+          "order": "BDACEFGH",
+          "crossings": []
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDCAFEGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "E",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "C",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "E",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDACEGFH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 6,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BDACGEHF",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "E",
+              "from": 6,
+              "to": 5
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 8,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "order": "BDCAEGHF",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "E",
+              "under": "G",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "order": "BDCEAGHF",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        }
+      ],
+      "reverse": [
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDCEAGHF",
+          "after_undo": "BDCAEGHF",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDCAEGHF",
+          "after_undo": "BDACGEHF",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "E",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDACGEHF",
+          "after_undo": "BDACEGFH",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "E",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDACEGFH",
+          "after_undo": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDACEFGH",
+          "after_undo": "BDCAFEGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "E",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDCAFEGH",
+          "after_undo": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "E",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": true,
+          "before_undo": "BDACEFGH",
+          "after_undo": "BDACEFGH",
+          "crossings": []
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDACEFGH",
+          "after_undo": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADCEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "tail": "BDAFEGHC",
+      "forward": [
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 4,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 2,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": true,
+          "order": "BDAECFGH",
+          "crossings": []
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDEAFGCH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "G",
+              "from": 6,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEAGFHC",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            },
+            {
+              "over": "H",
+              "under": "C",
+              "from": 8,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAEFGHC",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "G",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAFEGHC",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "F",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        }
+      ],
+      "reverse": [
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAFEGHC",
+          "after_undo": "BDAEFGHC",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "F",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAEFGHC",
+          "after_undo": "BDEAGFHC",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEAGFHC",
+          "after_undo": "BDEAFGCH",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "C",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDEAFGCH",
+          "after_undo": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEAFCGH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": true,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDAECFGH",
+          "crossings": []
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDACEFGH",
+          "after_undo": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADCEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "tail": "BDAFEGHC",
+      "forward": [
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 4,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 2,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": true,
+          "order": "BDEAFCGH",
+          "crossings": []
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDEAFGCH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "G",
+              "from": 6,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEAGFHC",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            },
+            {
+              "over": "H",
+              "under": "C",
+              "from": 8,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAEFGHC",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "G",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAFEGHC",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "F",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        }
+      ],
+      "reverse": [
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAFEGHC",
+          "after_undo": "BDAEFGHC",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "F",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAEFGHC",
+          "after_undo": "BDEAGFHC",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEAGFHC",
+          "after_undo": "BDEAFGCH",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "C",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDEAFGCH",
+          "after_undo": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": true,
+          "before_undo": "BDEAFCGH",
+          "after_undo": "BDEAFCGH",
+          "crossings": []
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEAFCGH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDACEFGH",
+          "after_undo": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADCEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    },
+    "6": {
+      "tail": "BDECAFHG",
+      "forward": [
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 4,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 2,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": true,
+          "order": "BDAECFGH",
+          "crossings": []
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAEFCHG",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            },
+            {
+              "over": "H",
+              "under": "G",
+              "from": 8,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEACFHG",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "order": "BDECAFHG",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "C",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        }
+      ],
+      "reverse": [
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDECAFHG",
+          "after_undo": "BDEACFHG",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "C",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEACFHG",
+          "after_undo": "BDAEFCHG",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAEFCHG",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "G",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": true,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDAECFGH",
+          "crossings": []
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEAFCGH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDACEFGH",
+          "after_undo": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADCEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    },
+    "7": {
+      "tail": "BDEGACFH",
+      "forward": [
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 4,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 2,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECGFH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 6,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": true,
+          "order": "BDAECGFH",
+          "crossings": []
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEAGCFH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "G",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "order": "BDEGACFH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "G",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        }
+      ],
+      "reverse": [
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDEGACFH",
+          "after_undo": "BDEAGCFH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "G",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEAGCFH",
+          "after_undo": "BDAECGFH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "G",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": true,
+          "before_undo": "BDAECGFH",
+          "after_undo": "BDAECGFH",
+          "crossings": []
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECGFH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEAFCGH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDACEFGH",
+          "after_undo": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADCEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    },
+    "8": {
+      "tail": "BDAGECHF",
+      "forward": [
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 4,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 2,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECGFH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 6,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAEGCHF",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 8,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": true,
+          "order": "BDAEGCHF",
+          "crossings": []
+        },
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAGECHF",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "G",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        }
+      ],
+      "reverse": [
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAGECHF",
+          "after_undo": "BDAEGCHF",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "G",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": true,
+          "before_undo": "BDAEGCHF",
+          "after_undo": "BDAEGCHF",
+          "crossings": []
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAEGCHF",
+          "after_undo": "BDAECGFH",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECGFH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEAFCGH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDACEFGH",
+          "after_undo": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADCEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    },
+    "9": {
+      "tail": "BDEACGHF",
+      "forward": [
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 4,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 2,
+              "to": 3
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 4,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "order": "BDAECGFH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 6,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "order": "BDAEGCHF",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 6,
+              "to": 5
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 8,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "order": "BDEACGHF",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "over": "C",
+              "under": "G",
+              "from": 6,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": true,
+          "order": "BDEACGHF",
+          "crossings": []
+        }
+      ],
+      "reverse": [
+        {
+          "step": 9,
+          "pin": "回栏",
+          "action": "C",
+          "omitted": true,
+          "before_undo": "BDEACGHF",
+          "after_undo": "BDEACGHF",
+          "crossings": []
+        },
+        {
+          "step": 8,
+          "pin": "回栏",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEACGHF",
+          "after_undo": "BDAEGCHF",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "G",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "pin": "出桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAEGCHF",
+          "after_undo": "BDAECGFH",
+          "crossings": [
+            {
+              "over": "G",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            },
+            {
+              "over": "H",
+              "under": "F",
+              "from": 7,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "pin": "出桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECGFH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "F",
+              "under": "G",
+              "from": 7,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDEAFCGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "E",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "C",
+              "under": "F",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "pin": "夹页",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BDEAFCGH",
+          "after_undo": "BDAECFGH",
+          "crossings": [
+            {
+              "over": "E",
+              "under": "A",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "over": "F",
+              "under": "C",
+              "from": 5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "pin": "夹页",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDAECFGH",
+          "after_undo": "BDACEFGH",
+          "crossings": [
+            {
+              "over": "C",
+              "under": "E",
+              "from": 5,
+              "to": 4
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "pin": "入桥",
+          "action": "C",
+          "omitted": false,
+          "before_undo": "BDACEFGH",
+          "after_undo": "BADCEFGH",
+          "crossings": [
+            {
+              "over": "A",
+              "under": "D",
+              "from": 3,
+              "to": 2
+            }
+          ]
+        },
+        {
+          "step": 1,
+          "pin": "入桥",
+          "action": "T",
+          "omitted": false,
+          "before_undo": "BADCEFGH",
+          "after_undo": "ABCDEFGH",
+          "crossings": [
+            {
+              "over": "B",
+              "under": "A",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "over": "D",
+              "under": "C",
+              "from": 3,
+              "to": 4
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

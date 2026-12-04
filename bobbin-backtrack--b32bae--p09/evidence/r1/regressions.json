@@ -1,0 +1,279 @@
+{
+  "tested_commit": "135817faf9f382b5fd95146a79efd2b00e9e8ae3",
+  "method": "从受测提交单独解包运行原有脚本。此处保留各脚本实际输出的 JSON；HTTP 访问日志省略。",
+  "results": {
+    "tests/spike.py": {
+      "CTC": {
+        "0": [
+          "ABCD",
+          "ACBD",
+          "CADB",
+          "CDAB"
+        ],
+        "1": [
+          "ABCD",
+          "ABCD",
+          "BADC",
+          "BDAC"
+        ],
+        "2": [
+          "ABCD",
+          "ACBD",
+          "ACBD",
+          "ABCD"
+        ],
+        "3": [
+          "ABCD",
+          "ACBD",
+          "CADB",
+          "CADB"
+        ]
+      },
+      "CTCTC": {
+        "0": [
+          "ABCD",
+          "ACBD",
+          "CADB",
+          "CDAB",
+          "DCBA",
+          "DBCA"
+        ],
+        "1": [
+          "ABCD",
+          "ABCD",
+          "BADC",
+          "BDAC",
+          "DBCA",
+          "DCBA"
+        ],
+        "2": [
+          "ABCD",
+          "ACBD",
+          "ACBD",
+          "ABCD",
+          "BADC",
+          "BDAC"
+        ],
+        "3": [
+          "ABCD",
+          "ACBD",
+          "CADB",
+          "CADB",
+          "ACBD",
+          "ABCD"
+        ],
+        "4": [
+          "ABCD",
+          "ACBD",
+          "CADB",
+          "CDAB",
+          "CDAB",
+          "CADB"
+        ],
+        "5": [
+          "ABCD",
+          "ACBD",
+          "CADB",
+          "CDAB",
+          "DCBA",
+          "DCBA"
+        ]
+      }
+    },
+    "tests/engine.test.js": {
+      "oracleHistories": 10,
+      "reverseCrossings": 47,
+      "adaptiveBranches": 2,
+      "comparedPartitions": 12,
+      "double": [
+        1,
+        5
+      ],
+      "mono": 6,
+      "six": [
+        0,
+        3
+      ],
+      "contradiction": 0,
+      "result": "PASS"
+    },
+    "tests/conflicts.test.js": {
+      "subsetOracleCases": 4,
+      "tiedSets": [
+        [
+          "5/direction/1"
+        ],
+        [
+          "1/id/2"
+        ]
+      ],
+      "threeConflictingClaims": 3,
+      "identicalMismatchSetHistories": 6,
+      "confirmedPrefixConsidered": true,
+      "result": "PASS"
+    },
+    "tests/browser.py": {
+      "flow": "double → B → undo → save → export → mono → recall → import → reject invalid → retract → contradiction → restore → invalid script → six-line crossing → add available crossing → mobile C",
+      "desktop": "1380x1010",
+      "mobile": "390x844",
+      "pageErrors": [],
+      "result": "PASS"
+    },
+    "tests/conflict_flow.py": {
+      "sumOfObservedClaims": 6,
+      "minimumRechecks": 1,
+      "tiedSets": 2,
+      "unchangedRecheck": "still inconsistent",
+      "directionRecheck": "left-over-right → skip 1",
+      "numberRecheck": "C → skip 5",
+      "confirmedPrefix": "reset after physical review → skip 1",
+      "exportReopen": "6 claims, skip 1",
+      "errors": [],
+      "result": "PASS"
+    },
+    "tests/print_pages.py": {
+      "planOnlyPages": 8,
+      "dense12Bobbin": {
+        "pages": 32,
+        "observations": 1824,
+        "coveredSteps": 64
+      },
+      "long": [
+        {
+          "page": 1,
+          "steps": [
+            64,
+            63,
+            62,
+            61,
+            60,
+            59,
+            58,
+            57
+          ],
+          "textChars": 724,
+          "darkPixelsAt64pct": 5492
+        },
+        {
+          "page": 2,
+          "steps": [
+            56,
+            55,
+            54,
+            53,
+            52,
+            51,
+            50,
+            49
+          ],
+          "textChars": 717,
+          "darkPixelsAt64pct": 5460
+        },
+        {
+          "page": 3,
+          "steps": [
+            48,
+            47,
+            46,
+            45,
+            44,
+            43,
+            42,
+            41
+          ],
+          "textChars": 725,
+          "darkPixelsAt64pct": 5492
+        },
+        {
+          "page": 4,
+          "steps": [
+            40,
+            39,
+            38,
+            37,
+            36,
+            35,
+            34,
+            33
+          ],
+          "textChars": 724,
+          "darkPixelsAt64pct": 5485
+        },
+        {
+          "page": 5,
+          "steps": [
+            32,
+            31,
+            30,
+            29,
+            28,
+            27,
+            26,
+            25
+          ],
+          "textChars": 717,
+          "darkPixelsAt64pct": 5447
+        },
+        {
+          "page": 6,
+          "steps": [
+            24,
+            23,
+            22,
+            21,
+            20,
+            19,
+            18,
+            17
+          ],
+          "textChars": 725,
+          "darkPixelsAt64pct": 5473
+        },
+        {
+          "page": 7,
+          "steps": [
+            16,
+            15,
+            14,
+            13,
+            12,
+            11,
+            10,
+            9
+          ],
+          "textChars": 721,
+          "darkPixelsAt64pct": 5460
+        },
+        {
+          "page": 8,
+          "steps": [
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ],
+          "textChars": 711,
+          "darkPixelsAt64pct": 5294
+        }
+      ],
+      "short": [
+        {
+          "page": 1,
+          "steps": [
+            5,
+            4,
+            3,
+            2,
+            1
+          ],
+          "textChars": 535,
+          "darkPixelsAt64pct": 5136
+        }
+      ]
+    }
+  }
+}
