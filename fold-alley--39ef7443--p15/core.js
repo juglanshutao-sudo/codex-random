@@ -110,10 +110,11 @@ const Alley = (() => {
   ];}
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
   const fmt=n=>Number(n.toFixed(4));
-  function svg(s){
+  function svg(s, { standalone = true } = {}){
     const lines=pattern(s).map(l=>{const st=lineStyle(l.kind);return '<polyline data-kind="'+l.kind+'" data-id="'+l.id+'" points="'+l.points.map(p=>p.map(fmt).join(',')).join(' ')+'" fill="none" stroke="'+st.color+'" stroke-width="'+st.width+'"'+(st.dash?' stroke-dasharray="'+st.dash.join(' ')+'"':'')+'/>';});
     const labels=captions(s).map(([x,y,z,t])=>'<text x="'+x+'" y="'+y+'" font-family="sans-serif" font-size="'+z+'">'+esc(t)+'</text>');
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210"><title>'+esc(s.title)+'</title><rect width="297" height="210" fill="white"/>'+lines.join('')+labels.join('')+'</svg>';
+    const printPage = standalone ? '<style>@page { size: A4 landscape; margin: 0; }</style>' : '';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210"><title>'+esc(s.title)+'</title>'+printPage+'<rect width="297" height="210" fill="white"/>'+lines.join('')+labels.join('')+'</svg>';
   }
   const utf16Hex=s=>'FEFF'+s.split('').map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
   function titleBitmap(title) {

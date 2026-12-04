@@ -25,3 +25,12 @@ test('3 mm webs, 8 mm margins, minimum tab, largest free bay and empty card',()=
   s.buildings=[{...b,w:281}];assert.equal(A.gapFor(s),null);
   const empty={...s,buildings:[]};assert.equal(A.pattern(empty).filter(l=>l.kind==='valley').length,1);
 });
+test('only the standalone SVG declares the A4 print page', () => {
+  const street = sample();
+  const printRule = /<style>@page\s*\{\s*size:\s*A4 landscape;\s*margin:\s*0;\s*\}<\/style>/;
+  const download = A.svg(street);
+  const preview = A.svg(street, { standalone: false });
+  assert.match(download, printRule);
+  assert.doesNotMatch(preview, /@page/);
+  assert.equal(download.replace(printRule, ''), preview);
+});

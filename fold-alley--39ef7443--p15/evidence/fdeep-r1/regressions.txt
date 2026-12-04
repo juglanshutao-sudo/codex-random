@@ -1,0 +1,30 @@
+0 back/ridge/front [[42.0, 0.0], [61.0, 0.0], [19, 0]]
+45 back/ridge/front [[29.698485, 29.698485], [48.698485, 29.698485], [19, 0]]
+90 back/ridge/front [[0.0, 42.0], [19.0, 42.0], [19, 0]]
+180 back/ridge/front [[-42.0, 0.0], [-23.0, 0.0], [19, 0]]
+maximum panel-length residual mm 7.105427357601002e-15
+✔ five elevations, 181 hinge positions, shared endpoints and rigid parallelogram diagonal (11.072159ms)
+✔ unsupported or invalid projects reject without mutation (2.233224ms)
+✔ 3 mm webs, 8 mm margins, minimum tab, largest free bay and empty card (0.958727ms)
+✔ only the standalone SVG declares the A4 print page (5.107941ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32.194772
+mercer-lane 10 cuts 192 vector paths 62370 connected material cells; SVG ↔ PDF structural endpoints <0.001 mm
+edit 10 cuts 189 vector paths 62370 connected material cells; SVG ↔ PDF structural endpoints <0.001 mm
+181 samples: actual panel lengths, radial trajectory, rise, signed tangent turns, true strip extents passed.
+125-degree SVG: three hinge coordinates independently decoded at 1 mm per SVG unit, agreeing with exported CSV.
+Closed: strip spans 19..87 mm; 90 degrees: 68 mm rise; 125 degrees: ridge y -20.0032 mm; flat: 0 rise, 0 signed fold.
+
+Existing browser_check.py from clean candidate dc9478b, run in a temporary directory:
+desktop selected side-section, signed measurements and both native exports passed
+1440 px: real model click, overlap, edit, sheet coordinates, add, delete, rename, JSON download + reopen, autosave reload, PDF/SVG downloads, invalid import preserved work
+mobile selected side-section, signed measurements and both native exports passed
+320 px / 64 unbroken characters: viewport width 320; bench starts at 201.765625
+Actual Unicode PDF download: title metadata, embedded title bitmap, assembly instructions; grayscale raster saved
+390 px: no horizontal overflow, angle keyboard + flat sheet passed
