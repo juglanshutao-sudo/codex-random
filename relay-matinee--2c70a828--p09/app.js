@@ -4,27 +4,83 @@ const $=id=>document.getElementById(id);
 const arrows={U:'↑',R:'→',D:'↓',L:'←',W:'·'};
 const storeKey='relay-matinee.1';
 let sessions={}, best={}, state=blank(0), cursor=null, timer=null, message='', storageIssue='';
-function load(){
-  try{
-    const raw=localStorage.getItem(storeKey);
-    if(!raw) return;
-    const saved=JSON.parse(raw);
-    if(saved.v!==1) throw Error();
-    for(const s of stages){
-      const entry=saved.sessions?.[s.id];
-      if(entry){inspect(entry); if(entry.stage!==s.id) throw Error(); sessions[s.id]=entry;}
-      const win=saved.best?.[s.id];
-      if(win&&win.stage===s.id&&inspect(win).won) best[s.id]=win;
+const selectedKey=storeKey+'.selected';
+const sessionKey=id=>storeKey+'.session.'+id;
+const winKey=(id,beats)=>storeKey+'.win.'+id+'.'+beats;
+// Keep a failed write usable in this tab. A later edit may retry that key.
+const unsaved=new Map();
+function readItem(key){
+  return unsaved.get(key)??localStorage.getItem(key);
+}
+function writeItem(key,value){
+  try{localStorage.setItem(key,value);unsaved.delete(key);}
+  catch{
+    unsaved.set(key,value);
+    storageIssue='浏览器未允许本机保存，请导出胶片保留进度。';
+  }
+}
+
+function refreshBest({id,limit}){
+  // Distinct lengths cannot overwrite each other, even if two tabs finish together.
+  const ceiling=best[id]?.live.length??limit+1;
+  for(let beats=1;beats<ceiling;beats++){
+    const win=JSON.parse(readItem(winKey(id,beats)));
+    if(win && win.stage===id && win.live.length===beats && inspect(win).won){
+      best[id]=win;
+      break;
     }
-    state=sessions[saved.stage]??blank(0);
+  }
+}
+function refreshReels(){
+  for(const stage of stages){
+    const entry=JSON.parse(readItem(sessionKey(stage.id)));
+    if(entry){
+      inspect(entry);
+      if(entry.stage!==stage.id)throw Error();
+      sessions[stage.id]=entry;
+    }
+    refreshBest(stage);
+  }
+}
+function load(){
+  let selected=0;
+  try{
+    // Unedited reels can still come from the original all-reels save.
+    const saved=JSON.parse(localStorage.getItem(storeKey));
+    if(saved){
+      if(saved.v!==1)throw Error();
+      for(const {id} of stages){
+        const entry=saved.sessions?.[id];
+        if(entry){inspect(entry); if(entry.stage!==id)throw Error(); sessions[id]=entry;}
+        const win=saved.best?.[id];
+        if(win && win.stage===id && inspect(win).won)best[id]=win;
+      }
+      selected=saved.stage;
+    }
   }catch{storageIssue='本机存档无法读取，可载入之前导出的胶片。';}
+  try{
+    const last=localStorage.getItem(selectedKey);
+    if(last!==null)selected=Number(last);
+    refreshReels();
+  }catch{storageIssue='本机存档无法读取，可载入之前导出的胶片。';}
+  state=sessions[selected]??blank(stages[selected]?.id??0);
 }
 function save(){
-  sessions[state.stage]=state;
-  const {won}=inspect(state);
-  if(won && (!best[state.stage]||state.live.length<best[state.stage].live.length)) best[state.stage]={...state};
-  try{localStorage.setItem(storeKey,JSON.stringify({v:1,stage:state.stage,sessions,best}));}
-  catch{storageIssue='浏览器未允许本机保存，请导出胶片保留进度。';}
+  const id=state.stage;
+  sessions[id]=state;
+  const {stage,won}=inspect(state);
+  const improved=won && (!best[id]||state.live.length<best[id].live.length);
+  if(improved)best[id]=state;
+  writeItem(sessionKey(id),JSON.stringify(state));
+  if(best[id]){
+    const key=winKey(id,best[id].live.length);
+    if(improved || unsaved.has(key))writeItem(key,JSON.stringify(best[id]));
+  }
+  if(won){
+    try{refreshBest(stage);}
+    catch{storageIssue='本机存档无法读取，可载入之前导出的胶片。';}
+  }
+  writeItem(selectedKey,String(id));
 }
 function halt(){clearInterval(timer);timer=null;}
 function leaveReplay(){halt();cursor=null;}
@@ -32,7 +88,12 @@ function commit(next,info=''){
   inspect(next); leaveReplay(); state=next; message=info; save(); render();
 }
 function tell(info){message=info;render();}
-function changeStage(id){leaveReplay();state=sessions[id]??blank(id);message='';save();render();}
+function changeStage(id){
+  try{refreshReels();}
+  catch{storageIssue='本机存档无法读取，可载入之前导出的胶片。';}
+  writeItem(selectedKey,String(id));
+  leaveReplay();state=sessions[id]??blank(id);message='';render();
+}
 function act(cmd){
   const {stage,won,echo,route}=inspect(state);
   const field=state.phase==='record'?'record':'live', seq=state[field];

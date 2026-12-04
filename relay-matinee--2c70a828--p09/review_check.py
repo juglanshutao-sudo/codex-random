@@ -1,5 +1,4 @@
 """Exercise the independent V1 review scenarios, printing observable UI output."""
-import json
 import shutil
 from pathlib import Path
 from functools import partial
@@ -18,8 +17,9 @@ def check():
         page.goto(f"http://127.0.0.1:{server.server_port}/")
         page.locator("#up").click()
         page.keyboard.press("Space")
-        stored = page.evaluate("JSON.parse(localStorage.getItem('relay-matinee.1')).sessions[0]")
-        print("Click Up then Space:", stored["record"])
+        page.reload()
+        assert page.locator(".track.record .used").all_text_contents() == ["↑", "·"]
+        print("Click Up then Space: UW restored after refresh")
         page.locator("#primary").focus()
         page.keyboard.press("Space")
         print("Space on native handoff button:",page.locator("#mode").inner_text())
