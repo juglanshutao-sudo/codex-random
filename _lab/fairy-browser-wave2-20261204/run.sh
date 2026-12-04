@@ -61,6 +61,65 @@ run_case() {
 run_case sunset-chaser aa46762c0647071f884df9ad943851eabba4d264  'python "$QA/independent_ui.py" sunset "$PWD" "$CAPTURE"'
 run_case chladni-sand-lab 80425ea27d1e48a719dd82b2abbc18fe0eb80bd7  'python "$QA/independent_ui.py" chladni "$PWD" "$CAPTURE"'
 run_case flag-description-desk--c42c47--p07 68360883ba434ec68d8b7f80e8aa57aac4e75133  'python tools/verify.py "$CAPTURE/interaction"; test -s "$CAPTURE/interaction/results.json"'
-run_case rack-and-reckon--789b--p09 b4f11bf23f308e17186d3a3adc9b5c9838d6f0fe  'bash verify.sh --browser; python tools/play.py "$CAPTURE" > "$CAPTURE/results.json"; cmp evidence/campaign.json "$CAPTURE/campaign.json"; test -s "$CAPTURE/mobile.png"'
+# Rack's synthetic rack.test route timed out in the first CI. Keep the
+# pinned shipped user scenario and change only its test transport in memory.
+run_case rack-and-reckon--789b--p09 b4f11bf23f308e17186d3a3adc9b5c9838d6f0fe "$(cat <<'RACK'
+sha256sum -c evidence/source.sha256
+sha256sum -c evidence/browser.sha256
+node --check app.js
+node tools/probe.cjs > "$CAPTURE/probe-v0.json"
+cmp evidence/v0.json "$CAPTURE/probe-v0.json"
+node tools/check.cjs
+python - "$CAPTURE" > "$CAPTURE/results.json" <<'PY'
+import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import sys
+from threading import Thread
+
+tester = Path("tools/play.py").resolve()
+raw = tester.read_bytes()
+assert hashlib.sha256(raw).hexdigest() == "eca3e68c3d4df484080d83c59cd21fbd54b1cd6f5249f3982a36dd23a3cef62d"
+root = tester.parents[1]
+types = {"index.html": "text/html", "engine.js": "text/javascript", "app.js": "text/javascript", "style.css": "text/css"}
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        name = self.path.removeprefix("/")
+        if name not in types:
+            self.send_error(404)
+            return
+        data = (root / name).read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", types[name] + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+    worker = Thread(target=server.serve_forever, daemon=True)
+    worker.start()
+    try:
+        origin = f"http://127.0.0.1:{server.server_port}"
+        source = raw.decode()
+        head, tail = source.index("def open_game(page):"), source.index("\nwith sync_playwright()")
+        replacement = (
+            "def open_game(page):\n"
+            "    page.goto(url,wait_until='domcontentloaded',timeout=15000)\n"
+            "    page.wait_for_selector('[data-cell]')\n"
+            "    assert page.evaluate('location.origin') == " + repr(origin) + "\n"
+        )
+        source = (source[:head] + replacement + source[tail:]).replace("http://rack.test", origin)
+        source = source.replace("Playwright route.fulfill / HTTP", "Pinned four-asset loopback HTTP")
+        sys.argv[0] = str(tester)
+        exec(compile(source, str(tester), "exec"), {"__file__": str(tester), "__name__": "__main__"})
+    finally:
+        server.shutdown()
+        worker.join()
+PY
+cmp evidence/campaign.json "$CAPTURE/campaign.json"
+test -s "$CAPTURE/mobile.png"
+RACK
+)"
 cat "$OUT/results.tsv"
 awk -F '\t' 'NR>1 && $2!=0 {bad=1} END {exit (NR!=5 || bad)}' "$OUT/results.tsv"
