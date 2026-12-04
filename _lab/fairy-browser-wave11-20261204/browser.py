@@ -64,6 +64,7 @@ def dialect(pw,src,out,report):
             expect(p.locator(".proof-receipt")).to_contain_text("最小充分证据 · 2 张")
             expect(p.locator("#progress")).to_have_text("已归档 1 / 3")
             receipt=p.locator(".proof-receipt").inner_text()
+            receipt_all=p.locator(".proof-receipt").text_content()
             case(p,"key");choose(p,"choice","i");choose(p,"act","rule")
             root(p,"pum");choose(p,"act","roots");p.locator("#word").fill("auditdraft")
             expect(p.locator("#word")).to_have_value("auditdraft")
@@ -77,7 +78,9 @@ def dialect(pw,src,out,report):
             expect(p.locator('[data-file="key"]')).to_have_attribute("aria-current","page")
             expect(p.locator("#word")).to_have_value("auditdraft")
             case(p,"weight")
-            expect(p.locator(".proof-receipt")).to_have_text(receipt)
+            expect(p.locator(".proof-receipt")).to_be_visible()
+            assert p.locator(".proof-receipt").inner_text()==receipt
+            assert p.locator(".proof-receipt").text_content()==receipt_all
             expect(p.locator('[data-file="weight"] em')).to_be_visible()
             p.screenshot(path=out/"dialect-restored-certificate.png",full_page=True)
             choose(p,"act","reset")
