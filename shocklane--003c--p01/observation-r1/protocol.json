@@ -1,0 +1,17 @@
+{
+  "ticket": "FDEEP-003CD6C1-P01-R1",
+  "ticks_per_unit": 96000,
+  "end_tick": 24000,
+  "events": [137, 859, 1723, 3281, 3307, 5089, 7181, 8597, 10061, 12131, 13763, 15511, 17183, 19001, 20873, 23711],
+  "grids": [96, 192],
+  "cases": {
+    "east": {"left":"1/8","right":"1/2","origin":"-7/128"},
+    "west": {"left":"1/2","right":"7/8","origin":"9/128"},
+    "standing": {"left":"3/16","right":"13/16","origin":"1/128"},
+    "flat": {"left":"1/2","right":"1/2","origin":"1/128"}
+  },
+  "sensors": ["-3/64", "-1/64", "1/128", "1/32", "3/64", "1/16"],
+  "threshold_offsets": ["-1/16","0","1/16"],
+  "tie_tolerance": 1e-12,
+  "deadline_ticks": 240
+}
