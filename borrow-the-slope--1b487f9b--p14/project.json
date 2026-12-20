@@ -12,10 +12,11 @@
     "瓦片编码",
     "策略重放"
   ],
-  "status": "研发与独立复验通过",
-  "version": "V3",
-  "run": "python car.py trace examples/SARSA.11.json --start=-0.50 --step",
-  "demo": "evidence/experiment.png",
+  "status": "R1 实验与三方独立复验通过，已保存独立分支",
+  "version": "V3.R1",
+  "run": "python adapt.py trace r1/results/checkpoints/warm.11.24000.json --start=-0.59765625 --csv p14-trace.csv",
+  "demo": "r1/transfer.svg",
   "review": "reviews/README.md",
-  "validated_source_commit": "f2d583dbfd42d582cc44620265dad71307a34719"
+  "validated_source_commit": "a83b16839705381824f63180abcaea999c8e9672",
+  "revision_task": "FDEEP-1B487F9B-P14-R1"
 }
