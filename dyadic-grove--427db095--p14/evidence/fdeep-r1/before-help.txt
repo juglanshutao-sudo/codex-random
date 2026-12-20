@@ -1,0 +1,19 @@
+$ python -B cli.py play evidence/fdeep-r1/fork.grove
+Use cut ID.  hint / auto / undo
+save FILE / replay / workshop / help
+
+DYADIC GROVE   /   move 0
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  Joined branches  /  1
+  B  trunk   ground -- joint
+  B  bud   joint -- blue_tip
+  R  leaf   joint -- red_tip
+  Ground = ground
+BLUE to move
+  cut trunk  |  cut bud
+grove> help
+cut ID / hint / auto / undo / board
+save FILE / replay / reset B|R / quit
+workshop: make, sum, balance and load
+grove> quit

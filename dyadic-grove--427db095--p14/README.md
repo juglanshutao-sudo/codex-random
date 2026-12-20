@@ -76,6 +76,8 @@ python -B cli.py play examples/paired-support.grove
 
 [实机棋局](evidence/match-v1.txt) · [桌面终端](evidence/desktop.png) · [窄屏终端](evidence/narrow.png) · [接续存档](evidence/resume-v1.txt) · [造题和拼合实录](evidence/compose-v1.txt) · [调平证书](evidence/balance.json) · [原始逐茎对照](evidence/v0.csv) · [验证结果](evidence/tests-v1.txt) · [立项约束](protocol.md) · [参照和许可](references.md)。
 
+三边叉枝的[双先手实局与复验](evidence/fdeep-r1/README.md)包含跨终端读档、调平到零的两盘对局和独立枚举。
+
 ## 开发记录
 **V0** 在实现棋盘前，用独立的截茎后继递归与按权公式比较长度 0–7 的 255 个串，并逐个反解复原。原始 CSV 可重新输出，255 个一致；这一轮无法验证有环局面或实际存档。
 

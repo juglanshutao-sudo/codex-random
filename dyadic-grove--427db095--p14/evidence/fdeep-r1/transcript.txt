@@ -1,0 +1,380 @@
+$ python -B "$CLI" --help
+usage: cli.py [-h] {play,replay,show,make,sum,balance,puzzle,forge} ...
+
+Dyadic Grove — construct, balance and play finite red-blue games.
+
+positional arguments:
+  {play,replay,show,make,sum,balance,puzzle,forge}
+    play                play a board or resume a verified save
+    replay              verify a saved transcript and display all moves
+    show                inspect a board
+    make                grow a stalk of the requested exact value
+    sum                 join independent boards at their grounds
+    balance             add one stalk to BASE to equal the value of
+                        REFERENCE
+    puzzle              solve a rack-limited grafting challenge
+    forge               author a solvable grafting challenge
+
+options:
+  -h, --help            show this help message and exit
+$ python -B "$CLI" play --help
+usage: cli.py play [-h] [--first {B,R}] [file]
+
+positional arguments:
+  file
+
+options:
+  -h, --help     show this help message and exit
+  --first {B,R}  opening player for a new game
+$ python -B "$CLI" play fork.grove
+Take turns. Blue cuts a B edge, Red cuts an R edge.
+After each cut, all edges with no path to the ground fall.
+If your turn starts with no legal cut, you lose.
+Use cut ID.  hint / auto / undo
+save FILE / replay / workshop / help
+
+DYADIC GROVE   /   move 0
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  Joined branches  /  1
+  B  trunk   ground -- joint
+  B  bud   joint -- blue_tip
+  R  leaf   joint -- red_tip
+  Ground = ground
+BLUE to move
+  cut trunk  |  cut bud
+grove> help
+Take turns. Blue cuts a B edge, Red cuts an R edge.
+After each cut, all edges with no path to the ground fall.
+If your turn starts with no legal cut, you lose.
+cut ID / hint / auto / undo / board
+save FILE / replay / reset B|R / quit
+workshop: make, sum, balance and load
+grove> workshop
+From your shell, run python -B cli.py with:
+  puzzle [FILE]        solve a graft
+  forge --help         author a puzzle
+  make TARGET OUT      grow a stalk
+  sum OUT BOARD ...    join groves
+  balance BASE REF OUT match REF
+  play BOARD           start a game
+  play SAVE            resume a save
+  replay SAVE          verify history
+grove> cut leaf
+Could not apply: leaf is not a live BLUE edge
+grove> board
+
+DYADIC GROVE   /   move 0
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  Joined branches  /  1
+  B  trunk   ground -- joint
+  B  bud   joint -- blue_tip
+  R  leaf   joint -- red_tip
+  Ground = ground
+BLUE to move
+  cut trunk  |  cut bud
+grove> hint
+Try cut bud -> 1/2. Wins with perfect play.
+grove> board
+
+DYADIC GROVE   /   move 0
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  Joined branches  /  1
+  B  trunk   ground -- joint
+  B  bud   joint -- blue_tip
+  R  leaf   joint -- red_tip
+  Ground = ground
+BLUE to move
+  cut trunk  |  cut bud
+grove> cut bud
+01  BLUE cut bud  /  1 -> 1/2
+    Fell: none
+
+DYADIC GROVE   /   move 1
+Value 1/2  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ R  leaf
+  │ B  trunk
+  ┴─ 1/2
+RED to move
+  cut leaf
+grove> cut leaf
+02  RED cut leaf  /  1/2 -> 1
+    Fell: none
+
+DYADIC GROVE   /   move 2
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  trunk
+  ┴─ 1
+BLUE to move
+  cut trunk
+grove> save checkpoint.match
+Saved checkpoint.match
+grove> replay
+Opening 1  /  BLUE first
+01  BLUE cut bud  /  1 -> 1/2
+    Fell: none
+02  RED cut leaf  /  1/2 -> 1
+    Fell: none
+Verified 2 moves.
+
+DYADIC GROVE   /   move 2
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  trunk
+  ┴─ 1
+BLUE to move
+  cut trunk
+grove> quit
+$ python -B "$CLI" replay checkpoint.match
+Opening 1  /  BLUE first
+01  BLUE cut bud  /  1 -> 1/2
+    Fell: none
+02  RED cut leaf  /  1/2 -> 1
+    Fell: none
+Verified 2 moves.
+
+DYADIC GROVE   /   move 2
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  trunk
+  ┴─ 1
+BLUE to move
+  cut trunk
+$ python -B "$CLI" play checkpoint.match
+Take turns. Blue cuts a B edge, Red cuts an R edge.
+After each cut, all edges with no path to the ground fall.
+If your turn starts with no legal cut, you lose.
+Use cut ID.  hint / auto / undo
+save FILE / replay / workshop / help
+
+DYADIC GROVE   /   move 2
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  trunk
+  ┴─ 1
+BLUE to move
+  cut trunk
+grove> replay
+Opening 1  /  BLUE first
+01  BLUE cut bud  /  1 -> 1/2
+    Fell: none
+02  RED cut leaf  /  1/2 -> 1
+    Fell: none
+Verified 2 moves.
+
+DYADIC GROVE   /   move 2
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  trunk
+  ┴─ 1
+BLUE to move
+  cut trunk
+grove> cut trunk
+03  BLUE cut trunk  /  1 -> 0
+    Fell: none
+
+DYADIC GROVE   /   move 3
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+RED has no cut. BLUE wins.
+grove> reset R
+
+DYADIC GROVE   /   move 0
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  Joined branches  /  1
+  B  trunk   ground -- joint
+  B  bud   joint -- blue_tip
+  R  leaf   joint -- red_tip
+  Ground = ground
+RED to move
+  cut leaf
+grove> cut leaf
+01  RED cut leaf  /  1 -> 2
+    Fell: none
+
+DYADIC GROVE   /   move 1
+Value 2  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  bud
+  │ B  trunk
+  ┴─ 2
+BLUE to move
+  cut trunk  |  cut bud
+grove> cut trunk
+02  BLUE cut trunk  /  2 -> 0
+    Fell: bud
+
+DYADIC GROVE   /   move 2
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+RED has no cut. BLUE wins.
+grove> replay
+Opening 1  /  RED first
+01  RED cut leaf  /  1 -> 2
+    Fell: none
+02  BLUE cut trunk  /  2 -> 0
+    Fell: bud
+Verified 2 moves.
+
+DYADIC GROVE   /   move 2
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+RED has no cut. BLUE wins.
+grove> quit
+$ python -B "$CLI" make 0 bare.grove
+Ground up: (empty)   /   value 0
+$ python -B "$CLI" balance fork.grove bare.grove zero.grove
+{"base": "1", "target": "0", "correction": "-1", "ground_up": "R", "verified_result": "0"}
+$ python -B "$CLI" show zero.grove
+
+DYADIC GROVE   /   move 0
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  │ R  c2e1
+  ┴─ -1
+  Joined branches  /  1
+  B  c1e1   ground -- c1v1
+  B  c1e2   c1v1 -- c1v2
+  R  c1e3   c1v1 -- c1v3
+  Ground = ground
+BLUE to move
+  cut c1e1  |  cut c1e2
+$ python -B "$CLI" play zero.grove
+Take turns. Blue cuts a B edge, Red cuts an R edge.
+After each cut, all edges with no path to the ground fall.
+If your turn starts with no legal cut, you lose.
+Use cut ID.  hint / auto / undo
+save FILE / replay / workshop / help
+
+DYADIC GROVE   /   move 0
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  │ R  c2e1
+  ┴─ -1
+  Joined branches  /  1
+  B  c1e1   ground -- c1v1
+  B  c1e2   c1v1 -- c1v2
+  R  c1e3   c1v1 -- c1v3
+  Ground = ground
+BLUE to move
+  cut c1e1  |  cut c1e2
+grove> hint
+Try cut c1e2 -> -1/2. No forced win from here.
+grove> cut c1e1
+01  BLUE cut c1e1  /  0 -> -1
+    Fell: c1e2, c1e3
+
+DYADIC GROVE   /   move 1
+Value -1  |  Red advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ R  c2e1
+  ┴─ -1
+RED to move
+  cut c2e1
+grove> cut c2e1
+02  RED cut c2e1  /  -1 -> 0
+    Fell: none
+
+DYADIC GROVE   /   move 2
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+BLUE has no cut. RED wins.
+grove> replay
+Opening 0  /  BLUE first
+01  BLUE cut c1e1  /  0 -> -1
+    Fell: c1e2, c1e3
+02  RED cut c2e1  /  -1 -> 0
+    Fell: none
+Verified 2 moves.
+
+DYADIC GROVE   /   move 2
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+BLUE has no cut. RED wins.
+grove> reset R
+
+DYADIC GROVE   /   move 0
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  │ R  c2e1
+  ┴─ -1
+  Joined branches  /  1
+  B  c1e1   ground -- c1v1
+  B  c1e2   c1v1 -- c1v2
+  R  c1e3   c1v1 -- c1v3
+  Ground = ground
+RED to move
+  cut c1e3  |  cut c2e1
+grove> cut c1e3
+01  RED cut c1e3  /  0 -> 1
+    Fell: none
+
+DYADIC GROVE   /   move 1
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  c1e2
+  │ B  c1e1    │ R  c2e1
+  ┴─ 2         ┴─ -1
+BLUE to move
+  cut c1e1  |  cut c1e2
+grove> hint
+Try cut c1e2 -> 0. Wins with perfect play.
+grove> cut c1e2
+02  BLUE cut c1e2  /  1 -> 0
+    Fell: none
+
+DYADIC GROVE   /   move 2
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  │ B  c1e1    │ R  c2e1
+  ┴─ 1         ┴─ -1
+RED to move
+  cut c2e1
+grove> cut c2e1
+03  RED cut c2e1  /  0 -> 1
+    Fell: none
+
+DYADIC GROVE   /   move 3
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  c1e1
+  ┴─ 1
+BLUE to move
+  cut c1e1
+grove> cut c1e1
+04  BLUE cut c1e1  /  1 -> 0
+    Fell: none
+
+DYADIC GROVE   /   move 4
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+RED has no cut. BLUE wins.
+grove> replay
+Opening 0  /  RED first
+01  RED cut c1e3  /  0 -> 1
+    Fell: none
+02  BLUE cut c1e2  /  1 -> 0
+    Fell: none
+03  RED cut c2e1  /  0 -> 1
+    Fell: none
+04  BLUE cut c1e1  /  1 -> 0
+    Fell: none
+Verified 4 moves.
+
+DYADIC GROVE   /   move 4
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+RED has no cut. BLUE wins.
+grove> quit
