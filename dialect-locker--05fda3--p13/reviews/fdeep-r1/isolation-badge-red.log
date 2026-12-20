@@ -1,0 +1,118 @@
+Chromium 156.0.8078.79
+stale tab only browses
+A after refresh: 预测盐湾词牌 draft: pum
+PASS
+interleaved A/B/C edits
+A after refresh: 预测盐湾词牌 draft: pum
+B after refresh: 拆哪一份补证？ opened first slip: True
+C after refresh: 哪些祖形仍然成立？ selected first root: True
+PASS
+FAIL: live archive status: Locator expected to be visible
+Actual value: None
+Error: element(s) not found
+Call log:
+  - Expect "to_be_visible" with timeout 3000ms
+  - waiting for locator("[data-file=\"weight\"] em")
+
+Aria snapshot:
+- banner:
+  - text: 方言失物处 FERRY LOST PROPERTY
+  - button "办案手册"
+- main:
+  - navigation "切换案卷":
+    - button "01 潮纹铜钥"
+    - button "02 缺口骨梭"
+    - button "03 双鱼秤砣"
+  - text: 失物档案 / 01 锁具
+  - heading "潮纹铜钥" [level=1]
+  - paragraph: 钥柄上刻着一道弯潮。北埠寄来实物，芦汊寄来词牌，只等盐湾开封。
+  - figure "黄铜 ／ 北埠仓房":
+    - img "潮纹铜钥物证描图"
+    - text: 黄铜 ／ 北埠仓房
+  - text: FIELD REGISTER
+  - heading "三埠对音簿" [level=2]
+  - text: 同源词 8 组
+  - paragraph: 用盐湾的条件预测封签。
+  - table:
+    - rowgroup:
+      - row "失物 旧标签 北埠 芦汊 盐湾":
+        - columnheader "失物"
+        - columnheader "旧标签"
+        - columnheader "北埠"
+        - columnheader "芦汊"
+        - columnheader "盐湾"
+    - rowgroup:
+      - row "系船钉 *pan tan pan pan":
+        - rowheader "系船钉"
+        - cell "*pan"
+        - cell "tan"
+        - cell "pan"
+        - cell "pan"
+      - row "灯笼骨 *tan tan tan tan":
+        - rowheader "灯笼骨"
+        - cell "*tan"
+        - cell "tan"
+        - cell "tan"
+        - cell "tan"
+      - row "篓边扣 *pil til til pil":
+        - rowheader "篓边扣"
+        - cell "*pil"
+        - cell "til"
+        - cell "til"
+        - cell "pil"
+      - row "渡牌绳 *til til til sil":
+        - rowheader "渡牌绳"
+        - cell "*til"
+        - cell "til"
+        - cell "til"
+        - cell "sil"
+      - row "笠沿圈 *pun tun pun pun":
+        - rowheader "笠沿圈"
+        - cell "*pun"
+        - cell "tun"
+        - cell "pun"
+        - cell "pun"
+      - row "帘脚锤 *tun tun tun tun":
+        - rowheader "帘脚锤"
+        - cell "*tun"
+        - cell "tun"
+        - cell "tun"
+        - cell "tun"
+      - row "网角坠 *pal tal pal pal":
+        - rowheader "网角坠"
+        - cell "*pal"
+        - cell "tal"
+        - cell "pal"
+        - cell "pal"
+      - row "芦篷针 *tim tim tim sim":
+        - rowheader "芦篷针"
+        - cell "*tim"
+        - cell "tim"
+        - cell "tim"
+        - cell "sim"
+  - heading "寄存所已核实的变读" [level=3]
+  - text: 北埠 p → t · 所有元音前 盐湾 t → s · 仅在 i 前
+  - paragraph: "* 标记祖形。只变首声母；其他音保持原样。"
+  - region "失物鉴定单":
+    - text: EXAMINATION SLIP
+    - heading "失物鉴定单" [level=2]
+    - text: A–017 北埠词牌
+    - strong: tum
+    - text: 芦汊词牌
+    - strong: pum
+    - text: 盐湾词牌
+    - strong: 待开封
+    - list "鉴定进度":
+      - listitem: ✓ 定条件
+      - listitem: ✓ 寻祖形
+      - listitem: 3 验封签
+      - listitem: 4 选证据
+    - text: 芦汊 p → t · 仅在 i 前
+    - heading "预测盐湾词牌" [level=3]
+    - paragraph: 已登记 *pum。按盐湾规则写出整词，交卷后比对封签。
+    - text: 盐湾读音
+    - textbox "盐湾读音":
+      - /placeholder: 输入拉丁字母
+      - text: pu
+    - button "开封验词"
+  - text: 三埠联合寄存所 已归档 0 / 3

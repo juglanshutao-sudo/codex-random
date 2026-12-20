@@ -1,0 +1,84 @@
+t 填鉴定单 ↓
+t 所有元音前
+t 核对条件 →
+t ↑ 返回对音簿
+s -470
+t 缺口骨梭
+t 填鉴定单 ↓
+t 仅在 i 前
+t 核对条件 →
+t *kim
+t *gim
+t 登记候选 →
+t 芦汊梭芯单
+s 470
+shot b-direct
+t *gim
+t 登记候选 →
+type gim
+field
+new
+field
+s -555
+s -555
+t 双鱼秤砣
+t 填鉴定单 ↓
+t 仅在 u 前
+t 核对条件 →
+t *sun
+t 登记候选 →
+shot c-single
+t *zun
+t 登记候选 →
+type sun
+t 开封验词 →
+s 390
+t *zum → sum
+reload
+s 390
+t 复核并装订 →
+s 380
+t *zil → zil
+t 复核并装订 →
+s 350
+shot c-archived
+reload
+tab 0
+field
+s -555
+s -555
+t 潮纹铜钥
+t 填鉴定单 ↓
+new
+s -555
+s -555
+t 双鱼秤砣
+t 填鉴定单 ↓
+shot c-after-browse
+tab 0
+t 仅在 a 前
+reload
+s -555
+s -555
+t 双鱼秤砣
+t 填鉴定单 ↓
+shot c-after-old
+tab 1
+reload
+s -555
+s -555
+t 缺口骨梭
+t 填鉴定单 ↓
+field
+reload
+field
+t 开封验词 →
+s 380
+v
+s -555
+s -555
+t 潮纹铜钥
+t 填鉴定单 ↓
+reload
+v
+done
