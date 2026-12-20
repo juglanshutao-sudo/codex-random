@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "semantics": "integer-closed/observe-then-act/v1",
+  "status": "CONTROLLABLE",
+  "network_sha256": "99464934022cbf9c94e87714f5a1ac779900b0be457676e79f06963404bb1cd5",
+  "policy_graph": {
+    "root": 8,
+    "nodes": [
+      {
+        "done": true
+      },
+      {
+        "tick": 4,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 0
+          }
+        ]
+      },
+      {
+        "tick": 3,
+        "branches": [
+          {
+            "observe": [],
+            "act": [
+              "Beat"
+            ],
+            "next": 1
+          }
+        ]
+      },
+      {
+        "tick": 4,
+        "branches": [
+          {
+            "observe": [],
+            "act": [
+              "Beat"
+            ],
+            "next": 0
+          }
+        ]
+      },
+      {
+        "tick": 3,
+        "branches": [
+          {
+            "observe": [
+              "Go"
+            ],
+            "act": [
+              "Cut"
+            ],
+            "next": 3
+          }
+        ]
+      },
+      {
+        "tick": 2,
+        "branches": [
+          {
+            "observe": [
+              "Go",
+              "Proof"
+            ],
+            "act": [
+              "Cut"
+            ],
+            "next": 2
+          },
+          {
+            "observe": [
+              "Proof"
+            ],
+            "act": [],
+            "next": 4
+          }
+        ]
+      },
+      {
+        "tick": 2,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 4
+          },
+          {
+            "observe": [
+              "Go"
+            ],
+            "act": [
+              "Cut"
+            ],
+            "next": 2
+          }
+        ]
+      },
+      {
+        "tick": 1,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 5
+          },
+          {
+            "observe": [
+              "Proof"
+            ],
+            "act": [],
+            "next": 6
+          }
+        ]
+      },
+      {
+        "tick": 0,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 7
+          }
+        ]
+      }
+    ]
+  },
+  "compression": {
+    "tree_nodes_including_terminals": 16,
+    "graph_nodes_including_terminal": 9
+  }
+}

@@ -1,0 +1,496 @@
+[
+  {
+    "name": "post",
+    "proof": 2,
+    "go": 2,
+    "ticks": [
+      {
+        "supplied": {
+          "tick": 0,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 1,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 1,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 2,
+          "observe": [
+            "Proof",
+            "Go"
+          ]
+        },
+        "received_before_next_input": {
+          "tick": 2,
+          "observe": [
+            "Go",
+            "Proof"
+          ],
+          "act": [
+            "Cut"
+          ]
+        }
+      },
+      {
+        "supplied": {
+          "tick": 3,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 3,
+          "observe": [],
+          "act": [
+            "Beat"
+          ]
+        }
+      },
+      {
+        "supplied": {
+          "tick": 4,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 4,
+          "observe": [],
+          "act": []
+        }
+      }
+    ],
+    "done": {
+      "finished": {
+        "Z": 0,
+        "Go": 2,
+        "Proof": 2,
+        "Cut": 2,
+        "Beat": 3
+      }
+    }
+  },
+  {
+    "name": "post",
+    "proof": 2,
+    "go": 3,
+    "ticks": [
+      {
+        "supplied": {
+          "tick": 0,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 1,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 1,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 2,
+          "observe": [
+            "Proof"
+          ]
+        },
+        "received_before_next_input": {
+          "tick": 2,
+          "observe": [
+            "Proof"
+          ],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 3,
+          "observe": [
+            "Go"
+          ]
+        },
+        "received_before_next_input": {
+          "tick": 3,
+          "observe": [
+            "Go"
+          ],
+          "act": [
+            "Cut"
+          ]
+        }
+      },
+      {
+        "supplied": {
+          "tick": 4,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 4,
+          "observe": [],
+          "act": [
+            "Beat"
+          ]
+        }
+      }
+    ],
+    "done": {
+      "finished": {
+        "Z": 0,
+        "Proof": 2,
+        "Go": 3,
+        "Cut": 3,
+        "Beat": 4
+      }
+    }
+  },
+  {
+    "name": "post",
+    "proof": 1,
+    "go": 3,
+    "ticks": [
+      {
+        "supplied": {
+          "tick": 0,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 1,
+          "observe": [
+            "Proof"
+          ]
+        },
+        "received_before_next_input": {
+          "tick": 1,
+          "observe": [
+            "Proof"
+          ],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 2,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 2,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 3,
+          "observe": [
+            "Go"
+          ]
+        },
+        "received_before_next_input": {
+          "tick": 3,
+          "observe": [
+            "Go"
+          ],
+          "act": [
+            "Cut"
+          ]
+        }
+      },
+      {
+        "supplied": {
+          "tick": 4,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 4,
+          "observe": [],
+          "act": [
+            "Beat"
+          ]
+        }
+      }
+    ],
+    "done": {
+      "finished": {
+        "Z": 0,
+        "Proof": 1,
+        "Go": 3,
+        "Cut": 3,
+        "Beat": 4
+      }
+    }
+  },
+  {
+    "name": "wide-lead",
+    "proof": 2,
+    "go": 2,
+    "ticks": [
+      {
+        "supplied": {
+          "tick": 0,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 1,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 1,
+          "observe": [],
+          "act": [
+            "Beat"
+          ]
+        }
+      },
+      {
+        "supplied": {
+          "tick": 2,
+          "observe": [
+            "Proof",
+            "Go"
+          ]
+        },
+        "received_before_next_input": {
+          "tick": 2,
+          "observe": [
+            "Go",
+            "Proof"
+          ],
+          "act": [
+            "Cut"
+          ]
+        }
+      },
+      {
+        "supplied": {
+          "tick": 3,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 3,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 4,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 4,
+          "observe": [],
+          "act": []
+        }
+      }
+    ],
+    "done": {
+      "finished": {
+        "Z": 0,
+        "Beat": 1,
+        "Go": 2,
+        "Proof": 2,
+        "Cut": 2
+      }
+    }
+  },
+  {
+    "name": "wide-lead",
+    "proof": 2,
+    "go": 3,
+    "ticks": [
+      {
+        "supplied": {
+          "tick": 0,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 1,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 1,
+          "observe": [],
+          "act": [
+            "Beat"
+          ]
+        }
+      },
+      {
+        "supplied": {
+          "tick": 2,
+          "observe": [
+            "Proof"
+          ]
+        },
+        "received_before_next_input": {
+          "tick": 2,
+          "observe": [
+            "Proof"
+          ],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 3,
+          "observe": [
+            "Go"
+          ]
+        },
+        "received_before_next_input": {
+          "tick": 3,
+          "observe": [
+            "Go"
+          ],
+          "act": [
+            "Cut"
+          ]
+        }
+      },
+      {
+        "supplied": {
+          "tick": 4,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 4,
+          "observe": [],
+          "act": []
+        }
+      }
+    ],
+    "done": {
+      "finished": {
+        "Z": 0,
+        "Beat": 1,
+        "Proof": 2,
+        "Go": 3,
+        "Cut": 3
+      }
+    }
+  },
+  {
+    "name": "wide-lead",
+    "proof": 1,
+    "go": 3,
+    "ticks": [
+      {
+        "supplied": {
+          "tick": 0,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 1,
+          "observe": [
+            "Proof"
+          ]
+        },
+        "received_before_next_input": {
+          "tick": 1,
+          "observe": [
+            "Proof"
+          ],
+          "act": [
+            "Beat"
+          ]
+        }
+      },
+      {
+        "supplied": {
+          "tick": 2,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 2,
+          "observe": [],
+          "act": []
+        }
+      },
+      {
+        "supplied": {
+          "tick": 3,
+          "observe": [
+            "Go"
+          ]
+        },
+        "received_before_next_input": {
+          "tick": 3,
+          "observe": [
+            "Go"
+          ],
+          "act": [
+            "Cut"
+          ]
+        }
+      },
+      {
+        "supplied": {
+          "tick": 4,
+          "observe": []
+        },
+        "received_before_next_input": {
+          "tick": 4,
+          "observe": [],
+          "act": []
+        }
+      }
+    ],
+    "done": {
+      "finished": {
+        "Z": 0,
+        "Proof": 1,
+        "Beat": 1,
+        "Go": 3,
+        "Cut": 3
+      }
+    }
+  }
+]

@@ -1,0 +1,183 @@
+{
+  "post": {
+    "status": "CONTROLLABLE",
+    "packaged_export_reopened": true,
+    "replay_budget": [
+      19,
+      "UNKNOWN",
+      20,
+      "VERIFIED"
+    ],
+    "worlds": [
+      {
+        "Proof": 1,
+        "Go": 2,
+        "Cut": 2,
+        "Beat": 3
+      },
+      {
+        "Proof": 1,
+        "Go": 3,
+        "Cut": 3,
+        "Beat": 4
+      },
+      {
+        "Proof": 2,
+        "Go": 2,
+        "Cut": 2,
+        "Beat": 3
+      },
+      {
+        "Proof": 2,
+        "Go": 3,
+        "Cut": 3,
+        "Beat": 4
+      }
+    ],
+    "distinct_observed_prefixes": 15,
+    "live_dispatches": 8,
+    "oracle_check": {
+      "world_counts_match": true,
+      "online_tables": 1,
+      "independently_matched_action_tables": 1
+    },
+    "synthesis_limits": {
+      "--schedule-budget": [
+        99,
+        "UNKNOWN",
+        100,
+        "CONTROLLABLE"
+      ],
+      "--game-budget": [
+        42,
+        "UNKNOWN",
+        43,
+        "CONTROLLABLE"
+      ]
+    }
+  },
+  "wide-lead": {
+    "status": "CONTROLLABLE",
+    "packaged_export_reopened": true,
+    "replay_budget": [
+      19,
+      "UNKNOWN",
+      20,
+      "VERIFIED"
+    ],
+    "worlds": [
+      {
+        "Proof": 1,
+        "Go": 2,
+        "Cut": 2,
+        "Beat": 1
+      },
+      {
+        "Proof": 1,
+        "Go": 3,
+        "Cut": 3,
+        "Beat": 1
+      },
+      {
+        "Proof": 2,
+        "Go": 2,
+        "Cut": 2,
+        "Beat": 1
+      },
+      {
+        "Proof": 2,
+        "Go": 3,
+        "Cut": 3,
+        "Beat": 1
+      }
+    ],
+    "distinct_observed_prefixes": 15,
+    "live_dispatches": 8,
+    "oracle_check": {
+      "world_counts_match": true,
+      "online_tables": 1,
+      "independently_matched_action_tables": 1
+    },
+    "synthesis_limits": {
+      "--schedule-budget": [
+        99,
+        "UNKNOWN",
+        100,
+        "CONTROLLABLE"
+      ],
+      "--game-budget": [
+        36,
+        "UNKNOWN",
+        37,
+        "CONTROLLABLE"
+      ]
+    }
+  },
+  "exact-lead": {
+    "status": "UNCONTROLLABLE",
+    "packaged_export_reopened": true,
+    "verify_budget": [
+      137,
+      "UNKNOWN",
+      138,
+      "VERIFIED"
+    ],
+    "every_scenario_feasible": true,
+    "tamper_rejections": {
+      "omitted_action": "clock: invalid counterstrategy: missing action branch",
+      "wrong_history": "clock: invalid counterstrategy: leaf witness outside observable history",
+      "observation": [],
+      "original": {
+        "Proof": 2,
+        "Go": 2
+      },
+      "substituted": {
+        "Proof": 1,
+        "Go": 2
+      }
+    },
+    "oracle_check": {
+      "world_counts_match": true,
+      "online_tables": 0,
+      "independently_matched_action_tables": 0
+    },
+    "synthesis_limits": {
+      "--schedule-budget": [
+        99,
+        "UNKNOWN",
+        100,
+        "UNCONTROLLABLE"
+      ],
+      "--game-budget": [
+        9,
+        "UNKNOWN",
+        10,
+        "UNCONTROLLABLE"
+      ]
+    }
+  },
+  "late-proof": {
+    "status": "UNCONTROLLABLE",
+    "packaged_export_reopened": true,
+    "verify_budget": [
+      154,
+      "UNKNOWN",
+      155,
+      "VERIFIED"
+    ],
+    "every_scenario_feasible": false,
+    "oracle_check": {
+      "world_counts_match": true,
+      "online_tables": 0,
+      "independently_matched_action_tables": 0
+    },
+    "synthesis_limits": {
+      "--schedule-budget": [
+        149,
+        "UNKNOWN",
+        150,
+        "UNCONTROLLABLE"
+      ]
+    }
+  }
+}

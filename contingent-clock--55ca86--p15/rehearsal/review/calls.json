@@ -1,0 +1,562 @@
+[
+  {
+    "tag": "post synthesize",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "check",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "--out",
+      "/tmp/p15-r1-review/recheck/post.result.json"
+    ],
+    "code": 0,
+    "stdout": "CONTROLLABLE /tmp/p15-r1-review/recheck/post.result.json\n",
+    "stderr": ""
+  },
+  {
+    "tag": "post save graph",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "compact",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/post.result.json",
+      "--out",
+      "/tmp/p15-r1-review/recheck/post.graph.json"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tag": "post reopen tree",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "replay",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/post.result.json",
+      "--all",
+      "--replay-budget",
+      "20"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"required_steps\": 20,\n  \"replay_budget\": 20,\n  \"verified\": 4,\n  \"status\": \"VERIFIED\",\n  \"runs\": [\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 1,\n        \"Go\": 2,\n        \"Cut\": 2,\n        \"Beat\": 3\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 1,\n        \"Go\": 3,\n        \"Cut\": 3,\n        \"Beat\": 4\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Go\",\n            \"Proof\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Go\": 2,\n        \"Proof\": 2,\n        \"Cut\": 2,\n        \"Beat\": 3\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 2,\n        \"Go\": 3,\n        \"Cut\": 3,\n        \"Beat\": 4\n      }\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "post reopen graph",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "replay",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/post.graph.json",
+      "--all",
+      "--replay-budget",
+      "20"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"required_steps\": 20,\n  \"replay_budget\": 20,\n  \"verified\": 4,\n  \"status\": \"VERIFIED\",\n  \"runs\": [\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 1,\n        \"Go\": 2,\n        \"Cut\": 2,\n        \"Beat\": 3\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 1,\n        \"Go\": 3,\n        \"Cut\": 3,\n        \"Beat\": 4\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Go\",\n            \"Proof\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Go\": 2,\n        \"Proof\": 2,\n        \"Cut\": 2,\n        \"Beat\": 3\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 2,\n        \"Go\": 3,\n        \"Cut\": 3,\n        \"Beat\": 4\n      }\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "post dispatch 1,2 reverse=False",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/post.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/post dispatch 1,2 reverse=False.jsonl"
+    ],
+    "code": 0,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [\"Proof\"], \"act\": []}\n{\"tick\": 2, \"observe\": [\"Go\"], \"act\": [\"Cut\"]}\n{\"tick\": 3, \"observe\": [], \"act\": [\"Beat\"]}\n{\"tick\": 4, \"observe\": [], \"act\": []}\n{\"finished\": {\"Z\": 0, \"Proof\": 1, \"Go\": 2, \"Cut\": 2, \"Beat\": 3}}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "post dispatch 1,3 reverse=False",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/post.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/post dispatch 1,3 reverse=False.jsonl"
+    ],
+    "code": 0,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [\"Proof\"], \"act\": []}\n{\"tick\": 2, \"observe\": [], \"act\": []}\n{\"tick\": 3, \"observe\": [\"Go\"], \"act\": [\"Cut\"]}\n{\"tick\": 4, \"observe\": [], \"act\": [\"Beat\"]}\n{\"finished\": {\"Z\": 0, \"Proof\": 1, \"Go\": 3, \"Cut\": 3, \"Beat\": 4}}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "post dispatch 2,2 reverse=False",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/post.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/post dispatch 2,2 reverse=False.jsonl"
+    ],
+    "code": 0,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [], \"act\": []}\n{\"tick\": 2, \"observe\": [\"Go\", \"Proof\"], \"act\": [\"Cut\"]}\n{\"tick\": 3, \"observe\": [], \"act\": [\"Beat\"]}\n{\"tick\": 4, \"observe\": [], \"act\": []}\n{\"finished\": {\"Z\": 0, \"Go\": 2, \"Proof\": 2, \"Cut\": 2, \"Beat\": 3}}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "post dispatch 2,2 reverse=True",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/post.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/post dispatch 2,2 reverse=True.jsonl"
+    ],
+    "code": 0,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [], \"act\": []}\n{\"tick\": 2, \"observe\": [\"Go\", \"Proof\"], \"act\": [\"Cut\"]}\n{\"tick\": 3, \"observe\": [], \"act\": [\"Beat\"]}\n{\"tick\": 4, \"observe\": [], \"act\": []}\n{\"finished\": {\"Z\": 0, \"Go\": 2, \"Proof\": 2, \"Cut\": 2, \"Beat\": 3}}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "post dispatch 2,3 reverse=False",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/post.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/post dispatch 2,3 reverse=False.jsonl"
+    ],
+    "code": 0,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [], \"act\": []}\n{\"tick\": 2, \"observe\": [\"Proof\"], \"act\": []}\n{\"tick\": 3, \"observe\": [\"Go\"], \"act\": [\"Cut\"]}\n{\"tick\": 4, \"observe\": [], \"act\": [\"Beat\"]}\n{\"finished\": {\"Z\": 0, \"Proof\": 2, \"Go\": 3, \"Cut\": 3, \"Beat\": 4}}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "exact-lead synthesize",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "check",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/exact-lead.json",
+      "--out",
+      "/tmp/p15-r1-review/recheck/exact-lead.result.json"
+    ],
+    "code": 0,
+    "stdout": "UNCONTROLLABLE /tmp/p15-r1-review/recheck/exact-lead.result.json\n",
+    "stderr": ""
+  },
+  {
+    "tag": "exact-lead reopen certificate",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "verify-counter",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/exact-lead.json",
+      "/tmp/p15-r1-review/recheck/exact-lead.result.json"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"status\": \"VERIFIED\",\n  \"network_sha256\": \"c335f8cd43af70cd245e96aa657b989b147b341ed00cd0a2aa6dbdb3b93dc1d6\",\n  \"worlds\": 4,\n  \"decision_nodes\": 2,\n  \"failure_leaves\": 7,\n  \"work\": 138,\n  \"budget\": 2000000\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "wide-lead synthesize",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "check",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/wide-lead.json",
+      "--out",
+      "/tmp/p15-r1-review/recheck/wide-lead.result.json"
+    ],
+    "code": 0,
+    "stdout": "CONTROLLABLE /tmp/p15-r1-review/recheck/wide-lead.result.json\n",
+    "stderr": ""
+  },
+  {
+    "tag": "wide-lead save graph",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "compact",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/wide-lead.json",
+      "/tmp/p15-r1-review/recheck/wide-lead.result.json",
+      "--out",
+      "/tmp/p15-r1-review/recheck/wide-lead.graph.json"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tag": "wide-lead reopen tree",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "replay",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/wide-lead.json",
+      "/tmp/p15-r1-review/recheck/wide-lead.result.json",
+      "--all",
+      "--replay-budget",
+      "20"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"required_steps\": 20,\n  \"replay_budget\": 20,\n  \"verified\": 4,\n  \"status\": \"VERIFIED\",\n  \"runs\": [\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 1,\n        \"Beat\": 1,\n        \"Go\": 2,\n        \"Cut\": 2\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 1,\n        \"Beat\": 1,\n        \"Go\": 3,\n        \"Cut\": 3\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Go\",\n            \"Proof\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Beat\": 1,\n        \"Go\": 2,\n        \"Proof\": 2,\n        \"Cut\": 2\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Beat\": 1,\n        \"Proof\": 2,\n        \"Go\": 3,\n        \"Cut\": 3\n      }\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "wide-lead reopen graph",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "replay",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/wide-lead.json",
+      "/tmp/p15-r1-review/recheck/wide-lead.graph.json",
+      "--all",
+      "--replay-budget",
+      "20"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"required_steps\": 20,\n  \"replay_budget\": 20,\n  \"verified\": 4,\n  \"status\": \"VERIFIED\",\n  \"runs\": [\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 1,\n        \"Beat\": 1,\n        \"Go\": 2,\n        \"Cut\": 2\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 1,\n        \"Beat\": 1,\n        \"Go\": 3,\n        \"Cut\": 3\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Go\",\n            \"Proof\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Beat\": 1,\n        \"Go\": 2,\n        \"Proof\": 2,\n        \"Cut\": 2\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Beat\": 1,\n        \"Proof\": 2,\n        \"Go\": 3,\n        \"Cut\": 3\n      }\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "wide-lead dispatch 1,2 reverse=False",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/wide-lead.json",
+      "/tmp/p15-r1-review/recheck/wide-lead.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/wide-lead dispatch 1,2 reverse=False.jsonl"
+    ],
+    "code": 0,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [\"Proof\"], \"act\": [\"Beat\"]}\n{\"tick\": 2, \"observe\": [\"Go\"], \"act\": [\"Cut\"]}\n{\"tick\": 3, \"observe\": [], \"act\": []}\n{\"tick\": 4, \"observe\": [], \"act\": []}\n{\"finished\": {\"Z\": 0, \"Proof\": 1, \"Beat\": 1, \"Go\": 2, \"Cut\": 2}}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "wide-lead dispatch 1,3 reverse=False",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/wide-lead.json",
+      "/tmp/p15-r1-review/recheck/wide-lead.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/wide-lead dispatch 1,3 reverse=False.jsonl"
+    ],
+    "code": 0,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [\"Proof\"], \"act\": [\"Beat\"]}\n{\"tick\": 2, \"observe\": [], \"act\": []}\n{\"tick\": 3, \"observe\": [\"Go\"], \"act\": [\"Cut\"]}\n{\"tick\": 4, \"observe\": [], \"act\": []}\n{\"finished\": {\"Z\": 0, \"Proof\": 1, \"Beat\": 1, \"Go\": 3, \"Cut\": 3}}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "wide-lead dispatch 2,2 reverse=False",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/wide-lead.json",
+      "/tmp/p15-r1-review/recheck/wide-lead.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/wide-lead dispatch 2,2 reverse=False.jsonl"
+    ],
+    "code": 0,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [], \"act\": [\"Beat\"]}\n{\"tick\": 2, \"observe\": [\"Go\", \"Proof\"], \"act\": [\"Cut\"]}\n{\"tick\": 3, \"observe\": [], \"act\": []}\n{\"tick\": 4, \"observe\": [], \"act\": []}\n{\"finished\": {\"Z\": 0, \"Beat\": 1, \"Go\": 2, \"Proof\": 2, \"Cut\": 2}}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "wide-lead dispatch 2,2 reverse=True",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/wide-lead.json",
+      "/tmp/p15-r1-review/recheck/wide-lead.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/wide-lead dispatch 2,2 reverse=True.jsonl"
+    ],
+    "code": 0,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [], \"act\": [\"Beat\"]}\n{\"tick\": 2, \"observe\": [\"Go\", \"Proof\"], \"act\": [\"Cut\"]}\n{\"tick\": 3, \"observe\": [], \"act\": []}\n{\"tick\": 4, \"observe\": [], \"act\": []}\n{\"finished\": {\"Z\": 0, \"Beat\": 1, \"Go\": 2, \"Proof\": 2, \"Cut\": 2}}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "wide-lead dispatch 2,3 reverse=False",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/wide-lead.json",
+      "/tmp/p15-r1-review/recheck/wide-lead.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/wide-lead dispatch 2,3 reverse=False.jsonl"
+    ],
+    "code": 0,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [], \"act\": [\"Beat\"]}\n{\"tick\": 2, \"observe\": [\"Proof\"], \"act\": []}\n{\"tick\": 3, \"observe\": [\"Go\"], \"act\": [\"Cut\"]}\n{\"tick\": 4, \"observe\": [], \"act\": []}\n{\"finished\": {\"Z\": 0, \"Beat\": 1, \"Proof\": 2, \"Go\": 3, \"Cut\": 3}}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "late-proof synthesize",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "check",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/late-proof.json",
+      "--out",
+      "/tmp/p15-r1-review/recheck/late-proof.result.json"
+    ],
+    "code": 0,
+    "stdout": "UNCONTROLLABLE /tmp/p15-r1-review/recheck/late-proof.result.json\n",
+    "stderr": ""
+  },
+  {
+    "tag": "late-proof reopen certificate",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "verify-counter",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/late-proof.json",
+      "/tmp/p15-r1-review/recheck/late-proof.result.json"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"status\": \"VERIFIED\",\n  \"network_sha256\": \"d8ff8bbb44ea8f056ab0bc0294357ddf88c95484749310f849203184aed9bb5c\",\n  \"worlds\": 6,\n  \"decision_nodes\": 0,\n  \"failure_leaves\": 1,\n  \"work\": 155,\n  \"budget\": 2000000\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "schedule-low",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "check",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "--schedule-budget",
+      "99"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"schema\": 1,\n  \"semantics\": \"integer-closed/observe-then-act/v1\",\n  \"network_sha256\": \"99464934022cbf9c94e87714f5a1ac779900b0be457676e79f06963404bb1cd5\",\n  \"schedule_checks_required\": 100,\n  \"schedule_budget\": 99,\n  \"game_budget\": 60000,\n  \"status\": \"UNKNOWN\",\n  \"reason\": \"need 100 schedule checks, budget 99\",\n  \"game_work_units\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "schedule-exact",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "check",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "--schedule-budget",
+      "100"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"schema\": 1,\n  \"semantics\": \"integer-closed/observe-then-act/v1\",\n  \"network_sha256\": \"99464934022cbf9c94e87714f5a1ac779900b0be457676e79f06963404bb1cd5\",\n  \"schedule_checks_required\": 100,\n  \"schedule_budget\": 100,\n  \"game_budget\": 60000,\n  \"scenarios\": [\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 2,\n        \"Beat\": 3,\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 5,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 3,\n        \"Beat\": 4,\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 5,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 2,\n        \"Beat\": 3,\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 10,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 3,\n        \"Beat\": 4,\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 10,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    }\n  ],\n  \"scenario_count\": 4,\n  \"every_scenario_feasible\": true,\n  \"status\": \"CONTROLLABLE\",\n  \"policy\": {\n    \"tick\": 0,\n    \"branches\": [\n      {\n        \"observe\": [],\n        \"act\": [],\n        \"next\": {\n          \"tick\": 1,\n          \"branches\": [\n            {\n              \"observe\": [],\n              \"act\": [],\n              \"next\": {\n                \"tick\": 2,\n                \"branches\": [\n                  {\n                    \"observe\": [\n                      \"Go\",\n                      \"Proof\"\n                    ],\n                    \"act\": [\n                      \"Cut\"\n                    ],\n                    \"next\": {\n                      \"tick\": 3,\n                      \"branches\": [\n                        {\n                          \"observe\": [],\n                          \"act\": [\n                            \"Beat\"\n                          ],\n                          \"next\": {\n                            \"tick\": 4,\n                            \"branches\": [\n                              {\n                                \"observe\": [],\n                                \"act\": [],\n                                \"next\": {\n                                  \"done\": true\n                                }\n                              }\n                            ]\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"observe\": [\n                      \"Proof\"\n                    ],\n                    \"act\": [],\n                    \"next\": {\n                      \"tick\": 3,\n                      \"branches\": [\n                        {\n                          \"observe\": [\n                            \"Go\"\n                          ],\n                          \"act\": [\n                            \"Cut\"\n                          ],\n                          \"next\": {\n                            \"tick\": 4,\n                            \"branches\": [\n                              {\n                                \"observe\": [],\n                                \"act\": [\n                                  \"Beat\"\n                                ],\n                                \"next\": {\n                                  \"done\": true\n                                }\n                              }\n                            ]\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            },\n            {\n              \"observe\": [\n                \"Proof\"\n              ],\n              \"act\": [],\n              \"next\": {\n                \"tick\": 2,\n                \"branches\": [\n                  {\n                    \"observe\": [],\n                    \"act\": [],\n                    \"next\": {\n                      \"tick\": 3,\n                      \"branches\": [\n                        {\n                          \"observe\": [\n                            \"Go\"\n                          ],\n                          \"act\": [\n                            \"Cut\"\n                          ],\n                          \"next\": {\n                            \"tick\": 4,\n                            \"branches\": [\n                              {\n                                \"observe\": [],\n                                \"act\": [\n                                  \"Beat\"\n                                ],\n                                \"next\": {\n                                  \"done\": true\n                                }\n                              }\n                            ]\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"observe\": [\n                      \"Go\"\n                    ],\n                    \"act\": [\n                      \"Cut\"\n                    ],\n                    \"next\": {\n                      \"tick\": 3,\n                      \"branches\": [\n                        {\n                          \"observe\": [],\n                          \"act\": [\n                            \"Beat\"\n                          ],\n                          \"next\": {\n                            \"tick\": 4,\n                            \"branches\": [\n                              {\n                                \"observe\": [],\n                                \"act\": [],\n                                \"next\": {\n                                  \"done\": true\n                                }\n                              }\n                            ]\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          ]\n        }\n      }\n    ]\n  },\n  \"game_work_units\": 43\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "game-low",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "check",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "--game-budget",
+      "42"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"schema\": 1,\n  \"semantics\": \"integer-closed/observe-then-act/v1\",\n  \"network_sha256\": \"99464934022cbf9c94e87714f5a1ac779900b0be457676e79f06963404bb1cd5\",\n  \"schedule_checks_required\": 100,\n  \"schedule_budget\": 100000,\n  \"game_budget\": 42,\n  \"scenarios\": [\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 2,\n        \"Beat\": 3,\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 5,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 3,\n        \"Beat\": 4,\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 5,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 2,\n        \"Beat\": 3,\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 10,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 3,\n        \"Beat\": 4,\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 10,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    }\n  ],\n  \"scenario_count\": 4,\n  \"every_scenario_feasible\": true,\n  \"status\": \"UNKNOWN\",\n  \"reason\": \"game work budget 42 exceeded\",\n  \"game_work_units\": 43\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "game-exact",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "check",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "--game-budget",
+      "43"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"schema\": 1,\n  \"semantics\": \"integer-closed/observe-then-act/v1\",\n  \"network_sha256\": \"99464934022cbf9c94e87714f5a1ac779900b0be457676e79f06963404bb1cd5\",\n  \"schedule_checks_required\": 100,\n  \"schedule_budget\": 100000,\n  \"game_budget\": 43,\n  \"scenarios\": [\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 2,\n        \"Beat\": 3,\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 5,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 3,\n        \"Beat\": 4,\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 5,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 2,\n        \"Beat\": 3,\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 10,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"feasible_schedules\": 1,\n      \"witness\": {\n        \"Z\": 0,\n        \"Cut\": 3,\n        \"Beat\": 4,\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"violation_counts_over_all_schedules\": {\n        \"proof_before_cut\": 10,\n        \"sheet_beat\": 21,\n        \"take_on_go\": 20\n      }\n    }\n  ],\n  \"scenario_count\": 4,\n  \"every_scenario_feasible\": true,\n  \"status\": \"CONTROLLABLE\",\n  \"policy\": {\n    \"tick\": 0,\n    \"branches\": [\n      {\n        \"observe\": [],\n        \"act\": [],\n        \"next\": {\n          \"tick\": 1,\n          \"branches\": [\n            {\n              \"observe\": [],\n              \"act\": [],\n              \"next\": {\n                \"tick\": 2,\n                \"branches\": [\n                  {\n                    \"observe\": [\n                      \"Go\",\n                      \"Proof\"\n                    ],\n                    \"act\": [\n                      \"Cut\"\n                    ],\n                    \"next\": {\n                      \"tick\": 3,\n                      \"branches\": [\n                        {\n                          \"observe\": [],\n                          \"act\": [\n                            \"Beat\"\n                          ],\n                          \"next\": {\n                            \"tick\": 4,\n                            \"branches\": [\n                              {\n                                \"observe\": [],\n                                \"act\": [],\n                                \"next\": {\n                                  \"done\": true\n                                }\n                              }\n                            ]\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"observe\": [\n                      \"Proof\"\n                    ],\n                    \"act\": [],\n                    \"next\": {\n                      \"tick\": 3,\n                      \"branches\": [\n                        {\n                          \"observe\": [\n                            \"Go\"\n                          ],\n                          \"act\": [\n                            \"Cut\"\n                          ],\n                          \"next\": {\n                            \"tick\": 4,\n                            \"branches\": [\n                              {\n                                \"observe\": [],\n                                \"act\": [\n                                  \"Beat\"\n                                ],\n                                \"next\": {\n                                  \"done\": true\n                                }\n                              }\n                            ]\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            },\n            {\n              \"observe\": [\n                \"Proof\"\n              ],\n              \"act\": [],\n              \"next\": {\n                \"tick\": 2,\n                \"branches\": [\n                  {\n                    \"observe\": [],\n                    \"act\": [],\n                    \"next\": {\n                      \"tick\": 3,\n                      \"branches\": [\n                        {\n                          \"observe\": [\n                            \"Go\"\n                          ],\n                          \"act\": [\n                            \"Cut\"\n                          ],\n                          \"next\": {\n                            \"tick\": 4,\n                            \"branches\": [\n                              {\n                                \"observe\": [],\n                                \"act\": [\n                                  \"Beat\"\n                                ],\n                                \"next\": {\n                                  \"done\": true\n                                }\n                              }\n                            ]\n                          }\n                        }\n                      ]\n                    }\n                  },\n                  {\n                    \"observe\": [\n                      \"Go\"\n                    ],\n                    \"act\": [\n                      \"Cut\"\n                    ],\n                    \"next\": {\n                      \"tick\": 3,\n                      \"branches\": [\n                        {\n                          \"observe\": [],\n                          \"act\": [\n                            \"Beat\"\n                          ],\n                          \"next\": {\n                            \"tick\": 4,\n                            \"branches\": [\n                              {\n                                \"observe\": [],\n                                \"act\": [],\n                                \"next\": {\n                                  \"done\": true\n                                }\n                              }\n                            ]\n                          }\n                        }\n                      ]\n                    }\n                  }\n                ]\n              }\n            }\n          ]\n        }\n      }\n    ]\n  },\n  \"game_work_units\": 43\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "replay-low",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "replay",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/post.graph.json",
+      "--all",
+      "--replay-budget",
+      "19"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"required_steps\": 20,\n  \"replay_budget\": 19,\n  \"verified\": 0,\n  \"status\": \"UNKNOWN\",\n  \"reason\": \"world-tick budget exceeded\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "exact-lead counter budget",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "verify-counter",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/exact-lead.json",
+      "/tmp/p15-r1-review/recheck/exact-lead.result.json",
+      "--verify-budget",
+      "1"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"status\": \"UNKNOWN\",\n  \"reason\": \"independent enumeration or proof traversal exceeds verify budget\",\n  \"work\": 0,\n  \"budget\": 1\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "late-proof counter budget",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "verify-counter",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/late-proof.json",
+      "/tmp/p15-r1-review/recheck/late-proof.result.json",
+      "--verify-budget",
+      "1"
+    ],
+    "code": 0,
+    "stdout": "{\n  \"status\": \"UNKNOWN\",\n  \"reason\": \"independent enumeration or proof traversal exceeds verify budget\",\n  \"work\": 0,\n  \"budget\": 1\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "cross-network-graph",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "replay",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/wide-lead.json",
+      "/tmp/p15-r1-review/recheck/post.graph.json",
+      "--all"
+    ],
+    "code": 2,
+    "stdout": "",
+    "stderr": "clock: need a CONTROLLABLE policy with matching network and semantics\n"
+  },
+  {
+    "tag": "cross-network-certificate",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "verify-counter",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/late-proof.json",
+      "/tmp/p15-r1-review/recheck/exact-lead.result.json"
+    ],
+    "code": 2,
+    "stdout": "",
+    "stderr": "clock: invalid counterstrategy: network fingerprint mismatch\n"
+  },
+  {
+    "tag": "incomplete-refutation",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "verify-counter",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/exact-lead.json",
+      "/tmp/p15-r1-review/recheck/negative.missing-action.json"
+    ],
+    "code": 2,
+    "stdout": "",
+    "stderr": "clock: invalid counterstrategy: missing action branch\n"
+  },
+  {
+    "tag": "feasible-world-as-refutation",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "verify-counter",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/exact-lead.json",
+      "/tmp/p15-r1-review/recheck/negative.feasible-witness.json"
+    ],
+    "code": 2,
+    "stdout": "",
+    "stderr": "clock: invalid counterstrategy: claimed impossible action has a completion\n"
+  },
+  {
+    "tag": "missing-Cut-on-joint-observation",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "replay",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/positive.missing-cut.json",
+      "--all"
+    ],
+    "code": 2,
+    "stdout": "",
+    "stderr": "clock: unfinished schedule or missing terminal policy node\n"
+  },
+  {
+    "tag": "missing-joint-observation",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "replay",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/positive.missing-dual-observation.json",
+      "--all"
+    ],
+    "code": 2,
+    "stdout": "",
+    "stderr": "clock: tick 2: observation absent from policy\n"
+  },
+  {
+    "tag": "missing-mandatory-Proof",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/p15-r1-review/recheck/source/clock.py",
+      "dispatch",
+      "/tmp/p15-r1-review/recheck/source/rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/post.graph.json",
+      "--observations",
+      "/tmp/p15-r1-review/recheck/invalid-stream.jsonl"
+    ],
+    "code": 2,
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [], \"act\": []}\n",
+    "stderr": "clock: tick 2: missing Proof at its deadline\n"
+  }
+]

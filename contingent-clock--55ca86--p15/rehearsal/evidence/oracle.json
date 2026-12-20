@@ -1,0 +1,775 @@
+{
+  "post": {
+    "schedules_tested": 100,
+    "worlds": {
+      "Proof=1,Go=2": {
+        "observations": [
+          [],
+          [
+            "Proof"
+          ],
+          [
+            "Go"
+          ],
+          [],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 2,
+            "Beat": 3
+          }
+        ]
+      },
+      "Proof=1,Go=3": {
+        "observations": [
+          [],
+          [
+            "Proof"
+          ],
+          [],
+          [
+            "Go"
+          ],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 3,
+            "Beat": 4
+          }
+        ]
+      },
+      "Proof=2,Go=2": {
+        "observations": [
+          [],
+          [],
+          [
+            "Go",
+            "Proof"
+          ],
+          [],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 2,
+            "Beat": 3
+          }
+        ]
+      },
+      "Proof=2,Go=3": {
+        "observations": [
+          [],
+          [],
+          [
+            "Proof"
+          ],
+          [
+            "Go"
+          ],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 3,
+            "Beat": 4
+          }
+        ]
+      }
+    },
+    "clairvoyant_assignments": 1,
+    "models": {
+      "observe_then_act": {
+        "compatible_assignments": 1,
+        "sample": {
+          "Proof=1,Go=2": {
+            "Cut": 2,
+            "Beat": 3
+          },
+          "Proof=1,Go=3": {
+            "Cut": 3,
+            "Beat": 4
+          },
+          "Proof=2,Go=2": {
+            "Cut": 2,
+            "Beat": 3
+          },
+          "Proof=2,Go=3": {
+            "Cut": 3,
+            "Beat": 4
+          }
+        }
+      },
+      "act_then_observe": {
+        "compatible_assignments": 0,
+        "sample": null,
+        "conflict": {
+          "tick": 2,
+          "visible_prefix": [
+            [],
+            []
+          ],
+          "allowed_actions": {
+            "Proof=2,Go=2": [
+              [
+                "Cut"
+              ]
+            ],
+            "Proof=2,Go=3": [
+              []
+            ]
+          }
+        }
+      },
+      "clock_only": {
+        "compatible_assignments": 0,
+        "sample": null,
+        "conflict": {
+          "tick": 2,
+          "visible_prefix": [],
+          "allowed_actions": {
+            "Proof=1,Go=2": [
+              [
+                "Cut"
+              ]
+            ],
+            "Proof=1,Go=3": [
+              []
+            ]
+          }
+        }
+      }
+    },
+    "silence_deductions": [
+      {
+        "tick": 1,
+        "visible_prefix": [
+          [],
+          []
+        ],
+        "signal": "Proof",
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          2
+        ],
+        "remaining_worlds": [
+          "Proof=2,Go=2",
+          "Proof=2,Go=3"
+        ]
+      },
+      {
+        "tick": 2,
+        "visible_prefix": [
+          [],
+          [
+            "Proof"
+          ],
+          []
+        ],
+        "signal": "Go",
+        "before": [
+          2,
+          3
+        ],
+        "after": [
+          3
+        ],
+        "remaining_worlds": [
+          "Proof=1,Go=3"
+        ]
+      }
+    ]
+  },
+  "exact-lead": {
+    "schedules_tested": 100,
+    "worlds": {
+      "Proof=1,Go=2": {
+        "observations": [
+          [],
+          [
+            "Proof"
+          ],
+          [
+            "Go"
+          ],
+          [],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 2,
+            "Beat": 1
+          }
+        ]
+      },
+      "Proof=1,Go=3": {
+        "observations": [
+          [],
+          [
+            "Proof"
+          ],
+          [],
+          [
+            "Go"
+          ],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 3,
+            "Beat": 2
+          }
+        ]
+      },
+      "Proof=2,Go=2": {
+        "observations": [
+          [],
+          [],
+          [
+            "Go",
+            "Proof"
+          ],
+          [],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 2,
+            "Beat": 1
+          }
+        ]
+      },
+      "Proof=2,Go=3": {
+        "observations": [
+          [],
+          [],
+          [
+            "Proof"
+          ],
+          [
+            "Go"
+          ],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 3,
+            "Beat": 2
+          }
+        ]
+      }
+    },
+    "clairvoyant_assignments": 1,
+    "models": {
+      "observe_then_act": {
+        "compatible_assignments": 0,
+        "sample": null,
+        "conflict": {
+          "tick": 1,
+          "visible_prefix": [
+            [],
+            []
+          ],
+          "allowed_actions": {
+            "Proof=2,Go=2": [
+              [
+                "Beat"
+              ]
+            ],
+            "Proof=2,Go=3": [
+              []
+            ]
+          }
+        }
+      },
+      "act_then_observe": {
+        "compatible_assignments": 0,
+        "sample": null,
+        "conflict": {
+          "tick": 1,
+          "visible_prefix": [
+            []
+          ],
+          "allowed_actions": {
+            "Proof=1,Go=2": [
+              [
+                "Beat"
+              ]
+            ],
+            "Proof=1,Go=3": [
+              []
+            ]
+          }
+        }
+      },
+      "clock_only": {
+        "compatible_assignments": 0,
+        "sample": null,
+        "conflict": {
+          "tick": 1,
+          "visible_prefix": [],
+          "allowed_actions": {
+            "Proof=1,Go=2": [
+              [
+                "Beat"
+              ]
+            ],
+            "Proof=1,Go=3": [
+              []
+            ]
+          }
+        }
+      }
+    },
+    "silence_deductions": [
+      {
+        "tick": 1,
+        "visible_prefix": [
+          [],
+          []
+        ],
+        "signal": "Proof",
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          2
+        ],
+        "remaining_worlds": [
+          "Proof=2,Go=2",
+          "Proof=2,Go=3"
+        ]
+      },
+      {
+        "tick": 2,
+        "visible_prefix": [
+          [],
+          [
+            "Proof"
+          ],
+          []
+        ],
+        "signal": "Go",
+        "before": [
+          2,
+          3
+        ],
+        "after": [
+          3
+        ],
+        "remaining_worlds": [
+          "Proof=1,Go=3"
+        ]
+      }
+    ]
+  },
+  "wide-lead": {
+    "schedules_tested": 100,
+    "worlds": {
+      "Proof=1,Go=2": {
+        "observations": [
+          [],
+          [
+            "Proof"
+          ],
+          [
+            "Go"
+          ],
+          [],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 2,
+            "Beat": 0
+          },
+          {
+            "Cut": 2,
+            "Beat": 1
+          }
+        ]
+      },
+      "Proof=1,Go=3": {
+        "observations": [
+          [],
+          [
+            "Proof"
+          ],
+          [],
+          [
+            "Go"
+          ],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 3,
+            "Beat": 1
+          },
+          {
+            "Cut": 3,
+            "Beat": 2
+          }
+        ]
+      },
+      "Proof=2,Go=2": {
+        "observations": [
+          [],
+          [],
+          [
+            "Go",
+            "Proof"
+          ],
+          [],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 2,
+            "Beat": 0
+          },
+          {
+            "Cut": 2,
+            "Beat": 1
+          }
+        ]
+      },
+      "Proof=2,Go=3": {
+        "observations": [
+          [],
+          [],
+          [
+            "Proof"
+          ],
+          [
+            "Go"
+          ],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 3,
+            "Beat": 1
+          },
+          {
+            "Cut": 3,
+            "Beat": 2
+          }
+        ]
+      }
+    },
+    "clairvoyant_assignments": 16,
+    "models": {
+      "observe_then_act": {
+        "compatible_assignments": 1,
+        "sample": {
+          "Proof=1,Go=2": {
+            "Cut": 2,
+            "Beat": 1
+          },
+          "Proof=1,Go=3": {
+            "Cut": 3,
+            "Beat": 1
+          },
+          "Proof=2,Go=2": {
+            "Cut": 2,
+            "Beat": 1
+          },
+          "Proof=2,Go=3": {
+            "Cut": 3,
+            "Beat": 1
+          }
+        }
+      },
+      "act_then_observe": {
+        "compatible_assignments": 0,
+        "sample": null,
+        "conflict": {
+          "tick": 2,
+          "visible_prefix": [
+            [],
+            []
+          ],
+          "allowed_actions": {
+            "Proof=2,Go=2": [
+              [
+                "Cut"
+              ]
+            ],
+            "Proof=2,Go=3": [
+              [],
+              [
+                "Beat"
+              ]
+            ]
+          }
+        }
+      },
+      "clock_only": {
+        "compatible_assignments": 0,
+        "sample": null,
+        "conflict": {
+          "tick": 2,
+          "visible_prefix": [],
+          "allowed_actions": {
+            "Proof=1,Go=2": [
+              [
+                "Cut"
+              ]
+            ],
+            "Proof=1,Go=3": [
+              [],
+              [
+                "Beat"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "silence_deductions": [
+      {
+        "tick": 1,
+        "visible_prefix": [
+          [],
+          []
+        ],
+        "signal": "Proof",
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          2
+        ],
+        "remaining_worlds": [
+          "Proof=2,Go=2",
+          "Proof=2,Go=3"
+        ]
+      },
+      {
+        "tick": 2,
+        "visible_prefix": [
+          [],
+          [
+            "Proof"
+          ],
+          []
+        ],
+        "signal": "Go",
+        "before": [
+          2,
+          3
+        ],
+        "after": [
+          3
+        ],
+        "remaining_worlds": [
+          "Proof=1,Go=3"
+        ]
+      }
+    ]
+  },
+  "late-proof": {
+    "schedules_tested": 150,
+    "worlds": {
+      "Proof=1,Go=2": {
+        "observations": [
+          [],
+          [
+            "Proof"
+          ],
+          [
+            "Go"
+          ],
+          [],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 2,
+            "Beat": 3
+          }
+        ]
+      },
+      "Proof=1,Go=3": {
+        "observations": [
+          [],
+          [
+            "Proof"
+          ],
+          [],
+          [
+            "Go"
+          ],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 3,
+            "Beat": 4
+          }
+        ]
+      },
+      "Proof=2,Go=2": {
+        "observations": [
+          [],
+          [],
+          [
+            "Go",
+            "Proof"
+          ],
+          [],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 2,
+            "Beat": 3
+          }
+        ]
+      },
+      "Proof=2,Go=3": {
+        "observations": [
+          [],
+          [],
+          [
+            "Proof"
+          ],
+          [
+            "Go"
+          ],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 3,
+            "Beat": 4
+          }
+        ]
+      },
+      "Proof=3,Go=2": {
+        "observations": [
+          [],
+          [],
+          [
+            "Go"
+          ],
+          [
+            "Proof"
+          ],
+          []
+        ],
+        "legal_times": []
+      },
+      "Proof=3,Go=3": {
+        "observations": [
+          [],
+          [],
+          [],
+          [
+            "Go",
+            "Proof"
+          ],
+          []
+        ],
+        "legal_times": [
+          {
+            "Cut": 3,
+            "Beat": 4
+          }
+        ]
+      }
+    },
+    "clairvoyant_assignments": 0,
+    "models": {
+      "observe_then_act": {
+        "compatible_assignments": 0,
+        "sample": null,
+        "infeasible_worlds": [
+          "Proof=3,Go=2"
+        ]
+      },
+      "act_then_observe": {
+        "compatible_assignments": 0,
+        "sample": null,
+        "infeasible_worlds": [
+          "Proof=3,Go=2"
+        ]
+      },
+      "clock_only": {
+        "compatible_assignments": 0,
+        "sample": null,
+        "infeasible_worlds": [
+          "Proof=3,Go=2"
+        ]
+      }
+    },
+    "silence_deductions": [
+      {
+        "tick": 2,
+        "visible_prefix": [
+          [],
+          [],
+          []
+        ],
+        "signal": "Proof",
+        "before": [
+          2,
+          3
+        ],
+        "after": [
+          3
+        ],
+        "remaining_worlds": [
+          "Proof=3,Go=3"
+        ]
+      },
+      {
+        "tick": 2,
+        "visible_prefix": [
+          [],
+          [],
+          []
+        ],
+        "signal": "Go",
+        "before": [
+          2,
+          3
+        ],
+        "after": [
+          3
+        ],
+        "remaining_worlds": [
+          "Proof=3,Go=3"
+        ]
+      },
+      {
+        "tick": 2,
+        "visible_prefix": [
+          [],
+          [
+            "Proof"
+          ],
+          []
+        ],
+        "signal": "Go",
+        "before": [
+          2,
+          3
+        ],
+        "after": [
+          3
+        ],
+        "remaining_worlds": [
+          "Proof=1,Go=3"
+        ]
+      }
+    ]
+  }
+}

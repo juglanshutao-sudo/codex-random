@@ -1,0 +1,233 @@
+{
+  "commit": "446443e29cd7426c993ef5b731f40455b41ff4c4",
+  "tree": "75a2ea3e9f302c0f94713e682af65fc6757b49c6",
+  "exported_blobs": 68,
+  "python": "3.12.14",
+  "checks": {
+    "post synthesize": {
+      "status": "CONTROLLABLE",
+      "counts": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    "post reopen tree": "VERIFIED",
+    "post reopen graph": "VERIFIED",
+    "post dispatch 1,2 reverse=False": {
+      "finished": {
+        "Z": 0,
+        "Proof": 1,
+        "Go": 2,
+        "Cut": 2,
+        "Beat": 3
+      }
+    },
+    "post dispatch 1,3 reverse=False": {
+      "finished": {
+        "Z": 0,
+        "Proof": 1,
+        "Go": 3,
+        "Cut": 3,
+        "Beat": 4
+      }
+    },
+    "post dispatch 2,2 reverse=False": {
+      "finished": {
+        "Z": 0,
+        "Go": 2,
+        "Proof": 2,
+        "Cut": 2,
+        "Beat": 3
+      }
+    },
+    "post dispatch 2,2 reverse=True": {
+      "finished": {
+        "Z": 0,
+        "Go": 2,
+        "Proof": 2,
+        "Cut": 2,
+        "Beat": 3
+      }
+    },
+    "post dispatch 2,3 reverse=False": {
+      "finished": {
+        "Z": 0,
+        "Proof": 2,
+        "Go": 3,
+        "Cut": 3,
+        "Beat": 4
+      }
+    },
+    "exact-lead synthesize": {
+      "status": "UNCONTROLLABLE",
+      "counts": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    "exact-lead reopen certificate": "VERIFIED",
+    "wide-lead synthesize": {
+      "status": "CONTROLLABLE",
+      "counts": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ]
+    },
+    "wide-lead reopen tree": "VERIFIED",
+    "wide-lead reopen graph": "VERIFIED",
+    "wide-lead dispatch 1,2 reverse=False": {
+      "finished": {
+        "Z": 0,
+        "Proof": 1,
+        "Beat": 1,
+        "Go": 2,
+        "Cut": 2
+      }
+    },
+    "wide-lead dispatch 1,3 reverse=False": {
+      "finished": {
+        "Z": 0,
+        "Proof": 1,
+        "Beat": 1,
+        "Go": 3,
+        "Cut": 3
+      }
+    },
+    "wide-lead dispatch 2,2 reverse=False": {
+      "finished": {
+        "Z": 0,
+        "Beat": 1,
+        "Go": 2,
+        "Proof": 2,
+        "Cut": 2
+      }
+    },
+    "wide-lead dispatch 2,2 reverse=True": {
+      "finished": {
+        "Z": 0,
+        "Beat": 1,
+        "Go": 2,
+        "Proof": 2,
+        "Cut": 2
+      }
+    },
+    "wide-lead dispatch 2,3 reverse=False": {
+      "finished": {
+        "Z": 0,
+        "Beat": 1,
+        "Proof": 2,
+        "Go": 3,
+        "Cut": 3
+      }
+    },
+    "late-proof synthesize": {
+      "status": "UNCONTROLLABLE",
+      "counts": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ]
+    },
+    "late-proof reopen certificate": "VERIFIED",
+    "schedule-low": "UNKNOWN",
+    "schedule-exact": "CONTROLLABLE",
+    "game-low": "UNKNOWN",
+    "game-exact": "CONTROLLABLE",
+    "replay-low": "UNKNOWN",
+    "exact-lead counter budget": "UNKNOWN",
+    "late-proof counter budget": "UNKNOWN",
+    "cross-network-graph": "clock: need a CONTROLLABLE policy with matching network and semantics",
+    "cross-network-certificate": "clock: invalid counterstrategy: network fingerprint mismatch",
+    "incomplete-refutation": "clock: invalid counterstrategy: missing action branch",
+    "feasible-world-as-refutation": "clock: invalid counterstrategy: claimed impossible action has a completion",
+    "missing-Cut-on-joint-observation": "clock: unfinished schedule or missing terminal policy node",
+    "missing-joint-observation": "clock: tick 2: observation absent from policy",
+    "missing-mandatory-Proof": "clock: tick 2: missing Proof at its deadline"
+  },
+  "replays": {
+    "post": 4,
+    "wide-lead": 4
+  },
+  "calls": 36
+}

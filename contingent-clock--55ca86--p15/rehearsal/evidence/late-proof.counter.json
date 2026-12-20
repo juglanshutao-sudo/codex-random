@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "semantics": "integer-closed/observe-then-act/v1",
+  "network_sha256": "d8ff8bbb44ea8f056ab0bc0294357ddf88c95484749310f849203184aed9bb5c",
+  "schedule_checks_required": 150,
+  "schedule_budget": 100000,
+  "game_budget": 60000,
+  "scenarios": [
+    {
+      "durations": {
+        "Proof": 1,
+        "Go": 2
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Cut": 2,
+        "Beat": 3,
+        "Proof": 1,
+        "Go": 2
+      },
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 5,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    },
+    {
+      "durations": {
+        "Proof": 1,
+        "Go": 3
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Cut": 3,
+        "Beat": 4,
+        "Proof": 1,
+        "Go": 3
+      },
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 5,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    },
+    {
+      "durations": {
+        "Proof": 2,
+        "Go": 2
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Cut": 2,
+        "Beat": 3,
+        "Proof": 2,
+        "Go": 2
+      },
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 10,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    },
+    {
+      "durations": {
+        "Proof": 2,
+        "Go": 3
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Cut": 3,
+        "Beat": 4,
+        "Proof": 2,
+        "Go": 3
+      },
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 10,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    },
+    {
+      "durations": {
+        "Proof": 3,
+        "Go": 2
+      },
+      "feasible_schedules": 0,
+      "witness": null,
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 15,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    },
+    {
+      "durations": {
+        "Proof": 3,
+        "Go": 3
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Cut": 3,
+        "Beat": 4,
+        "Proof": 3,
+        "Go": 3
+      },
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 15,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    }
+  ],
+  "scenario_count": 6,
+  "every_scenario_feasible": false,
+  "status": "UNCONTROLLABLE",
+  "counterstrategy": {
+    "infeasible_scenario": {
+      "durations": {
+        "Proof": 3,
+        "Go": 2
+      },
+      "feasible_schedules": 0,
+      "witness": null,
+      "violation_counts_over_all_schedules": {
+        "proof_before_cut": 15,
+        "sheet_beat": 21,
+        "take_on_go": 20
+      }
+    }
+  },
+  "game_work_units": 0
+}

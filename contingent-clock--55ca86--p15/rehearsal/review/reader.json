@@ -1,0 +1,139 @@
+[
+  {
+    "argv": [
+      "clock.py",
+      "dispatch",
+      "rehearsal/post.json",
+      "rehearsal/evidence/post.graph.json",
+      "--observations",
+      "rehearsal/quiet.jsonl"
+    ],
+    "code": 0,
+    "stderr": "",
+    "byte_equal_to": "rehearsal/evidence/post-quiet.jsonl",
+    "stdout_sha256": "aa565c201ba01e547d49c4d742b7772cc289c44b2b8ece84fb824c57442c8f16"
+  },
+  {
+    "argv": [
+      "clock.py",
+      "dispatch",
+      "rehearsal/wide-lead.json",
+      "rehearsal/evidence/wide-lead.graph.json",
+      "--interactive"
+    ],
+    "code": 0,
+    "stderr": "t=0 signals (comma-separated or Enter for none)> t=1 signals (comma-separated or Enter for none)> t=2 signals (comma-separated or Enter for none)> t=3 signals (comma-separated or Enter for none)> t=4 signals (comma-separated or Enter for none)> ",
+    "input": "\n\nProof,Go\n\n\n",
+    "stdout": "{\"tick\": 0, \"observe\": [], \"act\": []}\n{\"tick\": 1, \"observe\": [], \"act\": [\"Beat\"]}\n{\"tick\": 2, \"observe\": [\"Go\", \"Proof\"], \"act\": [\"Cut\"]}\n{\"tick\": 3, \"observe\": [], \"act\": []}\n{\"tick\": 4, \"observe\": [], \"act\": []}\n{\"finished\": {\"Z\": 0, \"Beat\": 1, \"Go\": 2, \"Proof\": 2, \"Cut\": 2}}\n"
+  },
+  {
+    "argv": [
+      "clock.py",
+      "check",
+      "rehearsal/post.json",
+      "--out",
+      "/tmp/p15-r1-review/recheck/reader-output/card.policy.json"
+    ],
+    "code": 0,
+    "stderr": "",
+    "stdout": "CONTROLLABLE /tmp/p15-r1-review/recheck/reader-output/card.policy.json\n"
+  },
+  {
+    "argv": [
+      "clock.py",
+      "compact",
+      "rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/reader-output/card.policy.json",
+      "--out",
+      "/tmp/p15-r1-review/recheck/reader-output/card.graph.json"
+    ],
+    "code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "clock.py",
+      "replay",
+      "rehearsal/post.json",
+      "/tmp/p15-r1-review/recheck/reader-output/card.graph.json",
+      "--all",
+      "--replay-budget",
+      "20"
+    ],
+    "code": 0,
+    "stderr": "",
+    "stdout": "{\n  \"required_steps\": 20,\n  \"replay_budget\": 20,\n  \"verified\": 4,\n  \"status\": \"VERIFIED\",\n  \"runs\": [\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 2\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 1,\n        \"Go\": 2,\n        \"Cut\": 2,\n        \"Beat\": 3\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 1,\n        \"Go\": 3\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 1,\n        \"Go\": 3,\n        \"Cut\": 3,\n        \"Beat\": 4\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 2\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Go\",\n            \"Proof\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": []\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Go\": 2,\n        \"Proof\": 2,\n        \"Cut\": 2,\n        \"Beat\": 3\n      }\n    },\n    {\n      \"durations\": {\n        \"Proof\": 2,\n        \"Go\": 3\n      },\n      \"trace\": [\n        {\n          \"tick\": 0,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 1,\n          \"observe\": [],\n          \"act\": []\n        },\n        {\n          \"tick\": 2,\n          \"observe\": [\n            \"Proof\"\n          ],\n          \"act\": []\n        },\n        {\n          \"tick\": 3,\n          \"observe\": [\n            \"Go\"\n          ],\n          \"act\": [\n            \"Cut\"\n          ]\n        },\n        {\n          \"tick\": 4,\n          \"observe\": [],\n          \"act\": [\n            \"Beat\"\n          ]\n        }\n      ],\n      \"times\": {\n        \"Z\": 0,\n        \"Proof\": 2,\n        \"Go\": 3,\n        \"Cut\": 3,\n        \"Beat\": 4\n      }\n    }\n  ]\n}\n"
+  },
+  {
+    "argv": [
+      "clock.py",
+      "verify-counter",
+      "rehearsal/exact-lead.json",
+      "rehearsal/evidence/exact-lead.counter.json",
+      "--verify-budget",
+      "138"
+    ],
+    "code": 0,
+    "stderr": "",
+    "stdout": "{\n  \"status\": \"VERIFIED\",\n  \"network_sha256\": \"c335f8cd43af70cd245e96aa657b989b147b341ed00cd0a2aa6dbdb3b93dc1d6\",\n  \"worlds\": 4,\n  \"decision_nodes\": 2,\n  \"failure_leaves\": 7,\n  \"work\": 138,\n  \"budget\": 138\n}\n"
+  },
+  {
+    "argv": [
+      "clock.py",
+      "verify-counter",
+      "rehearsal/late-proof.json",
+      "rehearsal/evidence/late-proof.counter.json"
+    ],
+    "code": 0,
+    "stderr": "",
+    "stdout": "{\n  \"status\": \"VERIFIED\",\n  \"network_sha256\": \"d8ff8bbb44ea8f056ab0bc0294357ddf88c95484749310f849203184aed9bb5c\",\n  \"worlds\": 6,\n  \"decision_nodes\": 0,\n  \"failure_leaves\": 1,\n  \"work\": 155,\n  \"budget\": 2000000\n}\n"
+  },
+  {
+    "argv": [
+      "clock.py",
+      "verify-counter",
+      "rehearsal/exact-lead.json",
+      "rehearsal/evidence/exact-lead.counter.json",
+      "--verify-budget",
+      "137"
+    ],
+    "code": 0,
+    "stderr": "",
+    "stdout": "{\n  \"status\": \"UNKNOWN\",\n  \"reason\": \"independent enumeration or proof traversal exceeds verify budget\",\n  \"work\": 137,\n  \"budget\": 137\n}\n"
+  },
+  {
+    "identical_export": "post.graph.json",
+    "sha256": "56d790f1df23132041ef49138acaeb1fcb669de8158c872c986e3eb36e4cc907"
+  },
+  {
+    "identical_export": "exact-lead.counter.json",
+    "sha256": "c6c257c67b03989a9adf02062f657af374302539217e23d08dd7571a147d0fb0"
+  },
+  {
+    "identical_export": "wide-lead.graph.json",
+    "sha256": "595d9bd0a7b2e6b458dfa826b15bc961106998f4aae3649d0f43ec6eab6f0778"
+  },
+  {
+    "identical_export": "late-proof.counter.json",
+    "sha256": "bc631fdc951a6f86dd7c1cec19ae8bece3491ed67476a3aa872d6fb42e201099"
+  },
+  {
+    "argv": [
+      "rehearsal/oracle.py"
+    ],
+    "code": 0,
+    "stderr": "",
+    "byte_equal_to": "rehearsal/evidence/oracle.json",
+    "stdout_sha256": "5e0c94e86d76993e87ac1549cc405c98d76e2dd6799bc3368c881cb438293a03"
+  },
+  {
+    "argv": [
+      "rehearsal/check_delivery.py"
+    ],
+    "code": 0,
+    "stderr": "",
+    "byte_equal_to": "rehearsal/evidence/delivery.json",
+    "stdout_sha256": "ce848b673375824436002ca1a29bb16095ad2731b4362f0b2f9283284db2b4c4"
+  }
+]
