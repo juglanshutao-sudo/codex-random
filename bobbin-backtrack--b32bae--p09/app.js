@@ -108,13 +108,25 @@ function render() {
   if($('checkNext')) $('checkNext').onclick=()=>openCheck(next.q);
   if($('inspectOnly')) $('inspectOnly').onclick=()=>{selected=result.candidates[0].skip;render();$('undo').scrollIntoView({block:'start'});};
 }
+function candidateBasis() {
+  const count=result.candidates.length;
+  return count===1?'按已录观测，仅此历史相容':'候选预演 · 仍有 '+count+' 条历史相容';
+}
+function skippedInstruction(card) {
+  const lanes=card.op==='C'?['中间']:['左对','右对'];
+  const recorded=lanes.map((lane,i)=>{
+    const seen=c.observations.some(o=>o.step===card.step && o.slot===i+1 && o.value==='无交叉');
+    return lane+'：'+(seen?'已观察无交叉':'未知');
+  });
+  return '按此候选略过。'+recorded.join('；')+'。';
+}
 function renderCards(h) {
   $('undoTitle').textContent='反向动作卡 · '+titleOf(h);
   const cards=Lace.reverseCards(c,h);
-  let text=h.skip?'按这条候选从线尾退回。漏步处没有线要拆。':'这条历史完全符合计划。下列逆序仅供核对。';
-  text+=' 最后确认点为'+stepName(c.confirmed)+'。';
+  const text=candidateBasis()+'。最后确认点为'+stepName(c.confirmed)+'。'+
+    (cards.length?'逐步退到此处。':'全谱已确认，无待拆动作。');
   const rows=cards.map(r=>{
-    const dir=r.skipped?'略过此步，实物没有交叉。':r.crossings.map(v=>v.direction+'，把第 '+v.from+' 位的 '+v.over+' 越过 '+v.under+' 回到第 '+v.to+' 位').join('；')+'。';
+    const dir=r.skipped?skippedInstruction(r):r.crossings.map(v=>v.direction+'，把第 '+v.from+' 位的 '+v.over+' 越过 '+v.under+' 回到第 '+v.to+' 位').join('；')+'。';
     return '<li><b>'+esc(stepName(r.step))+'</b>　'+esc(dir)+'<small>退回后，从左到右　'+esc(r.after.join('　'))+'</small></li>';
   }).join('');
   $('undoBody').innerHTML='<p class="hint">'+esc(text)+'</p><ol class="cards">'+rows+'</ol><p class="subtle">已录证据　'+(c.observations.map(o=>esc(qName(o)+' = '+o.value)).join('　/　')||'无')+'</p>';
@@ -124,6 +136,11 @@ function renderCards(h) {
 function printSheets(selectedHistory) {
   const h=selectedHistory||result.correct, isUndo=Boolean(selectedHistory);
   const cards=new Map(isUndo?Lace.reverseCards(c,h).map(r=>[r.step,r]):[]);
+  if(isUndo && !cards.size){
+    return '<article class="print-sheet"><header><div>拆到哪一针　/　反向动作卡</div><div>第 1 / 1 页</div></header>'+
+      '<h1>'+esc(c.title)+'</h1><div class="print-lead">全谱已确认，无待拆动作。</div><p>'+
+      esc(candidateBasis()+'。最后确认点为'+stepName(c.confirmed)+'。')+'</p></article>';
+  }
   const evidenceByStep=new Map();
   for(const o of c.observations){
     if(!evidenceByStep.has(o.step))evidenceByStep.set(o.step,[]);
@@ -131,8 +148,8 @@ function printSheets(selectedHistory) {
   }
   const chunks=[];
   let steps=[],weight=0;
-  for(let index=0;index<result.plan.length;index++){
-    const n=isUndo?result.plan.length-index:index+1;
+  const sequence=isUndo?cards.keys():result.plan.map((_,i)=>i+1);
+  for(const n of sequence){
     const rows=evidenceByStep.get(n)||[];
     const cost=1+Math.ceil(rows.length/6)*.65+(result.plan[n-1].name.length>12?.45:0);
     if(steps.length && (steps.length===8 || weight+cost>9.5)){
@@ -148,10 +165,14 @@ function printSheets(selectedHistory) {
     const range=lo+'–'+hi;
     const row=n=>{
       const cStep=cards.get(n),m=result.plan[n-1];
-      let instruction='已核准，保留此步。';
-      if(!isUndo) instruction=h.layers[n].map(v=>v.direction+'：'+Lace.identity(v.over)+' 越过 '+Lace.identity(v.under)).join('　/　');
-      if(cStep)instruction=cStep.skipped?'略过，实物没有交叉。':
-        cStep.crossings.map(v=>v.direction+'：'+v.over+' 从位 '+v.from+' 越 '+v.under+' 至位 '+v.to).join('　/　');
+      let instruction;
+      if(!isUndo){
+        instruction=h.layers[n].map(v=>v.direction+'：'+Lace.identity(v.over)+' 越过 '+Lace.identity(v.under)).join('　/　');
+      }else if(cStep.skipped){
+        instruction=skippedInstruction(cStep);
+      }else{
+        instruction=cStep.crossings.map(v=>v.direction+'：'+v.over+' 从位 '+v.from+' 越 '+v.under+' 至位 '+v.to).join('　/　');
+      }
       const observed=evidenceByStep.get(n)||[];
       const groups=Lace.modes.map(mode=>{
         const items=observed.filter(q=>q.mode===mode);
@@ -163,7 +184,7 @@ function printSheets(selectedHistory) {
     const context=isUndo?'本页从步 '+hi+' 的线序 <b>'+esc(order(hi))+'</b> 回看至步 '+(lo-1)+' 的线序 <b>'+esc(order(lo-1))+'</b>。':
       '本页从步 '+(lo-1)+' 的线序 <b>'+esc(order(lo-1))+'</b> 推演至步 '+hi+' 的线序 <b>'+esc(order(hi))+'</b>。';
     return '<article class="print-sheet"><header><div>拆到哪一针　/　'+(isUndo?'反向动作卡':'计划参考图')+'</div><div>第 '+(i+1)+' / '+chunks.length+' 页</div></header>'+
-      '<h1>'+esc(c.title)+'</h1><div class="print-lead">'+esc(isUndo?titleOf(h):'计划走线，当前未选候选')+'　·　全谱 '+result.plan.length+' 步　·　图段 '+range+'</div>'+
+      '<h1>'+esc(c.title)+'</h1><div class="print-lead">'+esc(isUndo?titleOf(h)+'　·　'+candidateBasis():'计划走线，当前未选候选')+'　·　全谱 '+result.plan.length+' 步　·　图段 '+range+'</div>'+
       '<p>'+context+'最后确认点　'+esc(stepName(c.confirmed))+'。</p>'+
       diagram(h,isUndo,lo,hi,true)+'<p class="print-legend">'+(isUndo?'线图从上向下读，虚线为计划，实线为候选。表格按拆线次序排列。':'线图与表格均按计划顺序排列。')+
       esc(c.colors.map((v,j)=>Lace.identity(j)+' '+v).join('　'))+'</p>'+

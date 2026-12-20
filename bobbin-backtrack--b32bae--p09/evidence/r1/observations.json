@@ -1,0 +1,46 @@
+{
+  "title": "三窗八轴·夹页遮挡",
+  "kind": "独立合成观测",
+  "provenance": {
+    "creator": "FDEEP-B32BAE-P09-R1 / r1_oracle",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "method": "由 C 和 T 的定义独立设计四针三窗，以八个有色编号符号作逐行换位推演。在查看产品输出前固定针谱、身份、颜色、真值和读数。逐行次序是合成观测的来源；未使用照片、真人操作或第三方图样。"
+  },
+  "initial_order": "ABCDEFGH",
+  "colors_by_id": {"A":"松绿","B":"赭红","C":"靛蓝","D":"松绿","E":"靛蓝","F":"赭红","G":"松绿","H":"靛蓝"},
+  "pins": [
+    {"name":"入桥","window_start":1,"actions":"TC"},
+    {"name":"夹页","window_start":3,"actions":"CTT"},
+    {"name":"出桥","window_start":5,"actions":"CT"},
+    {"name":"回栏","window_start":3,"actions":"TC"}
+  ],
+  "confirmed_steps": 0,
+  "recording_convention": "站在起线一侧看展开图，线尾从左到右编号。所有步、窗口起点与位置从 1 计。一次 T 的槽 1、2 分别指窗口内左、右对。E>A@4→3 表示上层编号 E 从第 4 位走向第 3 位、越过 A。",
+  "synthetic_truth": {"omitted_step":4,"use":"只供核验；不可将真值提前填入待诊断题。"},
+  "trace": [
+    {"step":0,"order":"ABCDEFGH","crossings":[]},
+    {"step":1,"order":"BADCEFGH","crossings":["B>A@2→1","D>C@4→3"]},
+    {"step":2,"order":"BDACEFGH","crossings":["A>D@2→3"]},
+    {"step":3,"order":"BDAECFGH","crossings":["C>E@4→5"]},
+    {"step":4,"order":"BDAECFGH","crossings":[]},
+    {"step":5,"order":"BDEAFCGH","crossings":["E>A@4→3","F>C@6→5"]},
+    {"step":6,"order":"BDEAFGCH","crossings":["C>G@6→7"]},
+    {"step":7,"order":"BDEAGFHC","crossings":["G>F@6→5","H>C@8→7"]},
+    {"step":8,"order":"BDAEFGHC","crossings":["A>E@4→3","F>G@6→5"]},
+    {"step":9,"order":"BDAFEGHC","crossings":["E>F@4→5"]}
+  ],
+  "observations_in_order": [
+    {"record":"tail_id", "position":1, "value":"B", "basis":"第1位端签可辨"},
+    {"record":"tail_color", "position":3, "value":"松绿", "basis":"第3位端签被盖住，仅色名可辨"},
+    {"record":"crossing_over_id", "step":6, "slot":1, "value":"C", "basis":"夹页外露的第6步开口，上层轴可沿标签追到 C"},
+    {"record":"crossing_direction", "step":4, "slot":1, "value":null, "basis":"夹页遮住第4、5步，开口的方向未知；此项不向候选施加约束"},
+    {"record":"crossing_direction", "step":4, "slot":1, "value":"none", "basis":"移开遮片或在合成逐行记录中打开该行后，左对清楚可见；该动作没有交叉"}
+  ],
+  "occlusion": {
+    "hidden_steps":[4,5],
+    "remaining_controls":[{"step":6,"slot":1,"record":"crossing_over_id"},{"step":9,"slot":1,"record":"crossing_direction"}],
+    "visible_again":{"step":4,"slot":1,"record":"crossing_direction"},
+    "alternative_reading":{"value":"right-over-left","meaning":"反事实分支，可见右压左时应选择漏5。该读数与此前遮挡阶段相容，是另一个试探性结局。"}
+  }
+}
