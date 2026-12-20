@@ -1,0 +1,63 @@
+{
+  "root": "/workspace/lab-ece7f1/oven-tide--ece7--p09",
+  "cases": [
+    {
+      "name": "navigation-desktop",
+      "viewport_width": 1280,
+      "observations": {
+        "A_after_load": {
+          "shift": 0,
+          "time": "06:05",
+          "racks": "A\n盐卷 · 余 1 轮\nB\n空炉位",
+          "log": "06:00 盐卷入炉",
+          "notice": ""
+        },
+        "B_before_navigation": {
+          "shift": 0,
+          "time": "06:00",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "发酵单标出可入炉时段。先选一单送入炉。",
+          "notice": ""
+        },
+        "save_before_navigation": {
+          "v": 1,
+          "id": 0,
+          "paths": [
+            [
+              "load:0"
+            ],
+            [],
+            []
+          ]
+        },
+        "B_after_navigation": {
+          "shift": 1,
+          "time": "07:20",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "发酵单标出可入炉时段。先选一单送入炉。",
+          "notice": ""
+        },
+        "save_after_navigation": {
+          "v": 1,
+          "id": 1,
+          "paths": [
+            [],
+            [],
+            []
+          ]
+        },
+        "fresh_morning": {
+          "shift": 0,
+          "time": "06:00",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "发酵单标出可入炉时段。先选一单送入炉。",
+          "notice": ""
+        }
+      },
+      "status": "FAIL",
+      "error": "AssertionError: B only changed shifts; shared v1 record must survive: expected {'v': 1, 'id': 0, 'paths': [['load:0'], [], []]}; got {'v': 1, 'id': 1, 'paths': [[], [], []]}"
+    }
+  ],
+  "browser": "Chromium 156.0.8078.79",
+  "passed": false
+}

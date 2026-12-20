@@ -1,0 +1,1792 @@
+{
+  "root": "/tmp/fdeep-ece7-fairy/subject-tx",
+  "cases": [
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "browser": "Chromium 156.0.8078.79",
+  "passed": true
+}

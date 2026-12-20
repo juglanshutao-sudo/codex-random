@@ -12,8 +12,8 @@
     "热惯性",
     "离线游戏"
   ],
-  "status": "研发及独立复验通过",
-  "version": "V3",
+  "status": "存档修复已独立复验，隔离分支交付",
+  "version": "V3 · FDEEP-ECE7-P09-R1",
   "run": "python3 -m http.server 8099 --bind 127.0.0.1，访问 http://127.0.0.1:8099/",
   "review": "REVIEW.md",
   "evidence": [
@@ -29,9 +29,13 @@
     "evidence/paused.png",
     "evidence/replay.png",
     "evidence/replay-check.txt",
-    "evidence/exports/oven-tide-shift-2-turn-14.json"
+    "evidence/exports/oven-tide-shift-2-turn-14.json",
+    "evidence/save-r1/README.md",
+    "evidence/save-r1/independent-review.md",
+    "evidence/save-r1/independent-observations.json",
+    "evidence/save-r1/cross-tab-green.json"
   ],
   "batch_id": "20261201-ece7f16465",
-  "verified_version": "9a353a396faf85b202c19399f38ceb18ddff2889",
+  "verified_version": "8939af48f62882be54a47594cb2295c87f29c096",
   "demo": "evidence/replay.png"
 }

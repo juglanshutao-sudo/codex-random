@@ -1,0 +1,38 @@
+{
+  "runtime_commit": "6e773fe34ae48d0c09afb52d55df0d023aae68ae",
+  "browser": "Chromium 156.0.8078.79",
+  "case": {
+    "name": "simultaneous",
+    "viewport_width": 1280,
+    "observations": {
+      "web_locks_available": true,
+      "concurrent_round_1": {
+        "writer_tabs": [
+          [
+            [],
+            [
+              "wait"
+            ],
+            []
+          ],
+          [
+            [],
+            [
+              "wait"
+            ],
+            []
+          ]
+        ],
+        "fresh_tab": [
+          [],
+          [
+            "wait"
+          ],
+          []
+        ]
+      }
+    },
+    "status": "FAIL",
+    "error": "AssertionError: a fresh tab sees both concurrently saved shifts: expected [['wait'], ['wait'], []]; got [[], ['wait'], []]"
+  }
+}

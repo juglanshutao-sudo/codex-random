@@ -1,0 +1,472 @@
+{
+  "root": "/tmp/fdeep-ece7-fairy/subject-tx",
+  "cases": [
+    {
+      "name": "navigation-desktop",
+      "viewport_width": 1280,
+      "observations": {
+        "A_after_load": {
+          "shift": 0,
+          "time": "06:05",
+          "racks": "A\n盐卷 · 余 1 轮\nB\n空炉位",
+          "log": "06:00 盐卷入炉",
+          "notice": ""
+        },
+        "B_before_navigation": {
+          "shift": 0,
+          "time": "06:00",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "发酵单标出可入炉时段。先选一单送入炉。",
+          "notice": ""
+        },
+        "save_before_navigation": {
+          "v": 1,
+          "id": 0,
+          "paths": [
+            [
+              "load:0"
+            ],
+            [],
+            []
+          ]
+        },
+        "B_after_navigation": {
+          "shift": 1,
+          "time": "07:20",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "发酵单标出可入炉时段。先选一单送入炉。",
+          "notice": ""
+        },
+        "save_after_navigation": {
+          "v": 1,
+          "id": 0,
+          "paths": [
+            [
+              "load:0"
+            ],
+            [],
+            []
+          ]
+        },
+        "fresh_morning": {
+          "shift": 0,
+          "time": "06:05",
+          "racks": "A\n盐卷 · 余 1 轮\nB\n空炉位",
+          "log": "06:00 盐卷入炉",
+          "notice": ""
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "navigation-mobile",
+      "viewport_width": 390,
+      "observations": {
+        "A_after_load": {
+          "shift": 0,
+          "time": "06:05",
+          "racks": "A\n盐卷 · 余 1 轮\nB\n空炉位",
+          "log": "06:00 盐卷入炉",
+          "notice": ""
+        },
+        "B_before_navigation": {
+          "shift": 0,
+          "time": "06:00",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "发酵单标出可入炉时段。先选一单送入炉。",
+          "notice": ""
+        },
+        "save_before_navigation": {
+          "v": 1,
+          "id": 0,
+          "paths": [
+            [
+              "load:0"
+            ],
+            [],
+            []
+          ]
+        },
+        "B_after_navigation": {
+          "shift": 1,
+          "time": "07:20",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "发酵单标出可入炉时段。先选一单送入炉。",
+          "notice": ""
+        },
+        "save_after_navigation": {
+          "v": 1,
+          "id": 0,
+          "paths": [
+            [
+              "load:0"
+            ],
+            [],
+            []
+          ]
+        },
+        "fresh_morning": {
+          "shift": 0,
+          "time": "06:05",
+          "racks": "A\n盐卷 · 余 1 轮\nB\n空炉位",
+          "log": "06:00 盐卷入炉",
+          "notice": ""
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "interleaved",
+      "viewport_width": 1280,
+      "observations": {
+        "shared_paths": [
+          [
+            "load:0",
+            "heat:200"
+          ],
+          [
+            "load:0",
+            "wait"
+          ],
+          []
+        ],
+        "fresh_shift_0": {
+          "shift": 0,
+          "time": "06:10",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "06:05 调至 200° → 06:10 盐卷出炉交付",
+          "notice": ""
+        },
+        "export_shift_0": [
+          "load:0",
+          "heat:200"
+        ],
+        "fresh_shift_1": {
+          "shift": 1,
+          "time": "07:30",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "07:25 等待一轮 → 07:30 黑麦脊出炉交付",
+          "notice": ""
+        },
+        "export_shift_1": [
+          "load:0",
+          "wait"
+        ],
+        "first_tab_reloaded_without_choosing_shift": {
+          "shift": 0,
+          "time": "06:10",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "06:05 调至 200° → 06:10 盐卷出炉交付",
+          "notice": ""
+        },
+        "A_reloaded": {
+          "shift": 0,
+          "time": "06:10",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "06:05 调至 200° → 06:10 盐卷出炉交付",
+          "notice": ""
+        },
+        "B_reloaded": {
+          "shift": 1,
+          "time": "07:30",
+          "racks": "A\n空炉位\nB\n空炉位",
+          "log": "07:25 等待一轮 → 07:30 黑麦脊出炉交付",
+          "notice": ""
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous",
+      "viewport_width": 1280,
+      "observations": {
+        "web_locks_available": true,
+        "concurrent_round_1": {
+          "writer_tabs": [
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait"
+              ],
+              [
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait"
+            ],
+            [
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_2": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        },
+        "concurrent_round_3": {
+          "writer_tabs": [
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ],
+            [
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              [
+                "wait",
+                "wait",
+                "wait"
+              ],
+              []
+            ]
+          ],
+          "fresh_tab": [
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            [
+              "wait",
+              "wait",
+              "wait"
+            ],
+            []
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "stale-action",
+      "viewport_width": 1280,
+      "observations": {
+        "B_after_stale_click": {
+          "shift": 0,
+          "time": "06:05",
+          "racks": "A\n盐卷 · 余 1 轮\nB\n空炉位",
+          "log": "06:00 盐卷入炉",
+          "notice": "「清晨第一炉」已变更。已读回最新班记，本次操作未执行。"
+        },
+        "shared_paths": [
+          [
+            "load:0"
+          ],
+          [],
+          []
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "stale-undo-equal-length",
+      "viewport_width": 1280,
+      "observations": {
+        "B_after_stale_undo": {
+          "shift": 0,
+          "time": "06:05",
+          "racks": "A\n盐卷 · 余 1 轮\nB\n空炉位",
+          "log": "06:00 盐卷入炉",
+          "notice": "「清晨第一炉」已变更。已读回最新班记，本次操作未执行。"
+        },
+        "shared_paths": [
+          [
+            "load:0"
+          ],
+          [],
+          []
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "undo-reset",
+      "viewport_width": 1280,
+      "observations": {
+        "after_undo": [
+          [
+            "load:0"
+          ],
+          [
+            "load:0"
+          ],
+          []
+        ],
+        "after_confirmed_reset": [
+          [],
+          [
+            "load:0",
+            "wait"
+          ],
+          []
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "stale-reset-confirmation",
+      "viewport_width": 1280,
+      "observations": {
+        "shared_paths": [
+          [
+            "load:0",
+            "load:1"
+          ],
+          [],
+          []
+        ],
+        "B_after_confirmation": {
+          "shift": 0,
+          "time": "06:10",
+          "racks": "A\n空炉位\nB\n芝麻圆包 · 余 2 轮",
+          "log": "06:05 芝麻圆包入炉 → 06:10 盐卷出炉交付",
+          "notice": "「清晨第一炉」已变更。已读回最新班记，本次操作未执行。"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "import-preview-cancel-confirm",
+      "viewport_width": 390,
+      "observations": {
+        "before_confirm": [
+          [
+            "load:0"
+          ],
+          [
+            "load:0"
+          ],
+          [
+            "load:0"
+          ]
+        ],
+        "after_confirm": [
+          [
+            "load:0"
+          ],
+          [
+            "wait",
+            "heat:180"
+          ],
+          [
+            "load:0"
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "stale-import-confirmation",
+      "viewport_width": 1280,
+      "observations": {
+        "shared_paths": [
+          [
+            "load:0",
+            "load:1"
+          ],
+          [],
+          []
+        ],
+        "B_after_confirmation": {
+          "shift": 0,
+          "time": "06:10",
+          "racks": "A\n空炉位\nB\n芝麻圆包 · 余 2 轮",
+          "log": "06:05 芝麻圆包入炉 → 06:10 盐卷出炉交付",
+          "notice": "「清晨第一炉」已变更。已读回最新班记，本次操作未执行。"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "legacy-v1",
+      "viewport_width": 1280,
+      "observations": {
+        "fresh_legacy_view": {
+          "shift": 2,
+          "time": "15:35",
+          "racks": "A\n迷你法棍 · 余 1 轮\nB\n空炉位",
+          "log": "15:30 迷你法棍入炉",
+          "notice": ""
+        },
+        "after_edit": {
+          "v": 1,
+          "id": 1,
+          "paths": [
+            [
+              "load:0",
+              "wait"
+            ],
+            [
+              "heat:180",
+              "wait"
+            ],
+            [
+              "load:0"
+            ]
+          ]
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "browser": "Chromium 156.0.8078.79",
+  "passed": true
+}
