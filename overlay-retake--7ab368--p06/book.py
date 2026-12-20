@@ -156,6 +156,7 @@ class Book:
         require(self.root.tag == O+"package" and self.root.get("version","").startswith("3."), "需要 EPUB 3 package")
         self.manifest = self.root.find(O+"manifest")
         self.metadata = self.root.find(O+"metadata")
+        self.natural_ends = {}
         self.items = {}
         self.types = {}
         for el in self.manifest.findall(O+"item"):
@@ -203,16 +204,24 @@ class Book:
         seen = set()
         for par in root.iter(S+"par"):
             t, a = par.find(S+"text"), par.find(S+"audio")
-            require(t is not None and a is not None, f"每个 par 需要 text 与有结束点的 audio {smil}")
+            require(t is not None and a is not None, f"每个 par 需要 text 与 audio {smil}")
             chapter, anchor = resolve(smil,t.attrib["src"])
             audio, _ = resolve(smil,a.attrib["src"])
             require(chapter==name and anchor in ids and anchor not in seen, f"文字锚点重复或无效 {chapter}#{anchor}")
             require(self.types.get(audio) in ("audio/mpeg", "audio/mp4"), f"需要 manifest 中的 MP3 或 M4A {audio}")
-            start, end = a.get("clipBegin","0s"), a.attrib["clipEnd"]
+            start, end = a.get("clipBegin", "0s"), a.get("clipEnd")
+            if end is None:
+                if audio not in self.natural_ends:
+                    from physical_audio import natural_end
+                    self.natural_ends[audio] = natural_end(self.files[audio], self.types[audio])
+                end = self.natural_ends[audio]
             require(clock(end)>clock(start), f"音频时段无效 {audio}: {start}–{end}")
             seg = segment(ids[anchor],name,anchor)
             seg.sensitive |= any(el.get(EP+"type") for el in [par,*par.iterancestors()])
-            seg.clips.append({"audio":audio,"begin":start,"end":end})
+            clip = {"audio": audio, "begin": start, "end": end}
+            if a.get("clipEnd") is None:
+                clip["natural_end"] = True
+            seg.clips.append(clip)
             out.append(seg)
             seen.add(anchor)
         return out
@@ -226,14 +235,14 @@ def pack(files, path):
             z.writestr(zi, files[name])
 
 
-def add_overlays(old, new, rows, output):
+def add_overlays(old, new, rows, output, excerpts=None):
     """Build a draft using only accepted decisions, in revised spine order."""
     files = new.files.copy()
     audio_paths = {}
     total = Decimal(0)
     used_ids = set(new.root.xpath("//*[@id]/@id"))
 
-    def item(prefix, suffix, mime):
+    def item(prefix, suffix, mime, register=True):
         key = prefix
         index = 0
         while key in used_ids or posix.join(posix.dirname(new.opf), key+suffix) in files:
@@ -241,7 +250,8 @@ def add_overlays(old, new, rows, output):
             key = prefix+str(index)
         used_ids.add(key)
         name = posix.join(posix.dirname(new.opf),key+suffix)
-        E.SubElement(new.manifest,O+"item",id=key,href=key+suffix,attrib={"media-type":mime})
+        if register:
+            E.SubElement(new.manifest,O+"item",id=key,href=key+suffix,attrib={"media-type":mime})
         return key, name
 
     def duration(value, ref=None):
@@ -267,13 +277,34 @@ def add_overlays(old, new, rows, output):
             E.SubElement(par,S+"text",src=relative(name,chapter)+"#"+quote(anchor,safe=""))
             clip = r["clips"][0]
             source = clip["audio"]
+            excerpt = excerpts.get(r["target"]) if excerpts is not None else None
             if source not in audio_paths:
                 mime = old.types[source]
-                _, target = item("retake-audio",".mp3" if mime=="audio/mpeg" else ".m4a",mime)
-                files[target]=old.files[source]
+                # Reserve the ordinary resource number so unaffected chapters keep their URLs.
+                suffix = ".mp3" if mime == "audio/mpeg" else ".m4a"
+                _, target = item("retake-audio", suffix, mime, register=excerpt is None)
+                if excerpt is None:
+                    files[target]=old.files[source]
                 audio_paths[source]=target
-            E.SubElement(par,S+"audio",src=relative(name,audio_paths[source]),clipBegin=clip["begin"],clipEnd=clip["end"])
-            seconds += clock(clip["end"])-clock(clip["begin"])
+            target, begin, end = audio_paths[source], clip["begin"], clip["end"]
+            if excerpt is not None:
+                _, target = item("retake-clip", ".mp3", "audio/mpeg")
+                files[target] = excerpt.path.read_bytes()
+                begin, end = "0s", format(excerpt.duration, "f") + "s"
+            if excerpts is not None:
+                mode = "copied" if excerpt is None else "isolated"
+                exported = dict(audio=target, begin=begin, end=end, mode=mode)
+                if excerpt is not None:
+                    exported.update(natural_end=True, sample_rate=excerpt.rate,
+                                    first_sample=excerpt.first, stop_sample=excerpt.stop)
+                elif clip.get("natural_end"):
+                    exported["natural_end"] = True
+                r["export_clip"] = exported
+            audio = E.SubElement(par, S+"audio", src=relative(name, target), clipBegin=begin)
+            # Foliate may advance twice if timeupdate and ended both end an isolated file.
+            if excerpt is None and not clip.get("natural_end"):
+                audio.set("clipEnd", end)
+            seconds += clock(end)-clock(begin)
         files[name]=serial(root)
         duration(seconds,key)
         total += seconds

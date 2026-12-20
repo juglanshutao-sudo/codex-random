@@ -88,7 +88,7 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8")) if path else {}
 
 
-def migrate(old_path, new_path, out, mapping=None, decisions=None):
+def migrate(old_path, new_path, out, mapping=None, decisions=None, foliate=False):
     old, new = Book(old_path,True), Book(new_path,False)
     manual = read_json(mapping)
     require(isinstance(manual,dict) and set(manual)<=set(new.chapters) and all(isinstance(s,str) and s in old.chapters for s in manual.values()), "章节映射格式为新版 XHTML 路径到旧版 XHTML 路径")
@@ -121,17 +121,31 @@ def migrate(old_path, new_path, out, mapping=None, decisions=None):
     with tempfile.TemporaryDirectory(dir=out.parent) as temp:
         work=Path(temp)/"bundle"
         work.mkdir()
-        duration=add_overlays(old,new,rows,work/"draft.epub")
+        excerpts = None
+        if foliate:
+            from physical_audio import prepare
+            excerpts = prepare(old, new, rows, Path(temp))
+        duration=add_overlays(old,new,rows,work/"draft.epub",excerpts)
         accepted={r["source"] for r in rows if r["action"]=="REUSE"}
         voiced = [r for r in rows if r["action"] in ("REUSE","RECORDED")]
         if voiced:
             reopened = Book(work/"draft.epub", True)
+            if excerpts:
+                removed_hashes = {
+                    hashlib.sha256(old.files[r["clips"][0]["audio"]]).digest()
+                    for r in voiced if r["target"] in excerpts
+                }
+                require(not any(hashlib.sha256(data).digest() in removed_hashes
+                                for data in reopened.files.values()), "兼容包仍含应隔离的来源媒体")
             exported = [seg for chapter in reopened.chapters.values() for seg in chapter]
             require([seg.key for seg in exported] == [r["target"] for r in voiced], "重开后 SMIL 锚点或顺序不符")
             for seg, row in zip(exported, voiced):
                 clip, requested = seg.clips[0], row["clips"][0]
-                require(reopened.files[clip["audio"]] == old.files[requested["audio"]]
-                        and all(clip[k] == requested[k] for k in ("begin","end")), "重开音频或裁切不符")
+                placement = row.get("export_clip", requested)
+                excerpt = excerpts.get(row["target"]) if excerpts is not None else None
+                expected = excerpt.path.read_bytes() if excerpt else old.files[requested["audio"]]
+                require(reopened.files[clip["audio"]] == expected and
+                        all(clip[k] == placement[k] for k in ("begin","end")), "重开音频或裁切不符")
         from book import clock
         reuse_duration = sum((clock(r["clips"][0]["end"])-clock(r["clips"][0]["begin"])
                               for r in rows if r["action"]=="REUSE"), 0)
@@ -139,6 +153,8 @@ def migrate(old_path, new_path, out, mapping=None, decisions=None):
         unused=[{"source":s.key,"text":s.text,"clips":s.clips} for segs in old.chapters.values() for s in segs if s.key not in accepted]
         report={"format":1,**fingerprints,"chapters":links,
                 "counts":dict(Counter(r["action"] for r in rows)),"reused_seconds":str(reuse_duration),"voiced_seconds":duration,"unvoiced_count":len(rows)-len(voiced),"segments":rows,"unused_old":unused}
+        if foliate:
+            report["audio_export"]="foliate-clips"
         (work/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         with (work/"pickup.csv").open("w",newline="",encoding="utf-8-sig") as f:
             writer=csv.writer(f)
@@ -158,9 +174,10 @@ def main():
     p.add_argument("output",help="新的交付目录")
     p.add_argument("--chapters",help="新版 → 旧版 EPUB 内 XHTML 路径 JSON")
     p.add_argument("--decisions",help="绑定两版指纹的复听裁决或实录时段 JSON")
+    p.add_argument("--foliate-clips", action="store_true", help="为 Foliate 物理隔离不连续音轨，需 FFmpeg 和 ffprobe")
     args=p.parse_args()
     try:
-        r=migrate(args.old,args.new,args.output,args.chapters,args.decisions)
+        r=migrate(args.old,args.new,args.output,args.chapters,args.decisions,args.foliate_clips)
     except (ValueError,KeyError,BadZipFile,XMLSyntaxError,OSError,AttributeError,TypeError,RuntimeError) as e:
         p.exit(2,f"有声书补录单：{e}\n")
     print(json.dumps({"counts":r["counts"],"reused_seconds":r["reused_seconds"],"output":args.output},ensure_ascii=False))

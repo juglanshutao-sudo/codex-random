@@ -1,0 +1,67 @@
+checks run with Python 3.12.14
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+test_complete_edition_and_stale_take (__main__.Workflow.test_complete_edition_and_stale_take) ... ok
+test_crossing_unique_sentences (__main__.Workflow.test_crossing_unique_sentences) ... ok
+test_destination_collision_preserves_file (__main__.Workflow.test_destination_collision_preserves_file) ... ok
+test_inline_language_on_either_side (__main__.Workflow.test_inline_language_on_either_side) ... ok
+test_invalid_clock_fails (__main__.Workflow.test_invalid_clock_fails) ... ok
+test_manual_chapter_mapping (__main__.Workflow.test_manual_chapter_mapping) ... ok
+test_missing_fragment_fails_without_writing (__main__.Workflow.test_missing_fragment_fails_without_writing) ... ok
+test_no_reuse_still_exports_new_anchor (__main__.Workflow.test_no_reuse_still_exports_new_anchor) ... ok
+test_reopen_all_audio_and_anchors (__main__.Workflow.test_reopen_all_audio_and_anchors) ... ok
+test_uncovered_mixed_text_in_reading_order (__main__.Workflow.test_uncovered_mixed_text_in_reading_order) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.305s
+
+OK
+test_end_beyond_decoded_media_is_rejected (__main__.Boundaries.test_end_beyond_decoded_media_is_rejected) ... ok
+test_stereo_aac_fractional_start_and_end (__main__.Boundaries.test_stereo_aac_fractional_start_and_end) ... ok
+test_unknown_tail_is_physically_excluded (__main__.Boundaries.test_unknown_tail_is_physically_excluded) ... ok
+test_unmanifested_duplicate_in_revised_is_rejected (__main__.Boundaries.test_unmanifested_duplicate_in_revised_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 15.973s
+
+OK
+Baseline output and candidate comparisons (partial)
+All comparisons passed
+EPUBCheck 5.4.0 (partial)
+Validating using EPUB version 3.4 rules.
+No errors or warnings detected.
+Messages: 0 fatals / 0 errors / 0 warnings / 0 infos
+
+EPUBCheck completed
+Reopened and decoded (partial)
+EPUB/revised-1.xhtml#heading 14480 non-silent decoded samples
+EPUB/revised-1.xhtml#retake-segment-2 24640 non-silent decoded samples
+EPUB/revised-1.xhtml#bell2 18480 non-silent decoded samples
+EPUB/revised-1.xhtml#fog 26640 non-silent decoded samples
+EPUB/revised-1.xhtml#end 16800 non-silent decoded samples
+EPUB/revised-2.xhtml#heading 18000 non-silent decoded samples
+EPUB/revised-2.xhtml#signal 17600 non-silent decoded samples
+EPUB/revised-2.xhtml#done 16080 non-silent decoded samples
+Baseline output and candidate comparisons (full)
+All comparisons passed
+EPUBCheck 5.4.0 (full)
+Validating using EPUB version 3.4 rules.
+No errors or warnings detected.
+Messages: 0 fatals / 0 errors / 0 warnings / 0 infos
+
+EPUBCheck completed
+Reopened and decoded (full)
+EPUB/revised-1.xhtml#heading 14480 non-silent decoded samples
+EPUB/revised-1.xhtml#retake-segment-2 24640 non-silent decoded samples
+EPUB/revised-1.xhtml#scale 31840 non-silent decoded samples
+EPUB/revised-1.xhtml#bell2 18480 non-silent decoded samples
+EPUB/revised-1.xhtml#repeat-b 17120 non-silent decoded samples
+EPUB/revised-1.xhtml#repeat-a 17120 non-silent decoded samples
+EPUB/revised-1.xhtml#fog 26640 non-silent decoded samples
+EPUB/revised-1.xhtml#turn1 15760 non-silent decoded samples
+EPUB/revised-1.xhtml#turn2 19920 non-silent decoded samples
+EPUB/revised-1.xhtml#end 16800 non-silent decoded samples
+EPUB/revised-2.xhtml#heading 18000 non-silent decoded samples
+EPUB/revised-2.xhtml#signal 17600 non-silent decoded samples
+EPUB/revised-2.xhtml#new 19920 non-silent decoded samples
+EPUB/revised-2.xhtml#done 16080 non-silent decoded samples
+Re-imported compatible partial: eight anchors; five already-isolated MP3s copied with natural ends.
