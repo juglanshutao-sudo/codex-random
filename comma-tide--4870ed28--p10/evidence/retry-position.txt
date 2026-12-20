@@ -1,0 +1,26 @@
+FDEEP-4870ED28-P10-R1 | author Chromium replay
+Base commit 2cb25abb990d5c673b575d37a2c48078cc350a00
+Base project tree 715b7a6a48c43b48bfb832aa530b0227b7a7e7dc
+Candidate player.js blob 9148657e64d0022c29007c5854d0bb57cc1ac48e
+Command: python -B evidence/check_retry_position.py (from project directory)
+Source: original project FLAC files served over loopback HTTP. First mooring request is held; each case explicitly releases it as HTTP 503 or sends it to the real server.
+paused and media are HTMLMediaElement.paused and currentTime. sounding lists elements that are not paused. started records native playing events, not physical sound. slider is rounded to 0.01 s.
+
+Base, same probe, expected failure (readings and assertion):
+Chromium 156.0.8078.79; unchanged audio from comma-tide--4870ed28--p10
+503 after active switch: {'track': 'mooring', 'slider': 31.95, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': '音轨下载失败（HTTP 503）。 请重试，或打开页底的 FLAC 录音。'}
+  name='mooring' target=31.95 first={'track': 'mooring', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''} later={'track': 'mooring', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''}
+AssertionError: {'track': 'mooring', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''}
+
+Candidate, all controls:
+Chromium 156.0.8078.79; unchanged audio from comma-tide--4870ed28--p10
+503 after active switch: {'track': 'mooring', 'slider': 31.94, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': '音轨下载失败（HTTP 503）。 请重试，或打开页底的 FLAC 录音。'}
+  name='mooring' target=31.94 first={'track': 'mooring', 'slider': 31.94, 'media': 31.94317, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''} later={'track': 'mooring', 'slider': 31.94, 'media': 31.94317, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''}
+  explicit play: {'track': 'mooring', 'slider': 32.13, 'media': 32.153569, 'paused': False, 'sounding': ['mooring'], 'started': ['comma-tide', 'mooring'], 'error': ''}
+  name='mooring' target=0.00 first={'track': 'mooring', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''} later={'track': 'mooring', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''}
+  name='mooring' target=0.00 first={'track': 'mooring', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''} later={'track': 'mooring', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''}
+  name='comma-tide' target=31.95 first={'track': 'comma-tide', 'slider': 31.95, 'media': 31.946169, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''} later={'track': 'comma-tide', 'slider': 31.95, 'media': 31.946169, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''}
+  name='comma-tide' target=0.00 first={'track': 'comma-tide', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''} later={'track': 'comma-tide', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''}
+  name='comma-tide' target=0.00 first={'track': 'comma-tide', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''} later={'track': 'comma-tide', 'slider': 0, 'media': 0, 'paused': True, 'sounding': [], 'started': ['comma-tide'], 'error': ''}
+  delayed 200 after newer track and cue: {'track': 'drift', 'slider': 11.46, 'media': 11.680529, 'paused': False, 'sounding': ['drift'], 'started': ['comma-tide', 'drift', 'drift'], 'error': ''}
+PASS: manual retry, pause, resume, explicit zero, late 503 and late 200.

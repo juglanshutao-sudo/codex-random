@@ -12,6 +12,8 @@ const landings = cues.filter(c => c.kind === 'hold');
 const clock = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
 let selected = tracks.get('comma-tide');
 let current = selected.audio, position = 0, wantsPlay = false, pending = false;
+// A new track's media clock is authoritative only after its requested seek succeeds.
+let requestedPosition = null;
 let operation = new AbortController();
 get('seek').max = end;
 
@@ -114,6 +116,7 @@ async function locate(t, resume, next=selected) {
   const signal = operation.signal;
   current.pause(); selected = next; current = next.audio; pending = true; wantsPlay = resume;
   const target = Math.max(0,Math.min(end,t));
+  requestedPosition = target;
   trackButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track===next.name)));
   display(target);playLabel();get('error').textContent = '正在定位…';
   try {
@@ -133,6 +136,7 @@ async function locate(t, resume, next=selected) {
     if (Math.abs(current.currentTime-target)>.06) throw new Error('浏览器返回了不同的播放位置。');
     if (resume && target<end) await current.play();
     if (signal.aborted) return;
+    requestedPosition = null;
     pending = false; wantsPlay = !current.paused;
     display(current.currentTime); playLabel();get('error').textContent = '';
   } catch(error) {
@@ -143,7 +147,7 @@ async function locate(t, resume, next=selected) {
   }
 }
 function actualPosition() {
-  return pending ? position : current.currentTime;
+  return requestedPosition ?? current.currentTime;
 }
 get('play').onclick = () => {
   const time = actualPosition();
@@ -166,7 +170,7 @@ for (const {audio} of tracks.values()) {
     if (audio===current && !pending && !audio.paused) display(audio.currentTime);
   };
   audio.onended = () => {
-    if (audio===current && !pending) {wantsPlay=false;display(end);playLabel();}
+    if (audio===current && requestedPosition===null) {wantsPlay=false;display(end);playLabel();}
   };
 }
 window.addEventListener('resize',()=>draw(position));
