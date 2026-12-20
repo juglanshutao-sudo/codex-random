@@ -1,0 +1,480 @@
+{
+  "kind": "TECH_ONLY_NATIVE_ROUTE_MAP",
+  "participant_responses": 0,
+  "require_blob": true,
+  "chromium_version": "156.0.8078.79",
+  "orders": {
+    "ab": {
+      "viewport": {
+        "width": 1100,
+        "height": 800
+      },
+      "native_playback_observations": [
+        {
+          "cue": 1,
+          "label": "A",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/01/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 485035,
+            "sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a"
+          },
+          "encoded_sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a",
+          "bytes": 485035,
+          "native_time": 0.1055,
+          "duration": 10.38
+        },
+        {
+          "cue": 1,
+          "label": "B",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/01/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 546523,
+            "sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b"
+          },
+          "encoded_sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b",
+          "bytes": 546523,
+          "native_time": 0.1105,
+          "duration": 10.38
+        },
+        {
+          "cue": 2,
+          "label": "A",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/02/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "04c1c47a74e78b83db7561a3d98a710cc1f0e7fbde15620badb23b127b8d6790",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 413551,
+            "sha256": "04c1c47a74e78b83db7561a3d98a710cc1f0e7fbde15620badb23b127b8d6790"
+          },
+          "encoded_sha256": "04c1c47a74e78b83db7561a3d98a710cc1f0e7fbde15620badb23b127b8d6790",
+          "bytes": 413551,
+          "native_time": 0.1121,
+          "duration": 9.65
+        },
+        {
+          "cue": 2,
+          "label": "B",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/02/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "702dc2c5de5f30f3e933a3acb9bafb6854f452783e2c68ccd1c508f272de5978",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 488244,
+            "sha256": "702dc2c5de5f30f3e933a3acb9bafb6854f452783e2c68ccd1c508f272de5978"
+          },
+          "encoded_sha256": "702dc2c5de5f30f3e933a3acb9bafb6854f452783e2c68ccd1c508f272de5978",
+          "bytes": 488244,
+          "native_time": 0.1045,
+          "duration": 9.65
+        },
+        {
+          "cue": 3,
+          "label": "A",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/03/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "e89032232a601c711a8a839f6177ca06616a65c6a9fc2a8a9da85d36a1b25a1d",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 474803,
+            "sha256": "e89032232a601c711a8a839f6177ca06616a65c6a9fc2a8a9da85d36a1b25a1d"
+          },
+          "encoded_sha256": "e89032232a601c711a8a839f6177ca06616a65c6a9fc2a8a9da85d36a1b25a1d",
+          "bytes": 474803,
+          "native_time": 0.1039,
+          "duration": 10.04
+        },
+        {
+          "cue": 3,
+          "label": "B",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/03/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 509605,
+            "sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3"
+          },
+          "encoded_sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3",
+          "bytes": 509605,
+          "native_time": 0.1111,
+          "duration": 10.04
+        },
+        {
+          "cue": 4,
+          "label": "A",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/04/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "9623891f26e5a10e6b3fe2e5bc717ccdc8ab71149dcc8e7978363ee2a7e7872f",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 403706,
+            "sha256": "9623891f26e5a10e6b3fe2e5bc717ccdc8ab71149dcc8e7978363ee2a7e7872f"
+          },
+          "encoded_sha256": "9623891f26e5a10e6b3fe2e5bc717ccdc8ab71149dcc8e7978363ee2a7e7872f",
+          "bytes": 403706,
+          "native_time": 0.1006,
+          "duration": 9.21
+        },
+        {
+          "cue": 4,
+          "label": "B",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/04/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "1788d472d0fd96ea6974c5f6db6c6ca9ec33df22abf8e55ff3d056514ff1e30c",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 353096,
+            "sha256": "1788d472d0fd96ea6974c5f6db6c6ca9ec33df22abf8e55ff3d056514ff1e30c"
+          },
+          "encoded_sha256": "1788d472d0fd96ea6974c5f6db6c6ca9ec33df22abf8e55ff3d056514ff1e30c",
+          "bytes": 353096,
+          "native_time": 0.1074,
+          "duration": 9.21
+        },
+        {
+          "cue": 5,
+          "label": "A",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/05/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "2c9d11ce94c444c7d814084a66417bd38026f6a40ea4c026aa8d3e629ed41cb3",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 542382,
+            "sha256": "2c9d11ce94c444c7d814084a66417bd38026f6a40ea4c026aa8d3e629ed41cb3"
+          },
+          "encoded_sha256": "2c9d11ce94c444c7d814084a66417bd38026f6a40ea4c026aa8d3e629ed41cb3",
+          "bytes": 542382,
+          "native_time": 0.1126,
+          "duration": 10.98
+        },
+        {
+          "cue": 5,
+          "label": "B",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/05/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "b703db27f23f4429f5525f4c09e421b6a17d23ed9e7b82dd2d0c9d7c66f91dbc",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 585428,
+            "sha256": "b703db27f23f4429f5525f4c09e421b6a17d23ed9e7b82dd2d0c9d7c66f91dbc"
+          },
+          "encoded_sha256": "b703db27f23f4429f5525f4c09e421b6a17d23ed9e7b82dd2d0c9d7c66f91dbc",
+          "bytes": 585428,
+          "native_time": 0.1122,
+          "duration": 10.98
+        },
+        {
+          "cue": 6,
+          "label": "A",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/06/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "aa364ba86a5d7b1988bb27f802028e866a031debd528aba50b58e5c8485ed1fa",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 453571,
+            "sha256": "aa364ba86a5d7b1988bb27f802028e866a031debd528aba50b58e5c8485ed1fa"
+          },
+          "encoded_sha256": "aa364ba86a5d7b1988bb27f802028e866a031debd528aba50b58e5c8485ed1fa",
+          "bytes": 453571,
+          "native_time": 0.1102,
+          "duration": 10.38
+        },
+        {
+          "cue": 6,
+          "label": "B",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/06/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "30e8ee46c814146385e2ade6c045ba0b548d1dcf8a0280f0b0ed9a689d358d9f",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 316911,
+            "sha256": "30e8ee46c814146385e2ade6c045ba0b548d1dcf8a0280f0b0ed9a689d358d9f"
+          },
+          "encoded_sha256": "30e8ee46c814146385e2ade6c045ba0b548d1dcf8a0280f0b0ed9a689d358d9f",
+          "bytes": 316911,
+          "native_time": 0.1121,
+          "duration": 10.38
+        }
+      ]
+    },
+    "ba": {
+      "viewport": {
+        "width": 375,
+        "height": 770
+      },
+      "native_playback_observations": [
+        {
+          "cue": 1,
+          "label": "A",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/01/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 546523,
+            "sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b"
+          },
+          "encoded_sha256": "9567bd98b121b7254f3bd8c104be6cca65e5327bae95fd36f10be51f6582946b",
+          "bytes": 546523,
+          "native_time": 0.1208,
+          "duration": 10.38
+        },
+        {
+          "cue": 1,
+          "label": "B",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/01/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 485035,
+            "sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a"
+          },
+          "encoded_sha256": "6c317f449780b965b19b491c8d01b6ea2fa55b3a7fbe3820bca68e233a709d0a",
+          "bytes": 485035,
+          "native_time": 0.1153,
+          "duration": 10.38
+        },
+        {
+          "cue": 2,
+          "label": "A",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/02/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "702dc2c5de5f30f3e933a3acb9bafb6854f452783e2c68ccd1c508f272de5978",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 488244,
+            "sha256": "702dc2c5de5f30f3e933a3acb9bafb6854f452783e2c68ccd1c508f272de5978"
+          },
+          "encoded_sha256": "702dc2c5de5f30f3e933a3acb9bafb6854f452783e2c68ccd1c508f272de5978",
+          "bytes": 488244,
+          "native_time": 0.1015,
+          "duration": 9.65
+        },
+        {
+          "cue": 2,
+          "label": "B",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/02/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "04c1c47a74e78b83db7561a3d98a710cc1f0e7fbde15620badb23b127b8d6790",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 413551,
+            "sha256": "04c1c47a74e78b83db7561a3d98a710cc1f0e7fbde15620badb23b127b8d6790"
+          },
+          "encoded_sha256": "04c1c47a74e78b83db7561a3d98a710cc1f0e7fbde15620badb23b127b8d6790",
+          "bytes": 413551,
+          "native_time": 0.1031,
+          "duration": 9.65
+        },
+        {
+          "cue": 3,
+          "label": "A",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/03/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 509605,
+            "sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3"
+          },
+          "encoded_sha256": "8b08198e632d032bae2ecb0cd00028b96ae23e15cd9e119118d9e48188b273d3",
+          "bytes": 509605,
+          "native_time": 0.1109,
+          "duration": 10.04
+        },
+        {
+          "cue": 3,
+          "label": "B",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/03/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "e89032232a601c711a8a839f6177ca06616a65c6a9fc2a8a9da85d36a1b25a1d",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 474803,
+            "sha256": "e89032232a601c711a8a839f6177ca06616a65c6a9fc2a8a9da85d36a1b25a1d"
+          },
+          "encoded_sha256": "e89032232a601c711a8a839f6177ca06616a65c6a9fc2a8a9da85d36a1b25a1d",
+          "bytes": 474803,
+          "native_time": 0.1068,
+          "duration": 10.04
+        },
+        {
+          "cue": 4,
+          "label": "A",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/04/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "1788d472d0fd96ea6974c5f6db6c6ca9ec33df22abf8e55ff3d056514ff1e30c",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 353096,
+            "sha256": "1788d472d0fd96ea6974c5f6db6c6ca9ec33df22abf8e55ff3d056514ff1e30c"
+          },
+          "encoded_sha256": "1788d472d0fd96ea6974c5f6db6c6ca9ec33df22abf8e55ff3d056514ff1e30c",
+          "bytes": 353096,
+          "native_time": 0.1053,
+          "duration": 9.21
+        },
+        {
+          "cue": 4,
+          "label": "B",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/04/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "9623891f26e5a10e6b3fe2e5bc717ccdc8ab71149dcc8e7978363ee2a7e7872f",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 403706,
+            "sha256": "9623891f26e5a10e6b3fe2e5bc717ccdc8ab71149dcc8e7978363ee2a7e7872f"
+          },
+          "encoded_sha256": "9623891f26e5a10e6b3fe2e5bc717ccdc8ab71149dcc8e7978363ee2a7e7872f",
+          "bytes": 403706,
+          "native_time": 0.1105,
+          "duration": 9.21
+        },
+        {
+          "cue": 5,
+          "label": "A",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/05/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "b703db27f23f4429f5525f4c09e421b6a17d23ed9e7b82dd2d0c9d7c66f91dbc",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 585428,
+            "sha256": "b703db27f23f4429f5525f4c09e421b6a17d23ed9e7b82dd2d0c9d7c66f91dbc"
+          },
+          "encoded_sha256": "b703db27f23f4429f5525f4c09e421b6a17d23ed9e7b82dd2d0c9d7c66f91dbc",
+          "bytes": 585428,
+          "native_time": 0.1033,
+          "duration": 10.98
+        },
+        {
+          "cue": 5,
+          "label": "B",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/05/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "2c9d11ce94c444c7d814084a66417bd38026f6a40ea4c026aa8d3e629ed41cb3",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 542382,
+            "sha256": "2c9d11ce94c444c7d814084a66417bd38026f6a40ea4c026aa8d3e629ed41cb3"
+          },
+          "encoded_sha256": "2c9d11ce94c444c7d814084a66417bd38026f6a40ea4c026aa8d3e629ed41cb3",
+          "bytes": 542382,
+          "native_time": 0.1057,
+          "duration": 10.98
+        },
+        {
+          "cue": 6,
+          "label": "A",
+          "master_by_sample_identity": "galley",
+          "src": "audio/windows/06/two.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "30e8ee46c814146385e2ade6c045ba0b548d1dcf8a0280f0b0ed9a689d358d9f",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 316911,
+            "sha256": "30e8ee46c814146385e2ade6c045ba0b548d1dcf8a0280f0b0ed9a689d358d9f"
+          },
+          "encoded_sha256": "30e8ee46c814146385e2ade6c045ba0b548d1dcf8a0280f0b0ed9a689d358d9f",
+          "bytes": 316911,
+          "native_time": 0.1115,
+          "duration": 10.38
+        },
+        {
+          "cue": 6,
+          "label": "B",
+          "master_by_sample_identity": "harbor",
+          "src": "audio/windows/06/one.flac",
+          "network_status": 200,
+          "network_request_type": "fetch",
+          "response_seen_after_click": true,
+          "response_body_sha256": "aa364ba86a5d7b1988bb27f802028e866a031debd528aba50b58e5c8485ed1fa",
+          "current_src_scheme": "blob",
+          "active_blob": {
+            "bytes": 453571,
+            "sha256": "aa364ba86a5d7b1988bb27f802028e866a031debd528aba50b58e5c8485ed1fa"
+          },
+          "encoded_sha256": "aa364ba86a5d7b1988bb27f802028e866a031debd528aba50b58e5c8485ed1fa",
+          "bytes": 453571,
+          "native_time": 0.1141,
+          "duration": 10.38
+        }
+      ]
+    }
+  }
+}

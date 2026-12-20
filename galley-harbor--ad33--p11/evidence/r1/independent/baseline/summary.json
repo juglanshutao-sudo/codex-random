@@ -1,0 +1,124 @@
+{
+  "kind": "TECH_ONLY, no human listening observations",
+  "chromium": "156.0.8078.79",
+  "runs": [
+    {
+      "order": "ab",
+      "viewport": {
+        "width": 1120,
+        "height": 900
+      },
+      "can_reveal_without_play_or_note": true,
+      "page_includes_answer_visible_initial": false,
+      "empty_reveal_text": "A · 粗缆过木桩，第三次才咬住\n\nB · 竹屉贴着蒸布，分三把抽开\n\n共同手势 · 两短、一长、收紧。原声在 4.0 秒 进入。",
+      "empty_first_reveal": {
+        "cue": 1,
+        "at": "2026-12-04T16:42:55.855Z"
+      },
+      "can_leave_for_labeled_mix": true,
+      "pre_text_immutable": true,
+      "mutable_main_A": "TECH_ONLY R1 AFTER A",
+      "actual_request_order": [
+        "windows/03/two.flac",
+        "windows/01/one.flac",
+        "windows/03/one.flac"
+      ],
+      "blind_export_top_keys": [
+        "schema",
+        "session",
+        "first_reveal",
+        "order",
+        "sample_rate",
+        "records"
+      ],
+      "grouped_plays": {
+        "1": [
+          {
+            "track": "A",
+            "after_reveal": false,
+            "after_any_reveal": false,
+            "status": "played",
+            "heard_seconds": 0.47
+          }
+        ],
+        "3": [
+          {
+            "track": "B",
+            "after_reveal": false,
+            "after_any_reveal": false,
+            "status": "played",
+            "heard_seconds": 0.67
+          },
+          {
+            "track": "A",
+            "after_reveal": false,
+            "after_any_reveal": false,
+            "status": "played",
+            "heard_seconds": 0.48
+          }
+        ]
+      },
+      "no_overflow": true,
+      "post_reveal_answer": "A · 湿帆在甲板上翻折\n\nB · 拧过的湿布擦净案边\n\n共同手势 · 慢抹两遍，中间抬手。原声在 4.0 秒 进入。"
+    },
+    {
+      "order": "ba",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "can_reveal_without_play_or_note": true,
+      "page_includes_answer_visible_initial": false,
+      "empty_reveal_text": "A · 竹屉贴着蒸布，分三把抽开\n\nB · 粗缆过木桩，第三次才咬住\n\n共同手势 · 两短、一长、收紧。原声在 4.0 秒 进入。",
+      "empty_first_reveal": {
+        "cue": 1,
+        "at": "2026-12-04T16:42:58.933Z"
+      },
+      "can_leave_for_labeled_mix": true,
+      "pre_text_immutable": true,
+      "mutable_main_A": "TECH_ONLY R1 AFTER A",
+      "actual_request_order": [
+        "windows/03/one.flac",
+        "windows/01/two.flac",
+        "windows/03/two.flac"
+      ],
+      "blind_export_top_keys": [
+        "schema",
+        "session",
+        "first_reveal",
+        "order",
+        "sample_rate",
+        "records"
+      ],
+      "grouped_plays": {
+        "1": [
+          {
+            "track": "A",
+            "after_reveal": false,
+            "after_any_reveal": false,
+            "status": "played",
+            "heard_seconds": 0.48
+          }
+        ],
+        "3": [
+          {
+            "track": "B",
+            "after_reveal": false,
+            "after_any_reveal": false,
+            "status": "played",
+            "heard_seconds": 0.48
+          },
+          {
+            "track": "A",
+            "after_reveal": false,
+            "after_any_reveal": false,
+            "status": "played",
+            "heard_seconds": 0.48
+          }
+        ]
+      },
+      "no_overflow": true,
+      "post_reveal_answer": "A · 拧过的湿布擦净案边\n\nB · 湿帆在甲板上翻折\n\n共同手势 · 慢抹两遍，中间抬手。原声在 4.0 秒 进入。"
+    }
+  ]
+}

@@ -7,21 +7,32 @@
   "core_mechanism": "让同一套自制拟音通过位置与前后关系分别描绘厨房与海港，重组左右声道可切换叙事",
   "owner": "/root/p11",
   "path": "galley-harbor--ad33--p11",
-  "version": "V3",
-  "status": "母带与播放器通过独立复验，真人盲听待验",
+  "version": "V3 · FDEEP-AD33-P11-R1",
+  "status": "成品匿名网页链路通过独立技术复验，成品人体试听待验",
   "run": "python3 -B src/serve.py",
   "demo": "audio/duet.wav",
-  "source_revision": "58334d2a8634f351a2dd65aa49fef8ac58c4ef5e",
+  "source_revision": "db3386408e501be22d20544615589071abd6f608",
   "reproducibility": "ITERATIONS.md",
   "research_brief": "brief.json",
   "accepted": false,
-  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P11.md",
+  "review": "evidence/r1/independent/final-review.md",
   "reviewers": [
-    "art_review"
+    "p11_r1_independent",
+    "p11_r1_audio"
   ],
-  "evidence": "evidence/v3/windows.json",
+  "evidence": "evidence/r1/README.md",
   "open_validation": [
-    "尚无六位真实听者的自由描述、二听识别与实体回放记录。固定 CLAP 诊断中厨房胜出由 5/17 降至 4/17，海港维持 17/17；场景辨认和声源重识别仍待真人试验。"
+    "六人 V0 匿名参与和主持材料依工单交接。成品六窗的人耳场景辨认、共同声音重识别及真实回放体验待验。",
+    "厨房 V3 的固定 CLAP 诊断为 4/17，旧版为 5/17；此数值无法推定人体识别率。"
   ],
-  "summary": "两场 174 秒的拟音剧共用六个声音。匿名 A/B 页可对听原位样段，再揭晓共享干声；18 个文件组内最大响度差 0.06 LU。"
+  "summary": "两场 174 秒的拟音剧共用六个声音。匿名 A/B 页可对听原位样段，再揭晓共享干声；18 个文件组内最大响度差 0.06 LU。",
+  "earlier_batch_review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P11.md",
+  "followup": {
+    "work_order": "FDEEP-AD33-P11-R1",
+    "baseline": "2cb25abb990d5c673b575d37a2c48078cc350a00",
+    "baseline_project_tree": "61f98b106aa60ab1292efde0f5596e4551d25089",
+    "reviewed_project_tree": "603f190de162f3b4fb9a0c3c73c057a08b954016",
+    "chapter": "匿名对听网页与实际来源核验",
+    "technical_evidence": "evidence/r1/README.md"
+  }
 }

@@ -1,4 +1,5 @@
 """Produce time-aligned, loudness-matched listening windows from final PCM."""
+import hashlib
 import json
 import re
 import subprocess
@@ -18,6 +19,20 @@ def measure(samples):
     if not np.isfinite(loudness) or not np.isfinite(peak):
         raise ValueError("window is too quiet for BS.1770 integrated loudness")
     return loudness,peak
+
+
+def write_blind_timing(out, report):
+    timing = []
+    for row in report:
+        item = {key: row[key] for key in ("number", "start_frame", "frames", "anchor_offset")}
+        folder = out / "audio/windows" / f"{row['number']:02d}"
+        item["source_sha256"] = {
+            name: hashlib.sha256((folder / (name + ".flac")).read_bytes()).hexdigest()
+            for name in ("one", "two", "dry")
+        }
+        timing.append(item)
+    payload = json.dumps(timing, separators=(",", ":"))
+    (out / "blind-timing.js").write_text("window.blindTiming=" + payload + ";\n")
 
 
 def make_windows(out,anchors,mixes,dry,encode):
@@ -50,3 +65,4 @@ def make_windows(out,anchors,mixes,dry,encode):
         report.append(row)
     (root/"levels.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     (out/"blind-data.js").write_text("window.blindWindows="+json.dumps(report,ensure_ascii=False,separators=(",",":"))+";\n")
+    write_blind_timing(out, report)

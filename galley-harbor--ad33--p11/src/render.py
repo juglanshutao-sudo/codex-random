@@ -128,7 +128,7 @@ def build(score_file,source_dir,out):
     (out/"score.js").write_text("window.performanceScore="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     make_windows(out,manifest,mixes,dry,flac)
     if out.resolve()!=PROJECT:
-        for name in ("index.html","listen.html"):
+        for name in ("index.html", "listen.html", "blind-listen.js", "blind-playback.js"):
             shutil.copyfile(PROJECT/name,out/name)
 
 

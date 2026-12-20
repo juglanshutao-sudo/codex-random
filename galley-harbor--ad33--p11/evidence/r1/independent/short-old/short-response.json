@@ -1,0 +1,133 @@
+{
+  "kind": "TECH_ONLY",
+  "browser": "156.0.8078.79",
+  "requests": [
+    {
+      "path": "audio/windows/04/two.flac",
+      "original_bytes": 353096,
+      "supplied_bytes": 30000
+    },
+    {
+      "path": "audio/windows/04/one.flac",
+      "original_bytes": 403706,
+      "supplied_bytes": 30000
+    }
+  ],
+  "screen": [
+    {
+      "track": "B",
+      "elapsed": 0.582,
+      "screen_status": "B 已播完，可原位重听",
+      "gate": false
+    },
+    {
+      "track": "A",
+      "elapsed": 0.674,
+      "screen_status": "A 已播完，可原位重听",
+      "gate": true
+    }
+  ],
+  "events": [
+    {
+      "name": "playing",
+      "position": 0,
+      "since_playing_ms": 0,
+      "played": []
+    },
+    {
+      "name": "timeupdate",
+      "position": 0.130194,
+      "since_playing_ms": 177.20000000006985,
+      "played": [
+        [
+          0,
+          0.130194
+        ]
+      ]
+    },
+    {
+      "name": "timeupdate",
+      "position": 9.21,
+      "since_playing_ms": 346.20000000006985,
+      "played": [
+        [
+          0,
+          9.21
+        ]
+      ]
+    },
+    {
+      "name": "ended",
+      "position": 9.21,
+      "since_playing_ms": 346.4000000000233,
+      "played": [
+        [
+          0,
+          9.21
+        ]
+      ]
+    },
+    {
+      "name": "timeupdate",
+      "position": 0,
+      "since_playing_ms": 347.4000000000233,
+      "played": []
+    },
+    {
+      "name": "playing",
+      "position": 0,
+      "since_playing_ms": 0,
+      "played": []
+    },
+    {
+      "name": "timeupdate",
+      "position": 0.206101,
+      "since_playing_ms": 250.5,
+      "played": [
+        [
+          0,
+          0.206101
+        ]
+      ]
+    },
+    {
+      "name": "timeupdate",
+      "position": 0.471782,
+      "since_playing_ms": 516.2000000000698,
+      "played": [
+        [
+          0,
+          0.471782
+        ]
+      ]
+    },
+    {
+      "name": "timeupdate",
+      "position": 9.21,
+      "since_playing_ms": 620.8000000000466,
+      "played": [
+        [
+          0,
+          9.21
+        ]
+      ]
+    },
+    {
+      "name": "ended",
+      "position": 9.21,
+      "since_playing_ms": 621,
+      "played": [
+        [
+          0,
+          9.21
+        ]
+      ]
+    },
+    {
+      "name": "timeupdate",
+      "position": 0,
+      "since_playing_ms": 623.4000000000233,
+      "played": []
+    }
+  ]
+}
