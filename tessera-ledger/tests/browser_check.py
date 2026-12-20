@@ -189,8 +189,11 @@ def assert_chart(cells, total, missing, used):
 
 def check_csv(data, used, missing, caps):
     rows = list(csv.reader(io.StringIO(data.decode("utf-8-sig"), newline="")))
-    assert rows[0] == ["代码", "色名", "HEX", "实际用量", "库存上限", "余量"], rows[0]
-    assert len(rows) == 12 and all(len(row) == 6 for row in rows), rows
+    assert rows[0] == ["代码", "色名", "HEX", "实际用量", "库存上限", "余量", "配砖单号"], rows[0]
+    assert len(rows) == 12 and all(len(row) == 7 for row in rows), rows
+    references = {row[-1] for row in rows[1:]}
+    assert len(references) == 1 and re.fullmatch(r"TL1-[0-9A-F]{8}-[0-9A-F]{8}", references.pop())
+    rows = [row[:6] for row in rows]
     for i, (code, name, hex_color, count, cap, remaining) in enumerate(rows[1:11]):
         assert code == CODES[i] and name and re.fullmatch(r"#[0-9a-fA-F]{6}", hex_color)
         assert int(count) == used[i], (code, count, used[i])

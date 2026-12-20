@@ -23,7 +23,7 @@
 </div>
 <footer><span>当前图样仅在本页处理。施工图与用料表可分别导出。</span><span lang="en">TESSERA LEDGER</span></footer>
 </main></div>
-<dialog id="manual" aria-labelledby="manual-title"><div class="dialog-head"><h2 id="manual-title">使用方法</h2><button id="close-help">关闭</button></div><ol><li><b>选图和尺寸。</b>选一幅内置图样，或导入 PNG、JPEG、WebP。长边格数越大，保留的细节越多。</li><li><b>清点色砖。</b>先看不限库存时每色的用量，再把手边的砖数填到「库存上限」。用量超过库存的颜色会重新分配。</li><li><b>找到换色位置。</b>切到「换色图」看重配格与缺砖格。点格子可查行列和原色、现色，键盘方向键也能逐格查看。点色名可以单独定位某一色。</li><li><b>带走图样。</b>按编号图逐格拼放。打印建议选 A4、横向、单面、100%，也可以使用打印窗口保存 PDF。</li></ol><p>每格取区域平均色，再按 Oklab 色差选用色砖。屏幕釉色是数字近似，实际材料的颜色受光照和表面质感影响。</p></dialog>
+<dialog id="manual" aria-labelledby="manual-title"><div class="dialog-head"><h2 id="manual-title">使用方法</h2><button id="close-help">关闭</button></div><ol><li><b>选图和尺寸。</b>选一幅内置图样，或导入 PNG、JPEG、WebP。长边格数越大，保留的细节越多。</li><li><b>清点色砖。</b>先看不限库存时每色的用量，再把手边的砖数填到「库存上限」。用量超过库存的颜色会重新分配。</li><li><b>找到换色位置。</b>切到「换色图」看重配格与缺砖格。点格子可查行列和原色、现色，键盘方向键也能逐格查看。点色名可以单独定位某一色。</li><li><b>带走图样。</b>先核对 SVG 文件名或浏览器标签页标题中的配砖单号，与 CSV 末列一致后再逐格拼放。打印建议选 A4、横向、单面、100%，也可以使用打印窗口保存 PDF。</li></ol><p>每格取区域平均色，再按 Oklab 色差选用色砖。屏幕釉色是数字近似，实际材料的颜色受光照和表面质感影响。</p></dialog>
 <div id="feedback" role="status" aria-live="polite" hidden></div>
 <div id="printout"></div>
 <script>/* @include:plates.js */</script><script>/* @include:samples.js */</script><script>/* @include:allocation.js */</script><script>/* @include:tiles.js */</script><script>/* @include:studio.js */</script></body></html>

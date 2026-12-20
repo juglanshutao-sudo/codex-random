@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const sourcePath = path.join(__dirname, '../src/tiles.js');
 const source = fs.readFileSync(sourcePath, 'utf8');
-const draw = vm.runInNewContext(source + '\nTileDraw');
+const draw = vm.runInNewContext(source + '\nTileDraw', {TextEncoder});
 
 const palette = [
   {code: 'A', name: '象牙白', hex: '#ece4d1'},
@@ -48,4 +48,24 @@ test('Excel inventory export records zero balance, unlimited stock and the short
     'B,孔雀绿,#347969,3,不限,不限',
     '×,缺砖,,1,,'
   ]);
+});
+
+test('the export reference binds grid order, dimensions, palette and stock, including unused capacity', () => {
+  const caps = [2, null];
+  const id = draw.planId(3, 2, result, palette, caps);
+  assert.match(id, /^TL1-[0-9A-F]{8}-[0-9A-F]{8}$/);
+  assert.equal(id, draw.planId(3, 2, {...result, base: []}, palette, caps.slice()));
+  assert.notEqual(id, draw.planId(3, 2, result, palette, [2, 30]));
+  assert.notEqual(id, draw.planId(3, 2, result, palette, [2, 0]));
+  assert.notEqual(id, draw.planId(2, 3, result, palette, caps));
+  assert.notEqual(id, draw.planId(3, 2, {...result, cells: [...result.cells].reverse()}, palette, caps));
+  assert.notEqual(id, draw.planId(3, 2, result, [palette[0], {...palette[1], hex:'#123456'}], caps));
+
+  const options = {mode:'chart', planId:id};
+  const svg = draw.svg(3, 2, result, palette, options);
+  assert.ok(svg.includes('<title>' + id));
+  assert.match(svg, /viewBox="0 0 30 20"/);
+  const table = draw.csv(result, palette, caps, id).slice(1).trimEnd().split('\r\n');
+  assert.equal(table[0].split(',').at(-1), '配砖单号');
+  assert.ok(table.slice(1).every(row => row.split(',').at(-1) === id));
 });

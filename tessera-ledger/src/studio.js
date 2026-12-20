@@ -229,8 +229,18 @@
     const a=document.createElement('a');a.href=url;a.download=current.name.replace(/[\\/:*?"<>|]/g,'_')+'-'+cols+'x'+rows+ending;
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   }
-  $('csv').onclick=()=>{if(result)download(TileDraw.csv(result,palette,caps),'text/csv;charset=utf-8','-用料.csv');};
-  $('svg-download').onclick=()=>{if(result)download(TileDraw.svg(cols,rows,result,palette,{mode:'chart',prefix:'export'}),'image/svg+xml;charset=utf-8','-编号.svg');};
+  function exportPlan(format) {
+    if (!result) return;
+    const id = TileDraw.planId(cols, rows, result, palette, caps);
+    if (format === 'csv') {
+      download(TileDraw.csv(result, palette, caps, id), 'text/csv;charset=utf-8', '-' + id + '-用料.csv');
+    } else {
+      const svg = TileDraw.svg(cols, rows, result, palette, {mode:'chart', prefix:'export', planId:id});
+      download(svg, 'image/svg+xml;charset=utf-8', '-' + id + '-编号.svg');
+    }
+  }
+  $('csv').onclick = () => exportPlan('csv');
+  $('svg-download').onclick = () => exportPlan('svg');
   function preparePrint(){
     if(!result)return;
     const root=$('printout');

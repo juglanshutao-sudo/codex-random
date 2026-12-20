@@ -63,7 +63,7 @@ footer{justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);
 </div>
 <footer><span>当前图样仅在本页处理。施工图与用料表可分别导出。</span><span lang="en">TESSERA LEDGER</span></footer>
 </main></div>
-<dialog id="manual" aria-labelledby="manual-title"><div class="dialog-head"><h2 id="manual-title">使用方法</h2><button id="close-help">关闭</button></div><ol><li><b>选图和尺寸。</b>选一幅内置图样，或导入 PNG、JPEG、WebP。长边格数越大，保留的细节越多。</li><li><b>清点色砖。</b>先看不限库存时每色的用量，再把手边的砖数填到「库存上限」。用量超过库存的颜色会重新分配。</li><li><b>找到换色位置。</b>切到「换色图」看重配格与缺砖格。点格子可查行列和原色、现色，键盘方向键也能逐格查看。点色名可以单独定位某一色。</li><li><b>带走图样。</b>按编号图逐格拼放。打印建议选 A4、横向、单面、100%，也可以使用打印窗口保存 PDF。</li></ol><p>每格取区域平均色，再按 Oklab 色差选用色砖。屏幕釉色是数字近似，实际材料的颜色受光照和表面质感影响。</p></dialog>
+<dialog id="manual" aria-labelledby="manual-title"><div class="dialog-head"><h2 id="manual-title">使用方法</h2><button id="close-help">关闭</button></div><ol><li><b>选图和尺寸。</b>选一幅内置图样，或导入 PNG、JPEG、WebP。长边格数越大，保留的细节越多。</li><li><b>清点色砖。</b>先看不限库存时每色的用量，再把手边的砖数填到「库存上限」。用量超过库存的颜色会重新分配。</li><li><b>找到换色位置。</b>切到「换色图」看重配格与缺砖格。点格子可查行列和原色、现色，键盘方向键也能逐格查看。点色名可以单独定位某一色。</li><li><b>带走图样。</b>先核对 SVG 文件名或浏览器标签页标题中的配砖单号，与 CSV 末列一致后再逐格拼放。打印建议选 A4、横向、单面、100%，也可以使用打印窗口保存 PDF。</li></ol><p>每格取区域平均色，再按 Oklab 色差选用色砖。屏幕釉色是数字近似，实际材料的颜色受光照和表面质感影响。</p></dialog>
 <div id="feedback" role="status" aria-live="polite" hidden></div>
 <div id="printout"></div>
 <script>// Hand-drawn plates, in a common 400 × 260 specimen frame.
@@ -735,6 +735,19 @@ const TileDraw = (() => {
       + '" fill="none" stroke="#665e50" stroke-width=".6"/>';
   }
 
+  // Same construction plan, same reference, including limits that do not bind.
+  // Hash a versioned UTF-8 record with FNV-1a/64 for offline file pairing.
+  function planId(cols, rows, result, palette, caps) {
+    const colors = palette.map(({code, name, hex}) => [code, name, hex]);
+    const record = JSON.stringify([1, cols, rows, colors, caps, result.cells]);
+    let hash = 0xcbf29ce484222325n;
+    for (const byte of new TextEncoder().encode(record)) {
+      hash = BigInt.asUintN(64, (hash ^ BigInt(byte)) * 0x100000001b3n);
+    }
+    const digits = hash.toString(16).toUpperCase().padStart(16, '0');
+    return 'TL1-' + digits.slice(0, 8) + '-' + digits.slice(8);
+  }
+
   function svg(cols, rows, result, palette, opt = {}) {
     const mode = opt.mode || 'mosaic';
     const prefix = 'tile-' + String(opt.prefix || 'tessera').replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -750,13 +763,18 @@ const TileDraw = (() => {
     const ground = mode === 'mosaic' ? 'url(#' + prefix + '-grout)' : paper;
     const artwork = mode === 'mosaic' ? mosaic(cols, rows, result, palette, opt.highlight, hatch, prefix)
       : diagram(cols, rows, result, palette, opt.highlight, mode, hatch);
+    const documentTitle = (opt.planId ? xml(opt.planId) + ' · ' : '')
+      + title + '，' + cols + ' 列 × ' + rows + ' 行';
+    const description = opt.planId
+      ? '<desc>配砖单号见文档标题。与用料 CSV 末列核对。左上为第 1 行第 1 列，列向右、行向下，× 留空。</desc>'
+      : '';
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h
-      + '" role="img" aria-label="' + title + '"><title>' + title + '，' + cols + ' 列 × '
-      + rows + ' 行</title><defs>' + defs + '</defs><rect width="' + w + '" height="'
+      + '" role="img" aria-label="' + title + '"><title>' + documentTitle
+      + '</title>' + description + '<defs>' + defs + '</defs><rect width="' + w + '" height="'
       + h + '" fill="' + ground + '"/>' + artwork + '</svg>';
   }
 
-  function csv(result, palette, caps) {
+  function csv(result, palette, caps, id) {
     const fields = [['代码', '色名', 'HEX', '实际用量', '库存上限', '余量']];
     palette.forEach((color, i) => {
       const cap = caps && caps[i];
@@ -765,6 +783,7 @@ const TileDraw = (() => {
         Number.isFinite(cap) ? cap : '不限', Number.isFinite(cap) ? cap - used : '不限']);
     });
     fields.push(['×', '缺砖', '', result.missing, '', '']);
+    if (id) fields.forEach((row, i) => row.push(i === 0 ? '配砖单号' : id));
     const escape = value => {
       const str = String(value);
       return /[",\r\n]/.test(str) ? '"' + str.replace(/"/g, '""') + '"' : str;
@@ -772,7 +791,7 @@ const TileDraw = (() => {
     return '\uFEFF' + fields.map(row => row.map(escape).join(',')).join('\r\n') + '\r\n';
   }
 
-  return {svg, csv};
+  return {svg, csv, planId};
 })();
 </script><script>(() => {
   'use strict';
@@ -1005,8 +1024,18 @@ const TileDraw = (() => {
     const a=document.createElement('a');a.href=url;a.download=current.name.replace(/[\\/:*?"<>|]/g,'_')+'-'+cols+'x'+rows+ending;
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   }
-  $('csv').onclick=()=>{if(result)download(TileDraw.csv(result,palette,caps),'text/csv;charset=utf-8','-用料.csv');};
-  $('svg-download').onclick=()=>{if(result)download(TileDraw.svg(cols,rows,result,palette,{mode:'chart',prefix:'export'}),'image/svg+xml;charset=utf-8','-编号.svg');};
+  function exportPlan(format) {
+    if (!result) return;
+    const id = TileDraw.planId(cols, rows, result, palette, caps);
+    if (format === 'csv') {
+      download(TileDraw.csv(result, palette, caps, id), 'text/csv;charset=utf-8', '-' + id + '-用料.csv');
+    } else {
+      const svg = TileDraw.svg(cols, rows, result, palette, {mode:'chart', prefix:'export', planId:id});
+      download(svg, 'image/svg+xml;charset=utf-8', '-' + id + '-编号.svg');
+    }
+  }
+  $('csv').onclick = () => exportPlan('csv');
+  $('svg-download').onclick = () => exportPlan('svg');
   function preparePrint(){
     if(!result)return;
     const root=$('printout');
