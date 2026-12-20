@@ -40,6 +40,12 @@ with TemporaryDirectory() as download_dir, sync_playwright() as p:
     assert page.locator("#g-m").inner_text() == "2%"
     assert "bar" in page.locator("#caption").inner_text()
     assert "用户输入" in page.locator("#status").inner_text()
+    for up, count in [("100.199", 0), ("100.2", 0), ("100.201", 1)]:
+        page.locator("#raw").fill(f"reference,up,down\n100,{up},100\n110,110,110")
+        page.locator("#err").fill("2")
+        page.locator("#gap").fill("2")
+        page.get_by_role("button", name="分析读数").click()
+        assert f"示值误差超阈值 {count} 点，方向差超阈值 {count} 点" in page.locator("#status").inner_text()
     page.get_by_role("button", name="载入合成示例").click()
     assert page.locator("#unit").input_value() == "kPa"
     page.set_viewport_size(mobile)

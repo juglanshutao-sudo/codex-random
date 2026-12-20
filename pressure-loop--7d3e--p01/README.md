@@ -22,3 +22,5 @@ reference,up,down
 `node build.mjs` 生成离线单文件，`node --test model.test.mjs` 检验计算、输入边界和阈值。可选：以 Python 的 Playwright 和本机 Chromium 运行 `CHROME_BIN=/path/to/chromium python browser_test.py`，验证实际页面、导出行为与小屏无横向溢出。Node 24.24 / Chromium 158 实测；[桌面截图](evidence/desktop.webp)，[390 px 截图](evidence/mobile.webp)。未在实体手机、真实压力表或校准台架验收。
 
 V0：固定合成六点及手算预期；V1：严格解析、两项指标和阈值；V2：回线、端点提示、导出、修改输入后清除旧结果；V3：键盘重跑、离线导出、窄屏检查，增大手机图表字并复验。实作与测试为 Fairy 在 Dot 内完成；独立评审待补。这是本次试做的 P01，不计为整批验收或正式的探索研发项目。
+
+0.1.1：修正十进制读数刚好等于阈值时误计超限。超限比较使用录入的精确十进制值；图表和 CSV 数值仍用浮点表示。以 100 到 110 为参考跨度、阈值 2%，实测 100.199 / 100.2 / 100.201 三档分别给出不超／不超／超；Node 与浏览器均复验。

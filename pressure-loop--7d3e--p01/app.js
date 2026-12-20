@@ -31,7 +31,7 @@ function run(){
   blank('');
   const unit=$('unit').value,e=$('err').valueAsNumber,g=$('gap').valueAsNumber;
   try{
-    const r=analyze($('raw').value,e,g);
+    const r=analyze($('raw').value,$('err').value,$('gap').value);
     for(const [id,k] of [['e','maxError'],['g','maxGap']]){
       const q=r[k];$(id+'-m').textContent=fmt(q.percent)+'%';$(id+'-at').textContent=fmt(q.value)+' '+unit+' @ '+fmt(q.at)+' '+unit;
     }

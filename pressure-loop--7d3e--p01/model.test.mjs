@@ -26,3 +26,13 @@ test('warns against interpreting end points or closure as systematic separation'
  const r=analyze(sample,1,.5);
  assert.deepEqual(r.endpointOffsets,[.1,-.5999999999999943]); assert.equal(r.maxGap.at,100);
 });
+test('classifies decimal ties, just below, and just above the threshold exactly',()=>{
+  for(const [up,want] of [['100.199',0],['100.2',0],['100.201',1],['1.002e2',0]]){
+    const r=analyze('reference,up,down\n100,'+up+',100\n110,110,110',2,2);
+    assert.deepEqual([r.overError,r.overGap],[want,want]);
+  }
+});
+test('threshold uses all entered digits, not the rounded number input',()=>{
+  const r=analyze('reference,up,down\n100,100.2,100\n110,110,110','1.999999999999999999','2.000');
+  assert.deepEqual([r.overError,r.overGap],[1,0]);
+});
