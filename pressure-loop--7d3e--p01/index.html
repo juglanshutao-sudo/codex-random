@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>压力回线 · 压力表校核台</title>
+<style>
+:root{color-scheme:light;--ink:#211b17;--sub:#61574e;--line:#d8c9b9;--paper:#fffaf2;--warm:#a63b1e;--cold:#006b68}*{box-sizing:border-box}body{margin:0;background:#efe6d8;color:var(--ink);font:15px/1.6 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:30px clamp(15px,3vw,38px) 40px}header{border-top:4px solid var(--ink);padding:14px 0 20px}h1,h2,p{margin:0}h1{font:800 clamp(34px,7vw,72px)/1.13 Georgia,serif;letter-spacing:-.05em;margin:.16em 0}.eyebrow{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.13em;color:var(--warm)}.lede,small,footer{color:var(--sub)}.sheet{background:var(--paper);border:1px solid var(--line);padding:18px}.grid{display:grid;grid-template-columns:minmax(0,335px) minmax(0,1fr);gap:14px}.grid>section:first-child{align-self:start}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.metrics div{border-top:2px solid var(--line);padding:7px 3px}.metrics strong{display:block;font:bold clamp(19px,4vw,29px)/1.1 ui-monospace,monospace;overflow-wrap:anywhere}.metrics small{display:block;overflow-wrap:anywhere}textarea,input,select,button{font:inherit;color:inherit;border:1px solid #9c8d7f;border-radius:4px;background:#fffdf7}textarea{display:block;resize:vertical;width:100%;min-height:182px;font:13px/1.55 ui-monospace,monospace;padding:10px;margin:7px 0 12px}label{display:block;font-weight:650}input,select{width:100%;padding:5px}fieldset{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;border:0;margin:8px 0 12px}fieldset label:first-child{grid-column:span 2}button{padding:6px 10px;min-height:37px;cursor:pointer}button.primary{background:#24201c;color:#fffaf2;border-color:#24201c}button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:3px solid var(--cold);outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:6px}.hint,#details{font-size:13px}#status{margin-top:9px;min-height:2.7em;font-size:13px}#status[data-error]{color:#8d2912}svg{display:block;width:100%;height:auto;background:#fffdf7;border:1px solid var(--line)}.plot-keys{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:6px 0}.rise{color:var(--warm)}.fall{color:var(--cold)}.table-wrap{overflow:auto;margin-top:10px;border-top:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}caption{text-align:left;padding-top:8px}th,td{text-align:right;border-bottom:1px solid #e9ddd0;padding:5px 6px;white-space:nowrap}tfoot td{font-weight:bold}footer{margin:16px 0;font-size:13px}@media(max-width:740px){svg text{font-size:19px}.grid{grid-template-columns:1fr}main{padding-top:15px}}@media(max-width:380px){.sheet{padding:12px}}
+</style>
+<main><header><p class="eyebrow">METROLOGY / BENCH NOTE 01</p><h1>压力回线</h1><p class="lede">同一个参考压力，从低处升上来与从高处降下来，表针读数一样吗？</p></header>
+<div class="grid"><section class="sheet" aria-labelledby="input-title"><p class="eyebrow">01 / INPUT</p><h2 id="input-title">录入配对读数</h2><form id="form">
+<label for="raw">CSV 或电子表格复制内容</label><small id="format">首行 reference,up,down；之后按参考压力从小到大配对。三列用同一单位。</small>
+<textarea id="raw" spellcheck="false" maxlength="100000" aria-describedby="format"></textarea>
+<fieldset aria-label="计算参数"><label>压力单位<select id="unit"><option>kPa</option><option>MPa</option><option>bar</option><option>psi</option><option>Pa</option></select></label><label>示值误差阈值 (%)<input id="err" type="number" min="0" step="any" value="1" required></label><label>方向差阈值 (%)<input id="gap" type="number" min="0" step="any" value="0.6" required></label></fieldset>
+<div class="actions"><button type="submit" class="primary">分析读数</button><button type="button" id="example">载入合成示例</button><button type="button" id="export" disabled>导出 CSV</button></div>
+<p id="status" role="status" aria-live="polite"></p></form></section>
+<section class="sheet" aria-labelledby="result-title"><p class="eyebrow">02 / TRACE</p><h2 id="result-title">方向差与示值误差</h2><div class="metrics"><div>最大绝对示值误差<strong id="e-m">—</strong><small id="e-at"></small></div><div>最大升降方向差<strong id="g-m">—</strong><small id="g-at"></small></div></div>
+<div class="plot-keys"><span class="rise">● 升程误差</span><span class="fall">◆ 降程误差（虚线）</span><span>▧ 示值误差阈值带</span></div>
+<svg id="chart" viewBox="0 0 560 288" role="img" aria-label="示值误差随参考压力变化"></svg>
+<p id="details"></p><div class="table-wrap" tabindex="0" aria-label="各测点结果，可横向滚动"><table><caption id="caption">测点明细</caption><thead><tr><th scope="col">参考值</th><th scope="col">升程误差</th><th scope="col">降程误差</th><th scope="col">方向差</th></tr></thead><tbody id="rows"></tbody></table></div></section></div>
+<footer>百分比以输入的最高参考值减最低参考值为分母；未覆盖仪表全量程时，不代表 %FS。默认阈值仅用于演示，不做合格判定。单轮方向差不能独立证明滞回，也不计算测量不确定度。此工具不连接仪表，只分析读数。</footer></main>
+<script>function analyze(text, limitError, limitGap) {
+  if (![limitError,limitGap].every(n=>Number.isFinite(n)&&n>=0)) throw Error('阈值必须是非负数字。');
+  if (text.length>100000) throw Error('输入太长，请缩减至 100 KB 以内。');
+  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).map((v,i)=>[v.trim(),i+1]).filter(([v])=>v);
+  const sep=lines[0]?.[0].includes('\t')?'\t':',';
+  const parts=v=>v.split(sep).map(s=>s.trim());
+  if (parts(lines[0]?.[0]??'').join(',').toLowerCase()!=='reference,up,down') throw Error('首行应为 reference,up,down（或用制表符分隔）。');
+  if(lines.length<3||lines.length>201) throw Error('请输入 2 到 200 个配对点。');
+  const number=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+  const rows=[];
+  for(const [v,line] of lines.slice(1)){
+    const p=parts(v); if(p.length!==3||p.some(s=>!number.test(s)||!Number.isFinite(Number(s)))) throw Error('第 '+line+' 行应有三个有限十进制数字。');
+    const [x,up,down]=p.map(Number);
+    if(rows.length&&x<=rows.at(-1).x) throw Error('第 '+line+' 行的参考值必须比上一点高，不允许重复。');
+    const eu=up-x,ed=down-x,gap=Math.abs(up-down);
+    if(![eu,ed,gap].every(Number.isFinite)) throw Error('第 '+line+' 行计算超出数值范围。');
+    rows.push({x,up,down,eu,ed,gap});
+  }
+  const span=rows.at(-1).x-rows[0].x;
+  if(!Number.isFinite(span)||span<=0) throw Error('参考点跨度无效。');
+  const percent=v=>v/span*100;
+  const over=(v,l)=>v-l>16*Number.EPSILON*Math.max(Math.abs(v),Math.abs(l));
+  let maxError={at:rows[0].x,value:-1,percent:-1},maxGap={...maxError},overError=0,overGap=0;
+  for(const {x,eu,ed,gap} of rows){
+    const e=Math.max(Math.abs(eu),Math.abs(ed)), ep=percent(e),gp=percent(gap);
+    if(![ep,gp].every(Number.isFinite)||![limitError,limitGap].every(n=>Number.isFinite(n/100*span))) throw Error('相对跨度或阈值换算超出数值范围。');
+    if(e>maxError.value)maxError={at:x,value:e,percent:ep};
+    if(gap>maxGap.value)maxGap={at:x,value:gap,percent:gp};
+    if(over(ep,limitError))overError++;
+    if(over(gp,limitGap))overGap++;
+  }
+  return {rows,span,maxError,maxGap,overError,overGap,endpointOffsets:[rows[0].down-rows[0].up,rows.at(-1).down-rows.at(-1).up]};
+}
+
+const $=id=>document.getElementById(id);
+const demo='reference,up,down\n0,0.12,0.26\n20,20.36,20.79\n40,40.47,41.19\n60,60.36,61.22\n80,80.29,80.76\n100,100.26,100.28';
+const fmt=n=>n===0?'0':String(Number(n.toPrecision(5)));
+let last=null, sample=false;
+function blank(message,error=false) {
+  last=null; $('export').disabled=true; $('status').textContent=message; $('status').toggleAttribute('data-error',error);
+  for(const id of ['e-at','g-at','chart','details','rows']) $(id).replaceChildren();
+  $('e-m').textContent=$('g-m').textContent='—';$('caption').textContent='测点明细';
+}
+function plot(r,len,unit){
+  const s=$('chart'), N='http://www.w3.org/2000/svg';
+  const add=(name,a,t)=>{const el=document.createElementNS(N,name); for(const [k,v] of Object.entries(a))el.setAttribute(k,v); if(t)el.textContent=t;s.append(el);};
+  s.replaceChildren();
+  const m=Math.max(len,r.maxError.value)||r.span*.01||Number.MIN_VALUE;
+  const x=v=>70+(v-r.rows[0].x)/r.span*464, y=v=>133-v/m*103;
+  add('rect',{x:70,y:y(len),width:464,height:Math.max(0,y(-len)-y(len)),fill:'#eee4d6'});
+  for(let i=-2;i<=2;i++){const v=m*(i/2), at=y(v);add('line',{x1:70,x2:534,y1:at,y2:at,stroke:i===0?'#574a40':'#dbd0c3'});add('text',{x:65,y:at+4,'text-anchor':'end','font-size':14,fill:'#61574e'},fmt(v));}
+  for(let i=0;i<=4;i++){const v=r.rows[0].x+r.span*(i/4), at=x(v);add('text',{x:at,y:253,'text-anchor':'middle','font-size':14,fill:'#61574e'},fmt(v));}
+  add('text',{x:70,y:18,'font-size':14,fill:'#61574e'},'示值误差 / '+unit);
+  add('text',{x:302,y:275,'font-size':14,'text-anchor':'middle',fill:'#61574e'},'参考压力 / '+unit);
+  const q=r.rows.find(a=>a.x===r.maxGap.at);
+  add('line',{x1:x(q.x),x2:x(q.x),y1:y(q.eu),y2:y(q.ed),stroke:'#534437','stroke-width':5,opacity:.42});
+  for(const [key,color] of [['eu','#a63b1e'],['ed','#006b68']]){
+    const a={points:r.rows.map(row=>x(row.x)+','+y(row[key])).join(' '),stroke:color,fill:'none','stroke-width':2.3};
+    if(key==='ed')a['stroke-dasharray']='5 4';add('polyline',a);
+    for(const row of r.rows){const cx=x(row.x),cy=y(row[key]);if(key==='eu')add('circle',{cx,cy,r:3.7,fill:color});
+    else add('path',{d:['M',cx,cy-4,'L',cx+4,cy,cx,cy+4,cx-4,cy,'Z'].join(' '),fill:color});}
+  }
+}
+function run(){
+  blank('');
+  const unit=$('unit').value,e=$('err').valueAsNumber,g=$('gap').valueAsNumber;
+  try{
+    const r=analyze($('raw').value,e,g);
+    for(const [id,k] of [['e','maxError'],['g','maxGap']]){
+      const q=r[k];$(id+'-m').textContent=fmt(q.percent)+'%';$(id+'-at').textContent=fmt(q.value)+' '+unit+' @ '+fmt(q.at)+' '+unit;
+    }
+    plot(r,e/100*r.span,unit);
+    $('status').textContent=(sample?'合成示例':'用户输入')+' · '+r.rows.length+' 个配对点。示值误差超阈值 '+r.overError+' 点，方向差超阈值 '+r.overGap+' 点。';
+    $('details').textContent='两端（降程−升程）：'+r.endpointOffsets.map(n=>fmt(n)+' '+unit).join(' / ')+'。若端点不闭合，请留意零点漂移、未稳定等可能，勿把全部方向差都归因于滞回。';
+    $('caption').textContent='测点明细 / '+unit+' · 参考跨度 '+fmt(r.span)+' '+unit;
+    for(const row of r.rows){const tr=document.createElement('tr');for(const n of [row.x,row.eu,row.ed,row.gap]){const td=document.createElement('td');td.textContent=fmt(n);tr.append(td);} $('rows').append(tr);}
+    last={r,unit,sample};$('export').disabled=false;
+  }catch(err){blank(err.message,true);}
+}
+$('form').onsubmit=ev=>{ev.preventDefault();run();};
+$('form').addEventListener('input',ev=>{if(ev.target===$('raw'))sample=false;blank('输入已修改，请重新分析。');});
+function loadExample(){$('raw').value=demo;$('unit').value='kPa';$('err').value='1';$('gap').value='0.6';sample=true;run();}
+$('example').onclick=loadExample;
+$('export').onclick=()=>{
+  if(!last)return;
+  const {r,unit,sample}=last;
+  const csv='dataset,unit,reference,up,down,error_up,error_down,direction_gap,reference_span\n'+r.rows.map(q=>[sample?'synthetic':'user',unit,q.x,q.up,q.down,q.eu,q.ed,q.gap,r.span].join(',')).join('\n')+'\n';
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='pressure-loop.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+loadExample();
+</script></html>
