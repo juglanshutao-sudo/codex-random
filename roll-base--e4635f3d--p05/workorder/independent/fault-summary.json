@@ -1,0 +1,242 @@
+{
+  "ticket": "FDEEP-E4635F3D-P05-R1",
+  "reviewer": "/root/rollreview",
+  "baseline_commit": "2cb25abb990d5c673b575d37a2c48078cc350a00",
+  "baseline_tree": "5561690dc5d58613ac973a720a37e9caf4b2138c",
+  "candidate_commit": "d2910be2950cdccb1ad1dc2e188c3e6bbd2ec07a",
+  "candidate_tree": "1597eee806c6aae85e172216798a11796cd5ecbe",
+  "archive_content_verified_git_blobs": {
+    "baseline": 51,
+    "candidate": 87
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "tifffile": "2026.11.26"
+  },
+  "run_summary": {
+    "baseline_cli_sha256": "503ce196d11f60fa4b23df2ccd0855e48bd2abe9212b9b1846cab145f5032f88",
+    "mode": "candidate-accepted",
+    "baseline_codes": {
+      "checked_codes": 8160,
+      "max_lsb": 0
+    },
+    "baseline_decode_error": "zlib.error",
+    "candidate_cli_sha256": "c438c69b07b81bba260b08f34031cfbafd611799c93c8bd67062ebfc16e73cce",
+    "identical_reopen": 10,
+    "candidate_codes": {
+      "checked_codes": 8160,
+      "max_lsb": 0
+    },
+    "source_states": [
+      "changed",
+      "missing",
+      "unreadable"
+    ],
+    "legacy_preserved": 8
+  },
+  "process_counts": {
+    "baseline": 34,
+    "baseline-decode": 12,
+    "candidate": 38,
+    "candidate-decode": 13,
+    "candidate-legacy": 13
+  },
+  "synthetic_input_sha256": {
+    "strip 5.tif": "45f4d4e5ca2f37d26fb5f3f6c4a6507a70d8f3163d7cf420be78574f339b75cb",
+    "strip 6.tif": "cc5a5266ad8fd4aa57d9c72fcd42bcf42cef204bda7b4860e1b86b24fe255b5a",
+    "strip 7.tif": "bb7e7454ea9a3fe116737e445713bbc1a04d6b43065f31b055e782391afb2eec",
+    "strip 8.tif": "d10230ea6938fe6dacb462d5cb19f2bd63597ee17166f226e4d114c7b40417d4"
+  },
+  "same_depth_replay_sha256": {
+    "contact.jpg": "770d0c9556eb6bfee136467c9f04330d386d12f09797502e6110989535936ee2",
+    "flags-03.tif": "8e02759af6b8b6edeaed050e6a37837f72f862eb9d7a5fa92fe370c54d899e80",
+    "locations.csv": "3761ada7fabab1116b8f6e0e8fde68dfd9bc903357419d5cc68dbadfa1100af9",
+    "positive-01.tif": "47bf09481df4aef634b98694977aa426f29e57f38dd73ec485020a2a3f5c3778",
+    "positive-02.tif": "3c8f0cea0e1351d341da19ce0e304aaf09cdbc9ee07279993482c9cb0168d5eb",
+    "positive-03.tif": "d1a30888ce04b8478a5d48c610af21c63b167346541ede484e9c6290c4d5ef50",
+    "positive-04.tif": "dfe3db630c90a26f2d5b8b9e96a6f4868f70c1b34f458929f79603d8b9d7e49f",
+    "recipe.json": "f33005291668f991526aba722be90d0a9af150cef2472e97ee25c6313e354aea",
+    "report.json": "8168d93f41a0562daed4fb437c02f458eee174c68d2a612fdfd9f56dd86f82e0",
+    "rescan.csv": "0cb5f466999366264048b52efd97703c424e9903d5ed0d6260885bfb39cb28d8"
+  },
+  "original_coordinates": {
+    "sensor_dark/B": [
+      2,
+      22,
+      13
+    ],
+    "sensor_light/G": [
+      1,
+      35,
+      17
+    ]
+  },
+  "baseline_corrupt_lock_changes": {
+    "bad-base": {
+      "rc": 0,
+      "changed_positives": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "stderr": ""
+    },
+    "bad-pair": {
+      "rc": 0,
+      "changed_positives": [],
+      "stderr": ""
+    },
+    "edited-gain": {
+      "rc": 0,
+      "changed_positives": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "stderr": ""
+    },
+    "lost-measurement": {
+      "rc": 0,
+      "changed_positives": [],
+      "stderr": ""
+    },
+    "one-gain": {
+      "rc": 0,
+      "changed_positives": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "stderr": ""
+    }
+  },
+  "baseline_bypass_return_codes": {
+    "changed": 2,
+    "missing": 2,
+    "unreadable": 1
+  },
+  "candidate_corrupt_recipe_exit_codes": {
+    "native": {
+      "array-root": 2,
+      "bad-base": 2,
+      "bad-pair": 2,
+      "edited-gain": 2,
+      "incomplete-json": 2,
+      "lost-crop": 2,
+      "lost-measurement": 2,
+      "one-gain": 2
+    },
+    "legacy": {
+      "array-root": 2,
+      "bad-base": 2,
+      "bad-pair": 2,
+      "edited-gain": 2,
+      "incomplete-json": 2,
+      "lost-crop": 2,
+      "lost-measurement": 2,
+      "one-gain": 2
+    }
+  },
+  "recovered_positives_after_remeasuring": {
+    "native": 4,
+    "legacy": 4
+  },
+  "candidate_read_errors": {
+    "changed": {
+      "frame": "03",
+      "source_state": "changed",
+      "source_sha256": "bb7e7454ea9a3fe116737e445713bbc1a04d6b43065f31b055e782391afb2eec",
+      "observed_sha256": "c6a35127f34507f9df3f12a1fb77b8664b4eb61092af1d942ffac0fdf617b895",
+      "status": "BYPASS",
+      "counts": null,
+      "border": null,
+      "positive": null,
+      "flags": null,
+      "diagnostic": "03 source changed: strip 7.tif. Restore the indexed TIFF."
+    },
+    "missing": {
+      "frame": "03",
+      "source_state": "missing",
+      "source_sha256": "bb7e7454ea9a3fe116737e445713bbc1a04d6b43065f31b055e782391afb2eec",
+      "observed_sha256": null,
+      "status": "BYPASS",
+      "counts": null,
+      "border": null,
+      "positive": null,
+      "flags": null,
+      "diagnostic": "03 source missing: strip 7.tif. Restore the indexed TIFF."
+    },
+    "unreadable": {
+      "frame": "03",
+      "source_state": "unreadable",
+      "source_sha256": "8d1469a826de0faa7186112d99c55deb4fece54fe2f2c814a394aedfebcbca9e",
+      "observed_sha256": "8d1469a826de0faa7186112d99c55deb4fece54fe2f2c814a394aedfebcbca9e",
+      "status": "BYPASS",
+      "counts": null,
+      "border": null,
+      "positive": null,
+      "flags": null,
+      "diagnostic": "03 cannot read strip 7.tif: Error -3 while decompressing data: unknown compression method"
+    }
+  },
+  "real_fixture_additional_replay": {
+    "frames": [
+      13,
+      17,
+      18
+    ],
+    "source_sha256": {
+      "13.tif": "7d3bc13b5181f721ba08cf233fae32e41474bbaaad6fe98d597041f8828a5e67",
+      "17.tif": "be8b3a43fbdc9526cc6b508b6ef91ac7fb82ca2ac8f99ec8b7baf820d551d685",
+      "18.tif": "d171902965e0bb3a8033c23685ca5b6526d574f0a90c0a9a10ea5611aa5d4597"
+    },
+    "manual_frame_18": {
+      "shared_span_OD": 1.4,
+      "trial_span_OD": 1.8,
+      "white_RGB_before": [
+        0,
+        0,
+        1435
+      ],
+      "white_RGB_after": [
+        0,
+        0,
+        0
+      ],
+      "changed_pixels": 431480,
+      "unchanged_positives": [
+        "13",
+        "17"
+      ],
+      "rolled_back": "entire proof byte-identical"
+    },
+    "first_blue_highlight_in_input_TIFF": [
+      [
+        "03",
+        "output_white",
+        "B",
+        1435,
+        603,
+        52
+      ]
+    ],
+    "original_artifacts_matched_to_frozen_proof": {
+      "flags-02.tif": "562c09db341fd70561219c9bc0d22efb858b9460639160ab2f98cc9c0bcad515",
+      "locations.csv": "39fc43bb3a8866fc9f9995554a66895f366673b7dbc60f446bf54b49f96c49f3",
+      "flags-03.tif": "5f47b389e2b2d1ef573776d625ad80e2fe9bee3710c4c0fdf4d3ee57428fcc1b",
+      "contact.jpg": "26c1a67a3d0265e335d4ba7f5c9fe10ef96bd61ab0e9ad4dac6f06827f5d84bd",
+      "positive-03.tif": "4df1bfb2e1a1c2699e4890ba25dc6846d91539447b3055164cedfebbe72ecf91",
+      "positive-02.tif": "f65b639076e4683cf010b083a282c3025180bf37bd232fb4fe14c4f8f8dc262b",
+      "flags-01.tif": "1f44be44d63a4a2c09a3953af109ca2c98f69f2ba09ed52f760f74e679f2381f",
+      "positive-01.tif": "be37944388d5fa1701758250515b316374a2e8598e822fc898c81cffca896764",
+      "rescan.csv": "9073c5d7610a58dcbf1b97a7ed43507a3eaeb9b8e2623bcc362f2a38c8a2596a",
+      "report.json": "5503a95a24a44ff4481d32c549cfd18f13b065d1aa3dc78339fe13cb8ad3bfdf"
+    }
+  },
+  "scope": "Digital selection, relative density, raw-file isolation, report and serialized-shape recovery only. The reviewer started the real-data replay at the three frozen linear TIFFs; no independent download of the nine camera RAWs in this review, physical rescan, colorimetry or ICC characterisation."
+}

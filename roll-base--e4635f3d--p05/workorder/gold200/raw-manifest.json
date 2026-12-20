@@ -1,0 +1,300 @@
+{
+  "source_archive_sha256": "07b2ab7e81cb2e4397cde501cff4ec18652a67210829a24fa149d40e5b773684",
+  "orientation": "as captured",
+  "exposure_reference_denominators_rgb": [
+    350,
+    90,
+    200
+  ],
+  "exposure_anchor_xywh": [
+    110,
+    2,
+    30,
+    4
+  ],
+  "independent_check_xywh": [
+    5,
+    260,
+    8,
+    24
+  ],
+  "sensor_window_xywh": [
+    12,
+    8,
+    7008,
+    4672
+  ],
+  "bin_size": 8,
+  "frames": [
+    {
+      "film_frame": 13,
+      "sources_rgb": [
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame13/frame13-red-UPS03914.ARW",
+          "bytes": 38555648,
+          "sha256": "1c4a55099b5df9fc5f5788a26bdf376b146e4bcdc62d078f8b8940b59b45b56e",
+          "camera": "Sony ILCE-7CM2",
+          "iso": 800,
+          "orientation": 1,
+          "shutter_seconds": [
+            1,
+            250
+          ],
+          "matching_cfa_offsets": 1,
+          "per_channel_black": 512,
+          "raw_white": 16383,
+          "camera_white": 15360,
+          "sites_at_raw_white_in_full_window": 0,
+          "sites_at_raw_white_in_workflow_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame13/frame13-green-UPS03915.ARW",
+          "bytes": 43196416,
+          "sha256": "0ae91902d7c3d0f40e52e296e9fe7c0649e870ff18b110a8b77b705e25bc6f6d",
+          "camera": "Sony ILCE-7CM2",
+          "iso": 800,
+          "orientation": 1,
+          "shutter_seconds": [
+            1,
+            60
+          ],
+          "matching_cfa_offsets": 2,
+          "per_channel_black": 512,
+          "raw_white": 16383,
+          "camera_white": 15360,
+          "sites_at_raw_white_in_full_window": 20791,
+          "sites_at_raw_white_in_workflow_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame13/frame13-blue-UPS03913.ARW",
+          "bytes": 41771008,
+          "sha256": "ddf4082699eaaf0d7b01bf43d1312094b436f3d55ea424cd6dfe39f4f8ce7f3f",
+          "camera": "Sony ILCE-7CM2",
+          "iso": 800,
+          "orientation": 1,
+          "shutter_seconds": [
+            1,
+            90
+          ],
+          "matching_cfa_offsets": 1,
+          "per_channel_black": 512,
+          "raw_white": 16383,
+          "camera_white": 15360,
+          "sites_at_raw_white_in_full_window": 10404,
+          "sites_at_raw_white_in_workflow_crop": 0
+        }
+      ],
+      "anchor_after_exif_before_edge_equalization": [
+        0.06266202057661324,
+        0.15015266313821854,
+        0.06777839691890872
+      ],
+      "applied_edge_gains_rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "independent_check_before_edge_equalization": [
+        0.06461976921068976,
+        0.15494127129145402,
+        0.0688133033520257
+      ],
+      "independent_check_after_edge_equalization": [
+        0.06461976921068976,
+        0.15494127129145402,
+        0.0688133033520257
+      ],
+      "uint16_pixels_sha256_little_endian_rgb": "9ce4b273f98a931159d1163e9cde61b710c96943336aecd09f769187beacb9b8",
+      "uint16_min_rgb": [
+        316,
+        416,
+        148
+      ],
+      "uint16_max_rgb": [
+        9806,
+        43690,
+        29491
+      ]
+    },
+    {
+      "film_frame": 17,
+      "sources_rgb": [
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame17/frame17-red-UPS03927.ARW",
+          "bytes": 38514688,
+          "sha256": "edfb2ea13c3d5e429077d31c615cac62d5c2be3b4a7204cd3ce75bad9b2839e1",
+          "camera": "Sony ILCE-7CM2",
+          "iso": 800,
+          "orientation": 1,
+          "shutter_seconds": [
+            1,
+            250
+          ],
+          "matching_cfa_offsets": 1,
+          "per_channel_black": 512,
+          "raw_white": 16383,
+          "camera_white": 15360,
+          "sites_at_raw_white_in_full_window": 0,
+          "sites_at_raw_white_in_workflow_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame17/frame17-green-UPS03925.ARW",
+          "bytes": 43204608,
+          "sha256": "a08994e8dcbe90f4aeed85f5b02fd861c4a51317b8a4d1e8e952ec8ea557713b",
+          "camera": "Sony ILCE-7CM2",
+          "iso": 800,
+          "orientation": 1,
+          "shutter_seconds": [
+            1,
+            90
+          ],
+          "matching_cfa_offsets": 2,
+          "per_channel_black": 512,
+          "raw_white": 16383,
+          "camera_white": 15360,
+          "sites_at_raw_white_in_full_window": 19579,
+          "sites_at_raw_white_in_workflow_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame17/frame17-blue-UPS03926.ARW",
+          "bytes": 39923712,
+          "sha256": "1ee67cf4b52bdfdba60a5a37c1f71c86d75e410cb6ae473cebb5a52b3c520b19",
+          "camera": "Sony ILCE-7CM2",
+          "iso": 800,
+          "orientation": 1,
+          "shutter_seconds": [
+            1,
+            200
+          ],
+          "matching_cfa_offsets": 1,
+          "per_channel_black": 512,
+          "raw_white": 16383,
+          "camera_white": 15360,
+          "sites_at_raw_white_in_full_window": 500,
+          "sites_at_raw_white_in_workflow_crop": 0
+        }
+      ],
+      "anchor_after_exif_before_edge_equalization": [
+        0.05871698830751505,
+        0.19312838668010837,
+        0.07222882931132255
+      ],
+      "applied_edge_gains_rgb": [
+        1.0671872380176772,
+        0.7774758838892315,
+        0.9383842651909605
+      ],
+      "independent_check_before_edge_equalization": [
+        0.06021764764125044,
+        0.19726033331233067,
+        0.07309125133892005
+      ],
+      "independent_check_after_edge_equalization": [
+        0.06426350506618775,
+        0.1533651519982887,
+        0.0685876801795603
+      ],
+      "uint16_pixels_sha256_little_endian_rgb": "d39c89318a83ea7f68df3773ffeb1a7a49099b633521469ba5174cd5e4d4174d",
+      "uint16_min_rgb": [
+        621,
+        570,
+        183
+      ],
+      "uint16_max_rgb": [
+        9935,
+        50952,
+        61314
+      ]
+    },
+    {
+      "film_frame": 18,
+      "sources_rgb": [
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame18/frame18-red-UPS03928.ARW",
+          "bytes": 37863424,
+          "sha256": "843dc6ca2b2faad399512b9ebc9951e3696e233fc2c3b33d1b73601f3aec4811",
+          "camera": "Sony ILCE-7CM2",
+          "iso": 800,
+          "orientation": 1,
+          "shutter_seconds": [
+            1,
+            350
+          ],
+          "matching_cfa_offsets": 1,
+          "per_channel_black": 512,
+          "raw_white": 16383,
+          "camera_white": 15360,
+          "sites_at_raw_white_in_full_window": 0,
+          "sites_at_raw_white_in_workflow_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame18/frame18-green-UPS03929.ARW",
+          "bytes": 40439808,
+          "sha256": "7caca610057674d868e01bbe1cbd739908ac03082f2bf76a62d9c382f8f6db93",
+          "camera": "Sony ILCE-7CM2",
+          "iso": 800,
+          "orientation": 1,
+          "shutter_seconds": [
+            1,
+            90
+          ],
+          "matching_cfa_offsets": 2,
+          "per_channel_black": 512,
+          "raw_white": 16383,
+          "camera_white": 15360,
+          "sites_at_raw_white_in_full_window": 7403,
+          "sites_at_raw_white_in_workflow_crop": 0
+        },
+        {
+          "member": "gold200-dataset-2026-10-14/film-scans/frame18/frame18-blue-UPS03930.ARW",
+          "bytes": 40706048,
+          "sha256": "6c57b2bebd98deb24b5c6263c5cf2bedda506366fb44bd155542a33d35226cc0",
+          "camera": "Sony ILCE-7CM2",
+          "iso": 800,
+          "orientation": 1,
+          "shutter_seconds": [
+            1,
+            60
+          ],
+          "matching_cfa_offsets": 1,
+          "per_channel_black": 512,
+          "raw_white": 16383,
+          "camera_white": 15360,
+          "sites_at_raw_white_in_full_window": 9941,
+          "sites_at_raw_white_in_workflow_crop": 0
+        }
+      ],
+      "anchor_after_exif_before_edge_equalization": [
+        0.0790612595299603,
+        0.15681805651817782,
+        0.06074109224371495
+      ],
+      "applied_edge_gains_rgb": [
+        0.792575541411245,
+        0.9574960082534459,
+        1.1158573943148338
+      ],
+      "independent_check_before_edge_equalization": [
+        0.08158551761073657,
+        0.16216979868943354,
+        0.06119888475836431
+      ],
+      "independent_check_after_edge_equalization": [
+        0.06466268579164619,
+        0.15527693490439753,
+        0.0682892280814422
+      ],
+      "uint16_pixels_sha256_little_endian_rgb": "46d83cf88639dc2c5448f8ac4ecb1b99e34ccec58a69d96d05e8dc3bf0c534c8",
+      "uint16_min_rgb": [
+        660,
+        599,
+        149
+      ],
+      "uint16_max_rgb": [
+        9943,
+        62750,
+        21938
+      ]
+    }
+  ]
+}

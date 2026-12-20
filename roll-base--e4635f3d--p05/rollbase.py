@@ -8,8 +8,10 @@ import json
 import math
 import os
 import shutil
+import struct
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -32,19 +34,70 @@ def write_json(path, value):
     os.replace(f.name, path)
 
 
+def require_fields(record, names, where):
+    if not isinstance(record, dict):
+        raise ValueError(f'{where}: expected a JSON object. Restore an intact recipe.')
+    missing = [name for name in names if name not in record]
+    if missing:
+        raise ValueError(f"{where}: missing {', '.join(missing)}. Restore an intact recipe.")
+
+
+def in_range(value, maximum):
+    return type(value) in (int, float) and 0 < value <= maximum
+
+
 def load(path):
-    r = json.loads(path.read_text(encoding='utf8'))
-    if r.get('format') != 'rollbase/1' or not r.get('linear_confirmed') or not r['frames']:
+    try:
+        r = json.loads(path.read_text(encoding='utf8'))
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise ValueError(f'{path}: invalid JSON recipe ({exc}). Restore an intact recipe.') from exc
+    require_fields(r, ('format','linear_confirmed','frames','samples','span_OD','lock'), 'Recipe')
+    if r['format'] != 'rollbase/1' or r['linear_confirmed'] is not True:
         raise ValueError('Expected rollbase/1 linear RGB recipe. Recreate with init --linear.')
-    ids = [f['id'] for f in r['frames']]
-    if len(set(ids)) != len(ids) or any(not isinstance(i,str) or not i.isascii() or not i.isdigit() for i in ids):
-        raise ValueError('Frame IDs must be unique numeric strings.')
+    if not isinstance(r['frames'], list) or not r['frames']:
+        raise ValueError('Recipe.frames: expected a nonempty list of scans.')
+    if not in_range(r['span_OD'], 6):
+        raise ValueError('Recipe.span_OD: expected a number in (0, 6].')
+    frames = {}
+    for index, f in enumerate(r['frames']):
+        require_fields(f, ('id','path','size','sha256','crop','check','gain','bypass'), f'frames[{index}]')
+        fid = f['id']
+        if not isinstance(fid, str) or not fid.isascii() or not fid.isdigit() or fid in frames:
+            raise ValueError(f'frames[{index}].id: expected a unique numeric string.')
+        frames[fid] = f
+        if not isinstance(f['path'], str) or not f['path'] or '\x00' in f['path']:
+            raise ValueError(f'{fid} path: expected a TIFF filename.')
+        sha = f['sha256']
+        if not isinstance(sha, str) or len(sha)!=64 or any(ch not in '0123456789abcdef' for ch in sha):
+            raise ValueError(f'{fid} sha256: expected the original TIFF digest.')
+        if not isinstance(f['size'], list) or len(f['size'])!=2 or not all(type(n) is int and n>0 for n in f['size']):
+            raise ValueError(f'{fid} size: expected [width, height] in source pixels.')
+        region(f, f['crop'], 'crop')
+        if f['check'] is not None:
+            region(f, f['check'], 'check')
+        if not isinstance(f['gain'],list) or len(f['gain'])!=3 or not all(in_range(g,8) for g in f['gain']):
+            raise ValueError(f'{fid} gain: expected three numbers in (0, 8].')
+        if type(f['bypass']) is not bool or ('span_OD' in f and not in_range(f['span_OD'],6)):
+            raise ValueError(f'{fid}: expected a boolean bypass and a frame span in (0, 6] when supplied.')
+    if not isinstance(r['samples'], dict):
+        raise ValueError('Recipe.samples: expected an object with source regions.')
+    for key, sample in r['samples'].items():
+        require_fields(sample, ('frame','rect'), f'samples.{key}')
+        if key not in ('base_a','base_b','neutral') or not isinstance(sample['frame'],str) or sample['frame'] not in frames:
+            raise ValueError(f'samples.{key}: unknown sample or source frame. Restore an intact recipe.')
+        region(frames[sample['frame']], sample['rect'], key)
     return r
 
 
 def seal(recipe):
     data = {k:v for k,v in recipe.items() if k!='lock'}
     return hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
+
+
+def calibration_digest(record):
+    # Includes the recipe configuration digest as well as all measured values.
+    fields = {k:v for k,v in record.items() if k != 'record_sha256'}
+    return hashlib.sha256(json.dumps(fields,sort_keys=True,allow_nan=False).encode()).hexdigest()
 
 
 def frame(recipe, fid):
@@ -65,14 +118,37 @@ def header(tif):
     return p
 
 
+class SourceReadError(ValueError):
+    def __init__(self, message, state, observed_sha256):
+        super().__init__(message)
+        self.state = state
+        self.observed_sha256 = observed_sha256
+
+
 def pixels(recipe_path, f):
     src = recipe_path.parent / f['path']
-    if digest(src)!=f['sha256']:
-        raise ValueError(f"{f['id']} source changed: {src.name}. Restore file or initialize a new roll.")
-    with tifffile.TiffFile(src) as tif:
-        page = header(tif)
-        image = page.asarray()
-        return image.transpose(1,2,0) if page.planarconfig==2 else image
+    observed = None
+    try:
+        with src.open('rb') as stream:
+            observed = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if observed != f['sha256']:
+                raise SourceReadError(f"{f['id']} source changed: {src.name}. Restore the indexed TIFF.",
+                                      'changed', observed)
+            stream.seek(0)
+            with tifffile.TiffFile(stream) as tif:
+                page = header(tif)
+                if [page.imagewidth, page.imagelength] != f['size']:
+                    raise ValueError('TIFF dimensions differ from the indexed size')
+                image = page.asarray()
+                return image.transpose(1,2,0) if page.planarconfig==2 else image
+    except SourceReadError:
+        raise
+    except FileNotFoundError as exc:
+        raise SourceReadError(f"{f['id']} source missing: {src.name}. Restore the indexed TIFF.",
+                              'missing', None) from exc
+    except (OSError, ValueError, EOFError, RuntimeError, struct.error, zlib.error) as exc:
+        detail = (exc.strerror or type(exc).__name__) if isinstance(exc, OSError) else str(exc)
+        raise SourceReadError(f"{f['id']} cannot read {src.name}: {detail}", 'unreadable', observed) from exc
 
 
 def region(f, rect, name):
@@ -152,13 +228,18 @@ def density(raw,base):
     return -np.log10(np.maximum(raw,1)/65535/base)
 
 
-def lock(args):
-    r=load(args.recipe); measurements={}; medians={}; current=None; im=None
+def measure_calibration(path, r):
+    measurements={}; medians={}; current=None; im=None
     sample_keys=['base_a','base_b','neutral']
     for key in sample_keys:
         if key not in r['samples']: raise ValueError('Missing '+key+'; use map and set.')
         s=r['samples'][key]; f=frame(r,s['frame'])
-        if current!=f['id']: im=pixels(args.recipe,f); current=f['id']
+        if current!=f['id']:
+            try:
+                im=pixels(path,f)
+            except (OSError,ValueError) as exc:
+                raise ValueError(f"{key} on frame {f['id']}: {exc}. Restore the reference TIFF or select a valid sample and lock again.") from exc
+            current=f['id']
         medians[key],measurements[key]=patch(im,f,s['rect'],current+' '+key,key!='neutral')
     a,b = (r['samples'][k] for k in sample_keys[:2]); ax,ay,aw,ah=a['rect']; bx,by,bw,bh=b['rect']
     if a['frame']==b['frame'] and ax<bx+bw and bx<ax+aw and ay<by+bh and by<ay+ah:
@@ -170,8 +251,16 @@ def lock(args):
     base=(medians['base_a']+medians['base_b'])/2; neutral=-np.log10(medians['neutral']/base)
     if (neutral<.025).any(): raise ValueError('Neutral too close to base. Select a neutral midtone.')
     gain=np.median(neutral)/neutral
-    r['lock']={'base':base.tolist(),'gain':gain.tolist(),'measurements':measurements,'pair_delta_OD':diff.tolist(),'configuration':seal(r)}
-    write_json(args.recipe,r); print('Locked base',base.round(5).tolist(),'gain',gain.round(4).tolist())
+    return {'base':base.tolist(),'gain':gain.tolist(),'measurements':measurements,'pair_delta_OD':diff.tolist(),'configuration':seal(r)}
+
+
+def lock(args):
+    r=load(args.recipe)
+    record=measure_calibration(args.recipe,r)
+    record['record_sha256']=calibration_digest(record)
+    r['lock']=record
+    write_json(args.recipe,r)
+    print('Locked base',np.round(record['base'],5).tolist(),'gain',np.round(record['gain'],4).tolist())
 
 
 def font(size):
@@ -241,10 +330,46 @@ def save_tiff(path,im,description):
     tifffile.imwrite(path,im,photometric='rgb',metadata=None,description=description,compression='deflate')
 
 
+def matches_measurement(expected, stored):
+    if isinstance(expected,dict):
+        return isinstance(stored,dict) and expected.keys()==stored.keys() and all(
+            matches_measurement(val,stored[key]) for key,val in expected.items())
+    if isinstance(expected,list):
+        return isinstance(stored,list) and len(expected)==len(stored) and all(
+            matches_measurement(a,b) for a,b in zip(expected,stored))
+    if type(expected) is float:
+        # Last-bit differences in log10/percentile implementations are immaterial.
+        if type(stored) is int:
+            return expected==stored
+        return type(stored) is float and math.isclose(expected,stored,rel_tol=2e-12,abs_tol=2e-14)
+    return type(expected) is type(stored) and expected==stored
+
+
+def verify_lock(path, recipe, *, measure_legacy):
+    record=recipe['lock']
+    if record is None:
+        raise ValueError('Unsealed draft. Run lock after selecting the three samples.')
+    require_fields(record, ('configuration','base','gain','measurements','pair_delta_OD'), 'Recipe.lock')
+    if record['configuration']!=seal(recipe):
+        raise ValueError('Unsealed draft or changed settings. Run lock again.')
+    if 'record_sha256' in record:
+        if record['record_sha256']!=calibration_digest(record):
+            raise ValueError('Calibration record checksum mismatch. Restore an intact recipe or run lock to remeasure the samples.')
+    elif measure_legacy:
+        # Historical locks covered only the configuration. Read the reference
+        # pixels before trusting base, gain or any of the saved measurements.
+        recomputed=measure_calibration(path,recipe)
+        for key, value in recomputed.items():
+            if not matches_measurement(value, record[key]):
+                raise ValueError(f'Legacy lock.{key} differs from the reference TIFF measurements. Run lock to remeasure.')
+    else:
+        return False
+    return True
+
+
 def load_locked(path):
     recipe=load(path)
-    if not recipe.get('lock') or recipe['lock']['configuration']!=seal(recipe):
-        raise ValueError('Unsealed draft or changed settings. Run lock again.')
+    verify_lock(path,recipe,measure_legacy=True)
     return recipe
 
 
@@ -253,6 +378,7 @@ def write_portable(recipe,source,destination,staging):
     for item in portable['frames']:
         item['path']=os.path.relpath(source.parent/item['path'],destination)
     portable['lock']['configuration']=seal(portable)
+    portable['lock']['record_sha256']=calibration_digest(portable['lock'])
     write_json(staging/'recipe.json',portable)
 
 
@@ -262,7 +388,21 @@ def export(args):
     root=Path(tempfile.mkdtemp(prefix='.'+dest.name+'-',dir=dest.parent)); entries=[]; points=[]; cards=[]
     try:
         for f in r['frames']:
-            im=pixels(args.recipe,f); border=check_border(im,f,np.asarray(frozen['base']))
+            trace = {'frame': f['id'], 'source': Path(f['path']).name, 'source_sha256': f['sha256'],
+                     'crop_in_source': f['crop'], 'source_state': 'verified', 'observed_sha256': f['sha256']}
+            try:
+                im = pixels(args.recipe, f)
+            except SourceReadError as exc:
+                if not f['bypass']:
+                    raise
+                trace.update(source_state=exc.state, observed_sha256=exc.observed_sha256)
+                issues = [f'Source {exc.state} / no pixel measurements']
+                guidance = 'Restore indexed TIFF; set --bypass off, lock and export.'
+                cards.append((None, f, 'BYPASS', issues, guidance))
+                entries.append({**trace, 'status': 'BYPASS', 'issues': issues, 'guidance': guidance,
+                                'diagnostic': str(exc), 'counts': None, 'border': None, 'positive': None, 'flags': None})
+                continue
+            border=check_border(im,f,np.asarray(frozen['base']))
             pos,mask=transform(im,f,r); counts,hits=metrics(mask,f); points.extend(hits); issues=[]; status='OK'
             if border and border['issue']: issues.append(border['issue']); status='CHECK'
             area=math.prod(mask.shape[:2])
@@ -283,7 +423,7 @@ def export(args):
             guidance='Check film base, crop and scan exposure' if any(i.startswith('output_black') for i in issues) else ''
             if not guidance and any(i.startswith('output_white') for i in issues):
                 guidance='Try a wider density span with the trial command'
-            cards.append((preview, f, status, issues, guidance)); entries.append({'frame':f['id'],'source':Path(f['path']).name,'status':status,'issues':issues,'guidance':guidance,'counts':counts,'border':border,'positive':file,'flags':('flags-'+name) if mask.any() else None})
+            cards.append((preview, f, status, issues, guidance)); entries.append({**trace,'status':status,'issues':issues,'guidance':guidance,'counts':counts,'border':border,'positive':file,'flags':('flags-'+name) if mask.any() else None})
         contact(root/'contact.jpg',cards)
         with (root/'locations.csv').open('w',newline='',encoding='utf8') as handle:
             writer=csv.writer(handle,lineterminator="\n"); writer.writerow(['frame','flag','channel','pixels','first_source_x','first_source_y']); writer.writerows(points)
@@ -304,7 +444,11 @@ def contact(path,cards):
     d.text((width-18,19),f'{len(cards):02} FRAMES',font=font(15),fill='#375c51',anchor='ra')
     for i,(pic,f,status,issues,guidance) in enumerate(cards):
         x=16+(i%cols)*440; y=104+(i//cols)*352
-        d.rectangle((x,y,x+426,y+269),fill='#172320'); sheet.paste(pic,(x+(426-pic.width)//2,y+(270-pic.height)//2))
+        d.rectangle((x,y,x+426,y+269),fill='#172320')
+        if pic is None:
+            d.text((x+213,y+135),'Source unavailable',font=font(25),fill='#fff0c9',anchor='mm')
+        else:
+            sheet.paste(pic,(x+(426-pic.width)//2,y+(270-pic.height)//2))
         if status=='BYPASS': d.text((x+10,y+10),'BYPASSED PROOF',font=font(13),fill='#fff0c9',stroke_width=2,stroke_fill='#172320')
         d.text((x,y+279),f"{f['id']}  /  {Path(f['path']).name[:30]}",font=font(17),fill='#182622')
         tag={'OK':'#32614f','BYPASS':'#655768','RESCAN':'#9d3b28','CHECK':'#825717'}[status]
@@ -387,7 +531,13 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='list':
-            r=load(args.recipe); print('LOCKED' if r['lock'] else 'DRAFT')
+            r=load(args.recipe)
+            if r['lock'] is None:
+                print('DRAFT')
+            elif verify_lock(args.recipe,r,measure_legacy=False):
+                print('LOCKED')
+            else:
+                print('LEGACY LOCK / unverified: export or trial verifies calibration against the reference TIFFs.')
             for f in r['frames']: print(f['id'],str(f['size']),f['path'],'BYPASS' if f['bypass'] else '')
         else: args.run(args)
     except (ValueError,OSError,RuntimeError,KeyError,TypeError,IndexError) as exc:
