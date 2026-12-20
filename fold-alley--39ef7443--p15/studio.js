@@ -12,7 +12,7 @@
   function get(){return state.buildings.find(b=>b.id===selected);}
   function draw(){
     const b=get(),section=view==='section'&&!!b,flat=view==='sheet';
-    $('stage').innerHTML=flat?'<div class="flat">'+svg(state)+'</div>':section?AlleySection.svg(state,b.id):StreetView.model(state,selected);
+    $('stage').innerHTML=flat?'<div class="flat">'+svg(state, { standalone: false })+'</div>':section?AlleySection.svg(state,b.id):StreetView.model(state,selected);
     const readout=$('selectionReadout');
     readout.textContent=b?b.name+' · H '+b.h+' mm · D '+b.d+' mm':'';
     readout.hidden=!b||flat||section;

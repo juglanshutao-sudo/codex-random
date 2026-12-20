@@ -1,0 +1,1179 @@
+{
+  "measurement": "P15 Tide Ledger physical sheet geometry",
+  "run": "candidate",
+  "origin": "top left",
+  "linear_tolerance_mm": 0.005,
+  "pdf_parser": "PyMuPDF 1.26.6",
+  "svg_parser": "xml.etree.ElementTree",
+  "geometry_pass": true,
+  "before_vs_reopened": {
+    "pdf": {
+      "matched_features": 20,
+      "max_coordinate_delta_mm": 0.0,
+      "decorative_path_count_equal": true,
+      "pass": true
+    },
+    "svg": {
+      "matched_features": 20,
+      "max_coordinate_delta_mm": 0.0,
+      "decorative_path_count_equal": true,
+      "pass": true
+    }
+  },
+  "saved_project_values_equal": true,
+  "byte_equal_before_reopened": {
+    "street.fold.json": true,
+    "sheet.pdf": true,
+    "sheet.svg": true
+  },
+  "exports": {
+    "before": {
+      "sha256": {
+        "street.fold.json": "bf9ff27447e640e4d340764a2a925a1667cf9f5c90cef39dc6684ed2a862e52b",
+        "sheet.pdf": "7cbdbaefa236eccdac28fb819820997441d7d094ea05a643ea87405f4e984144",
+        "sheet.svg": "8367e922637974db7147a08e4b9dbd2fd879f5fa38d25eadf9521e78692bc16d"
+      },
+      "input_design": {
+        "version": 1,
+        "title": "潮读巷 · Tide Ledger",
+        "angle": 113,
+        "buildings": [
+          {
+            "id": "bay1",
+            "name": "Tide Archive",
+            "type": "warehouse",
+            "x": 8,
+            "w": 53,
+            "h": 63,
+            "d": 34
+          },
+          {
+            "id": "bay2",
+            "name": "Ferry Glasshouse",
+            "type": "conservatory",
+            "x": 64,
+            "w": 43,
+            "h": 28,
+            "d": 40
+          }
+        ]
+      },
+      "tide_ledger_fixture_matches": true,
+      "expected_feature_xyxy_mm": {
+        "spine_1": [
+          0,
+          105.0,
+          8,
+          105.0
+        ],
+        "building_1_left_cut": [
+          8,
+          42.0,
+          8,
+          139.0
+        ],
+        "building_1_right_cut": [
+          61,
+          42.0,
+          61,
+          139.0
+        ],
+        "building_1_back": [
+          8,
+          42.0,
+          61,
+          42.0
+        ],
+        "building_1_ridge": [
+          8,
+          76.0,
+          61,
+          76.0
+        ],
+        "building_1_foot": [
+          8,
+          139.0,
+          61,
+          139.0
+        ],
+        "spine_2": [
+          61,
+          105.0,
+          64,
+          105.0
+        ],
+        "building_2_left_cut": [
+          64,
+          77.0,
+          64,
+          145.0
+        ],
+        "building_2_right_cut": [
+          107,
+          77.0,
+          107,
+          145.0
+        ],
+        "building_2_back": [
+          64,
+          77.0,
+          107,
+          77.0
+        ],
+        "building_2_ridge": [
+          64,
+          117.0,
+          107,
+          117.0
+        ],
+        "building_2_foot": [
+          64,
+          145.0,
+          107,
+          145.0
+        ],
+        "spine_3": [
+          107,
+          105.0,
+          297,
+          105.0
+        ],
+        "gauge_50mm": [
+          12,
+          200,
+          62,
+          200
+        ],
+        "gauge_left_tick": [
+          12,
+          198,
+          12,
+          202
+        ],
+        "gauge_right_tick": [
+          62,
+          198,
+          62,
+          202
+        ],
+        "legend_cut": [
+          76,
+          194,
+          88,
+          194
+        ],
+        "legend_valley": [
+          119,
+          194,
+          131,
+          194
+        ],
+        "legend_mountain": [
+          168,
+          194,
+          180,
+          194
+        ],
+        "legend_ink": [
+          227,
+          194,
+          239,
+          194
+        ]
+      },
+      "pdf": {
+        "pages": 1,
+        "rotation_deg": 0,
+        "media_box_pt": [
+          0.0,
+          0.0,
+          841.8897705078125,
+          595.2755737304688
+        ],
+        "crop_box_pt": [
+          0.0,
+          0.0,
+          841.8897705078125,
+          595.2755737304688
+        ],
+        "page_mm": [
+          297.0,
+          209.99999
+        ],
+        "top_text_extracted": "",
+        "metadata_title": "潮读巷 · Tide Ledger",
+        "header_images": [
+          {
+            "pixels": [
+              400,
+              72
+            ],
+            "bits_per_component": 1,
+            "bounds_mm": [
+              8.00001,
+              4.16664,
+              41.33335,
+              10.16665
+            ]
+          }
+        ],
+        "stroke_styles": {
+          "valley": [
+            {
+              "color": "#33576c",
+              "width_mm": 0.32,
+              "dash_mm": [
+                2.0,
+                1.25
+              ],
+              "phase_mm": 0.0,
+              "paths": 8
+            }
+          ],
+          "cut": [
+            {
+              "color": "#983d27",
+              "width_mm": 0.45,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 5
+            }
+          ],
+          "mountain": [
+            {
+              "color": "#33576c",
+              "width_mm": 0.32,
+              "dash_mm": [
+                4.00001,
+                0.99998,
+                0.6,
+                0.99998
+              ],
+              "phase_mm": 0.0,
+              "paths": 3
+            }
+          ],
+          "ink": [
+            {
+              "color": "#8c887e",
+              "width_mm": 0.19001,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 71
+            }
+          ],
+          "gauge": [
+            {
+              "color": "#282e28",
+              "width_mm": 0.3,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 3
+            }
+          ]
+        },
+        "decorative_ink_paths_excluding_legend": 70,
+        "feature_xyxy_mm": {
+          "spine_1": [
+            0.0,
+            105.0,
+            8.00001,
+            105.0
+          ],
+          "building_1_left_cut": [
+            8.00001,
+            41.99999,
+            8.00001,
+            139.00001
+          ],
+          "building_1_right_cut": [
+            61.00001,
+            41.99999,
+            61.00001,
+            139.00001
+          ],
+          "building_1_back": [
+            8.00001,
+            41.99999,
+            61.00001,
+            41.99999
+          ],
+          "building_1_ridge": [
+            8.00001,
+            76.0,
+            61.00001,
+            76.0
+          ],
+          "building_1_foot": [
+            8.00001,
+            139.00001,
+            61.00001,
+            139.00001
+          ],
+          "spine_2": [
+            61.00001,
+            105.0,
+            63.99999,
+            105.0
+          ],
+          "building_2_left_cut": [
+            63.99999,
+            76.99998,
+            63.99999,
+            144.99998
+          ],
+          "building_2_right_cut": [
+            107.0,
+            76.99998,
+            107.0,
+            144.99998
+          ],
+          "building_2_back": [
+            63.99999,
+            76.99998,
+            107.0,
+            76.99998
+          ],
+          "building_2_ridge": [
+            63.99999,
+            117.00001,
+            107.0,
+            117.00001
+          ],
+          "building_2_foot": [
+            63.99999,
+            144.99998,
+            107.0,
+            144.99998
+          ],
+          "spine_3": [
+            107.0,
+            105.0,
+            297.0,
+            105.0
+          ],
+          "legend_cut": [
+            76.00001,
+            194.0,
+            88.0,
+            194.0
+          ],
+          "legend_valley": [
+            118.99999,
+            194.0,
+            131.0,
+            194.0
+          ],
+          "legend_mountain": [
+            168.00001,
+            194.0,
+            179.99999,
+            194.0
+          ],
+          "legend_ink": [
+            227.00001,
+            194.0,
+            238.99999,
+            194.0
+          ],
+          "gauge_50mm": [
+            11.99998,
+            199.99998,
+            61.99999,
+            199.99998
+          ],
+          "gauge_left_tick": [
+            11.99998,
+            198.00002,
+            11.99998,
+            201.99999
+          ],
+          "gauge_right_tick": [
+            61.99999,
+            198.00002,
+            61.99999,
+            201.99999
+          ]
+        },
+        "paper_bridge_mm": 2.99998,
+        "calibration_line_mm": 50.00001,
+        "issues": []
+      },
+      "svg": {
+        "page_mm": [
+          297.0,
+          210.0
+        ],
+        "viewBox": [
+          0.0,
+          0.0,
+          297.0,
+          210.0
+        ],
+        "title_element": "潮读巷 · Tide Ledger",
+        "top_text_extracted": "潮读巷 · Tide Ledger",
+        "stroke_styles": {
+          "valley": [
+            {
+              "color": "#33576c",
+              "width_mm": 0.32,
+              "dash_mm": [
+                2.0,
+                1.25
+              ],
+              "phase_mm": 0.0,
+              "paths": 8
+            }
+          ],
+          "cut": [
+            {
+              "color": "#983d27",
+              "width_mm": 0.45,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 5
+            }
+          ],
+          "mountain": [
+            {
+              "color": "#33576c",
+              "width_mm": 0.32,
+              "dash_mm": [
+                4.0,
+                1.0,
+                0.6,
+                1.0
+              ],
+              "phase_mm": 0.0,
+              "paths": 3
+            }
+          ],
+          "ink": [
+            {
+              "color": "#8c887e",
+              "width_mm": 0.19,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 71
+            }
+          ],
+          "gauge": [
+            {
+              "color": "#282e28",
+              "width_mm": 0.3,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 3
+            }
+          ]
+        },
+        "decorative_ink_paths_excluding_legend": 70,
+        "feature_xyxy_mm": {
+          "spine_1": [
+            0.0,
+            105.0,
+            8.0,
+            105.0
+          ],
+          "building_1_left_cut": [
+            8.0,
+            42.0,
+            8.0,
+            139.0
+          ],
+          "building_1_right_cut": [
+            61.0,
+            42.0,
+            61.0,
+            139.0
+          ],
+          "building_1_back": [
+            8.0,
+            42.0,
+            61.0,
+            42.0
+          ],
+          "building_1_ridge": [
+            8.0,
+            76.0,
+            61.0,
+            76.0
+          ],
+          "building_1_foot": [
+            8.0,
+            139.0,
+            61.0,
+            139.0
+          ],
+          "spine_2": [
+            61.0,
+            105.0,
+            64.0,
+            105.0
+          ],
+          "building_2_left_cut": [
+            64.0,
+            77.0,
+            64.0,
+            145.0
+          ],
+          "building_2_right_cut": [
+            107.0,
+            77.0,
+            107.0,
+            145.0
+          ],
+          "building_2_back": [
+            64.0,
+            77.0,
+            107.0,
+            77.0
+          ],
+          "building_2_ridge": [
+            64.0,
+            117.0,
+            107.0,
+            117.0
+          ],
+          "building_2_foot": [
+            64.0,
+            145.0,
+            107.0,
+            145.0
+          ],
+          "spine_3": [
+            107.0,
+            105.0,
+            297.0,
+            105.0
+          ],
+          "legend_cut": [
+            76.0,
+            194.0,
+            88.0,
+            194.0
+          ],
+          "legend_valley": [
+            119.0,
+            194.0,
+            131.0,
+            194.0
+          ],
+          "legend_mountain": [
+            168.0,
+            194.0,
+            180.0,
+            194.0
+          ],
+          "legend_ink": [
+            227.0,
+            194.0,
+            239.0,
+            194.0
+          ],
+          "gauge_50mm": [
+            12.0,
+            200.0,
+            62.0,
+            200.0
+          ],
+          "gauge_left_tick": [
+            12.0,
+            198.0,
+            12.0,
+            202.0
+          ],
+          "gauge_right_tick": [
+            62.0,
+            198.0,
+            62.0,
+            202.0
+          ]
+        },
+        "paper_bridge_mm": 3.0,
+        "calibration_line_mm": 50.0,
+        "issues": []
+      },
+      "pdf_vs_svg": {
+        "matched_features": 20,
+        "max_coordinate_delta_mm": 2e-05,
+        "decorative_path_count_equal": true,
+        "pass": true
+      }
+    },
+    "reopened": {
+      "sha256": {
+        "street.fold.json": "bf9ff27447e640e4d340764a2a925a1667cf9f5c90cef39dc6684ed2a862e52b",
+        "sheet.pdf": "7cbdbaefa236eccdac28fb819820997441d7d094ea05a643ea87405f4e984144",
+        "sheet.svg": "8367e922637974db7147a08e4b9dbd2fd879f5fa38d25eadf9521e78692bc16d"
+      },
+      "input_design": {
+        "version": 1,
+        "title": "潮读巷 · Tide Ledger",
+        "angle": 113,
+        "buildings": [
+          {
+            "id": "bay1",
+            "name": "Tide Archive",
+            "type": "warehouse",
+            "x": 8,
+            "w": 53,
+            "h": 63,
+            "d": 34
+          },
+          {
+            "id": "bay2",
+            "name": "Ferry Glasshouse",
+            "type": "conservatory",
+            "x": 64,
+            "w": 43,
+            "h": 28,
+            "d": 40
+          }
+        ]
+      },
+      "tide_ledger_fixture_matches": true,
+      "expected_feature_xyxy_mm": {
+        "spine_1": [
+          0,
+          105.0,
+          8,
+          105.0
+        ],
+        "building_1_left_cut": [
+          8,
+          42.0,
+          8,
+          139.0
+        ],
+        "building_1_right_cut": [
+          61,
+          42.0,
+          61,
+          139.0
+        ],
+        "building_1_back": [
+          8,
+          42.0,
+          61,
+          42.0
+        ],
+        "building_1_ridge": [
+          8,
+          76.0,
+          61,
+          76.0
+        ],
+        "building_1_foot": [
+          8,
+          139.0,
+          61,
+          139.0
+        ],
+        "spine_2": [
+          61,
+          105.0,
+          64,
+          105.0
+        ],
+        "building_2_left_cut": [
+          64,
+          77.0,
+          64,
+          145.0
+        ],
+        "building_2_right_cut": [
+          107,
+          77.0,
+          107,
+          145.0
+        ],
+        "building_2_back": [
+          64,
+          77.0,
+          107,
+          77.0
+        ],
+        "building_2_ridge": [
+          64,
+          117.0,
+          107,
+          117.0
+        ],
+        "building_2_foot": [
+          64,
+          145.0,
+          107,
+          145.0
+        ],
+        "spine_3": [
+          107,
+          105.0,
+          297,
+          105.0
+        ],
+        "gauge_50mm": [
+          12,
+          200,
+          62,
+          200
+        ],
+        "gauge_left_tick": [
+          12,
+          198,
+          12,
+          202
+        ],
+        "gauge_right_tick": [
+          62,
+          198,
+          62,
+          202
+        ],
+        "legend_cut": [
+          76,
+          194,
+          88,
+          194
+        ],
+        "legend_valley": [
+          119,
+          194,
+          131,
+          194
+        ],
+        "legend_mountain": [
+          168,
+          194,
+          180,
+          194
+        ],
+        "legend_ink": [
+          227,
+          194,
+          239,
+          194
+        ]
+      },
+      "pdf": {
+        "pages": 1,
+        "rotation_deg": 0,
+        "media_box_pt": [
+          0.0,
+          0.0,
+          841.8897705078125,
+          595.2755737304688
+        ],
+        "crop_box_pt": [
+          0.0,
+          0.0,
+          841.8897705078125,
+          595.2755737304688
+        ],
+        "page_mm": [
+          297.0,
+          209.99999
+        ],
+        "top_text_extracted": "",
+        "metadata_title": "潮读巷 · Tide Ledger",
+        "header_images": [
+          {
+            "pixels": [
+              400,
+              72
+            ],
+            "bits_per_component": 1,
+            "bounds_mm": [
+              8.00001,
+              4.16664,
+              41.33335,
+              10.16665
+            ]
+          }
+        ],
+        "stroke_styles": {
+          "valley": [
+            {
+              "color": "#33576c",
+              "width_mm": 0.32,
+              "dash_mm": [
+                2.0,
+                1.25
+              ],
+              "phase_mm": 0.0,
+              "paths": 8
+            }
+          ],
+          "cut": [
+            {
+              "color": "#983d27",
+              "width_mm": 0.45,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 5
+            }
+          ],
+          "mountain": [
+            {
+              "color": "#33576c",
+              "width_mm": 0.32,
+              "dash_mm": [
+                4.00001,
+                0.99998,
+                0.6,
+                0.99998
+              ],
+              "phase_mm": 0.0,
+              "paths": 3
+            }
+          ],
+          "ink": [
+            {
+              "color": "#8c887e",
+              "width_mm": 0.19001,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 71
+            }
+          ],
+          "gauge": [
+            {
+              "color": "#282e28",
+              "width_mm": 0.3,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 3
+            }
+          ]
+        },
+        "decorative_ink_paths_excluding_legend": 70,
+        "feature_xyxy_mm": {
+          "spine_1": [
+            0.0,
+            105.0,
+            8.00001,
+            105.0
+          ],
+          "building_1_left_cut": [
+            8.00001,
+            41.99999,
+            8.00001,
+            139.00001
+          ],
+          "building_1_right_cut": [
+            61.00001,
+            41.99999,
+            61.00001,
+            139.00001
+          ],
+          "building_1_back": [
+            8.00001,
+            41.99999,
+            61.00001,
+            41.99999
+          ],
+          "building_1_ridge": [
+            8.00001,
+            76.0,
+            61.00001,
+            76.0
+          ],
+          "building_1_foot": [
+            8.00001,
+            139.00001,
+            61.00001,
+            139.00001
+          ],
+          "spine_2": [
+            61.00001,
+            105.0,
+            63.99999,
+            105.0
+          ],
+          "building_2_left_cut": [
+            63.99999,
+            76.99998,
+            63.99999,
+            144.99998
+          ],
+          "building_2_right_cut": [
+            107.0,
+            76.99998,
+            107.0,
+            144.99998
+          ],
+          "building_2_back": [
+            63.99999,
+            76.99998,
+            107.0,
+            76.99998
+          ],
+          "building_2_ridge": [
+            63.99999,
+            117.00001,
+            107.0,
+            117.00001
+          ],
+          "building_2_foot": [
+            63.99999,
+            144.99998,
+            107.0,
+            144.99998
+          ],
+          "spine_3": [
+            107.0,
+            105.0,
+            297.0,
+            105.0
+          ],
+          "legend_cut": [
+            76.00001,
+            194.0,
+            88.0,
+            194.0
+          ],
+          "legend_valley": [
+            118.99999,
+            194.0,
+            131.0,
+            194.0
+          ],
+          "legend_mountain": [
+            168.00001,
+            194.0,
+            179.99999,
+            194.0
+          ],
+          "legend_ink": [
+            227.00001,
+            194.0,
+            238.99999,
+            194.0
+          ],
+          "gauge_50mm": [
+            11.99998,
+            199.99998,
+            61.99999,
+            199.99998
+          ],
+          "gauge_left_tick": [
+            11.99998,
+            198.00002,
+            11.99998,
+            201.99999
+          ],
+          "gauge_right_tick": [
+            61.99999,
+            198.00002,
+            61.99999,
+            201.99999
+          ]
+        },
+        "paper_bridge_mm": 2.99998,
+        "calibration_line_mm": 50.00001,
+        "issues": []
+      },
+      "svg": {
+        "page_mm": [
+          297.0,
+          210.0
+        ],
+        "viewBox": [
+          0.0,
+          0.0,
+          297.0,
+          210.0
+        ],
+        "title_element": "潮读巷 · Tide Ledger",
+        "top_text_extracted": "潮读巷 · Tide Ledger",
+        "stroke_styles": {
+          "valley": [
+            {
+              "color": "#33576c",
+              "width_mm": 0.32,
+              "dash_mm": [
+                2.0,
+                1.25
+              ],
+              "phase_mm": 0.0,
+              "paths": 8
+            }
+          ],
+          "cut": [
+            {
+              "color": "#983d27",
+              "width_mm": 0.45,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 5
+            }
+          ],
+          "mountain": [
+            {
+              "color": "#33576c",
+              "width_mm": 0.32,
+              "dash_mm": [
+                4.0,
+                1.0,
+                0.6,
+                1.0
+              ],
+              "phase_mm": 0.0,
+              "paths": 3
+            }
+          ],
+          "ink": [
+            {
+              "color": "#8c887e",
+              "width_mm": 0.19,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 71
+            }
+          ],
+          "gauge": [
+            {
+              "color": "#282e28",
+              "width_mm": 0.3,
+              "dash_mm": [],
+              "phase_mm": 0.0,
+              "paths": 3
+            }
+          ]
+        },
+        "decorative_ink_paths_excluding_legend": 70,
+        "feature_xyxy_mm": {
+          "spine_1": [
+            0.0,
+            105.0,
+            8.0,
+            105.0
+          ],
+          "building_1_left_cut": [
+            8.0,
+            42.0,
+            8.0,
+            139.0
+          ],
+          "building_1_right_cut": [
+            61.0,
+            42.0,
+            61.0,
+            139.0
+          ],
+          "building_1_back": [
+            8.0,
+            42.0,
+            61.0,
+            42.0
+          ],
+          "building_1_ridge": [
+            8.0,
+            76.0,
+            61.0,
+            76.0
+          ],
+          "building_1_foot": [
+            8.0,
+            139.0,
+            61.0,
+            139.0
+          ],
+          "spine_2": [
+            61.0,
+            105.0,
+            64.0,
+            105.0
+          ],
+          "building_2_left_cut": [
+            64.0,
+            77.0,
+            64.0,
+            145.0
+          ],
+          "building_2_right_cut": [
+            107.0,
+            77.0,
+            107.0,
+            145.0
+          ],
+          "building_2_back": [
+            64.0,
+            77.0,
+            107.0,
+            77.0
+          ],
+          "building_2_ridge": [
+            64.0,
+            117.0,
+            107.0,
+            117.0
+          ],
+          "building_2_foot": [
+            64.0,
+            145.0,
+            107.0,
+            145.0
+          ],
+          "spine_3": [
+            107.0,
+            105.0,
+            297.0,
+            105.0
+          ],
+          "legend_cut": [
+            76.0,
+            194.0,
+            88.0,
+            194.0
+          ],
+          "legend_valley": [
+            119.0,
+            194.0,
+            131.0,
+            194.0
+          ],
+          "legend_mountain": [
+            168.0,
+            194.0,
+            180.0,
+            194.0
+          ],
+          "legend_ink": [
+            227.0,
+            194.0,
+            239.0,
+            194.0
+          ],
+          "gauge_50mm": [
+            12.0,
+            200.0,
+            62.0,
+            200.0
+          ],
+          "gauge_left_tick": [
+            12.0,
+            198.0,
+            12.0,
+            202.0
+          ],
+          "gauge_right_tick": [
+            62.0,
+            198.0,
+            62.0,
+            202.0
+          ]
+        },
+        "paper_bridge_mm": 3.0,
+        "calibration_line_mm": 50.0,
+        "issues": []
+      },
+      "pdf_vs_svg": {
+        "matched_features": 20,
+        "max_coordinate_delta_mm": 2e-05,
+        "decorative_path_count_equal": true,
+        "pass": true
+      }
+    }
+  }
+}
