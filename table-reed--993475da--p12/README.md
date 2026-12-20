@@ -1,6 +1,6 @@
 # Table Reed · 谐波波表工作台
 
-写下每个音色关键帧的谐波幅度和相位，把它们做成一组真正可循环的 WAV，再用固定音高从第一帧扫到最后一帧。示例 **Estuary reed** 从闷管音开始，经过双簧和铜管，最后留下高次泛音。试听文件为 4 秒、196 Hz、48 kHz 的单声道录音。[试听 WAV](examples/estuary-scan.wav) · [可编辑音色](examples/estuary.json) · [可导入的合并波表](examples/estuary-bank/packed.wav)
+写下每个音色关键帧的谐波幅度和相位，把它们做成一组真正可循环的 WAV，再用固定音高从第一帧扫到最后一帧。示例 **Estuary reed** 从闷管音开始，经过双簧和铜管，最后留下高次泛音。试听文件为 4 秒、196 Hz、48 kHz 的单声道录音。[试听 WAV](examples/estuary-scan.wav) · [可编辑音色](examples/estuary.json) · [通用 PCM24 合并波表](examples/estuary-bank/packed.wav) · [Surge XT 专用 WAV](examples/Estuary-Surge-XT.wav)
 
 ![从示例 WAV 实测的周期波形与各帧谐波幅度](evidence/estuary.png)
 
@@ -81,7 +81,27 @@ python table_reed.py scan organ-bank organ-A.wav --hz 220 --seconds 2
 
 反变换默认丢弃弱于 −120 dBFS 的分量，可用 `--floor-db` 修改。导入生成每个物理帧的频谱关键帧，编辑原始稀疏设计则直接用 bank 中的 `recipe.json`。[示例回读文件](examples/recovered.json)
 
-在宿主中选择与产物相同的周期长度；加载合并文件可沿振荡器的位置参数扫描。Ableton 对预处理和 Raw 模式有专门说明，Surge XT 的手册列出了可识别的循环标记。本项目已验证第三方 FFmpeg 的 PCM 解码、cue 的独立字节结构和本工具的重开路径。原生 DAW 插件与实体合成器尚未实测。[Ableton 导入说明](https://help.ableton.com/hc/en-us/articles/360002719179-User-Wavetables) · [Surge XT 手册](https://surge-synthesizer.github.io/manual-xt/index.html)
+### 导出给 Surge XT
+
+在项目目录运行下面的命令，从已有 bank 生成独立的 Surge WAV。第二个参数是新文件名。命令先核对 manifest、原始波表、单帧文件和配方，已有目标会报错。原示例也提供了可直接下载的成品。[Estuary-Surge-XT.wav](examples/Estuary-Surge-XT.wav)
+
+```sh
+python table_reed.py export-surge examples/estuary-bank Estuary.wav
+```
+
+在 Surge XT 中把一个振荡器设为 **Wavetable**，从波表菜单加载 `Estuary.wav`，按住一个音并调节 **Morph**。Estuary 的四个关键音色位于 0%、37.5%、75%、100%。其他宿主可依其要求选用原有的 PCM24 合并文件或单周期文件。[通用 bank](examples/estuary-bank/) · [Ableton 导入说明](https://help.ableton.com/hc/en-us/articles/360002719179-User-Wavetables)
+
+专用文件直接读取 bank 已量化的 PCM24 样本，将每个有符号整数除以 2²³ 后写成单声道 IEEE Float32。每个值都可精确表示，保持原有次序、共同增益和 48 kHz 采样率。多帧复制原有 `cue ` 块，同时通过 `srge` 写入版本 1 和每帧样本数。对于单帧，专用文件仅用 `srge` 标记帧长，因为 Surge 优先读取 cue 间距，一个 cue 无法给出间距。通用 bank 的单帧 cue 仍保留。
+
+| Estuary 输入 | 官方 1.3.4 与固定 nightly 的原生 WAV 读取结果 |
+| --- | --- |
+| 原始 PCM24 + 17 个 cue | 拒绝 24-bit PCM，未调用 `BuildWT` |
+| 相同样本转为 Float32，仅保留原 cue | 拒绝该帧标记组合，未调用 `BuildWT` |
+| Float32 + 原 cue + `srge=1024` | 一次调用交付 17 帧 × 1024 样本。全部 17,408 个值与逐帧原件相同，按波表模式传入且关闭补静音 |
+
+原生读取器实测固定到 [1.3.4 的 f7b97c6](https://github.com/surge-synthesizer/surge/tree/f7b97c682ade0b87da85ca5968b63d5c7c98e68d) 和 [nightly 的 5bc43b6](https://github.com/surge-synthesizer/surge/tree/5bc43b6a4abaa4d132c71df3b7ea89b80777a14b)。独立的插件实测在 Linux 的 Pedalboard VST3 宿主中向两个官方插件发送 MIDI，并采集振荡器输出。两版的 17 个 Morph 位置均按频谱匹配到原帧 0–16；将帧顺序倒置后，均匹配到 16–0。可试听真实插件在四个关键位置的录音。[1.3.4 录音](evidence/surge-host/stable/stops.flac) · [nightly 录音](evidence/surge-host/nightly/stops.flac)
+
+两种检查的命令、对照和适用范围分别记录在下列入口。[原生读取器复现](evidence/surge-native/README.md) · [VST3 渲染、测量与录音](evidence/surge-host/README.md) · [原有接口回归](evidence/surge-contract/README.md) · [R1 独立验收](reviews/FDEEP-993475DA-P12-R1.md)
 
 ### 验证与设计依据
 

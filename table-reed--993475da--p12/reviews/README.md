@@ -7,3 +7,7 @@
 - [功能与交付终验](acceptance.md) · `/root/systems_review`
 
 [项目说明与启动方式](../README.md) · [主智能体归档重跑记录](../../_lab/batches/20261201-993475da/verification.json)
+
+## Surge XT 兼容导出 · R1
+
+独立评审 `/root/r1_independent` 从候选提交 `2c849b70cea1b9e77750cf7746a8d7d79d5ad5b2` 的 Git 归档复验了两版读取器、真实 VST3 输出和既有 CLI。[工单验收与复跑命令](FDEEP-993475DA-P12-R1.md)

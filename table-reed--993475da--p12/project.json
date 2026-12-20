@@ -49,5 +49,22 @@
   },
   "review": "reviews/README.md",
   "core_mechanism": "周期谐波合成、相位连续的跨帧插值与按播放基频带限的离线渲染",
-  "run": "python table_reed.py audit examples/estuary-bank"
+  "run": "python table_reed.py audit examples/estuary-bank",
+  "follow_up": {
+    "ticket": "FDEEP-993475DA-P12-R1",
+    "baseline_commit": "2cb25abb990d5c673b575d37a2c48078cc350a00",
+    "baseline_project_tree": "c580100d40eb73e36155c990bb6ae06a74eb01e2",
+    "implementation_commit": "97e4928a78335db2a93dedc50045ff5d4b9bef87",
+    "command": "python table_reed.py export-surge examples/estuary-bank Estuary.wav",
+    "example": "examples/Estuary-Surge-XT.wav",
+    "evidence": [
+      "evidence/surge-native/README.md",
+      "evidence/surge-host/README.md",
+      "evidence/surge-contract/README.md"
+    ],
+    "reviewed_candidate": "2c849b70cea1b9e77750cf7746a8d7d79d5ad5b2",
+    "reviewer": "/root/r1_independent",
+    "decision": "accepted",
+    "review": "reviews/FDEEP-993475DA-P12-R1.md"
+  }
 }

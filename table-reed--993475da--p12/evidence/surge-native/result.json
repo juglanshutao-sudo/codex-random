@@ -1,0 +1,162 @@
+{
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "input_sha256": {
+    "estuary-pcm24-cue.wav": "cef749c8f9dbc8a69b11f49549d5426e6463888cb87a29a474792f328f11663d",
+    "estuary-float32-cue.wav": "24a0f2559ed8fa253490a1ab7494420dda4b0e7a773f2ea7021dda80107d13ea",
+    "estuary-export.wav": "0a8f40ef53a67b1caa6d940218cbed73b8adbe21eadebc7336f809af6c921d8c",
+    "estuary-float32-unmarked.wav": "9659c343598774794a6146a0530e16022ab0ac656f50bb6991510a4afe60083b",
+    "single-export.wav": "9d329df25857cd596a26cacc4c640e326e993011647d7f6f51c54280d51a826b",
+    "single-with-cue-control.wav": "e185bfec09df9c8afb62ccb70d6ddffe85f04b9b583b91279a16cb30e7a7ba1f",
+    "maximum-export.wav": "b91dea433ed06934ee2588d27ec3ce131669be3e780e1c6f4d9a78a116f6727c"
+  },
+  "readers": {
+    "release_xt_1.3.4": {
+      "commit": "f7b97c682ade0b87da85ca5968b63d5c7c98e68d",
+      "source_sha256": {
+        "src/common/WAVFileSupport.cpp": "4158c698bf789ddd42a03d5995fbbaba8bd4545313c96bb8ecc0d643b0fc4fa0",
+        "src/common/dsp/Wavetable.h": "4c0f30bb4beb46e35da1b9f6b31b3c2f1e1708ba71fc7219a39e8c71980e46bb"
+      },
+      "observed": {
+        "estuary-pcm24-cue.wav": {
+          "returned": false,
+          "build_calls": 0,
+          "native_diagnostic": "Wavetable Import Error: Currently, Surge XT only supports 16-bit PCM or 32-bit float mono WAV files. You have provided a 24-bit PCM 1-channel file."
+        },
+        "estuary-float32-cue.wav": {
+          "returned": false,
+          "build_calls": 0,
+          "native_diagnostic": "Wavetable Import Error: Currently, Surge XT only supports wavetables with at least a single frame, with up to 4096 samples per frame in power-of-two increments. You have provided a wavetable with 17 frames of 1024 samples. 'estuary-float32-cue.wav'"
+        },
+        "estuary-export.wav": {
+          "returned": true,
+          "build_calls": 1,
+          "n_tables": 17,
+          "n_samples": 1024,
+          "flags": 0,
+          "sample_mode": false,
+          "append_silence": false,
+          "exact_samples": 17408,
+          "build_input_sha256": "bc5ea40b435db8d4feecc2eef4631a96a9e7e6dda42e86c37e5328fcab83b516"
+        },
+        "estuary-float32-unmarked.wav": {
+          "returned": true,
+          "build_calls": 1,
+          "n_tables": 17,
+          "n_samples": 1024,
+          "flags": 1,
+          "sample_mode": true,
+          "append_silence": true,
+          "exact_samples": 17408,
+          "build_input_sha256": "bc5ea40b435db8d4feecc2eef4631a96a9e7e6dda42e86c37e5328fcab83b516"
+        },
+        "single-export.wav": {
+          "returned": true,
+          "build_calls": 1,
+          "n_tables": 1,
+          "n_samples": 64,
+          "flags": 0,
+          "sample_mode": false,
+          "append_silence": false,
+          "exact_samples": 64,
+          "build_input_sha256": "dab9079ff4437d50d867e415b887d0bbacef470201251f7525c64d5fd493dfc6"
+        },
+        "single-with-cue-control.wav": {
+          "returned": true,
+          "build_calls": 1,
+          "n_tables": 4,
+          "n_samples": 16,
+          "flags": 1,
+          "sample_mode": true,
+          "append_silence": true,
+          "exact_samples": 64,
+          "build_input_sha256": "dab9079ff4437d50d867e415b887d0bbacef470201251f7525c64d5fd493dfc6"
+        },
+        "maximum-export.wav": {
+          "returned": true,
+          "build_calls": 1,
+          "n_tables": 256,
+          "n_samples": 4096,
+          "flags": 0,
+          "sample_mode": false,
+          "append_silence": false,
+          "exact_samples": 1048576,
+          "build_input_sha256": "a91034c3d076c0fa52334ef7924903383f5aa71b8ea2fd8b0f9ea0e4d93dedc1"
+        }
+      }
+    },
+    "Nightly": {
+      "commit": "5bc43b6a4abaa4d132c71df3b7ea89b80777a14b",
+      "source_sha256": {
+        "src/common/WAVFileSupport.cpp": "845da7468922d218aedb2634bd308825e90cb91cf5e6c4b0346151ab2c7ad5bf",
+        "src/common/dsp/Wavetable.h": "6dfc2347f699aab378c554c412ccd250a27962dfacb619bed9f4ed31a947ba75"
+      },
+      "observed": {
+        "estuary-pcm24-cue.wav": {
+          "returned": false,
+          "build_calls": 0,
+          "native_diagnostic": "Wavetable Import Error: Currently, Surge XT only supports 16-bit PCM or 32-bit float mono WAV files. You have provided a 24-bit PCM 1-channel file."
+        },
+        "estuary-float32-cue.wav": {
+          "returned": false,
+          "build_calls": 0,
+          "native_diagnostic": "Wavetable Import Error: Currently, Surge XT only supports wavetables with at least a single frame, with up to 4096 samples per frame in power-of-two increments. You have provided a wavetable with 17 frames of 1024 samples. 'estuary-float32-cue.wav'"
+        },
+        "estuary-export.wav": {
+          "returned": true,
+          "build_calls": 1,
+          "n_tables": 17,
+          "n_samples": 1024,
+          "flags": 0,
+          "sample_mode": false,
+          "append_silence": false,
+          "exact_samples": 17408,
+          "build_input_sha256": "bc5ea40b435db8d4feecc2eef4631a96a9e7e6dda42e86c37e5328fcab83b516"
+        },
+        "estuary-float32-unmarked.wav": {
+          "returned": true,
+          "build_calls": 1,
+          "n_tables": 17,
+          "n_samples": 1024,
+          "flags": 1,
+          "sample_mode": true,
+          "append_silence": true,
+          "exact_samples": 17408,
+          "build_input_sha256": "bc5ea40b435db8d4feecc2eef4631a96a9e7e6dda42e86c37e5328fcab83b516"
+        },
+        "single-export.wav": {
+          "returned": true,
+          "build_calls": 1,
+          "n_tables": 1,
+          "n_samples": 64,
+          "flags": 0,
+          "sample_mode": false,
+          "append_silence": false,
+          "exact_samples": 64,
+          "build_input_sha256": "dab9079ff4437d50d867e415b887d0bbacef470201251f7525c64d5fd493dfc6"
+        },
+        "single-with-cue-control.wav": {
+          "returned": true,
+          "build_calls": 1,
+          "n_tables": 4,
+          "n_samples": 16,
+          "flags": 1,
+          "sample_mode": true,
+          "append_silence": true,
+          "exact_samples": 64,
+          "build_input_sha256": "dab9079ff4437d50d867e415b887d0bbacef470201251f7525c64d5fd493dfc6"
+        },
+        "maximum-export.wav": {
+          "returned": true,
+          "build_calls": 1,
+          "n_tables": 256,
+          "n_samples": 4096,
+          "flags": 0,
+          "sample_mode": false,
+          "append_silence": false,
+          "exact_samples": 1048576,
+          "build_input_sha256": "a91034c3d076c0fa52334ef7924903383f5aa71b8ea2fd8b0f9ea0e4d93dedc1"
+        }
+      }
+    }
+  }
+}

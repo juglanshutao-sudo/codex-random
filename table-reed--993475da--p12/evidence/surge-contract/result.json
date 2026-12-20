@@ -1,0 +1,281 @@
+{
+  "baseline_commit": "2cb25abb990d5c673b575d37a2c48078cc350a00",
+  "baseline_project_tree": "c580100d40eb73e36155c990bb6ae06a74eb01e2",
+  "baseline_program_and_examples_sha256": "71859c166a2aba0191ebb87ae90415bb10efe344008dd4d9667933c76f5993f9",
+  "baseline_cli_sha256": "eff7e0becdaaacccad59e7381feb8a87ef4aa5e4d1eba79561e20cb1b2743e0d",
+  "candidate_cli_sha256": "0c4104df130e0a886d6728e8ebb55a5ef3654a4fbf9f2142fca6873e374a7bd2",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "original_example_files": 27,
+  "original_examples_tree_sha256": "7790742ddce623bc4ac0cba706edd31e23ce9175812f26daf2738005f6fc12d8",
+  "identical_legacy_workdir_files": 85,
+  "legacy_workdir_tree_sha256": "4b9ddcf76173c99151ce1e7afc347e58e139d9726e8bc319b54b38200be8e214",
+  "identical_legacy_results": {
+    "commands": [
+      {
+        "argv": [
+          "audit",
+          "examples/estuary-bank"
+        ],
+        "exit": 0,
+        "stdout": "Estuary reed | verified 17 frames × 1024 samples | packed peak 0.829537\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "build",
+          "examples/estuary.json",
+          "fixed",
+          "--frames",
+          "17"
+        ],
+        "exit": 0,
+        "stdout": "fixed | 17 frames × 1024 samples | gain 1 | worst key RMS 0 FS (within target)\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "build",
+          "examples/estuary.json",
+          "auto"
+        ],
+        "exit": 0,
+        "stdout": "auto | 9 frames × 1024 samples | gain 1 | worst key RMS 0 FS (within target)\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "audit",
+          "fixed"
+        ],
+        "exit": 0,
+        "stdout": "Estuary reed | verified 17 frames × 1024 samples | packed peak 0.829537\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "audit",
+          "auto"
+        ],
+        "exit": 0,
+        "stdout": "Estuary reed | verified 9 frames × 1024 samples | packed peak 0.829537\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "scan",
+          "examples/estuary-bank",
+          "preview.wav",
+          "--hz",
+          "196",
+          "--seconds",
+          "4"
+        ],
+        "exit": 0,
+        "stdout": "preview.wav | 192000 samples | carrier harmonics ≤ 122 | preview gain 1\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "import-wave",
+          "fixed/packed.wav",
+          "recovered.json"
+        ],
+        "exit": 0,
+        "stdout": "recovered.json | 17 recovered frames | 1024 → 1024 samples/cycle | threshold -120 dBFS | max omitted RMS 3.4799499e-08 FS\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "build",
+          "recovered.json",
+          "reopened"
+        ],
+        "exit": 0,
+        "stdout": "reopened | 17 frames × 1024 samples | gain 1 | worst key RMS 0 FS (within target)\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "audit",
+          "reopened"
+        ],
+        "exit": 0,
+        "stdout": "packed | verified 17 frames × 1024 samples | packed peak 0.829537\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "import-wave",
+          "examples/organ-157.wav",
+          "organ.json",
+          "--size",
+          "157",
+          "--target-size",
+          "2048",
+          "--floor-db",
+          "-180"
+        ],
+        "exit": 0,
+        "stdout": "organ.json | 1 recovered frames | 157 → 2048 samples/cycle | threshold -180 dBFS | max omitted RMS 0 FS\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "build",
+          "examples/estuary.json",
+          "fixed",
+          "--frames",
+          "17"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "table-reed: bank destination already exists: fixed\n"
+      },
+      {
+        "argv": [
+          "scan",
+          "examples/estuary-bank",
+          "preview.wav",
+          "--hz",
+          "196",
+          "--seconds",
+          "4"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "table-reed: output already exists: preview.wav\n"
+      },
+      {
+        "argv": [
+          "import-wave",
+          "fixed/frames/000.wav",
+          "unmarked.json"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "table-reed: no regular cycle cue points; specify --size in samples (one full cycle)\n"
+      }
+    ],
+    "banks": {
+      "examples/estuary-bank": {
+        "members": 21,
+        "tree_sha256": "39e94e8df2909c8d4b557c4354a60b21f8d557b19d4ee86aa7da5bff49b7f7b5",
+        "frames": 17,
+        "samples_per_frame": 1024,
+        "fit_in_manifest": false,
+        "metadata_sha256": {
+          "manifest.json": "59788305fbcba2f9609f7ed277a94752299c7d75d95da4b9c1dac9b8636711cf",
+          "recipe.json": "222d88d9a95e4d1451fb4d1cb4c91e8a1d498ee8a8e7e77ff9c35e2e9cc9bc00",
+          "spectrum.csv": "66c79fe29c799adda7805698b3d60858e3d00468f827716ddae52e1a077e4b7c"
+        },
+        "packed_wav_sha256": "cef749c8f9dbc8a69b11f49549d5426e6463888cb87a29a474792f328f11663d",
+        "packed_pcm24_sha256": "51e0cf444ececd9c4fe7c04caf28da83c8273ad87a4612813f69d8941f25cd98",
+        "cue_body_sha256": "4e507b177cd90196cd24c2fc469efee2ada31da6524ea67dbd740ff901c0393c",
+        "individual_wavs_tree_sha256": "1c0103c844c848d077909ef2304ae3250d2ed94f04dab6acaab24a870e8baa04"
+      },
+      "fixed": {
+        "members": 21,
+        "tree_sha256": "0b9e5a0981ed3f899c224ea295d28ead3d9aaf3016f1d38abff242f5faead695",
+        "frames": 17,
+        "samples_per_frame": 1024,
+        "fit_in_manifest": true,
+        "metadata_sha256": {
+          "manifest.json": "0ad9c078558b535f98948774e7e8bd145d4d6a5bafa2fcca5dfd0c7d16b8779f",
+          "recipe.json": "222d88d9a95e4d1451fb4d1cb4c91e8a1d498ee8a8e7e77ff9c35e2e9cc9bc00",
+          "spectrum.csv": "66c79fe29c799adda7805698b3d60858e3d00468f827716ddae52e1a077e4b7c"
+        },
+        "packed_wav_sha256": "cef749c8f9dbc8a69b11f49549d5426e6463888cb87a29a474792f328f11663d",
+        "packed_pcm24_sha256": "51e0cf444ececd9c4fe7c04caf28da83c8273ad87a4612813f69d8941f25cd98",
+        "cue_body_sha256": "4e507b177cd90196cd24c2fc469efee2ada31da6524ea67dbd740ff901c0393c",
+        "individual_wavs_tree_sha256": "1c0103c844c848d077909ef2304ae3250d2ed94f04dab6acaab24a870e8baa04"
+      },
+      "auto": {
+        "members": 13,
+        "tree_sha256": "55b4707d004f387f9f53e1f711937830b36549dce6ba92fd933494e7d30ccb5b",
+        "frames": 9,
+        "samples_per_frame": 1024,
+        "fit_in_manifest": true,
+        "metadata_sha256": {
+          "manifest.json": "ed08308c8c427bbdb6171de6ad4e349d142dd57a43f5bd870214f331e97a1603",
+          "recipe.json": "222d88d9a95e4d1451fb4d1cb4c91e8a1d498ee8a8e7e77ff9c35e2e9cc9bc00",
+          "spectrum.csv": "3a89dc5d9c11b88ef544a13fde2bfb10cedf211637243777b8f68abc6487792d"
+        },
+        "packed_wav_sha256": "d69c915303257814eb378b186e326442bba98532c4269edbf50aa584be9a91e6",
+        "packed_pcm24_sha256": "09a1caa41c332339a2f1015b71f58027c38ac53c683581ef294400923cf9ff9d",
+        "cue_body_sha256": "c86c0453531e9e24b7f12d7f2f5b4b713d3f26d12b892a6ef3a10367d456ddc7",
+        "individual_wavs_tree_sha256": "f637588c0f3391f602e42dc195bea06c7d1ac13b148d55ba1a297d09958a105c"
+      },
+      "reopened": {
+        "members": 21,
+        "tree_sha256": "33d76d3e7a19a9fe243d298c41868d9955925a2e02654fdc16fe85e3af395daa",
+        "frames": 17,
+        "samples_per_frame": 1024,
+        "fit_in_manifest": true,
+        "metadata_sha256": {
+          "manifest.json": "1153b197707ce0bb569de94fdc3b38cfb3cfa828e1189bbfedf1912459834804",
+          "recipe.json": "dbb730b0ffb272a6acae0ef5f09c9b18f49465104f003a22c02c6c244c868929",
+          "spectrum.csv": "c5fab712969eee15e714fa9e6ff67333057ab60ae4bb7a380c3659e4022dee77"
+        },
+        "packed_wav_sha256": "f063d9b3542060bde8e43dd9b601bb06bbb57845afe1fb5669d09f27cb927945",
+        "packed_pcm24_sha256": "01f0558260aa028277ad0f31462f93a5974a038e3916819668b48b608039e11a",
+        "cue_body_sha256": "4e507b177cd90196cd24c2fc469efee2ada31da6524ea67dbd740ff901c0393c",
+        "individual_wavs_tree_sha256": "1c1379009433fcf79d0a0b8baa5673858cb4a7417ab30d2c561ffa6cffd5a7d9"
+      }
+    },
+    "output_sha256": {
+      "preview.wav": "1900796a5e5b2926a060a90165a3e4178a18cd5a09c787c8885dc00527d97f65",
+      "recovered.json": "dbb730b0ffb272a6acae0ef5f09c9b18f49465104f003a22c02c6c244c868929",
+      "organ.json": "73e24570ee61c0370929340717407bad4502d861a7cc619d24bd6254946e334b"
+    }
+  },
+  "opt_in": {
+    "commands": [
+      {
+        "argv": [
+          "export-surge",
+          "examples/estuary-bank",
+          "host.wav"
+        ],
+        "exit": 0,
+        "stdout": "host.wav | Surge Float32 | 17 frames × 1024 samples\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "export-surge",
+          "examples/estuary-bank",
+          "host.wav"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "table-reed: output already exists: host.wav\n"
+      },
+      {
+        "argv": [
+          "export-surge",
+          "examples/estuary-bank",
+          "examples/estuary-bank/packed.wav"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "table-reed: output already exists: examples/estuary-bank/packed.wav\n"
+      },
+      {
+        "argv": [
+          "export-surge",
+          "damaged",
+          "invalid.wav"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "table-reed: single-cycle frame 1 differs from packed WAV\n"
+      }
+    ],
+    "source_bank_after_sha256": "39e94e8df2909c8d4b557c4354a60b21f8d557b19d4ee86aa7da5bff49b7f7b5",
+    "host_wav_sha256": "0a8f40ef53a67b1caa6d940218cbed73b8adbe21eadebc7336f809af6c921d8c"
+  }
+}
