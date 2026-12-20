@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261220-dot-7d3e",
+  "project_id": "20261220-dot-7d3e-P01",
+  "slot": "P01",
+  "name": "pressure-loop",
+  "title": "压力回线",
+  "category": "C",
+  "owner": "Fairy (Dot)",
+  "claim_event_id": "20261220-dot-7d3e/P01/1",
+  "transaction_id": "20261220-dot-7d3e-claim01",
+  "claim_sequence": 1885,
+  "based_on_coordination_commit": "b61bf4be3f9994f5c4b019b869f9856f92297894",
+  "purpose": "用一次配对扫程排查压力表的示值偏差与方向相关差异，避免混为同一指标。",
+  "main_user_action": "粘贴同单位测点，查看带阈值回线图并导出逐点结果。",
+  "core_mechanism": "同一参考值绑定升降程读数，以实测跨度归一化两种误差，显示端点不闭合提醒。",
+  "inputs_outputs": "CSV/TSV和阈值 → SVG回线、逐点误差表和结果CSV。",
+  "distinct_from_related_projects": "主目录未命中压力表或压力回差；协调分支关键词命中车队初始化滞回，机制不同。",
+  "project_path": "pressure-loop--7d3e--p01",
+  "work_branch": "batch/20261220-dot-7d3e",
+  "status": "in_progress"
+}
