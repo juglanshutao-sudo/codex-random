@@ -1,0 +1,60 @@
+{
+  "format": "posting-run-real-fr-v1",
+  "batch": "FDEEP-13021313-P02-R1",
+  "source_repository": "https://github.com/unicode-org/cldr",
+  "source_release": "release-47",
+  "annotated_tag_object": "adbaf76bf62572cbfe2044564c40ed44beb00f8a",
+  "source_commit": "2ef784e3a4168bc2a43cd1b5b9839b6636f5899c",
+  "upstream_urls": {
+    "upstream/fr.xml": "https://raw.githubusercontent.com/unicode-org/cldr/2ef784e3a4168bc2a43cd1b5b9839b6636f5899c/common/annotations/fr.xml",
+    "upstream/LICENSE": "https://raw.githubusercontent.com/unicode-org/cldr/2ef784e3a4168bc2a43cd1b5b9839b6636f5899c/LICENSE"
+  },
+  "license": "Unicode-3.0",
+  "tokenization": {
+    "unicode_data": "15.0.0",
+    "normalization": "NFC → casefold → NFC",
+    "word": "maximal contiguous run of Python str.isalpha() characters"
+  },
+  "document_order": "zero-based IDs by first retained occurrence of the verbatim XML @cp",
+  "counts": {
+    "annotations_retained": 3896,
+    "documents": 1948,
+    "short_names": 1948,
+    "token_occurrences": 21020,
+    "vocabulary": 3992,
+    "queries": 16,
+    "term_queries": 8,
+    "and_queries": 8
+  },
+  "ordered_id_key_stream": {
+    "format": "UTF-8 compact JSON array [id,key] per line, LF including the last line",
+    "bytes": 26759,
+    "sha256": "f14f688dbbe2cdd69aea3f02a853cdcd15f18ef052b2ffe8493177bc3a193fe6"
+  },
+  "files": {
+    "upstream/fr.xml": {
+      "bytes": 330181,
+      "sha256": "1c8215d15275a38197af51198a10a0ce84942da003700885f6f0a8bddb0b8641"
+    },
+    "upstream/LICENSE": {
+      "bytes": 2033,
+      "sha256": "b4c0ae8ef04f7059f96ce5bbe0467f9fe6f6d81bbe13517701dfeb961fb4d0b6"
+    },
+    "query-plan.json": {
+      "bytes": 1671,
+      "sha256": "3a2a3080fe11603d13f66a6526632f5fd0376a8b17cb19ca357c72598de2c777"
+    },
+    "docs.jsonl": {
+      "bytes": 228536,
+      "sha256": "4612d602652a02e23800727414d3af6ce41540d966f6375a6d15d0c08d60a211"
+    },
+    "vocabulary.json": {
+      "bytes": 51946,
+      "sha256": "b6eb0b8ca80541abdc55e69a92d7e2df3d7ce9f8304e3d420124467b90f15d75"
+    },
+    "queries.json": {
+      "bytes": 5040,
+      "sha256": "3379d4df7c9c32352b4bad6b0203ae317f57dfb3261bdefe2da1fb4064c7e88a"
+    }
+  }
+}

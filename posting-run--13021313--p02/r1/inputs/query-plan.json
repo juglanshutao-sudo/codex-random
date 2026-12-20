@@ -1,0 +1,24 @@
+{
+  "selection": "Manual choice of meaning and symbol before inspecting postings or running a codec. The term family uses the first word of the French short name. For the and family, use the first and last distinct content words of the French short name, ignoring the listed function words. Use source order for ties. Keep the fixed symbol even if its wording differs from the presumed wording. Symbols are matched without the emoji/text presentation selectors for lookup only.",
+  "stopwords_for_and_selection": ["à", "au", "aux", "avec", "d", "de", "des", "du", "en", "et", "l", "la", "le", "les", "un", "une"],
+  "term": [
+    ["😀", "Rassembler les expressions faciales par leur nom commun."],
+    ["❤️", "Chercher le motif du cœur et garder la ligature française."],
+    ["⭐", "Trouver les symboles nommés pour une étoile."],
+    ["🚆", "Trouver le train dans les transports."],
+    ["🐈", "Chercher le nom usuel du chat."],
+    ["🎻", "Retrouver un instrument précis, le violon."],
+    ["🚲", "Chercher le vélo à partir de son nom français."],
+    ["🌵", "Retrouver une plante précise, le cactus."]
+  ],
+  "and": [
+    ["💓", "Qualifier le motif du cœur par son mouvement."],
+    ["🍏", "Choisir un fruit par son type et sa couleur."],
+    ["🐻‍❄️", "Retrouver un ours avec sa qualification polaire."],
+    ["🩰", "Identifier les chaussures associées à la danse."],
+    ["🪥", "Chercher une brosse par sa partie du corps cible."],
+    ["📬", "Discriminer une boîte aux lettres par son état."],
+    ["🚒", "Chercher un véhicule par son service de secours."],
+    ["🌕", "Chercher une phase de la lune."]
+  ]
+}

@@ -1,0 +1,97 @@
+query,family,terms,hits,codec,cache,verified,excluded,operand_bytes,header_directory_bytes,logical_payload_bytes,docid_pages,file_pages,p50_ns,p95_ns
+term-01,term,visage,146,gap,hot,15,0,176,28,148,2,1,31677,45518
+term-01,term,visage,146,fill,hot,15,0,81,28,53,2,1,39368,76112
+term-01,term,visage,146,raw,hot,15,0,272,28,244,2,1,43435,998705
+term-01,term,visage,146,gap,cold,15,0,176,28,148,2,1,179556,228359
+term-01,term,visage,146,fill,cold,15,0,81,28,53,2,1,188329,332523
+term-01,term,visage,146,raw,cold,15,0,272,28,244,2,1,214047,368370
+term-02,term,cœur,34,gap,hot,15,0,67,28,39,2,1,20550,27090
+term-02,term,cœur,34,fill,hot,15,0,60,28,32,2,1,25217,31717
+term-02,term,cœur,34,raw,hot,15,0,272,28,244,2,1,27711,34941
+term-02,term,cœur,34,gap,cold,15,0,67,28,39,2,1,172866,313996
+term-02,term,cœur,34,fill,cold,15,0,60,28,32,2,1,193326,428134
+term-02,term,cœur,34,raw,cold,15,0,272,28,244,2,1,184022,404109
+term-03,term,étoile,13,gap,hot,15,0,45,28,17,2,1,17486,37726
+term-03,term,étoile,13,fill,hot,15,0,55,28,27,2,1,24617,53519
+term-03,term,étoile,13,raw,hot,15,0,272,28,244,2,1,25879,47120
+term-03,term,étoile,13,gap,cold,15,0,45,28,17,2,1,159596,693733
+term-03,term,étoile,13,fill,cold,15,0,55,28,27,2,1,161409,627505
+term-03,term,étoile,13,raw,cold,15,0,272,28,244,2,1,178164,612563
+term-04,term,train,9,gap,hot,15,0,38,28,10,2,1,15303,27861
+term-04,term,train,9,fill,hot,15,0,40,28,12,2,1,21021,200577
+term-04,term,train,9,raw,hot,15,0,272,28,244,2,1,23394,57895
+term-04,term,train,9,gap,cold,15,0,38,28,10,2,1,174509,567111
+term-04,term,train,9,fill,cold,15,0,40,28,12,2,1,157454,565258
+term-04,term,train,9,raw,cold,15,0,272,28,244,2,1,156772,429236
+term-05,term,chat,12,gap,hot,15,0,42,28,14,2,1,15823,27691
+term-05,term,chat,12,fill,hot,15,0,36,28,8,2,1,17856,22753
+term-05,term,chat,12,raw,hot,15,0,272,28,244,2,1,25868,32368
+term-05,term,chat,12,gap,cold,15,0,42,28,14,2,1,150133,211463
+term-05,term,chat,12,fill,cold,15,0,36,28,8,2,1,165946,392762
+term-05,term,chat,12,raw,cold,15,0,272,28,244,2,1,158675,282919
+term-06,term,violon,1,gap,hot,15,0,30,28,2,2,1,14011,21322
+term-06,term,violon,1,fill,hot,15,0,32,28,4,2,1,15984,45988
+term-06,term,violon,1,raw,hot,15,0,272,28,244,2,1,22464,25808
+term-06,term,violon,1,gap,cold,15,0,30,28,2,2,1,153358,275458
+term-06,term,violon,1,fill,cold,15,0,32,28,4,2,1,152596,315668
+term-06,term,violon,1,raw,cold,15,0,272,28,244,2,1,167559,274077
+term-07,term,vélo,8,gap,hot,15,0,39,28,11,2,1,16455,27862
+term-07,term,vélo,8,fill,hot,15,0,40,28,12,2,1,19089,30666
+term-07,term,vélo,8,raw,hot,15,0,272,28,244,2,1,24176,34872
+term-07,term,vélo,8,gap,cold,15,0,39,28,11,2,1,159747,277276
+term-07,term,vélo,8,fill,cold,15,0,40,28,12,2,1,152226,661955
+term-07,term,vélo,8,raw,cold,15,0,272,28,244,2,1,172415,294055
+term-08,term,cactus,1,gap,hot,15,0,30,28,2,2,1,14531,18787
+term-08,term,cactus,1,fill,hot,15,0,33,28,5,2,1,15624,35192
+term-08,term,cactus,1,raw,hot,15,0,272,28,244,2,1,23154,63043
+term-08,term,cactus,1,gap,cold,15,0,30,28,2,2,1,150743,181709
+term-08,term,cactus,1,fill,cold,15,0,33,28,5,2,1,153768,220797
+term-08,term,cactus,1,raw,cold,15,0,272,28,244,2,1,184483,1165798
+and-01,and,cœur AND battant,2,gap,hot,15,0,98,56,42,4,2,33509,87609
+and-01,and,cœur AND battant,2,fill,hot,15,0,93,56,37,4,2,39299,52538
+and-01,and,cœur AND battant,2,raw,hot,15,0,544,56,488,4,2,49463,105256
+and-01,and,cœur AND battant,2,gap,cold,15,0,98,56,42,4,2,312684,437589
+and-01,and,cœur AND battant,2,fill,cold,15,0,93,56,37,4,2,323259,388005
+and-01,and,cœur AND battant,2,raw,cold,15,0,544,56,488,4,2,336358,512610
+and-02,and,pomme AND verte,1,gap,hot,15,0,63,56,7,4,2,28101,100750
+and-02,and,pomme AND verte,1,fill,hot,15,0,74,56,18,4,2,31787,157583
+and-02,and,pomme AND verte,1,raw,hot,15,0,544,56,488,4,2,44086,187037
+and-02,and,pomme AND verte,1,gap,cold,15,0,63,56,7,4,2,312363,455865
+and-02,and,pomme AND verte,1,fill,cold,15,0,74,56,18,4,2,304822,426302
+and-02,and,pomme AND verte,1,raw,cold,15,0,544,56,488,4,2,327185,540011
+and-03,and,ours AND polaire,1,gap,hot,15,0,64,56,8,4,2,28542,56514
+and-03,and,ours AND polaire,1,fill,hot,15,0,75,56,19,4,2,31687,88732
+and-03,and,ours AND polaire,1,raw,hot,15,0,544,56,488,4,2,44456,49193
+and-03,and,ours AND polaire,1,gap,cold,15,0,64,56,8,4,2,305362,799610
+and-03,and,ours AND polaire,1,fill,cold,15,0,75,56,19,4,2,346403,570931
+and-03,and,ours AND polaire,1,raw,cold,15,0,544,56,488,4,2,327665,421074
+and-04,and,chaussons AND danse,1,gap,hot,15,0,66,56,10,4,2,28071,32088
+and-04,and,chaussons AND danse,1,fill,hot,15,0,77,56,21,4,2,32157,51156
+and-04,and,chaussons AND danse,1,raw,hot,15,0,544,56,488,4,2,44026,83994
+and-04,and,chaussons AND danse,1,gap,cold,15,0,66,56,10,4,2,311431,1396430
+and-04,and,chaussons AND danse,1,fill,cold,15,0,77,56,21,4,2,309489,453903
+and-04,and,chaussons AND danse,1,raw,cold,15,0,544,56,488,4,2,328757,454684
+and-05,and,brosse AND dents,1,gap,hot,15,0,71,56,15,4,2,29674,37255
+and-05,and,brosse AND dents,1,fill,hot,15,0,83,56,27,4,2,33079,39048
+and-05,and,brosse AND dents,1,raw,hot,15,0,544,56,488,4,2,44937,65668
+and-05,and,brosse AND dents,1,gap,cold,15,0,71,56,15,4,2,312623,379943
+and-05,and,brosse AND dents,1,fill,cold,15,0,83,56,27,4,2,325373,795920
+and-05,and,brosse AND dents,1,raw,cold,15,0,544,56,488,4,2,326664,429406
+and-06,and,boîte AND levé,2,gap,hot,15,0,80,56,24,4,2,30895,38728
+and-06,and,boîte AND levé,2,fill,hot,15,0,87,56,31,4,2,37606,89824
+and-06,and,boîte AND levé,2,raw,hot,15,0,544,56,488,4,2,46209,99047
+and-06,and,boîte AND levé,2,gap,cold,15,0,80,56,24,4,2,289889,420153
+and-06,and,boîte AND levé,2,fill,cold,15,0,87,56,31,4,2,317160,397700
+and-06,and,boîte AND levé,2,raw,cold,15,0,544,56,488,4,2,339353,464228
+and-07,and,camion AND pompier,4,gap,hot,15,0,71,56,15,4,2,30996,121570
+and-07,and,camion AND pompier,4,fill,hot,15,0,79,56,23,4,2,34311,39949
+and-07,and,camion AND pompier,4,raw,hot,15,0,544,56,488,4,2,45377,105907
+and-07,and,camion AND pompier,4,gap,cold,15,0,71,56,15,4,2,305143,479100
+and-07,and,camion AND pompier,4,fill,cold,15,0,79,56,23,4,2,317370,763356
+and-07,and,camion AND pompier,4,raw,cold,15,0,544,56,488,4,2,314767,440833
+and-08,and,pleine AND lune,2,gap,hot,15,0,87,56,31,4,2,31837,38848
+and-08,and,pleine AND lune,2,fill,hot,15,0,93,56,37,4,2,39929,49484
+and-08,and,pleine AND lune,2,raw,hot,15,0,544,56,488,4,2,46860,83854
+and-08,and,pleine AND lune,2,gap,cold,15,0,87,56,31,4,2,298742,626228
+and-08,and,pleine AND lune,2,fill,cold,15,0,93,56,37,4,2,334976,386413
+and-08,and,pleine AND lune,2,raw,cold,15,0,544,56,488,4,2,332343,885773
