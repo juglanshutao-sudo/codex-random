@@ -1,0 +1,37 @@
+{
+  "host": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+  "handoff_sha256": "2d8c455bb03aaa7bdc8eb6223960934545ae46cbf63b864e942a3b98bccec71f",
+  "files": {
+    "returned.csv": "19a6c1b7c94e8c3bf25e16e1f2035aad1cfbf0d11e032875ede2b0a5e7c822fb",
+    "catalog.csv": "47a0f0c1debd2cdef59e6efa63fc24d2a5097d9ee1560181f0c3ee8aa85560ab",
+    "catalog.xlsx": "31c7fc70f061739ea0959f01320aea9b214192eabd20b15de5b9089d03c61fa1"
+  },
+  "commands": [
+    {
+      "program": "ruler.py",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "program": "calc_handoff.py",
+      "exit": 0,
+      "stdout": "核对通过：5 卷，6 个情景。 已保存 catalog.xlsx",
+      "stderr": ""
+    },
+    {
+      "program": "calc_handoff.py",
+      "exit": 0,
+      "stdout": "核对通过：5 卷，6 个情景。 已保存 returned.csv",
+      "stderr": ""
+    },
+    {
+      "program": "ruler.py",
+      "exit": 0,
+      "stdout": "核对通过：5 卷，6 个情景。",
+      "stderr": ""
+    }
+  ],
+  "unchanged_catalog_sha256": "47a0f0c1debd2cdef59e6efa63fc24d2a5097d9ee1560181f0c3ee8aa85560ab",
+  "equal_fields": 120
+}

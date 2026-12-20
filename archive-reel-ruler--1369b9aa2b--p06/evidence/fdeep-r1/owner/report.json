@@ -1,0 +1,71 @@
+{
+  "host": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+  "general_import": "Text - txt - csv (StarCalc):44,34,76,1,,0,false,false",
+  "csv_export": "csv:Text - txt - csv (StarCalc):44,34,76,1,,0,false,false,true,false,false,0,false,false",
+  "bench_sha256": "261a2cbca431dad46d900c3414c47e01354ee0ea9f07a29eaec3c3114c93a6b0",
+  "catalog_sha256": "47a0f0c1debd2cdef59e6efa63fc24d2a5097d9ee1560181f0c3ee8aa85560ab",
+  "text": {
+    "workbook": "text.xlsx",
+    "xlsx_cells": {
+      "A2": {
+        "type": "s",
+        "literal": "000123"
+      },
+      "E2": {
+        "type": "s",
+        "literal": "6.40"
+      },
+      "K2": {
+        "type": "s",
+        "literal": "模拟交接 A, 北架「乙」；卡片写作 \"6.40\"；层厚单位 µm"
+      }
+    },
+    "returned": "text.csv",
+    "csv_reel_id_pack_hi_basis": [
+      "000123",
+      "6.40",
+      "模拟交接 A, 北架「乙」；卡片写作 \"6.40\"；层厚单位 µm"
+    ],
+    "equal_data_fields_of_120": 120,
+    "original_verifier_against_bench": {
+      "exit": 0,
+      "stdout": "核对通过：5 卷，6 个情景。",
+      "stderr": ""
+    }
+  },
+  "general": {
+    "workbook": "general.xlsx",
+    "xlsx_cells": {
+      "A2": {
+        "type": "n",
+        "literal": "123"
+      },
+      "E2": {
+        "type": "n",
+        "literal": "6.4"
+      },
+      "K2": {
+        "type": "s",
+        "literal": "模拟交接 A, 北架「乙」；卡片写作 \"6.40\"；层厚单位 µm"
+      }
+    },
+    "returned": "general.csv",
+    "csv_reel_id_pack_hi_basis": [
+      "123",
+      "6.4",
+      "模拟交接 A, 北架「乙」；卡片写作 \"6.40\"；层厚单位 µm"
+    ],
+    "equal_data_fields_of_120": 106,
+    "original_verifier_against_bench": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "无法生成目录：清单缺少卷号/速度 ('000123', '24')"
+    }
+  },
+  "generic_workbook_receive": {
+    "exit": 2,
+    "stdout": "",
+    "stderr": "交接失败：卷号/速度 ('DEMO-E', '') 的 m_lo 不符：清单 '0'，应为 '0.00'"
+  },
+  "baseline_inputs_unchanged": true
+}

@@ -12,7 +12,7 @@ python3 ruler.py examples/bench.csv -o catalog.csv
 python3 -m unittest -v
 ```
 
-复制 [测量底稿](examples/bench.csv)，保留表头，每卷填一行。输入为 UTF-8 CSV，可有 BOM。带逗号的文字用双引号括起。输出 [示例编目表](examples/catalog.csv) 可直接导入表格软件。同一卷有多个速度时，每个速度占一行，清点实体卷应按卷号去重。
+复制 [测量底稿](examples/bench.csv)，保留表头，每卷填一行。输入为 UTF-8 CSV，可有 BOM。带逗号的文字用双引号括起。输出的 [20 列编目表](examples/catalog.csv) 是交接基准。需要在电子表格里查看、排序或交回清单时，请按下节生成文本型工作簿。同一卷有多个速度时，每个速度占一行，清点实体卷应按卷号去重。
 
 |底稿字段|含义|
 |---|---|
@@ -25,6 +25,26 @@ python3 -m unittest -v
 |fps|选填。单速填 24，多速填 18&#124;24。片规待定时留空。|
 
 例如 UK-7-DEMO 得到 **375.1–424.7 英尺，24 帧/秒时 625–708 秒**。手册记载七英寸满盘约 400 英尺，16 mm 在 24 帧/秒约 11 分钟；这条演示的片包与芯尺寸为假设值。SHOW-15 则复算公开的 15 英寸分体盘容量，按「片包恰好到盘缘」及所列层厚得 2729.1–2729.2 英尺，与原文约 2729 英尺的精度相符。完整出处和数据界限见 [资料核对](REFERENCES.md)。
+
+## 用 LibreOffice Calc 交接清单
+
+保管好生成清单时的测量底稿（如 `bench.csv`）和原清单（如 `catalog.csv`）。经手人收到、打开和交回的是单表 XLSX。下列交接命令支持 Linux，需要 Python 3.9+ 和前台运行的 `soffice`。可用 `SOFFICE` 指定程序路径。自定义启动器须保留传入的文件描述符并等到转换结束。
+
+```sh
+python3 calc_handoff.py pack catalog.csv work.xlsx
+# 在 Calc 中打开 work.xlsx；可排序整行，保存并交回这张工作簿。
+python3 calc_handoff.py receive work.xlsx catalog.csv returned.csv
+```
+
+同一台 Linux 机器上，以同一有效用户身份、共享同一本地 `/tmp` 的本工具交接请求会依次使用 Calc。打包的两次转换、获准的缺产物重试和最终发布属于同一次交接。等待上限默认 120 秒；可在子命令前指定秒数，例如 `python3 calc_handoff.py --queue-timeout 10 receive work.xlsx catalog.csv returned.csv`。设为 `0` 表示繁忙时立即退出。排队超时会提示“本次未启动转换”并返回 2，不创建目标文件。此上限只计算等待队列的时间。
+
+队列使用本工具的用户私有目录 `/tmp/archive-reel-ruler-calc-<有效 UID>`。目录在交接结束后保留，锁由内核随最后一个持有描述符的进程关闭而释放，无需手动清理。其他应用及直接运行的 Calc 使用自己的启动方式。[排队、超时与异常释放实测](evidence/fdeep-r3/README.md)
+
+`pack` 让 Calc 按 UTF-8、逗号分隔、双引号定界读取原清单，把 20 列全部指定为文本。它先将生成的 XLSX 试导回 CSV，核对成功才交出工作簿。`receive` 从交回的 XLSX 导出 UTF-8 CSV，调用原校验器重算，并按「卷号、情景速度」与保管的原清单逐字段核对。行或列调换顺序仍可核对。两个输出路径均须是新文件；遇到差异会以状态 2 退出，原清单仍可用于重新交接。确需修订测量数据时，请更新测量底稿并重新生成清单。
+
+要演练整个流程，先运行 `python3 ruler.py examples/calc-bench.csv -o catalog.csv`，然后运行上面两条命令。最后可独立执行 `python3 ruler.py --verify returned.csv --against examples/calc-bench.csv`，应得到「核对通过：5 卷，6 个情景。」这份[合成底稿](examples/calc-bench.csv)含卷号 `000123`、片包直径 `6.40` 和带逗号、双引号的中文备注。用通用格式直接打开 CSV，宿主会将前两项写为 `123` 和 `6.4`。[LibreOffice 正反对照与独立回执](evidence/fdeep-r1/README.md)
+
+如果 Calc 已退出且预期的输出文件没有生成，交接命令会记录进程退出码，以全新的 Calc 配置和输出目录再尝试一次。已产生空文件、进程异常且留下部分输出、工作簿结构错误或字段核对失败时，交接立即结束。可用同一组命令收取与 `catalog.csv` 放在同目录的 `catalog.xlsx`。[同名、并行和原生转换失败的复验](evidence/fdeep-r2/README.md)
 
 ## 读清单
 
