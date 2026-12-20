@@ -1,0 +1,399 @@
+{
+  "scope": "synthetic only",
+  "production_sha256": "c5d81282e46571d813fdcab06d67ef96c848c736922deaba5189a9658b1e43f6",
+  "coverage_columns": [
+    "rows",
+    "unique",
+    "required_missing",
+    "unexpected_distinct"
+  ],
+  "required": {
+    "training": 144,
+    "held_out_known": 960,
+    "held_out_unknown": 960
+  },
+  "versions": {
+    "baseline": {
+      "evaluate_py_sha256": "fc1962faf22f7d56b50018c1b5a849e48cbce9f9ea69b58e340de4698efaab18",
+      "production_command_on_complete": "rejected at original SHA256 gate"
+    },
+    "candidate": {
+      "evaluate_py_sha256": "2235aecc3f86166fc5a68e67064f1188e7d2c3a0ddc79bf8d959eed39921583b",
+      "production_command_on_complete": "rejected at original SHA256 gate"
+    }
+  },
+  "controls": {
+    "complete": {
+      "sha256": "d9db77a48cedff73c4f8e6027d05df44668bb1e3921564bb54ca719838e51079",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": true,
+      "baseline": "accept",
+      "candidate": {
+        "status": "accept",
+        "overlap": {
+          "shared_sequences": 0,
+          "training_records": 0,
+          "held_out_records": 0,
+          "cross_split_pairs": 0
+        }
+      }
+    },
+    "legal_exclusions": {
+      "sha256": "34fae5bb775b75451e6b9c5a7c39d3da709284c23ee56d1cc6de9c0f039f7fae",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 3,
+      "held_out_margins_match": true,
+      "baseline": "accept",
+      "candidate": {
+        "status": "accept",
+        "overlap": {
+          "shared_sequences": 0,
+          "training_records": 0,
+          "held_out_records": 0,
+          "cross_split_pairs": 0
+        }
+      }
+    },
+    "training_duplicate": {
+      "sha256": "ab5fe04531676c693069facf06c2492a8898ae6e34b945ee7826ea7a56200f08",
+      "training": [
+        144,
+        143,
+        1,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": true,
+      "baseline": "accept",
+      "candidate": {
+        "status": "reject",
+        "reason": "protocol cells: missing 1 (e.g. xml_logs/s02/fast/arrow01.xml), duplicate 1 extra selected entries (e.g. xml_logs/s02/fast/caret01.xml)"
+      }
+    },
+    "held_out_duplicate": {
+      "sha256": "4159a2f64f2a930606b075eece78501e6de1f7a42013aeb70a0a3ad89e41c3e2",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1919,
+        1,
+        0
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": false,
+      "baseline": "accept",
+      "candidate": {
+        "status": "reject",
+        "reason": "protocol cells: missing 1 (e.g. xml_logs/s08/fast/arrow01.xml), duplicate 1 extra selected entries (e.g. xml_logs/s08/fast/arrow02.xml)"
+      }
+    },
+    "four_margins_preserved": {
+      "sha256": "2fb5059af99708677ddd2cc7117b776134cd84b595dc524b11ccf6cc70befc5b",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1918,
+        2,
+        0
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": true,
+      "baseline": "accept",
+      "candidate": {
+        "status": "reject",
+        "reason": "protocol cells: missing 2 (e.g. xml_logs/s08/fast/arrow01.xml), duplicate 2 extra selected entries (e.g. xml_logs/s08/slow/caret01.xml)"
+      }
+    },
+    "unexpected_label_at_count": {
+      "sha256": "3a6c2fb11e6ee8a7c89bc348e6c72835463f4b16124af9fb082234bff79ee8b4",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        1,
+        1
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": false,
+      "baseline": "accept",
+      "candidate": {
+        "status": "reject",
+        "reason": "protocol cells: missing 1 (e.g. xml_logs/s08/fast/arrow01.xml), unexpected 1 recording entries (e.g. xml_logs/s08/fast/invented01.xml)"
+      }
+    },
+    "trial_11_at_count": {
+      "sha256": "8758f690ade96dc3e8bbc966668f6a535efa6e06e1574235054d0e5c9b451ce2",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        1,
+        1
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": false,
+      "baseline": "accept",
+      "candidate": {
+        "status": "reject",
+        "reason": "protocol cells: missing 1 (e.g. xml_logs/s08/fast/arrow01.xml), unexpected 1 recording entries (e.g. xml_logs/s08/fast/arrow11.xml)"
+      }
+    },
+    "missing_held_out": {
+      "sha256": "da8ec0dcf320e4a1c1fd08e0d5e4ce722a66b3a8e71b7ad117df67d455c7e5ae",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1919,
+        1919,
+        1,
+        0
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": false,
+      "baseline": "reject",
+      "candidate": {
+        "status": "reject",
+        "reason": "protocol cells: missing 1 (e.g. xml_logs/s08/fast/arrow01.xml)"
+      }
+    },
+    "extra_writer": {
+      "sha256": "59e3e8093c67220e847978d2e6ef7be66faa9aafde951162167f5716e918df8f",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 1,
+      "held_out_margins_match": true,
+      "baseline": "accept",
+      "candidate": {
+        "status": "reject",
+        "reason": "protocol cells: unexpected 1 recording entries (e.g. xml_logs/s12/slow/circle01.xml)"
+      }
+    },
+    "extra_speed": {
+      "sha256": "3132fcbd3c6bd1305b88b4c06638f44bc4f8ee4fd4c7c132e828548720ecc8ee",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 1,
+      "held_out_margins_match": true,
+      "baseline": "accept",
+      "candidate": {
+        "status": "reject",
+        "reason": "protocol cells: unexpected 1 recording entries (e.g. xml_logs/s08/rapid/circle01.xml)"
+      }
+    },
+    "extra_malformed_recording": {
+      "sha256": "3fcd4c4371acf8436ec36f257f9dd56b5563c6cf4dbd644ff8433400a94f9833",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 1,
+      "held_out_margins_match": true,
+      "baseline": "accept",
+      "candidate": {
+        "status": "reject",
+        "reason": "protocol cells: unexpected 1 recording entries (e.g. xml_logs/s08/slow/bad-label01.xml)"
+      }
+    },
+    "xml_subject": {
+      "sha256": "1812a69fcb497f8132820b469fc98fcc20a6e1d2f7b82090af7f60a53e11e81c",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": true,
+      "baseline": "reject",
+      "candidate": {
+        "status": "reject",
+        "reason": "file/metadata mismatch: xml_logs/s08/fast/arrow01.xml"
+      }
+    },
+    "xml_speed": {
+      "sha256": "62ce42c206ca8983faddddf8dcf07db5a863c86a2a0318df956b7d76f7a3e8bf",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": true,
+      "baseline": "reject",
+      "candidate": {
+        "status": "reject",
+        "reason": "file/metadata mismatch: xml_logs/s08/fast/arrow01.xml"
+      }
+    },
+    "xml_number": {
+      "sha256": "17b977438cca1f9b8340479c02dfd2e03597993637749fefc7dc44078bc8248e",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": true,
+      "baseline": "reject",
+      "candidate": {
+        "status": "reject",
+        "reason": "file/metadata mismatch: xml_logs/s08/fast/arrow01.xml"
+      }
+    },
+    "exact_coordinate_match": {
+      "sha256": "3832bc12028e05e29996668285a6b56aa7056c104fafe29944412c1657189a22",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": true,
+      "baseline": "accept",
+      "candidate": {
+        "status": "accept",
+        "overlap": {
+          "shared_sequences": 1,
+          "training_records": 1,
+          "held_out_records": 1,
+          "cross_split_pairs": 1
+        }
+      }
+    },
+    "near_translated_reversed": {
+      "sha256": "6e4eeb3941324e8c2ed1bdacf563cb53aa815c3b689a6a92219561809b4e9ed5",
+      "training": [
+        144,
+        144,
+        0,
+        0
+      ],
+      "held_out": [
+        1920,
+        1920,
+        0,
+        0
+      ],
+      "extra_recordings": 0,
+      "held_out_margins_match": true,
+      "baseline": "accept",
+      "candidate": {
+        "status": "accept",
+        "overlap": {
+          "shared_sequences": 0,
+          "training_records": 0,
+          "held_out_records": 0,
+          "cross_split_pairs": 0
+        }
+      }
+    }
+  }
+}
